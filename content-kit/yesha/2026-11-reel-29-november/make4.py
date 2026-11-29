@@ -15,7 +15,7 @@ def eio(t): t = clamp(t); return t * t * (3 - 2 * t)
 
 # ---------------- timeline from the narration ----------------
 # client's own recording (one continuous take). Line starts found from pauses + transcript.
-VOFILE = HERE + '/vo_user/full.wav'
+VOFILE = HERE + '/vo_user/full_fixed.wav'   # 'ההצבעה שקבעה' patched with a clone of his voice (Higgsfield)
 LINE_STARTS = [0.68, 6.98, 16.44, 28.80, 41.46, 50.08, 59.60, 67.28]
 def dur(p): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout)
 VODUR = dur(VOFILE)
