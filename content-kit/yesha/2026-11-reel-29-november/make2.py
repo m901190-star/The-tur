@@ -286,6 +286,8 @@ def s5(im, t):
             if ph not in POL: POL[ph] = polaroid(PH[ph], 300, 230, 4 if k % 2 else -4)
             pp = POL[ph].copy(); pp.putalpha(pp.getchannel('A').point(lambda v: int(v * e)))
             im.alpha_composite(pp, (40, int(y - pp.height / 2 + (1 - e) * 40)))
+            cap = {'etzion': 'כפר עציון, 1947', 'bg': 'הכרזת המדינה, 14.5.1948'}[ph]   # honest photo captions
+            text(im, (40 + pp.width // 2, int(y + pp.height / 2 - 6)), cap, 28, (200, 210, 225), e, anchor='ma', shadow=False)
     if t > 2.3: credit(im, 'צילומים: לע״מ', ease((t - 2.3) / .5))
 
 GOLDBG = None
