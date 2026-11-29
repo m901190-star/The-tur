@@ -180,8 +180,8 @@ def s2(im, t):
     full_bg(im, PH['crowd'], t, 10.5, dim=.78, blur=6, tint=INK, z0=1.0, z1=1.1)
     text(im, (R, 300), 'עצרת האו״ם', 58, GOLD, ease(t / .5), dy=24)
     text(im, (R, 380), 'החלטה 181', 140, WHITE, ease((t - .4) / .5), dy=30)
-    pill(im, (R, 560), 'תוכנית החלוקה', 64, LB, WHITE, ease((t - 3.4) / .5), dy=24)
-    T_FOR, T_AG, T_AB = 5.6, 7.45, 8.7
+    pill(im, (R, 560), 'תוכנית החלוקה', 64, LB, WHITE, ease((t - 4.35) / .4), dy=24)
+    T_FOR, T_AG, T_AB = 6.15, 8.15, 9.5
     cols, r, gx, gy = 8, 34, 104, 104; X0, Y0 = R - 40, 790
     d = DR(im)
     for i in range(56):
@@ -297,11 +297,11 @@ def s6(im, t):
         g = (np.array(GOLD, np.float32) * (1 - yy / H)[..., None] + np.array((196, 128, 34), np.float32) * (yy / H)[..., None])
         GOLDBG = Image.fromarray(np.clip(g, 0, 255).astype(np.uint8)).convert('RGBA')
     im.alpha_composite(GOLDBG)
-    text(im, (W // 2, 560), 'הם דחו מדינה אז,', 96, INK, ease(t / .45), anchor='ma', dy=30, shadow=False)
-    text(im, (W // 2, 720), 'ומאז הם דוחים', 86, INK, ease((t - 2.9) / .4), anchor='ma', dy=30, shadow=False)
-    text(im, (W // 2, 830), 'כל הצעה.', 86, INK, ease((t - 3.2) / .4), anchor='ma', dy=30, shadow=False)
-    text(im, (W // 2, 1060), 'הבעיה מעולם לא הייתה', 80, (70, 40, 10), ease((t - 3.9) / .4), anchor='ma', dy=30, shadow=False)
-    pill(im, (W // 2, 1180), 'הגבולות', 120, NAVY, WHITE, ease((t - 4.5) / .4), anchor='c', dy=30, pad=(46, 22))
+    text(im, (W // 2, 560), 'הם דחו מדינה אז,', 96, INK, ease((t + .35) / .35), anchor='ma', dy=30, shadow=False)
+    text(im, (W // 2, 720), 'ומאז הם דוחים', 86, INK, ease((t - 1.1) / .3), anchor='ma', dy=30, shadow=False)
+    text(im, (W // 2, 830), 'כל הצעה.', 86, INK, ease((t - 2.05) / .3), anchor='ma', dy=30, shadow=False)
+    text(im, (W // 2, 1060), 'הבעיה מעולם לא הייתה', 80, (70, 40, 10), ease((t - 2.85) / .3), anchor='ma', dy=30, shadow=False)
+    pill(im, (W // 2, 1180), 'הגבולות', 120, NAVY, WHITE, ease((t - 4.7) / .3), anchor='c', dy=30, pad=(46, 22))
 
 def s7(im, t):
     panel(im, PH['crowd'], t, 5.0, 0, 1250, 1., 420, z0=1.0, z1=1.07, fx=.5)
