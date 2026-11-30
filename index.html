@@ -69,6 +69,7 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
   filter:drop-shadow(0 4px 10px rgba(0,0,0,.55))}
 .sect-h .ob{width:60px;height:60px}
 .ob.sm{width:34px;height:34px}
+.ob-gap{width:34px;height:1px;flex:0 0 auto}
 /* the same object ghosted behind the panel it belongs to */
 .glass{position:relative}
 .ghost{position:absolute;z-index:0;pointer-events:none;user-select:none;
@@ -180,7 +181,7 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .bar .track{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.1);position:relative;overflow:hidden;min-width:60px}
 .bar .track i{position:absolute;inset:0 auto 0 0;background:var(--ice);width:0;transition:width .3s;border-radius:99px}
 .bar b{color:var(--fg);font-family:var(--f-mono);font-variant-numeric:tabular-nums;direction:ltr}
-.gh{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:.84rem;color:var(--ice);margin:1.2rem 0 .1rem}
+.gh{font-weight:700;font-size:.84rem;color:var(--ice);margin:1.2rem 0 .2rem;letter-spacing:.01em}
 .gh:first-of-type{margin-top:0}
 .gh .ic{width:17px;height:17px}
 .kit{display:flex;align-items:flex-start;gap:.7rem;padding-block:.58rem;border-bottom:1px solid var(--hair);cursor:pointer}
@@ -426,9 +427,9 @@ footer.foot p{margin:0;max-width:62ch}
         <div class="rows">
           <div class="row"><img class="ob sm" src="obj/pass-sm.png" alt="" loading="lazy"><span><span class="t">סקיפס Les 3 Vallées</span><span class="d">6 ימים, מבוגר, עונה גבוהה</span></span><span class="v">€421</span></div>
           <div class="row"><img class="ob sm" src="obj/pass-sm.png" alt="" loading="lazy"><span><span class="t">סקיפס קורשבל בלבד</span><span class="d">6 ימים, רק עמק קורשבל</span></span><span class="v">€385</span></div>
-          <div class="row"><span class="icw sm g"><svg class="ic"><use href="#i-check"/></svg></span><span><span class="t">ההפרש</span><span class="d">€360 לכל העשרה — שלושה עמקים מול אחד</span></span><span class="v">€36</span></div>
-          <div class="row"><span class="icw sm s"><svg class="ic"><use href="#i-lift"/></svg></span><span><span class="t">השכרת ציוד</span><span class="d">סט ביניים. פרימיום מגיע ל־€300</span></span><span class="v">~€147</span></div>
-          <div class="row"><span class="icw sm s"><svg class="ic"><use href="#i-alert"/></svg></span><span><span class="t">ביטוח Carré Neige</span><span class="d">מקורות חלוקים — לאמת בקופה</span></span><span class="v">€21—28</span></div>
+          <div class="row"><span class="ob-gap"></span><span><span class="t">ההפרש</span><span class="d">€360 לכל העשרה — שלושה עמקים מול אחד</span></span><span class="v">€36</span></div>
+          <div class="row"><span class="ob-gap"></span><span><span class="t">השכרת ציוד</span><span class="d">סט ביניים. פרימיום מגיע ל־€300</span></span><span class="v">~€147</span></div>
+          <div class="row"><span class="ob-gap"></span><span><span class="t">ביטוח Carré Neige</span><span class="d">מקורות חלוקים — לאמת בקופה</span></span><span class="v">€21—28</span></div>
         </div>
         <p class="rec"><b>ההמלצה: כרטיס כל המתחם.</b> €36 מפרידים בין עמק אחד לשלושה.</p>
         <p class="src">מקורות צד־שלישי לעונת 2026/27. לאמת בקופה. אם לא גולשים בשבת — לבדוק מחיר ל־5 ימים.</p>
@@ -870,8 +871,7 @@ footer.foot p{margin:0;max-width:62ch}
     GROUPS.forEach(function(grp, gi){
       var h = document.createElement("p");
       h.className = "gh";
-      h.innerHTML = svgIc(grp[1]) + "<span></span>";
-      h.querySelector("span").textContent = grp[0];
+      h.textContent = grp[0];
       kit.appendChild(h);
       grp[2].forEach(function(row, ri){
         var id = "kit-"+gi+"-"+ri;
