@@ -308,6 +308,7 @@ footer.foot p{margin:0;max-width:62ch}
   <img id="bg1" src="photos/street.jpg" alt="">
   <img id="bg2" src="photos/living-fire.jpg" alt="">
   <img id="bg3" src="photos/pines.jpg" alt="">
+  <img id="bg4" src="photos/exterior-day.jpg" alt="">
 </div>
 <canvas id="snow" aria-hidden="true"></canvas>
 
@@ -444,7 +445,7 @@ footer.foot p{margin:0;max-width:62ch}
   </div>
 </section>
 
-<section class="sect gut" data-bg="2" aria-labelledby="h-walk">
+<section class="sect gut" data-bg="4" aria-labelledby="h-walk">
   <div class="inner">
     <div class="sect-h">
       <h2 id="h-walk">הליכה בשאלה</h2>
@@ -540,7 +541,7 @@ footer.foot p{margin:0;max-width:62ch}
   tick(); setInterval(tick,1000);
 
   /* ── backdrop swap ── */
-  var layers = [0,1,2,3].map(function(i){ return document.getElementById("bg"+i); });
+  var layers = [0,1,2,3,4].map(function(i){ return document.getElementById("bg"+i); });
   var current = 0;
   function showBg(i){
     if (i === current || !layers[i]) return;
@@ -825,6 +826,7 @@ footer.foot p{margin:0;max-width:62ch}
   /* ══ walking the chalet ══ */
   var HOUSE = [
     { name:"מפלס הכניסה", fl:"−1", rooms:[
+      {img:"exterior-day",   t:"מבחוץ",           d:"שלושה מפלסים, מרפסות לרוחב החזית, ויער אשוחים מסביב."},
       {img:"skiroom-boots",  t:"חדר הסקי",       d:"מתקן ייבוש מגפיים ודלתות אחסון למגלשיים. נכנסים, זורקים ציוד, ולא גוררים כלום למעלה."},
       {img:"skiroom-bench",  t:"ספסל הציוד",     d:"ספסל עץ בצורת ר׳, קיר אבן כהה, ושקעי חשמל לייבוש."}
     ]},
