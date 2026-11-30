@@ -210,8 +210,18 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
   background:var(--ice);border:0;color:#04121C;font:inherit;font-weight:700;font-size:1rem;text-align:start}
 .story-cta:hover{filter:brightness(1.07)}
 .story-cta .ic{stroke-width:2.1}
-.peek{display:flex;gap:.4rem;overflow:hidden;padding:1.05rem 1.05rem 0}
-.peek img{width:74px;height:74px;border-radius:10px;object-fit:cover;border:1px solid var(--edge-soft);flex:0 0 auto}
+.slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;-ms-overflow-style:none}
+.slider::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;position:relative;margin:0}
+.sl img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#0A121C}
+.sl figcaption{position:absolute;inset:auto 0 0 0;pointer-events:none;
+  padding:2.4rem .95rem .85rem;font-family:var(--f-disp);font-size:1.05rem;
+  background:linear-gradient(to top,rgba(3,6,12,.9),transparent)}
+.sl-bar{display:flex;align-items:center;gap:.8rem;padding:.75rem 1.05rem}
+.sl-bar .track{flex:1;height:3px;border-radius:99px;background:rgba(255,255,255,.14);position:relative;overflow:hidden}
+.sl-bar .track i{position:absolute;inset:0 auto 0 0;background:var(--ice);width:4%;transition:width .35s;border-radius:99px}
+.sl-bar b{font-family:var(--f-mono);font-size:.78rem;color:var(--mut);font-weight:500;direction:ltr;white-space:nowrap}
 
 /* ── overlays ── */
 .ov{position:fixed;inset:0;z-index:120;background:#03060C;display:flex;flex-direction:column;overscroll-behavior:contain}
@@ -379,12 +389,8 @@ footer.foot p{margin:0;max-width:62ch}
     </div>
     <div class="glass">
       <img class="ghost" src="obj/house.png" alt="" aria-hidden="true" loading="lazy">
-      <div class="peek" id="peek"></div>
-      <dl class="facts" style="margin:1.05rem;border-radius:12px">
-        <div><dt>מיטות</dt><dd>10</dd></div>
-        <div><dt>לילות</dt><dd>7</dd></div>
-        <div><dt>לשולחן</dt><dd>10</dd></div>
-      </dl>
+      <div class="slider" id="slider"></div>
+      <div class="sl-bar"><div class="track"><i id="slFill"></i></div><b><span id="slNow">1</span>/<span id="slAll">24</span></b></div>
       <button class="story-cta" id="storyOpen" type="button">
         <svg class="ic"><use href="#i-play"/></svg>
         <span>לראות את כל הבית</span>
@@ -637,13 +643,59 @@ footer.foot p{margin:0;max-width:62ch}
     ["resort-parking","הכפר מלמעלה","העמק, החניות והרכס ממול"]
   ];
 
-  var peek = document.getElementById("peek");
-  if (peek){
-    HOUSE.slice(0,8).forEach(function(r){
+  var slider = document.getElementById("slider");
+  if (slider){
+    HOUSE.forEach(function(r, i){
+      var fig = document.createElement("figure");
+      fig.className = "sl";
       var im = document.createElement("img");
-      im.src = "photos/"+r[0]+"-thumb.jpg"; im.alt = r[1]; im.loading = "lazy";
-      peek.appendChild(im);
+      im.src = "photos/" + r[0] + (i < 2 ? ".jpg" : "-thumb.jpg");
+      im.setAttribute("data-full", "photos/"+r[0]+".jpg");
+      im.alt = r[1]; im.loading = i < 2 ? "eager" : "lazy";
+      var cap = document.createElement("figcaption");
+      cap.textContent = r[1];
+      fig.appendChild(im); fig.appendChild(cap);
+      slider.appendChild(fig);
     });
+    var slAll = document.getElementById("slAll");
+    if (slAll) slAll.textContent = String(HOUSE.length);
+    var sls = Array.prototype.slice.call(slider.children);
+
+    if ("IntersectionObserver" in window){
+      var sObs = new IntersectionObserver(function(list){
+        list.forEach(function(e){
+          if (!e.isIntersecting || e.intersectionRatio < 0.55) return;
+          var i = sls.indexOf(e.target);
+          var im = e.target.querySelector("img");
+          var full = im && im.getAttribute("data-full");
+          if (full && im.src.indexOf("-thumb") > -1) im.src = full;
+          var nxt = sls[i+1] && sls[i+1].querySelector("img");
+          if (nxt && nxt.src.indexOf("-thumb") > -1) nxt.src = nxt.getAttribute("data-full");
+          var now = document.getElementById("slNow"), fill = document.getElementById("slFill");
+          if (now) now.textContent = String(i+1);
+          if (fill) fill.style.width = (((i+1)/HOUSE.length)*100).toFixed(1) + "%";
+        });
+      }, {root:slider, threshold:[0,.55,.9]});
+      sls.forEach(function(f){ sObs.observe(f); });
+    }
+
+    /* drift along on its own until someone takes hold of it */
+    if (!reduce){
+      var drift = setInterval(function(){
+        if (!slider.isConnected) return clearInterval(drift);
+        var r = slider.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        var i = sls.findIndex(function(f){
+          var b = f.getBoundingClientRect();
+          return b.left < r.left + r.width*0.5 && b.right > r.left + r.width*0.5;
+        });
+        var next = sls[(i + 1) % sls.length];
+        if (next) next.scrollIntoView({behavior:"smooth", block:"nearest", inline:"center"});
+      }, 4200);
+      ["pointerdown","wheel","touchstart"].forEach(function(ev){
+        slider.addEventListener(ev, function(){ clearInterval(drift); }, {passive:true, once:true});
+      });
+    }
   }
 
   var story = document.getElementById("story"), stage = document.getElementById("storyStage");
