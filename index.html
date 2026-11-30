@@ -213,8 +213,18 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
   scrollbar-width:none;-ms-overflow-style:none}
 .slider::-webkit-scrollbar{display:none}
-.sl{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;position:relative;margin:0}
-.sl img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#0A121C}
+.sl{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;position:relative;margin:0;aspect-ratio:4/3}
+.sl img{width:100%;height:100%;object-fit:cover;display:block;background:#0A121C}
+.slider-wrap{position:relative}
+.sl-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:40px;height:40px;
+  border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--fg);
+  background:rgba(5,10,17,.55);border:1px solid var(--edge);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .2s}
+.sl-nav:hover{background:rgba(5,10,17,.85)}
+.sl-nav .ic{width:19px;height:19px;stroke-width:2}
+.sl-prev{inset-inline-end:.6rem}
+.sl-prev .ic{transform:scaleX(-1)}
+.sl-next{inset-inline-start:.6rem}
 .sl figcaption{position:absolute;inset:auto 0 0 0;pointer-events:none;
   padding:2.4rem .95rem .85rem;font-family:var(--f-disp);font-size:1.05rem;
   background:linear-gradient(to top,rgba(3,6,12,.9),transparent)}
@@ -389,7 +399,11 @@ footer.foot p{margin:0;max-width:62ch}
     </div>
     <div class="glass">
       <img class="ghost" src="obj/house.png" alt="" aria-hidden="true" loading="lazy">
-      <div class="slider" id="slider"></div>
+      <div class="slider-wrap">
+        <div class="slider" id="slider"></div>
+        <button class="sl-nav sl-prev" id="slPrev" type="button" aria-label="הקודם"><svg class="ic"><use href="#i-arrow"/></svg></button>
+        <button class="sl-nav sl-next" id="slNext" type="button" aria-label="הבא"><svg class="ic"><use href="#i-arrow"/></svg></button>
+      </div>
       <div class="sl-bar"><div class="track"><i id="slFill"></i></div><b><span id="slNow">1</span>/<span id="slAll">24</span></b></div>
       <button class="story-cta" id="storyOpen" type="button">
         <svg class="ic"><use href="#i-play"/></svg>
@@ -679,21 +693,35 @@ footer.foot p{margin:0;max-width:62ch}
       sls.forEach(function(f){ sObs.observe(f); });
     }
 
+    function centred(){
+      var r = slider.getBoundingClientRect(), mid = r.left + r.width/2;
+      for (var i=0;i<sls.length;i++){
+        var b = sls[i].getBoundingClientRect();
+        if (b.left < mid && b.right > mid) return i;
+      }
+      return 0;
+    }
+    function goTo(i, smooth){
+      var t = sls[(i + sls.length) % sls.length];
+      if (t) t.scrollIntoView({behavior: (smooth && !reduce) ? "smooth" : "auto", block:"nearest", inline:"center"});
+    }
+
+    var drift = null;
+    function stopDrift(){ if (drift){ clearInterval(drift); drift = null; } }
+    var pv = document.getElementById("slPrev"), nx = document.getElementById("slNext");
+    if (pv) pv.addEventListener("click", function(){ stopDrift(); goTo(centred()-1, true); });
+    if (nx) nx.addEventListener("click", function(){ stopDrift(); goTo(centred()+1, true); });
+
     /* drift along on its own until someone takes hold of it */
     if (!reduce){
-      var drift = setInterval(function(){
-        if (!slider.isConnected) return clearInterval(drift);
+      drift = setInterval(function(){
+        if (!slider.isConnected) return stopDrift();
         var r = slider.getBoundingClientRect();
         if (r.bottom < 0 || r.top > window.innerHeight) return;
-        var i = sls.findIndex(function(f){
-          var b = f.getBoundingClientRect();
-          return b.left < r.left + r.width*0.5 && b.right > r.left + r.width*0.5;
-        });
-        var next = sls[(i + 1) % sls.length];
-        if (next) next.scrollIntoView({behavior:"smooth", block:"nearest", inline:"center"});
+        goTo(centred()+1, true);
       }, 4200);
       ["pointerdown","wheel","touchstart"].forEach(function(ev){
-        slider.addEventListener(ev, function(){ clearInterval(drift); }, {passive:true, once:true});
+        slider.addEventListener(ev, stopDrift, {passive:true, once:true});
       });
     }
   }
