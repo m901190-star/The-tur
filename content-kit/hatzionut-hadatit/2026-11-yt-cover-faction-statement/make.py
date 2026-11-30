@@ -20,8 +20,8 @@ a = a * (1 - m) + panel * m
 im = Image.fromarray(a.astype(np.uint8)); d = ImageDraw.Draw(im)
 R, L = 700, 50; MAXW = R - L
 k = 'סמוטריץ׳ בפתח ישיבת הסיעה'
-d.text((R, 118), k, font=F(38), fill=PALE, anchor='ra', direction='rtl')
-d.rectangle((R - d.textlength(k, font=F(38), direction='rtl'), 172, R, 177), fill=LT)
+d.text((R, 110), k, font=F(38), fill=PALE, anchor='ra', direction='rtl')
+d.rectangle((R - d.textlength(k, font=F(38), direction='rtl'), 164, R, 169), fill=LT)
 def fit(t, size):
     f = F(size)
     while d.textlength(t, font=f, direction='rtl') > MAXW: f = F(f.size - 2)
@@ -30,20 +30,14 @@ def line(t, y, size, col='white', shadow=True):
     f = fit(t, size)
     if shadow: d.text((R + 4, y + 5), t, font=f, fill=(0, 0, 0), anchor='ra', direction='rtl')
     d.text((R, y), t, font=f, fill=col, anchor='ra', direction='rtl'); return f
-d.text((R + 8, 178), '״', font=F(120), fill=LT, anchor='la')     # opening quote mark, hanging right
-y = 210
-HEEBO = os.path.abspath(os.path.join(HERE, '..', '..', 'fonts', 'Heebo-Black.ttf'))
-f = fit('עצירת הבנייה ב־E1', 104); fl = ImageFont.truetype(HEEBO, int(f.size * .92))
-he = 'עצירת הבנייה ב־'; wh = d.textlength(he, font=f, direction='rtl')
-for dx, dy, col in ((4, 5, (0, 0, 0)), (0, 0, 'white')):
-    d.text((R + dx, y + dy), he, font=f, fill=col, anchor='ra', direction='rtl')
-    d.text((R - wh + dx - 4, y + dy + int(f.size * .80)), 'E1', font=fl, fill=col, anchor='rs')   # Latin glyphs from Heebo, baseline-matched
-y += int(f.size * 1.02)
-for t in ['ובעיקר השתיקה של מי', 'שמתיימרים להיות מנהיגים']:
-    f = line(t, y, 64, PALE); y += int(f.size * 1.08)
-y += 12
-f = fit('היא טעות קשה', 104); d.text((R + 4, y + 5), 'היא', font=f, fill=(0, 0, 0), anchor='ra', direction='rtl'); d.text((R, y), 'היא', font=f, fill='white', anchor='ra', direction='rtl'); wa = d.textlength('היא ', font=f, direction='rtl')
-t2 = 'טעות קשה'; xr = R - wa; bb = d.textbbox((xr, y), t2, font=f, anchor='ra', direction='rtl')
-d.polygon([(bb[2] + 14, bb[1] - 12), (bb[0] - 16, bb[1] - 6), (bb[0] - 10, bb[3] + 14), (bb[2] + 18, bb[3] + 8)], fill=(204, 34, 46))
-d.text((xr, y), t2, font=f, fill='white', anchor='ra', direction='rtl')
-im.save(HERE + '/cover.jpg', quality=95); print('ok', y, bb)
+d.text((R + 8, 178), '״', font=F(120), fill=LT, anchor='la')     # opening quote mark
+y = 205
+f = line('חילי, אליסף,', y, 100); y += int(f.size * 1.0)
+f = line('שירה וטל', y, 100); y += int(f.size * 1.08)
+RED = (204, 34, 46)
+t2 = 'זה באחריותכם'; f = fit(t2, 100); bb = d.textbbox((R, y), t2, font=f, anchor='ra', direction='rtl')
+d.polygon([(bb[2] + 14, bb[1] - 12), (bb[0] - 16, bb[1] - 6), (bb[0] - 10, bb[3] + 14), (bb[2] + 18, bb[3] + 8)], fill=RED)
+d.text((R, y), t2, font=f, fill='white', anchor='ra', direction='rtl'); y += int(f.size * 1.22)
+for t in ['בידכם למנוע הקמת ממשלת מיעוט', 'בתמיכת אויבי ישראל']:
+    f = line(t, y, 46, PALE); y += int(f.size * 1.15)
+im.save(HERE + '/cover.jpg', quality=95); print('ok', y)
