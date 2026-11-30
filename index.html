@@ -205,6 +205,28 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:800;letter-spacing:-.025em;margin
 .pass .pb i{position:absolute;inset:0 auto 0 0;background:var(--bleu);width:0}
 .pass .pc{font-family:var(--f-disp);font-weight:600;font-size:.74rem;color:var(--ink-2)}
 
+/* ─────────── ALBUM ─────────── */
+.strip{display:flex;gap:.6rem;overflow-x:auto;overflow-y:hidden;padding-bottom:.6rem;-webkit-overflow-scrolling:touch}
+.strip>*{flex:0 0 auto}
+.clip{
+  width:min(190px,56vw);border:2px solid var(--noir);border-radius:5px;
+  box-shadow:var(--shadow);background:var(--noir);overflow:hidden;
+  display:flex;flex-direction:column;cursor:pointer;position:relative;
+}
+.clip video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:var(--noir)}
+.clip figcaption{
+  font-family:var(--f-disp);font-weight:600;font-size:.78rem;line-height:1.3;
+  padding:.4rem .5rem;background:var(--card);color:var(--ink);
+  border-top:2px solid var(--noir);
+}
+.clip .snd{
+  position:absolute;top:.4rem;inset-inline-start:.4rem;
+  font-family:var(--f-disp);font-weight:700;font-size:.66rem;
+  background:var(--card);color:var(--ink);border:2px solid var(--noir);border-radius:3px;
+  padding:.1rem .38rem;pointer-events:none;
+}
+.clip[data-on="1"] .snd{background:var(--bleu);color:#fff;border-color:var(--bleu)}
+
 footer.foot{padding-block:1.6rem 2.6rem;color:var(--ink-2);font-size:.86rem;border-top:3px solid var(--noir)}
 footer.foot p{margin:0;max-width:62ch}
 
@@ -375,9 +397,25 @@ footer.foot p{margin:0;max-width:62ch}
   </div>
 </section>
 
+<section class="sect grid-bg gut" aria-labelledby="h-alb">
+  <div class="inner">
+    <div class="sect-h"><h2 id="h-alb">סקי 2026 &middot; לה מונייר</h2><span class="rule"></span></div>
+    <p class="sect-note">השנה שעברה, באותו מתחם. גע בקליפ כדי להדליק קול.</p>
+    <div class="strip" id="album">
+      <figure class="clip" data-on="0"><span class="snd">מושתק</span><video src="video/mohawk.mp4" poster="poster/mohawk.jpg" muted loop playsinline preload="none"></video><figcaption>קסדת מוהוק</figcaption></figure>
+      <figure class="clip" data-on="0"><span class="snd">מושתק</span><video src="video/lechaim.mp4" poster="poster/lechaim.jpg" muted loop playsinline preload="none"></video><figcaption>לחיים על ההר</figcaption></figure>
+      <figure class="clip" data-on="0"><span class="snd">מושתק</span><video src="video/pass-3vallees.mp4" poster="poster/pass-3vallees.jpg" muted loop playsinline preload="none"></video><figcaption>כרטיס Les 3 Vallées</figcaption></figure>
+      <figure class="clip" data-on="0"><span class="snd">מושתק</span><video src="video/meribel-park.mp4" poster="poster/meribel-park.jpg" muted loop playsinline preload="none"></video><figcaption>פארק הקפיצות, מריבל</figcaption></figure>
+      <figure class="clip" data-on="0"><span class="snd">מושתק</span><video src="video/slopes-stats.mp4" poster="poster/slopes-stats.jpg" muted loop playsinline preload="none"></video><figcaption>42.8 ק״מ ביום אחד</figcaption></figure>
+      <figure class="clip" data-on="0"><span class="snd">מושתק</span><video src="video/piste-base.mp4" poster="poster/piste-base.jpg" muted loop playsinline preload="none"></video><figcaption>תחתית המסלול</figcaption></figure>
+      <figure class="clip" data-on="0"><span class="snd">מושתק</span><video src="video/village.mp4" poster="poster/village.jpg" muted loop playsinline preload="none"></video><figcaption>הכפר</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <footer class="foot grid-bg gut">
   <div class="inner">
-    <p>בולטין קורשבל &middot; גרסה 03 &middot; נבנה ל־14—21 בינואר 2027. כל מספר כאן הוא אמיתי או מסומן במפורש כפתוח.</p>
+    <p>בולטין קורשבל &middot; גרסה 04 &middot; נבנה ל־14—21 בינואר 2027. כל מספר כאן הוא אמיתי או מסומן במפורש כפתוח.</p>
   </div>
 </footer>
 
@@ -543,6 +581,43 @@ footer.foot p{margin:0;max-width:62ch}
       });
     });
     refresh();
+  }
+
+  /* album: play while visible, tap to toggle sound */
+  var clips = Array.prototype.slice.call(document.querySelectorAll(".clip"));
+  function setSound(fig, on){
+    var v = fig.querySelector("video");
+    var l = fig.querySelector(".snd");
+    if (!v) return;
+    v.muted = !on;
+    fig.setAttribute("data-on", on ? "1" : "0");
+    if (l) l.textContent = on ? "קול" : "מושתק";
+  }
+  clips.forEach(function(fig){
+    fig.addEventListener("click", function(){
+      var on = fig.getAttribute("data-on") !== "1";
+      if (on) clips.forEach(function(o){ if (o !== fig) setSound(o, false); });
+      setSound(fig, on);
+      var v = fig.querySelector("video");
+      if (v){ var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); }
+    });
+  });
+
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(list){
+      list.forEach(function(e){
+        var v = e.target.querySelector("video");
+        if (!v) return;
+        if (e.isIntersecting){
+          if (v.preload === "none") v.preload = "metadata";
+          var pr = v.play(); if (pr && pr.catch) pr.catch(function(){});
+        } else {
+          v.pause();
+          setSound(e.target, false);
+        }
+      });
+    }, {threshold:0.4});
+    clips.forEach(function(c){ io.observe(c); });
   }
 })();
 </script>
