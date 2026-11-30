@@ -44,6 +44,6 @@ for t in ['ובעיקר השתיקה של מי', 'שמתיימרים להיות 
 y += 12
 f = fit('היא טעות קשה', 104); d.text((R + 4, y + 5), 'היא', font=f, fill=(0, 0, 0), anchor='ra', direction='rtl'); d.text((R, y), 'היא', font=f, fill='white', anchor='ra', direction='rtl'); wa = d.textlength('היא ', font=f, direction='rtl')
 t2 = 'טעות קשה'; xr = R - wa; bb = d.textbbox((xr, y), t2, font=f, anchor='ra', direction='rtl')
-d.polygon([(bb[2] + 14, bb[1] - 12), (bb[0] - 16, bb[1] - 6), (bb[0] - 10, bb[3] + 14), (bb[2] + 18, bb[3] + 8)], fill=YEL)
-d.text((xr, y), t2, font=f, fill=NIGHT, anchor='ra', direction='rtl')
+d.polygon([(bb[2] + 14, bb[1] - 12), (bb[0] - 16, bb[1] - 6), (bb[0] - 10, bb[3] + 14), (bb[2] + 18, bb[3] + 8)], fill=(204, 34, 46))
+d.text((xr, y), t2, font=f, fill='white', anchor='ra', direction='rtl')
 im.save(HERE + '/cover.jpg', quality=95); print('ok', y, bb)
