@@ -152,21 +152,6 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .key{display:flex;flex-wrap:wrap;gap:.55rem 1.15rem;padding:.9rem 1.05rem 0;font-size:.86rem;color:var(--mut)}
 .key span{display:inline-flex;align-items:center;gap:.45rem}
 
-/* ── elevation profile ── */
-.pf-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:.4rem}
-.pf-scroll svg{display:block;min-width:620px;width:100%;height:auto}
-.pf-grid{stroke:rgba(255,255,255,.085);stroke-width:1}
-.pf-axis{fill:var(--dim);font-family:"IBM Plex Mono",monospace;font-size:11.5px;direction:ltr;unicode-bidi:isolate}
-.pf-area{fill:rgba(255,179,87,.10)}
-.pf-line{fill:none;stroke:var(--amber);stroke-width:2.5;stroke-linejoin:round}
-.pf-stop{cursor:pointer}
-.pf-stop circle.hit{fill:transparent}
-.pf-stop circle.dot{fill:var(--amber);stroke:#0A121C;stroke-width:2.5}
-.pf-stop text.nm{fill:var(--fg);font-family:"Assistant",sans-serif;font-weight:700;font-size:14px}
-.pf-stop text.al{fill:var(--dim);font-family:"IBM Plex Mono",monospace;font-size:11px;direction:ltr;unicode-bidi:isolate}
-.pf-stop:hover circle.dot,.pf-stop:focus-visible circle.dot{r:7.5}
-.pf-stop:hover text.nm,.pf-stop:focus-visible text.nm{fill:var(--amber)}
-
 /* ── stations ── */
 .stn{margin-bottom:.9rem;position:relative}
 .stn::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:var(--c,var(--amber));z-index:3}
@@ -361,18 +346,6 @@ footer.foot p{margin:0;max-width:62ch}
         <span><i class="mk sm cold">▲</i> לא נגענו</span>
       </div>
       <div style="height:1rem"></div>
-    </div>
-  </div>
-</section>
-
-<section class="sect gut" data-bg="1" aria-labelledby="h-pf">
-  <div class="inner">
-    <div class="sect-h">
-      <h2 id="h-pf">חתך הגובה</h2>
-      <p>ליון 235 מ׳ ← לה סולייר 2,738 מ׳. גע בתחנה.</p>
-    </div>
-    <div class="glass pf-scroll">
-      <svg id="pf" viewBox="0 0 1000 286" role="img" aria-label="חתך גובה סכמטי: ליון 235 מטר, אלברוויל 345, מוטייה 480, לה פרה 1300, קורשבל 1850, לה סולייר 2738 מטר"></svg>
     </div>
   </div>
 </section>
@@ -653,64 +626,6 @@ footer.foot p{margin:0;max-width:62ch}
       ctx.globalAlpha = 1;
     }
     draw();
-  }
-
-  /* ── elevation profile ── */
-  var STOPS = [
-    { he:"ליון",      alt:235,  id:"s-arrivee" },
-    { he:"אלברוויל",  alt:345,  id:"s-montee"  },
-    { he:"מוטייה",    alt:480,  id:"s-montee"  },
-    { he:"לה פרה",    alt:1300, id:"s-base"    },
-    { he:"קורשבל",    alt:1850, id:"s-base"    },
-    { he:"לה סולייר", alt:2738, id:"s-domaine" }
-  ];
-  var PW=1000, PH=286, PT=46, PB=56, PX=62, MAXY=2800;
-  var svg = document.getElementById("pf");
-  function yOf(a){ return PT + (1 - a/MAXY) * (PH - PT - PB); }
-  function xOf(i){ return (PW - PX) - (i/(STOPS.length-1)) * (PW - 2*PX); }
-  function el(n,a,t){
-    var e = document.createElementNS("http://www.w3.org/2000/svg", n);
-    for (var k in a) e.setAttribute(k, a[k]);
-    if (t != null) e.textContent = t;
-    return e;
-  }
-  var RAMP = ["#67C98E","#4BC6B6","#35BDD0","#5BA8DC","#FFB357","#9B8CFF"];
-  if (svg){
-    var base = PH - PB;
-    var defs = el("defs",{});
-    var lg = el("linearGradient",{id:"pfRamp",gradientUnits:"userSpaceOnUse",
-                                  x1:xOf(0),y1:0,x2:xOf(STOPS.length-1),y2:0});
-    RAMP.forEach(function(c,i){
-      lg.appendChild(el("stop",{offset:(i/(RAMP.length-1)*100).toFixed(1)+"%","stop-color":c}));
-    });
-    defs.appendChild(lg); svg.appendChild(defs);
-    [500,1000,1500,2000,2500].forEach(function(a){
-      var y = yOf(a);
-      svg.appendChild(el("line",{x1:PX-10,y1:y,x2:PW-PX+10,y2:y,"class":"pf-grid"}));
-      svg.appendChild(el("text",{x:PW-PX+16,y:y+4,"class":"pf-axis","text-anchor":"start"}, String(a)));
-    });
-    var dL="", dA="M "+xOf(0)+" "+base+" ";
-    STOPS.forEach(function(s,i){
-      dL += (i===0?"M ":"L ")+xOf(i)+" "+yOf(s.alt)+" ";
-      dA += "L "+xOf(i)+" "+yOf(s.alt)+" ";
-    });
-    dA += "L "+xOf(STOPS.length-1)+" "+base+" Z";
-    svg.appendChild(el("path",{d:dA,"class":"pf-area"}));
-    svg.appendChild(el("path",{d:dL,"class":"pf-line",stroke:"url(#pfRamp)"}));
-    svg.appendChild(el("line",{x1:PX-10,y1:base,x2:PW-PX+10,y2:base,"class":"pf-grid"}));
-    svg.appendChild(el("text",{x:PW-PX+16,y:base+4,"class":"pf-axis","text-anchor":"start"},"0"));
-    STOPS.forEach(function(s,i){
-      var x=xOf(i), y=yOf(s.alt), up=(i>=STOPS.length-2);
-      var g = el("g",{ "class":"pf-stop", tabindex:"0", role:"button", "aria-label": s.he+", "+s.alt+" מטר" });
-      g.appendChild(el("circle",{cx:x,cy:y,r:18,"class":"hit"}));
-      g.appendChild(el("circle",{cx:x,cy:y,r:5.5,"class":"dot",fill:RAMP[i]}));
-      g.appendChild(el("text",{x:x,y:up?y-27:base+23,"class":"nm","text-anchor":"middle"}, s.he));
-      g.appendChild(el("text",{x:x,y:up?y-13:base+38,"class":"al","text-anchor":"middle"}, s.alt.toLocaleString("en-US")+" m"));
-      function go(){ var t=document.getElementById(s.id); if (t) t.scrollIntoView({behavior: reduce?"auto":"smooth", block:"start"}); }
-      g.addEventListener("click", go);
-      g.addEventListener("keydown", function(e){ if (e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); }});
-      svg.appendChild(g);
-    });
   }
 
   /* ── passes ── */
@@ -1050,26 +965,5 @@ footer.foot p{margin:0;max-width:62ch}
     } else if (feed && !feed.hidden && e.key === "Escape") closeFeed();
   });
 
-  /* ══ the elevation line draws itself when you reach it ══ */
-  var pLine = svg && svg.querySelector(".pf-line");
-  if (pLine && !reduce && pLine.getTotalLength){
-    try {
-      var len = pLine.getTotalLength();
-      pLine.style.strokeDasharray = len;
-      pLine.style.strokeDashoffset = len;
-      if ("IntersectionObserver" in window){
-        var lio = new IntersectionObserver(function(l){
-          l.forEach(function(e){
-            if (e.isIntersecting){
-              pLine.style.transition = "stroke-dashoffset 1.5s cubic-bezier(.3,.7,.3,1)";
-              pLine.style.strokeDashoffset = "0";
-              lio.disconnect();
-            }
-          });
-        }, {threshold:0.4});
-        lio.observe(svg);
-      } else pLine.style.strokeDashoffset = "0";
-    } catch(e){ pLine.style.strokeDashoffset = "0"; }
-  }
 })();
 </script>
