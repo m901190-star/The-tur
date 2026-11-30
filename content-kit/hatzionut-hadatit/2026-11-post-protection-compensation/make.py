@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 HAIM = os.path.abspath(os.path.join(HERE, '..', '..', 'fonts', 'HaimClassicv2FM-Bold.ttf'))
 W, H = 1080, 1350
 DEEP, TEAL, LT, PALE, NIGHT = (43, 81, 85), (80, 146, 153), (105, 180, 189), (173, 213, 217), (14, 26, 28)
-INK, PAPER, RED = (24, 30, 36), (244, 239, 226), (196, 36, 40)
+INK, PAPER, RED = (24, 30, 36), (244, 239, 226), (22, 128, 64)
 def F(s): return ImageFont.truetype(HAIM, s, layout_engine=ImageFont.Layout.RAQM)
 rng = np.random.default_rng(7)
 # ---- photo, graded ----
@@ -25,8 +25,7 @@ n = np.asarray(Image.fromarray(rng.integers(0, 255, (CH // 3, CW // 3), dtype=np
 card = Image.fromarray(np.clip(np.asarray(card, np.float32) * (0.95 + .07 * (n / 255))[..., None], 0, 255).astype(np.uint8))
 d = ImageDraw.Draw(card); R = CW - 56
 d.rectangle((0, 0, CW, 92), fill=DEEP)
-d.text((R, 24), 'משרד האוצר', font=F(40), fill=PALE, anchor='ra', direction='rtl')
-d.text((56, 30), 'הודעה', font=F(34), fill=LT, anchor='la', direction='rtl')
+d.text((R, 26), 'הודעה', font=F(40), fill=PALE, anchor='ra', direction='rtl')
 y = 128
 d.text((R, y), 'פיילוט הפיצויים', font=F(86), fill=INK, anchor='ra', direction='rtl'); y += 100
 d.text((R, y), 'לעסקים שנפגעו מפרוטקשן', font=F(60), fill=DEEP, anchor='ra', direction='rtl'); y += 98
