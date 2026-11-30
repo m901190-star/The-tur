@@ -1,397 +1,376 @@
-<title>בולטין קורשבל</title>
+<title>קורשבל 2027</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800;900&family=Assistant:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 
 <style>
-/* Layout concept: a printed French piste map. Cold paper with a survey grid,
-   white cards on 2px black rules with a hard offset, and the real piste colour
-   codes doing every status job. Committed to the paper world — no dark variant. */
+/* Layout concept: looking out of the chalet window on a winter night. A photograph
+   sits fixed behind everything and swaps as you descend; frosted panels float over it;
+   snow drifts between the two. Cold blue outside, warm lamp-amber for anything that acts. */
 :root{
-  --paper:#EDF0EE;
-  --grid:rgba(16,26,32,.055);
-  --card:#FFFFFF;
-  --ink:#101A20;
-  --ink-2:#4A5660;
-  --ink-3:#78858C;
-  --noir:#15181C;
-  --line:#C6CECB;
+  --night:#060910;
+  --fg:#EDF2F6;
+  --mut:#9DABB8;
+  --dim:#73828F;
 
-  --vert:#17914F;
-  --bleu:#0B63CE;
-  --rouge:#D22C2C;
+  --glass:rgba(255,255,255,.055);
+  --glass-solid:rgba(9,14,22,.74);
+  --edge:rgba(255,255,255,.13);
+  --edge-soft:rgba(255,255,255,.075);
+  --hair:rgba(255,255,255,.085);
 
-  --f-disp:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --amber:#FFB357;
+  --amber-soft:rgba(255,179,87,.14);
+
+  --open:#FF6F60;
+  --doing:#5FAEF2;
+  --done:#46CE86;
+  --cold:#7B8793;
+
+  --f-disp:"Secular One",system-ui,-apple-system,sans-serif;
   --f-body:"Assistant",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 
-  --shadow:3px 3px 0 rgba(16,24,28,.15);
-  --rail:0px;
-  color-scheme:light;
+  color-scheme:dark;
 }
-
 *{box-sizing:border-box}
 
 body{
-  background:var(--paper);
-  color:var(--ink);
+  background:var(--night);
+  color:var(--fg);
   direction:rtl;
   font-family:var(--f-body);
   font-size:17px;
-  line-height:1.65;
+  line-height:1.66;
   margin:0;
   -webkit-font-smoothing:antialiased;
 }
 img{max-width:100%;display:block}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 
-.gut{
-  padding-left:max(16px,env(safe-area-inset-left,0px));
-  padding-right:max(16px,env(safe-area-inset-right,0px));
+/* ── fixed backdrop + snow ── */
+.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:var(--night)}
+.bg img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transition:opacity 1.1s ease;transform:scale(1.04);
+  filter:brightness(.6) saturate(.92) contrast(1.03);
 }
-.inner{max-width:1060px;margin-inline:auto}
-.grid-bg{
-  background-image:
-    repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 15px),
-    repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 15px);
+.bg img.on{opacity:1}
+.bg::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(120% 80% at 50% 0%,rgba(6,9,16,.14),rgba(6,9,16,.66) 72%),
+    linear-gradient(to bottom,rgba(6,9,16,.40),rgba(6,9,16,.72));
+}
+#snow{position:fixed;inset:0;z-index:-1;pointer-events:none}
+
+.gut{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.inner{max-width:1040px;margin-inline:auto}
+
+h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter-spacing:-.015em;text-wrap:balance}
+.lbl{font-family:var(--f-body);font-weight:600;font-size:.84rem;color:var(--mut)}
+.kick{font-family:var(--f-mono);font-size:.67rem;letter-spacing:.26em;color:var(--amber);direction:ltr;margin:0 0 .9rem}
+
+/* ── glass ── */
+.glass{
+  background:var(--glass-solid);
+  border:1px solid var(--edge);
+  border-radius:16px;
+  box-shadow:0 18px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.085);
+  overflow:hidden;
+}
+@supports (backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px)){
+  .glass{
+    background:var(--glass);
+    -webkit-backdrop-filter:blur(26px) saturate(1.35);
+    backdrop-filter:blur(26px) saturate(1.35);
+  }
 }
 
-h1,h2,h3{font-family:var(--f-disp);font-weight:800;letter-spacing:-.025em;margin:0;text-wrap:balance;line-height:1}
+/* ── hero ── */
+.hero{padding-block:4.2rem 3rem}
+.hero h1{font-size:clamp(3rem,12vw,5.8rem);line-height:.94;text-shadow:0 2px 30px rgba(2,5,10,.6)}
+.hero .dek{font-size:1.06rem;color:#C3CFDA;margin:1.1rem 0 0;max-width:42ch;text-shadow:0 1px 16px rgba(2,5,10,.7)}
+.hero .dek b{color:var(--fg);font-weight:600}
 
-.kicker{display:flex;align-items:center;gap:.55rem;margin:0 0 .8rem;flex-wrap:wrap}
-.kicker i{width:13px;height:13px;border-radius:50%;background:var(--bleu);display:block;flex:0 0 auto}
-.kicker span{font-family:var(--f-disp);font-weight:600;font-size:.74rem;letter-spacing:.18em;color:var(--ink-2);direction:ltr}
-
-/* ─────────── HERO ─────────── */
-.hero{padding-block:2rem 1.7rem;border-bottom:3px solid var(--noir)}
-.hero h1{font-size:clamp(2.4rem,9vw,4rem);font-weight:900}
-.hero .sub{font-family:var(--f-disp);font-weight:500;color:var(--ink-2);font-size:clamp(.95rem,3.3vw,1.1rem);margin:.6rem 0 0}
-.hero .use{
-  font-size:.94rem;color:var(--ink-2);margin:1rem 0 0;max-width:56ch;
-  border-right:4px solid var(--line);padding-inline-end:.8rem;
-}
-
-.cd{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.3rem}
+.cd{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.9rem}
 .cd .cell{
-  background:var(--card);border:2px solid var(--noir);border-radius:5px;
-  box-shadow:var(--shadow);padding:.6rem .5rem .5rem;
-  min-width:78px;display:flex;flex-direction:column;align-items:center;gap:.1rem;
+  flex:1 1 72px;min-width:72px;max-width:120px;
+  padding:.85rem .5rem .7rem;text-align:center;border-radius:13px;
 }
-.cd .v{font-family:var(--f-disp);font-weight:800;font-size:clamp(1.7rem,6vw,2.2rem);line-height:1;font-variant-numeric:tabular-nums}
-.cd .u{font-family:var(--f-disp);font-weight:600;font-size:.76rem;color:var(--ink-2)}
+.cd .v{display:block;font-family:var(--f-disp);font-size:clamp(1.8rem,6vw,2.4rem);line-height:1;font-variant-numeric:tabular-nums}
+.cd .cell.lead .v{color:var(--amber)}
+.cd .u{display:block;font-size:.76rem;color:var(--mut);margin-top:.3rem}
 
-.band{border-bottom:3px solid var(--noir)}
-.band img{width:100%;height:clamp(180px,34vw,300px);object-fit:cover}
+/* ── section shell ── */
+.sect{padding-block:2.6rem}
+.sect-h{margin-bottom:1.1rem}
+.sect-h h2{font-size:clamp(1.65rem,5vw,2.2rem)}
+.sect-h p{margin:.55rem 0 0;color:var(--mut);font-size:.94rem;max-width:56ch}
 
-/* ─────────── MARKERS ─────────── */
-.mk{
-  width:30px;height:30px;border-radius:50%;flex:0 0 auto;
-  display:grid;place-items:center;color:#fff;
-  font-family:var(--f-disp);font-weight:700;font-size:.9rem;line-height:1;
-}
-.mk.sm{width:25px;height:25px;font-size:.76rem}
-.mk.done{background:var(--vert)}
-.mk.doing{background:var(--bleu)}
-.mk.open{background:var(--rouge)}
-.mk.cold{background:var(--noir)}
+/* ── one panel, internal rhythm (no repeated cards) ── */
+.panel-h{display:flex;align-items:center;gap:.7rem;padding:.95rem 1.05rem;border-bottom:1px solid var(--hair)}
+.panel-h h3{font-size:1.22rem;flex:1;min-width:0}
+.panel-h .alt{font-family:var(--f-mono);font-size:.8rem;color:var(--mut);direction:ltr;white-space:nowrap}
+.panel-b{padding:1.05rem}
+.panel-b > p{margin:0 0 .9rem;font-size:.97rem;color:#D9E2EA;max-width:60ch}
+.panel-b > p:last-child{margin-bottom:0}
+.panel-b b{color:var(--fg);font-weight:600}
 
-/* ─────────── SECTION SHELL ─────────── */
-.sect{padding-block:2.2rem;border-bottom:3px solid var(--noir)}
-.sect:last-of-type{border-bottom:0}
-.sect-h{display:flex;align-items:center;gap:.7rem;margin:0 0 .4rem}
-.sect-h h2{font-size:clamp(1.5rem,5vw,2rem);font-weight:800}
-.sect-h .rule{flex:1;height:3px;background:var(--noir);opacity:.16;min-width:16px}
-.sect-note{color:var(--ink-2);font-size:.93rem;margin:0 0 1.2rem;max-width:58ch}
+.rows{display:grid}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:.85rem;align-items:center;padding:.85rem 1.05rem;border-bottom:1px solid var(--hair)}
+.rows .row:last-child{border-bottom:0}
+.row .t{font-weight:600;font-size:1rem;line-height:1.3}
+.row .d{display:block;color:var(--mut);font-size:.88rem;font-weight:400;line-height:1.45}
+.row .v{font-family:var(--f-mono);font-size:.8rem;color:var(--dim);direction:ltr;white-space:nowrap}
+.row.inner-pad{padding-inline:0}
 
-/* ─────────── STATUS CARDS ─────────── */
-.status{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(248px,1fr))}
-.st{
-  display:flex;align-items:flex-start;gap:.7rem;
-  background:var(--card);border:2px solid var(--noir);border-radius:5px;
-  box-shadow:var(--shadow);padding:.8rem .85rem;
-}
-.st .tx{min-width:0;flex:1}
-.st .tx b{display:block;font-family:var(--f-disp);font-weight:700;font-size:1.02rem;line-height:1.3}
-.st .tx small{display:block;color:var(--ink-2);font-size:.88rem;line-height:1.45;margin-top:.1rem}
-.st .tx em{display:block;font-style:normal;font-size:.8rem;color:var(--ink-3);font-weight:600;margin-top:.3rem}
+.mk{width:26px;height:26px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  font-family:var(--f-body);font-weight:700;font-size:.8rem;color:#07121C;line-height:1}
+.mk.done{background:var(--done)}
+.mk.doing{background:var(--doing)}
+.mk.open{background:var(--open);color:#2A0603}
+.mk.cold{background:var(--cold)}
+.mk.sm{width:21px;height:21px;font-size:.68rem}
 
-.key{
-  display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;margin-top:1.1rem;
-  font-size:.87rem;color:var(--ink-2);
-}
+.key{display:flex;flex-wrap:wrap;gap:.55rem 1.15rem;padding:.9rem 1.05rem 0;font-size:.86rem;color:var(--mut)}
 .key span{display:inline-flex;align-items:center;gap:.45rem}
 
-/* ─────────── PROFILE ─────────── */
-.pf-wrap{background:var(--card);border:2px solid var(--noir);border-radius:5px;box-shadow:var(--shadow);padding:.9rem .6rem .5rem}
-.pf-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+/* ── elevation profile ── */
+.pf-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:.4rem}
 .pf-scroll svg{display:block;min-width:620px;width:100%;height:auto}
-.pf-grid{stroke:var(--line);stroke-width:1}
-.pf-base{stroke:var(--noir);stroke-width:2}
-.pf-axis{fill:var(--ink-3);font-family:"IBM Plex Mono",monospace;font-size:11.5px;direction:ltr;unicode-bidi:isolate}
-.pf-area{fill:rgba(11,99,206,.10)}
-.pf-line{fill:none;stroke:var(--bleu);stroke-width:3;stroke-linejoin:round}
+.pf-grid{stroke:rgba(255,255,255,.085);stroke-width:1}
+.pf-axis{fill:var(--dim);font-family:"IBM Plex Mono",monospace;font-size:11.5px;direction:ltr;unicode-bidi:isolate}
+.pf-area{fill:rgba(255,179,87,.10)}
+.pf-line{fill:none;stroke:var(--amber);stroke-width:2.5;stroke-linejoin:round}
 .pf-stop{cursor:pointer}
 .pf-stop circle.hit{fill:transparent}
-.pf-stop circle.dot{fill:var(--bleu);stroke:var(--card);stroke-width:2.5}
-.pf-stop text.nm{fill:var(--ink);font-family:"Rubik",sans-serif;font-weight:700;font-size:14px}
-.pf-stop text.al{fill:var(--ink-3);font-family:"IBM Plex Mono",monospace;font-size:11px;direction:ltr;unicode-bidi:isolate}
+.pf-stop circle.dot{fill:var(--amber);stroke:#0A121C;stroke-width:2.5}
+.pf-stop text.nm{fill:var(--fg);font-family:"Assistant",sans-serif;font-weight:700;font-size:14px}
+.pf-stop text.al{fill:var(--dim);font-family:"IBM Plex Mono",monospace;font-size:11px;direction:ltr;unicode-bidi:isolate}
 .pf-stop:hover circle.dot,.pf-stop:focus-visible circle.dot{r:7.5}
-.pf-stop:hover text.nm,.pf-stop:focus-visible text.nm{fill:var(--bleu)}
+.pf-stop:hover text.nm,.pf-stop:focus-visible text.nm{fill:var(--amber)}
 
-/* ─────────── STATIONS ─────────── */
-.stn{
-  background:var(--card);border:2px solid var(--noir);border-radius:5px;
-  box-shadow:var(--shadow);margin-bottom:.9rem;overflow:hidden;
-}
-.stn-h{display:flex;align-items:center;gap:.7rem;padding:.85rem .9rem;border-bottom:2px solid var(--noir)}
-.stn-h h3{font-size:1.25rem;font-weight:800;flex:1;min-width:0}
-.stn-h .alt{font-family:var(--f-mono);font-weight:600;font-size:.84rem;color:var(--ink-2);direction:ltr;white-space:nowrap}
-.stn-b{padding:.9rem}
-.stn-b > p{margin:0 0 .9rem;max-width:62ch;font-size:.97rem}
-.stn-b > p:last-child{margin-bottom:0}
-.stn-b b{font-weight:700}
-
-.rows{display:grid;gap:0;margin-top:1rem;border-top:2px solid var(--noir)}
-.row{display:grid;grid-template-columns:auto 1fr auto;gap:.75rem;align-items:center;padding-block:.72rem;border-bottom:1px solid var(--line)}
-.row:last-child{border-bottom:0}
-.row .t{font-family:var(--f-disp);font-weight:600;font-size:.97rem;line-height:1.3}
-.row .d{display:block;color:var(--ink-2);font-size:.86rem;font-weight:400;line-height:1.45;font-family:var(--f-body)}
-.row .v{font-family:var(--f-mono);font-size:.8rem;color:var(--ink-2);white-space:nowrap;direction:ltr;font-variant-numeric:tabular-nums}
-
-.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-top:1rem}
+/* ── stations ── */
+.stn{margin-bottom:.9rem}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--hair);margin-top:1.1rem;border-radius:11px;overflow:hidden}
 @media (min-width:520px){ .facts{grid-template-columns:repeat(4,1fr)} }
-.fact{border:2px solid var(--noir);border-radius:5px;padding:.6rem .55rem;text-align:center}
-.fact dt{font-family:var(--f-disp);font-weight:600;font-size:.76rem;color:var(--ink-2);margin-bottom:.15rem}
-.fact dd{margin:0;font-family:var(--f-disp);font-weight:800;font-size:1.7rem;line-height:1;font-variant-numeric:tabular-nums}
+.facts div{background:rgba(255,255,255,.03);padding:.75rem .6rem;text-align:center}
+.facts dt{font-size:.78rem;color:var(--mut);margin-bottom:.15rem}
+.facts dd{margin:0;font-family:var(--f-disp);font-size:1.6rem;line-height:1;font-variant-numeric:tabular-nums}
 
-.shots{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:1rem}
-.shots figure{margin:0;border:2px solid var(--noir);border-radius:5px;overflow:hidden}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:1.1rem}
+.shots figure{margin:0;border-radius:11px;overflow:hidden;border:1px solid var(--edge-soft);position:relative}
 .shots img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.shots figcaption{font-family:var(--f-disp);font-weight:600;font-size:.78rem;padding:.35rem .5rem;border-top:2px solid var(--noir)}
+.shots figcaption{position:absolute;inset:auto 0 0 0;padding:1.4rem .6rem .5rem;font-size:.8rem;font-weight:600;
+  background:linear-gradient(to top,rgba(4,8,14,.88),transparent)}
 
-/* ─────────── KIT + PASSES ─────────── */
-.two{display:grid;grid-template-columns:1.1fr 1fr;gap:1.2rem;align-items:start}
-.panel{background:var(--card);border:2px solid var(--noir);border-radius:5px;box-shadow:var(--shadow);overflow:hidden}
-.panel-h{display:flex;align-items:center;gap:.6rem;padding:.8rem .9rem;border-bottom:2px solid var(--noir)}
-.panel-h h3{font-size:1.2rem;font-weight:800;flex:1}
-.panel-b{padding:.85rem .9rem}
-.panel-b > .note{font-size:.87rem;color:var(--ink-2);margin:0 0 .9rem}
+.prices{margin-top:1.2rem;border:1px solid var(--edge-soft);border-radius:12px;overflow:hidden;background:var(--amber-soft)}
+.prices .ph{padding:.65rem 1rem;border-bottom:1px solid var(--edge-soft);font-weight:600;font-size:.9rem}
+.prices .row{padding-inline:1rem}
+.rec{padding:.9rem 1rem;font-size:.9rem;border-top:1px solid var(--edge-soft)}
+.rec b{color:var(--amber)}
+.src{padding:0 1rem .85rem;font-size:.79rem;color:var(--dim)}
 
-.bar{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem;font-family:var(--f-disp);font-weight:600;font-size:.88rem;color:var(--ink-2)}
-.bar .track{flex:1;height:10px;border:2px solid var(--noir);border-radius:3px;position:relative;overflow:hidden;min-width:60px;background:var(--paper)}
-.bar .track i{position:absolute;inset:0 auto 0 0;background:var(--vert);width:0;transition:width .25s}
-.bar b{color:var(--ink);font-variant-numeric:tabular-nums;direction:ltr}
-
-.gh{font-family:var(--f-disp);font-weight:700;font-size:.84rem;color:var(--bleu);margin:1.1rem 0 .1rem;letter-spacing:.01em}
+/* ── kit + passes ── */
+.two{display:grid;grid-template-columns:1.08fr 1fr;gap:1rem;align-items:start}
+.bar{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;font-size:.88rem;color:var(--mut)}
+.bar .track{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.1);position:relative;overflow:hidden;min-width:60px}
+.bar .track i{position:absolute;inset:0 auto 0 0;background:var(--amber);width:0;transition:width .3s;border-radius:99px}
+.bar b{color:var(--fg);font-family:var(--f-mono);font-variant-numeric:tabular-nums;direction:ltr}
+.gh{font-weight:700;font-size:.84rem;color:var(--amber);margin:1.2rem 0 .1rem}
 .gh:first-of-type{margin-top:0}
-.kit{display:flex;align-items:flex-start;gap:.7rem;padding-block:.58rem;border-bottom:1px solid var(--line);cursor:pointer}
-.kit input{
-  appearance:none;width:20px;height:20px;flex:0 0 auto;margin:.22rem 0 0;
-  border:2px solid var(--noir);border-radius:3px;background:var(--card);cursor:pointer;position:relative;
-}
-.kit input:checked{background:var(--vert);border-color:var(--vert)}
-.kit input:checked::after{content:"";position:absolute;inset:3px 4px 5px 4px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
-.kit span{font-size:.96rem;line-height:1.4}
-.kit span small{display:block;color:var(--ink-2);font-size:.83rem;line-height:1.45}
-.kit input:checked + span{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--line)}
+.kit{display:flex;align-items:flex-start;gap:.7rem;padding-block:.58rem;border-bottom:1px solid var(--hair);cursor:pointer}
+.kit input{appearance:none;width:19px;height:19px;flex:0 0 auto;margin:.26rem 0 0;border:1.5px solid var(--dim);
+  border-radius:5px;background:rgba(255,255,255,.04);cursor:pointer;position:relative}
+.kit input:checked{background:var(--amber);border-color:var(--amber)}
+.kit input:checked::after{content:"";position:absolute;inset:3px 4px 5px 4px;border:solid #241403;border-width:0 0 2.2px 2.2px;transform:rotate(-45deg)}
+.kit span{font-size:.95rem;line-height:1.42}
+.kit span small{display:block;color:var(--mut);font-size:.82rem;line-height:1.45}
+.kit input:checked + span{color:var(--dim);text-decoration:line-through;text-decoration-color:rgba(255,255,255,.2)}
 
-.rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:.5rem}
-.pass{border:2px solid var(--noir);border-radius:5px;padding:.6rem .65rem .55rem;display:flex;flex-direction:column;gap:.45rem;background:var(--paper)}
-.pass .pn{font-family:var(--f-mono);font-weight:500;font-size:.68rem;color:var(--ink-2);direction:ltr}
-.pass .nm{font-family:var(--f-disp);font-weight:800;font-size:1.25rem;line-height:1;color:var(--ink-3)}
-.pass .pb{height:7px;border:2px solid var(--noir);border-radius:2px;position:relative;overflow:hidden;background:var(--card)}
-.pass .pb i{position:absolute;inset:0 auto 0 0;background:var(--bleu);width:0}
-.pass .pc{font-family:var(--f-disp);font-weight:600;font-size:.74rem;color:var(--ink-2)}
+.rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:.5rem}
+.pass{border:1px solid var(--edge-soft);border-radius:11px;padding:.6rem .65rem .55rem;background:rgba(255,255,255,.03);
+  display:flex;flex-direction:column;gap:.45rem}
+.pass .pn{font-family:var(--f-mono);font-size:.66rem;color:var(--dim);direction:ltr}
+.pass .nm{font-family:var(--f-disp);font-size:1.2rem;line-height:1;color:var(--dim)}
+.pass .pb{height:5px;border-radius:99px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
+.pass .pb i{position:absolute;inset:0 auto 0 0;background:var(--doing);width:0;border-radius:99px}
+.pass .pc{font-size:.74rem;color:var(--dim)}
 
-/* ─────────── ALBUM ─────────── */
-.strip{display:flex;gap:.6rem;overflow-x:auto;overflow-y:hidden;padding-bottom:.6rem;-webkit-overflow-scrolling:touch}
+/* ── album ── */
+.strip{display:flex;gap:.6rem;overflow-x:auto;padding:.1rem .1rem .7rem;-webkit-overflow-scrolling:touch}
 .strip>*{flex:0 0 auto}
-.clip{
-  width:min(190px,56vw);border:2px solid var(--noir);border-radius:5px;
-  box-shadow:var(--shadow);background:var(--noir);overflow:hidden;
-  display:flex;flex-direction:column;cursor:pointer;position:relative;
-}
-.clip video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:var(--noir)}
-.clip figcaption{
-  font-family:var(--f-disp);font-weight:600;font-size:.78rem;line-height:1.3;
-  padding:.4rem .5rem;background:var(--card);color:var(--ink);
-  border-top:2px solid var(--noir);
-}
-.clip .snd{
-  position:absolute;top:.4rem;inset-inline-start:.4rem;
-  font-family:var(--f-disp);font-weight:700;font-size:.66rem;
-  background:var(--card);color:var(--ink);border:2px solid var(--noir);border-radius:3px;
-  padding:.1rem .38rem;pointer-events:none;
-}
-.clip[data-on="1"] .snd{background:var(--bleu);color:#fff;border-color:var(--bleu)}
+.clip{width:min(182px,54vw);border-radius:13px;overflow:hidden;border:1px solid var(--edge-soft);
+  background:#05080D;position:relative;cursor:pointer;margin:0}
+.clip video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
+.clip figcaption{position:absolute;inset:auto 0 0 0;padding:1.5rem .6rem .55rem;font-size:.8rem;font-weight:600;
+  background:linear-gradient(to top,rgba(3,6,11,.9),transparent)}
+.clip .snd{position:absolute;top:.5rem;inset-inline-start:.5rem;font-size:.66rem;font-weight:700;
+  background:rgba(6,10,16,.72);border:1px solid var(--edge);border-radius:99px;padding:.12rem .48rem;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.clip[data-on="1"] .snd{background:var(--amber);color:#241403;border-color:var(--amber)}
 
-footer.foot{padding-block:1.6rem 2.6rem;color:var(--ink-2);font-size:.86rem;border-top:3px solid var(--noir)}
+footer.foot{padding-block:2rem 3rem;color:var(--dim);font-size:.85rem}
 footer.foot p{margin:0;max-width:62ch}
 
-@media (max-width:760px){
-  .two{grid-template-columns:1fr}
-  .shots{grid-template-columns:1fr}
-}
-@media (prefers-reduced-motion:reduce){
-  *{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
-}
+@media (max-width:760px){ .two{grid-template-columns:1fr} .shots{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 </style>
 
-<header class="hero grid-bg gut">
+<div class="bg" aria-hidden="true">
+  <img id="bg0" class="on" src="photos/view-balcony.jpg" alt="">
+  <img id="bg1" src="photos/street.jpg" alt="">
+  <img id="bg2" src="photos/living-fire.jpg" alt="">
+  <img id="bg3" src="photos/pines.jpg" alt="">
+</div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="hero gut" data-bg="0">
   <div class="inner">
-    <p class="kicker"><i></i><span>LES 3 VALLÉES &middot; SAVOIE</span></p>
-    <h1>קורשבל 2027</h1>
-    <p class="sub">14—21 בינואר &middot; 10 חבר'ה &middot; 2 רכבים &middot; 7 לילות</p>
-    <p class="use">למעלה — כמה זמן נשאר ומה פתוח. באמצע — ארבע תחנות המסע לפי הסדר. למטה — רשימת הציוד שלך לסימון.</p>
+    <p class="kick">COURCHEVEL · LES 3 VALLÉES · SAVOIE</p>
+    <h1>שבעה לילות<br>בקורשבל</h1>
+    <p class="dek">14—21 בינואר 2027 · <b>עשרה חבר'ה, שני רכבים, שבעה לילות</b> בשאלת עץ על שלושה מפלסים.</p>
     <div class="cd">
-      <div class="cell"><span class="v" data-cd="d">—</span><span class="u">ימים</span></div>
-      <div class="cell"><span class="v" data-cd="h">—</span><span class="u">שעות</span></div>
-      <div class="cell"><span class="v" data-cd="m">—</span><span class="u">דקות</span></div>
-      <div class="cell"><span class="v" data-cd="s">—</span><span class="u">שניות</span></div>
+      <div class="cell glass lead"><span class="v" data-cd="d">—</span><span class="u">ימים</span></div>
+      <div class="cell glass"><span class="v" data-cd="h">—</span><span class="u">שעות</span></div>
+      <div class="cell glass"><span class="v" data-cd="m">—</span><span class="u">דקות</span></div>
+      <div class="cell glass"><span class="v" data-cd="s">—</span><span class="u">שניות</span></div>
     </div>
   </div>
 </header>
 
-<div class="band"><img src="photos/street.jpg" alt="רחוב מושלג בכפר הסקי, שאלות משני הצדדים ויער אשוחים ברקע"></div>
+<main>
 
-<section class="sect grid-bg gut" aria-labelledby="h-status">
+<section class="sect gut" data-bg="0" aria-labelledby="h-st">
   <div class="inner">
-    <div class="sect-h"><h2 id="h-status">סטטוס המשימות</h2><span class="rule"></span></div>
-    <p class="sect-note">שתי משימות אדומות. אלה שעולות כסף או מקומות אם לא נסגרות בזמן.</p>
-
-    <div class="status">
-      <div class="st"><span class="mk doing">●</span><span class="tx"><b>סקיפס</b><small>נבדק: €421 לכל המתחם מול €385 לקורשבל בלבד. ההמלצה — כל המתחם</small><em>נשאר לאשר ולקנות</em></span></div>
-      <div class="st"><span class="mk open">!</span><span class="tx"><b>שעות טיסה</b><small>בלי שעת נחיתה אי אפשר לתכנן קניות והגעה</small><em>אתה</em></span></div>
-      <div class="st"><span class="mk open">!</span><span class="tx"><b>שרשראות שלג</b><small>לוודא שכלולות בהשכרה ולא תוספת בדלפק</small><em>אתה</em></span></div>
-      <div class="st"><span class="mk doing">●</span><span class="tx"><b>חלוקת מיטות</b><small>10 מיטות, ועוד 2 שמצטרפים באמצע</small><em>אתה</em></span></div>
-      <div class="st"><span class="mk doing">●</span><span class="tx"><b>סופר בעמק</b><small>Lidl או Leclerc — השני גדול יותר לעשרה</small><em>אתה</em></span></div>
-      <div class="st"><span class="mk cold">▲</span><span class="tx"><b>ביטוח סקי</b><small>חילוץ במדרון הוא סעיף נפרד מביטוח נסיעות</small><em>כל אחד לעצמו</em></span></div>
-      <div class="st"><span class="mk done">✓</span><span class="tx"><b>הלינה</b><small>שאלת עץ, 3 מפלסים, 10 מיטות, חדר סקי וקמין</small><em>סגור</em></span></div>
-      <div class="st"><span class="mk done">✓</span><span class="tx"><b>התאריכים</b><small>חמישי לחמישי — נמנענו מיום החלפת האורחים</small><em>סגור</em></span></div>
-      <div class="st"><span class="mk done">✓</span><span class="tx"><b>הרכבים</b><small>תשעה מקומות לחמישה נוסעים, ורכב שני לשאר</small><em>סגור</em></span></div>
+    <div class="sect-h">
+      <h2 id="h-st">מה פתוח</h2>
+      <p>תשע משימות. האדומות עולות כסף או מקומות אם לא נסגרות בזמן.</p>
     </div>
-
-    <div class="key">
-      <span><i class="mk sm done">✓</i> סגור</span>
-      <span><i class="mk sm doing">●</i> בטיפול</span>
-      <span><i class="mk sm open">!</i> דחוף</span>
-      <span><i class="mk sm cold">▲</i> לא נגענו</span>
-    </div>
-    <p class="sect-note" style="margin-top:1rem;margin-bottom:0">הצבעים הם קודי המסלולים האמיתיים: ירוק קל, כחול בינוני, אדום קשה, שחור — תתעורר.</p>
-  </div>
-</section>
-
-<section class="sect grid-bg gut" aria-labelledby="h-pf">
-  <div class="inner">
-    <div class="sect-h"><h2 id="h-pf">חתך הגובה</h2><span class="rule"></span></div>
-    <p class="sect-note">המסע מטפס מימין לשמאל, מליון עד הפסגה. גע בתחנה כדי לקפוץ אליה. הגבהים אמיתיים ובקנה מידה; המרחק האופקי סכמטי.</p>
-    <div class="pf-wrap">
-      <div class="pf-scroll">
-        <svg id="pf" viewBox="0 0 1000 286" role="img" aria-label="חתך גובה סכמטי: ליון 235 מטר, אלברוויל 345, מוטייה 480, לה פרה 1300, קורשבל 1850, לה סולייר 2738 מטר"></svg>
+    <div class="glass">
+      <div class="rows">
+        <div class="row"><span class="mk open">!</span><span><span class="t">שעות טיסה</span><span class="d">בלי שעת נחיתה אי אפשר לתכנן קניות והגעה</span></span><span class="v">אתה</span></div>
+        <div class="row"><span class="mk open">!</span><span><span class="t">שרשראות שלג</span><span class="d">לוודא שכלולות בהשכרה ולא תוספת בדלפק</span></span><span class="v">אתה</span></div>
+        <div class="row"><span class="mk doing">●</span><span><span class="t">סקיפס</span><span class="d">נבדק: €421 כל המתחם מול €385 קורשבל בלבד</span></span><span class="v">לאשר</span></div>
+        <div class="row"><span class="mk doing">●</span><span><span class="t">חלוקת מיטות</span><span class="d">עשר מיטות, ועוד שניים שמצטרפים באמצע</span></span><span class="v">אתה</span></div>
+        <div class="row"><span class="mk doing">●</span><span><span class="t">סופר בעמק</span><span class="d">Lidl או Leclerc — השני גדול יותר לעשרה</span></span><span class="v">אתה</span></div>
+        <div class="row"><span class="mk cold">▲</span><span><span class="t">ביטוח סקי</span><span class="d">חילוץ במדרון הוא סעיף נפרד מביטוח נסיעות</span></span><span class="v">כל אחד</span></div>
+        <div class="row"><span class="mk done">✓</span><span><span class="t">הלינה</span><span class="d">שאלת עץ, שלושה מפלסים, עשר מיטות, חדר סקי וקמין</span></span><span class="v">סגור</span></div>
+        <div class="row"><span class="mk done">✓</span><span><span class="t">התאריכים</span><span class="d">חמישי לחמישי — נמנענו מיום החלפת האורחים</span></span><span class="v">סגור</span></div>
+        <div class="row"><span class="mk done">✓</span><span><span class="t">הרכבים</span><span class="d">תשעה מקומות לחמישה נוסעים, ורכב שני לשאר</span></span><span class="v">סגור</span></div>
       </div>
+      <div class="key">
+        <span><i class="mk sm done">✓</i> סגור</span>
+        <span><i class="mk sm doing">●</i> בטיפול</span>
+        <span><i class="mk sm open">!</i> דחוף</span>
+        <span><i class="mk sm cold">▲</i> לא נגענו</span>
+      </div>
+      <div style="height:1rem"></div>
     </div>
   </div>
 </section>
 
-<section class="sect grid-bg gut" aria-labelledby="h-stn">
+<section class="sect gut" data-bg="1" aria-labelledby="h-pf">
   <div class="inner">
-    <div class="sect-h"><h2 id="h-stn">ארבע התחנות</h2><span class="rule"></span></div>
-    <p class="sect-note">המסע לפי הסדר, מהנחיתה ועד ההר.</p>
+    <div class="sect-h">
+      <h2 id="h-pf">חתך הגובה</h2>
+      <p>המסע מטפס מימין לשמאל, מליון עד הפסגה. גע בתחנה כדי לקפוץ אליה. הגבהים אמיתיים ובקנה מידה; המרחק האופקי סכמטי.</p>
+    </div>
+    <div class="glass pf-scroll">
+      <svg id="pf" viewBox="0 0 1000 286" role="img" aria-label="חתך גובה סכמטי: ליון 235 מטר, אלברוויל 345, מוטייה 480, לה פרה 1300, קורשבל 1850, לה סולייר 2738 מטר"></svg>
+    </div>
+  </div>
+</section>
 
-    <article class="stn" id="s-arrivee" data-alt="235">
-      <div class="stn-h"><span class="mk open">!</span><h3>01 &middot; ההגעה</h3><span class="alt">235 m</span></div>
-      <div class="stn-b">
+<section class="sect gut" data-bg="1" aria-labelledby="h-stn">
+  <div class="inner">
+    <div class="sect-h"><h2 id="h-stn">ארבע התחנות</h2><p>המסע לפי הסדר, מהנחיתה ועד ההר.</p></div>
+
+    <article class="glass stn" id="s-arrivee" data-alt="235">
+      <div class="panel-h"><span class="mk open">!</span><h3>01 · ההגעה</h3><span class="alt">235 m</span></div>
+      <div class="panel-b">
         <p>הנחיתה בליון פותחת את הטיול. משם נאספים שני הרכבים, ומתחילה הנסיעה מזרחה אל עמק הטרנטז.</p>
-        <p>החלוקה הנוכחית היא <b>רכב בן תשעה מקומות לחמישה נוסעים</b> — ארבעה מושבים פנויים למזוודות — ורכב שני לשאר. זה עובד, אבל רק אם הרכב השני מכיל גם מזוודות וגם אנשים.</p>
-        <div class="rows">
-          <div class="row"><span class="mk sm open">!</span><span><span class="t">טיסה לליון</span><span class="d">שעות הטיסה טרם נמסרו</span></span><span class="v">14/01</span></div>
-          <div class="row"><span class="mk sm done">✓</span><span><span class="t">שני רכבים</span><span class="d">נהגים ורישיונות — עוד לא נקבעו</span></span><span class="v">LYS</span></div>
-          <div class="row"><span class="mk sm open">!</span><span><span class="t">שרשראות שלג</span><span class="d">לוודא שכלולות בהשכרה</span></span><span class="v">חובה</span></div>
-          <div class="row"><span class="mk sm cold">▲</span><span><span class="t">טיסת חזור</span><span class="d">לא נגענו</span></span><span class="v">21/01</span></div>
-        </div>
+        <p>החלוקה הנוכחית: <b>רכב בן תשעה מקומות לחמישה נוסעים</b> — ארבעה מושבים פנויים למזוודות — ורכב שני לשאר.</p>
+      </div>
+      <div class="rows">
+        <div class="row"><span class="mk sm open">!</span><span><span class="t">טיסה לליון</span><span class="d">שעות הטיסה טרם נמסרו</span></span><span class="v">14/01</span></div>
+        <div class="row"><span class="mk sm open">!</span><span><span class="t">שרשראות שלג</span><span class="d">לוודא שכלולות בהשכרה</span></span><span class="v">חובה</span></div>
+        <div class="row"><span class="mk sm cold">▲</span><span><span class="t">טיסת חזור</span><span class="d">לא נגענו</span></span><span class="v">21/01</span></div>
       </div>
     </article>
 
-    <article class="stn" id="s-montee" data-alt="480">
-      <div class="stn-h"><span class="mk doing">●</span><h3>02 &middot; העלייה</h3><span class="alt">480 m</span></div>
-      <div class="stn-b">
-        <p>הקניות נעשות <b>למטה, לפני העלייה</b> — לא בקורשבל. סופר בעמק יספק שבוע לעשרה אנשים במחיר שאי אפשר להשיג ב־1,850 מטר.</p>
-        <p>מוטייה היא הצומת: עד שם כביש מהיר, ומשם מתחילה העלייה המפותלת. <b>שעתיים ושלושת רבעי</b> מליון בתנאים טובים — יותר אם יורד שלג. שעתיים זה אומדן אופטימי.</p>
-        <div class="rows">
-          <div class="row"><span class="mk sm doing">●</span><span><span class="t">איזה סופר</span><span class="d">Lidl או Leclerc — טרם הוכרע</span></span><span class="v">?</span></div>
-          <div class="row"><span class="mk sm doing">●</span><span><span class="t">זמן קנייה</span><span class="d">עשרה אנשים, שתי עגלות</span></span><span class="v">~1:30</span></div>
-          <div class="row"><span class="mk sm done">✓</span><span><span class="t">העלייה דרך מוטייה</span><span class="d">הקטע המפותל</span></span><span class="v">2:45</span></div>
-          <div class="row"><span class="mk sm done">✓</span><span><span class="t">חמישי, לא שבת</span><span class="d">נמנענו מיום החלפת האורחים</span></span><span class="v">✓</span></div>
-        </div>
+    <article class="glass stn" id="s-montee" data-alt="480">
+      <div class="panel-h"><span class="mk doing">●</span><h3>02 · העלייה</h3><span class="alt">480 m</span></div>
+      <div class="panel-b">
+        <p>הקניות נעשות <b>למטה, לפני העלייה</b> — לא בקורשבל. סופר בעמק יספק שבוע לעשרה במחיר שאי אפשר להשיג ב־1,850 מטר.</p>
+        <p>מוטייה היא הצומת: עד שם כביש מהיר, ומשם העלייה המפותלת. <b>שעתיים ושלושת רבעי</b> בתנאים טובים — יותר אם יורד שלג.</p>
+      </div>
+      <div class="rows">
+        <div class="row"><span class="mk sm doing">●</span><span><span class="t">איזה סופר</span><span class="d">Lidl או Leclerc — טרם הוכרע</span></span><span class="v">?</span></div>
+        <div class="row"><span class="mk sm done">✓</span><span><span class="t">העלייה דרך מוטייה</span><span class="d">הקטע המפותל</span></span><span class="v">2:45</span></div>
+        <div class="row"><span class="mk sm done">✓</span><span><span class="t">חמישי, לא שבת</span><span class="d">נמנענו מיום החלפת האורחים</span></span><span class="v">✓</span></div>
       </div>
     </article>
 
-    <article class="stn" id="s-base" data-alt="1850">
-      <div class="stn-h"><span class="mk done">✓</span><h3>03 &middot; הבסיס</h3><span class="alt">1,850 m</span></div>
-      <div class="stn-b">
-        <p>שאלת עץ על <b>שלושה מפלסים.</b> במפלס התחתון חדר סקי עם מתקן ייבוש מגפיים ודלתות אחסון למגלשיים — נכנסים, זורקים ציוד, ולא גוררים כלום למעלה.</p>
-        <p>באמצע: מטבח, פינת אוכל וסלון בחלל פתוח אחד, עם <b>קמין בוער ושולחן ערוך לעשרה.</b> למעלה — חדרי השינה, חלקם עם קורות חשופות ודלת למרפסת.</p>
+    <article class="glass stn" id="s-base" data-alt="1850" data-bg="2">
+      <div class="panel-h"><span class="mk done">✓</span><h3>03 · הבסיס</h3><span class="alt">1,850 m</span></div>
+      <div class="panel-b">
+        <p>שאלת עץ על <b>שלושה מפלסים.</b> במפלס התחתון חדר סקי עם מתקן ייבוש מגפיים ודלתות אחסון למגלשיים.</p>
+        <p>באמצע: מטבח, פינת אוכל וסלון בחלל פתוח אחד, עם <b>קמין בוער ושולחן ערוך לעשרה.</b> למעלה — חדרי השינה.</p>
         <dl class="facts">
-          <div class="fact"><dt>מפלסים</dt><dd>3</dd></div>
-          <div class="fact"><dt>מיטות</dt><dd>10</dd></div>
-          <div class="fact"><dt>לילות</dt><dd>7</dd></div>
-          <div class="fact"><dt>לשולחן</dt><dd>10</dd></div>
+          <div><dt>מפלסים</dt><dd>3</dd></div>
+          <div><dt>מיטות</dt><dd>10</dd></div>
+          <div><dt>לילות</dt><dd>7</dd></div>
+          <div><dt>לשולחן</dt><dd>10</dd></div>
         </dl>
         <div class="shots">
           <figure><img src="photos/living-fire.jpg" alt="הסלון עם הקמין הדולק ושולחן האוכל"><figcaption>הסלון והקמין</figcaption></figure>
           <figure><img src="photos/skiroom-boots.jpg" alt="חדר הסקי עם מתקן ייבוש מגפיים"><figcaption>חדר הסקי</figcaption></figure>
         </div>
-        <div class="rows">
-          <div class="row"><span class="mk sm done">✓</span><span><span class="t">הלינה</span><span class="d">נסגרה ושולמה</span></span><span class="v">✓</span></div>
-          <div class="row"><span class="mk sm doing">●</span><span><span class="t">חלוקת המיטות</span><span class="d">מי בכל חדר — לא חולק</span></span><span class="v">פתוח</span></div>
-          <div class="row"><span class="mk sm cold">▲</span><span><span class="t">מבנה הקומות</span><span class="d">כמה חדרים ובאיזה מפלס — לא אושר</span></span><span class="v">?</span></div>
-        </div>
+      </div>
+      <div class="rows">
+        <div class="row"><span class="mk sm doing">●</span><span><span class="t">חלוקת המיטות</span><span class="d">מי בכל חדר — לא חולק</span></span><span class="v">פתוח</span></div>
+        <div class="row"><span class="mk sm cold">▲</span><span><span class="t">מבנה הקומות</span><span class="d">כמה חדרים ובאיזה מפלס — לא אושר</span></span><span class="v">?</span></div>
       </div>
     </article>
 
-    <article class="stn" id="s-domaine" data-alt="2738">
-      <div class="stn-h"><span class="mk open">!</span><h3>04 &middot; ההר</h3><span class="alt">2,738 m</span></div>
-      <div class="stn-b">
+    <article class="glass stn" id="s-domaine" data-alt="2738" data-bg="3">
+      <div class="panel-h"><span class="mk doing">●</span><h3>04 · ההר</h3><span class="alt">2,738 m</span></div>
+      <div class="panel-b">
         <p>קורשבל יושבת ב<b>לה טרואה ואלה</b> — אותו מתחם שהייתם בו בסקי 2026 מלה מונייר. אותו כרטיס, אותו הר, רק צד אחר שלו.</p>
-        <p>וזאת ההחלטה הפתוחה הגדולה: <b>כרטיס קורשבל בלבד או כרטיס כל המתחם.</b> כדאי להכריע לפני שעומדים בתור בדלפק.</p>
-        <div class="rows">
-          <div class="row"><span class="mk sm open">!</span><span><span class="t">סוג הסקיפס</span><span class="d">קורשבל בלבד מול Les 3 Vallées</span></span><span class="v">פתוח</span></div>
-          <div class="row"><span class="mk sm open">!</span><span><span class="t">השכרת ציוד</span><span class="d">מי שוכר שם ומי מביא משלו</span></span><span class="v">פתוח</span></div>
-          <div class="row"><span class="mk sm cold">▲</span><span><span class="t">ביטוח סקי</span><span class="d">לא נגענו</span></span><span class="v">?</span></div>
-          <div class="row"><span class="mk sm done">✓</span><span><span class="t">שיא 2026</span><span class="d">42.8 ק״מ ו־12 ירידות ביום אחד</span></span><span class="v">הרף</span></div>
-        </div>
 
-        <p class="gh" style="margin-top:1.3rem">מחירים לאדם · עונת 2026/27</p>
-        <div class="rows" style="margin-top:0">
-          <div class="row"><span class="mk sm doing">●</span><span><span class="t">סקיפס Les 3 Vallées</span><span class="d">6 ימים, מבוגר, עונה גבוהה</span></span><span class="v">€421</span></div>
-          <div class="row"><span class="mk sm doing">●</span><span><span class="t">סקיפס קורשבל בלבד</span><span class="d">6 ימים, רק עמק קורשבל</span></span><span class="v">€385</span></div>
-          <div class="row"><span class="mk sm done">✓</span><span><span class="t">ההפרש</span><span class="d">€360 לכל העשרה — על פי שלושה מהעמק</span></span><span class="v">€36</span></div>
-          <div class="row"><span class="mk sm cold">▲</span><span><span class="t">השכרת ציוד</span><span class="d">סט ביניים, 6 ימים. דגמי פרימיום מגיעים ל־€300</span></span><span class="v">~€147</span></div>
-          <div class="row"><span class="mk sm cold">▲</span><span><span class="t">ביטוח Carré Neige</span><span class="d">מקורות חלוקים — לאמת בקופה</span></span><span class="v">€21—28</span></div>
+        <div class="prices">
+          <div class="ph">מחירים לאדם · עונת 2026/27</div>
+          <div class="rows">
+            <div class="row"><span class="mk sm doing">●</span><span><span class="t">סקיפס Les 3 Vallées</span><span class="d">6 ימים, מבוגר, עונה גבוהה</span></span><span class="v">€421</span></div>
+            <div class="row"><span class="mk sm doing">●</span><span><span class="t">סקיפס קורשבל בלבד</span><span class="d">6 ימים, רק עמק קורשבל</span></span><span class="v">€385</span></div>
+            <div class="row"><span class="mk sm done">✓</span><span><span class="t">ההפרש</span><span class="d">€360 לכל העשרה — על פי שלושה עמקים מול אחד</span></span><span class="v">€36</span></div>
+            <div class="row"><span class="mk sm cold">▲</span><span><span class="t">השכרת ציוד</span><span class="d">סט ביניים. דגמי פרימיום מגיעים ל־€300</span></span><span class="v">~€147</span></div>
+            <div class="row"><span class="mk sm cold">▲</span><span><span class="t">ביטוח Carré Neige</span><span class="d">מקורות חלוקים — לאמת בקופה</span></span><span class="v">€21—28</span></div>
+          </div>
+          <p class="rec"><b>ההמלצה: כרטיס כל המתחם.</b> €36 לאדם מפרידים בין עמק אחד לשלושה — פחות מעלות השכרה של יום.</p>
+          <p class="src">המחירים נאספו ממקורות צד־שלישי לעונת 2026/27, לא מהצעת מחיר שקיבלתם. לאמת מול הקופה לפני תשלום.</p>
         </div>
-        <p style="font-size:.84rem;color:var(--ink-2);margin:.8rem 0 0">
-          <b>ההמלצה: קחו את כרטיס כל המתחם.</b> €36 לאדם מפרידים בין עמק אחד לשלושה —
-          פחות מעלות השכרה של יום. זה סוגר את ההחלטה הפתוחה הגדולה.
-        </p>
-        <p style="font-size:.8rem;color:var(--ink-3);margin:.5rem 0 0">
-          המחירים נאספו ממקורות צד־שלישי לעונת 2026/27, לא מהצעת מחיר שקיבלתם. לאמת מול הקופה לפני תשלום.
-        </p>
+      </div>
+      <div class="rows">
+        <div class="row"><span class="mk sm open">!</span><span><span class="t">השכרת ציוד</span><span class="d">מי שוכר שם ומי מביא משלו</span></span><span class="v">פתוח</span></div>
+        <div class="row"><span class="mk sm done">✓</span><span><span class="t">שיא 2026</span><span class="d">42.8 ק״מ ו־12 ירידות ביום אחד</span></span><span class="v">הרף</span></div>
       </div>
     </article>
   </div>
 </section>
 
-<section class="sect grid-bg gut" aria-labelledby="h-kit">
+<section class="sect gut" data-bg="2" aria-labelledby="h-kit">
   <div class="inner">
-    <div class="sect-h"><h2 id="h-kit">הציוד</h2><span class="rule"></span></div>
+    <div class="sect-h"><h2 id="h-kit">הציוד</h2></div>
     <div class="two">
-
-      <div class="panel">
+      <div class="glass">
         <div class="panel-h"><span class="mk doing">●</span><h3>הרשימה שלך</h3></div>
         <div class="panel-b">
-          <p class="note">סמן מה כבר ארזת. נשמר בטלפון שלך בלבד — הלוח המשותף ייבנה כשנחבר את כל הנוסעים.</p>
+          <p style="font-size:.88rem;color:var(--mut)">סמן מה כבר ארזת. נשמר בטלפון שלך בלבד — הלוח המשותף ייבנה כשנחבר את כל הנוסעים.</p>
           <div class="bar">
             <span>ארזת</span>
             <div class="track"><i id="kitFill"></i></div>
@@ -400,23 +379,20 @@ footer.foot p{margin:0;max-width:62ch}
           <div id="kit"></div>
         </div>
       </div>
-
-      <div class="panel">
+      <div class="glass">
         <div class="panel-h"><span class="mk cold">▲</span><h3>עשרת הנוסעים</h3></div>
         <div class="panel-b">
-          <p class="note">כרטיס לכל נוסע, מתמלא ככל שהוא מסמן. השמות ייכנסו כשתשלח אותם.</p>
+          <p style="font-size:.88rem;color:var(--mut)">כרטיס לכל נוסע, מתמלא ככל שהוא מסמן. השמות ייכנסו כשתשלח אותם.</p>
           <div class="rack" id="rack"></div>
         </div>
       </div>
-
     </div>
   </div>
 </section>
 
-<section class="sect grid-bg gut" aria-labelledby="h-alb">
+<section class="sect gut" data-bg="3" aria-labelledby="h-alb">
   <div class="inner">
-    <div class="sect-h"><h2 id="h-alb">סקי 2026 &middot; לה מונייר</h2><span class="rule"></span></div>
-    <p class="sect-note">השנה שעברה, באותו מתחם. גע בקליפ כדי להדליק קול.</p>
+    <div class="sect-h"><h2 id="h-alb">סקי 2026 · לה מונייר</h2><p>השנה שעברה, באותו מתחם. גע בקליפ כדי להדליק קול.</p></div>
     <div class="strip" id="album">
       <figure class="clip" data-on="0"><span class="snd">מושתק</span><video src="video/mohawk.mp4" poster="poster/mohawk.jpg" muted loop playsinline preload="none"></video><figcaption>קסדת מוהוק</figcaption></figure>
       <figure class="clip" data-on="0"><span class="snd">מושתק</span><video src="video/lechaim.mp4" poster="poster/lechaim.jpg" muted loop playsinline preload="none"></video><figcaption>לחיים על ההר</figcaption></figure>
@@ -429,22 +405,23 @@ footer.foot p{margin:0;max-width:62ch}
   </div>
 </section>
 
-<footer class="foot grid-bg gut">
-  <div class="inner">
-    <p>בולטין קורשבל &middot; גרסה 04 &middot; נבנה ל־14—21 בינואר 2027. כל מספר כאן הוא אמיתי או מסומן במפורש כפתוח.</p>
-  </div>
+</main>
+
+<footer class="foot gut" data-bg="3">
+  <div class="inner"><p>קורשבל 2027 · נבנה ל־14—21 בינואר. כל מספר כאן הוא אמיתי או מסומן במפורש כפתוח.</p></div>
 </footer>
 
 <script>
 (function(){
   "use strict";
+  var reduce = false;
+  try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e){}
 
-  var TARGET = new Date(2027,0,14,0,0,0).getTime();
+  /* ── countdown ── */
+  var T = new Date(2027,0,14,0,0,0).getTime();
   function p2(n){ return n<10 ? "0"+n : ""+n; }
-
   function tick(){
-    var ms = Math.max(0, TARGET - Date.now());
-    var s = Math.floor(ms/1000);
+    var ms = Math.max(0, T - Date.now()), s = Math.floor(ms/1000);
     var v = { d:String(Math.floor(s/86400)), h:p2(Math.floor((s%86400)/3600)),
               m:p2(Math.floor((s%3600)/60)), s:p2(s%60) };
     var n = document.querySelectorAll("[data-cd]");
@@ -453,9 +430,84 @@ footer.foot p{margin:0;max-width:62ch}
       if (v[k] !== undefined && n[i].textContent !== v[k]) n[i].textContent = v[k];
     }
   }
-  tick(); setInterval(tick, 1000);
+  tick(); setInterval(tick,1000);
 
-  /* elevation profile */
+  /* ── backdrop swap ── */
+  var layers = [0,1,2,3].map(function(i){ return document.getElementById("bg"+i); });
+  var current = 0;
+  function showBg(i){
+    if (i === current || !layers[i]) return;
+    layers.forEach(function(L,n){ if (L) L.classList.toggle("on", n === i); });
+    current = i;
+  }
+  var bgMarks = Array.prototype.slice.call(document.querySelectorAll("[data-bg]"));
+  function onScroll(){
+    var mid = window.innerHeight * 0.45, pick = 0;
+    for (var i=0;i<bgMarks.length;i++){
+      if (bgMarks[i].getBoundingClientRect().top <= mid) pick = +bgMarks[i].getAttribute("data-bg");
+    }
+    showBg(pick);
+  }
+  var ticking = false;
+  window.addEventListener("scroll", function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){ ticking = false; onScroll(); });
+  }, {passive:true});
+  onScroll();
+
+  /* ── snow ── */
+  var cv = document.getElementById("snow");
+  if (cv && !reduce){
+    var ctx = cv.getContext("2d"), W=0, H=0, dpr = Math.min(window.devicePixelRatio||1, 1.5), flakes = [];
+    function sizeIt(){
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      var want = Math.round(Math.min(95, Math.max(38, (W*H)/16000)));
+      flakes = [];
+      for (var i=0;i<want;i++){
+        var depth = Math.random();
+        flakes.push({
+          x: Math.random()*W,
+          y: Math.random()*H,
+          r: 0.7 + depth*2.1,
+          vy: 0.18 + depth*0.55,
+          vx: (Math.random()-0.5)*0.22,
+          a: 0.16 + depth*0.42,
+          ph: Math.random()*Math.PI*2
+        });
+      }
+    }
+    sizeIt();
+    var rz; window.addEventListener("resize", function(){ clearTimeout(rz); rz = setTimeout(sizeIt, 220); });
+
+    var running = true;
+    document.addEventListener("visibilitychange", function(){ running = !document.hidden; });
+
+    function draw(){
+      requestAnimationFrame(draw);
+      if (!running) return;
+      ctx.clearRect(0,0,W,H);
+      ctx.fillStyle = "#EAF2FA";
+      for (var i=0;i<flakes.length;i++){
+        var f = flakes[i];
+        f.ph += 0.012;
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(f.ph)*0.28;
+        if (f.y > H+6){ f.y = -6; f.x = Math.random()*W; }
+        if (f.x < -8) f.x = W+8; else if (f.x > W+8) f.x = -8;
+        ctx.globalAlpha = f.a;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, 6.283);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    draw();
+  }
+
+  /* ── elevation profile ── */
   var STOPS = [
     { he:"ליון",      alt:235,  id:"s-arrivee" },
     { he:"אלברוויל",  alt:345,  id:"s-montee"  },
@@ -464,65 +516,60 @@ footer.foot p{margin:0;max-width:62ch}
     { he:"קורשבל",    alt:1850, id:"s-base"    },
     { he:"לה סולייר", alt:2738, id:"s-domaine" }
   ];
-  var W = 1000, H = 286, PAD_T = 46, PAD_B = 56, PAD_X = 62, MAXY = 2800;
+  var PW=1000, PH=286, PT=46, PB=56, PX=62, MAXY=2800;
   var svg = document.getElementById("pf");
-
-  function yOf(a){ return PAD_T + (1 - a/MAXY) * (H - PAD_T - PAD_B); }
-  function xOf(i){ return (W - PAD_X) - (i/(STOPS.length-1)) * (W - 2*PAD_X); }
-  function el(n, a, t){
+  function yOf(a){ return PT + (1 - a/MAXY) * (PH - PT - PB); }
+  function xOf(i){ return (PW - PX) - (i/(STOPS.length-1)) * (PW - 2*PX); }
+  function el(n,a,t){
     var e = document.createElementNS("http://www.w3.org/2000/svg", n);
     for (var k in a) e.setAttribute(k, a[k]);
     if (t != null) e.textContent = t;
     return e;
   }
-
   if (svg){
-    var base = H - PAD_B;
-
+    var base = PH - PB;
     [500,1000,1500,2000,2500].forEach(function(a){
       var y = yOf(a);
-      svg.appendChild(el("line",{x1:PAD_X-10,y1:y,x2:W-PAD_X+10,y2:y,"class":"pf-grid"}));
-      svg.appendChild(el("text",{x:W-PAD_X+16,y:y+4,"class":"pf-axis","text-anchor":"start"}, String(a)));
+      svg.appendChild(el("line",{x1:PX-10,y1:y,x2:PW-PX+10,y2:y,"class":"pf-grid"}));
+      svg.appendChild(el("text",{x:PW-PX+16,y:y+4,"class":"pf-axis","text-anchor":"start"}, String(a)));
     });
-
-    var dLine = "", dArea = "M " + xOf(0) + " " + base + " ";
+    var dL="", dA="M "+xOf(0)+" "+base+" ";
     STOPS.forEach(function(s,i){
-      dLine += (i===0 ? "M " : "L ") + xOf(i) + " " + yOf(s.alt) + " ";
-      dArea += "L " + xOf(i) + " " + yOf(s.alt) + " ";
+      dL += (i===0?"M ":"L ")+xOf(i)+" "+yOf(s.alt)+" ";
+      dA += "L "+xOf(i)+" "+yOf(s.alt)+" ";
     });
-    dArea += "L " + xOf(STOPS.length-1) + " " + base + " Z";
-    svg.appendChild(el("path",{d:dArea,"class":"pf-area"}));
-    svg.appendChild(el("path",{d:dLine,"class":"pf-line"}));
-    svg.appendChild(el("line",{x1:PAD_X-10,y1:base,x2:W-PAD_X+10,y2:base,"class":"pf-base"}));
-    svg.appendChild(el("text",{x:W-PAD_X+16,y:base+4,"class":"pf-axis","text-anchor":"start"},"0"));
-
+    dA += "L "+xOf(STOPS.length-1)+" "+base+" Z";
+    svg.appendChild(el("path",{d:dA,"class":"pf-area"}));
+    svg.appendChild(el("path",{d:dL,"class":"pf-line"}));
+    svg.appendChild(el("line",{x1:PX-10,y1:base,x2:PW-PX+10,y2:base,"class":"pf-grid"}));
+    svg.appendChild(el("text",{x:PW-PX+16,y:base+4,"class":"pf-axis","text-anchor":"start"},"0"));
     STOPS.forEach(function(s,i){
-      var x = xOf(i), y = yOf(s.alt), up = (i >= STOPS.length-2);
-      var g = el("g",{ "class":"pf-stop", tabindex:"0", role:"button", "aria-label": s.he + ", " + s.alt + " מטר" });
+      var x=xOf(i), y=yOf(s.alt), up=(i>=STOPS.length-2);
+      var g = el("g",{ "class":"pf-stop", tabindex:"0", role:"button", "aria-label": s.he+", "+s.alt+" מטר" });
       g.appendChild(el("circle",{cx:x,cy:y,r:18,"class":"hit"}));
       g.appendChild(el("circle",{cx:x,cy:y,r:5.5,"class":"dot"}));
-      g.appendChild(el("text",{x:x,y:up ? y-27 : base+23,"class":"nm","text-anchor":"middle"}, s.he));
-      g.appendChild(el("text",{x:x,y:up ? y-13 : base+38,"class":"al","text-anchor":"middle"}, s.alt.toLocaleString("en-US") + " m"));
-      function go(){ var t = document.getElementById(s.id); if (t) t.scrollIntoView({behavior:"smooth", block:"start"}); }
+      g.appendChild(el("text",{x:x,y:up?y-27:base+23,"class":"nm","text-anchor":"middle"}, s.he));
+      g.appendChild(el("text",{x:x,y:up?y-13:base+38,"class":"al","text-anchor":"middle"}, s.alt.toLocaleString("en-US")+" m"));
+      function go(){ var t=document.getElementById(s.id); if (t) t.scrollIntoView({behavior: reduce?"auto":"smooth", block:"start"}); }
       g.addEventListener("click", go);
       g.addEventListener("keydown", function(e){ if (e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); }});
       svg.appendChild(g);
     });
   }
 
-  /* passes */
+  /* ── passes ── */
   var rack = document.getElementById("rack");
   if (rack){
     for (var i=1;i<=10;i++){
       var c = document.createElement("div");
       c.className = "pass";
-      c.innerHTML = '<span class="pn">נוסע ' + p2(i) + '</span><span class="nm">—</span>' +
+      c.innerHTML = '<span class="pn">נוסע '+p2(i)+'</span><span class="nm">—</span>'+
                     '<div class="pb"><i></i></div><span class="pc">ממתין לשם</span>';
       rack.appendChild(c);
     }
   }
 
-  /* personal kit */
+  /* ── kit ── */
   var GROUPS = [
     ["על הגוף במדרון", [
       ["מעיל סקי אטום","שכבה חיצונית אמיתית, לא ג׳קט עירוני"],
@@ -552,58 +599,41 @@ footer.foot p{margin:0;max-width:62ch}
       ["מתאם לשקע צרפתי",""]
     ]]
   ];
-
-  var kit = document.getElementById("kit");
-  var STORE = "bulletin.kit.v2";
-  var saved = {};
+  var kit = document.getElementById("kit"), STORE = "courchevel.kit.v1", saved = {}, boxes = [];
   try { saved = JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch(e){ saved = {}; }
-  var boxes = [];
-
   function refresh(){
     var done = 0;
     for (var i=0;i<boxes.length;i++) if (boxes[i].checked) done++;
-    var all = boxes.length;
-    var d = document.getElementById("kitDone"), a = document.getElementById("kitAll"), f = document.getElementById("kitFill");
-    if (d) d.textContent = String(done);
-    if (a) a.textContent = String(all);
-    if (f) f.style.width = all ? ((done/all)*100).toFixed(1) + "%" : "0";
+    var a = boxes.length;
+    var d1 = document.getElementById("kitDone"), a1 = document.getElementById("kitAll"), f1 = document.getElementById("kitFill");
+    if (d1) d1.textContent = String(done);
+    if (a1) a1.textContent = String(a);
+    if (f1) f1.style.width = a ? ((done/a)*100).toFixed(1)+"%" : "0";
   }
-
   if (kit){
     GROUPS.forEach(function(grp, gi){
-      var h = document.createElement("p");
-      h.className = "gh";
-      h.textContent = grp[0];
-      kit.appendChild(h);
+      var h = document.createElement("p"); h.className = "gh"; h.textContent = grp[0]; kit.appendChild(h);
       grp[1].forEach(function(row, ri){
-        var id = "kit-" + gi + "-" + ri;
-        var lab = document.createElement("label");
-        lab.className = "kit";
-        lab.setAttribute("for", id);
-        var inp = document.createElement("input");
-        inp.type = "checkbox"; inp.id = id;
-        inp.checked = !!saved[id];
-        var sp = document.createElement("span");
-        sp.textContent = row[0];
+        var id = "kit-"+gi+"-"+ri;
+        var lab = document.createElement("label"); lab.className = "kit"; lab.setAttribute("for", id);
+        var inp = document.createElement("input"); inp.type = "checkbox"; inp.id = id; inp.checked = !!saved[id];
+        var sp = document.createElement("span"); sp.textContent = row[0];
         if (row[1]){ var sm = document.createElement("small"); sm.textContent = row[1]; sp.appendChild(sm); }
         inp.addEventListener("change", function(){
           if (inp.checked) saved[id] = 1; else delete saved[id];
           try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch(e){}
           refresh();
         });
-        lab.appendChild(inp); lab.appendChild(sp);
-        kit.appendChild(lab);
-        boxes.push(inp);
+        lab.appendChild(inp); lab.appendChild(sp); kit.appendChild(lab); boxes.push(inp);
       });
     });
     refresh();
   }
 
-  /* album: play while visible, tap to toggle sound */
+  /* ── album ── */
   var clips = Array.prototype.slice.call(document.querySelectorAll(".clip"));
   function setSound(fig, on){
-    var v = fig.querySelector("video");
-    var l = fig.querySelector(".snd");
+    var v = fig.querySelector("video"), l = fig.querySelector(".snd");
     if (!v) return;
     v.muted = !on;
     fig.setAttribute("data-on", on ? "1" : "0");
@@ -618,7 +648,6 @@ footer.foot p{margin:0;max-width:62ch}
       if (v){ var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); }
     });
   });
-
   if ("IntersectionObserver" in window){
     var io = new IntersectionObserver(function(list){
       list.forEach(function(e){
@@ -627,10 +656,7 @@ footer.foot p{margin:0;max-width:62ch}
         if (e.isIntersecting){
           if (v.preload === "none") v.preload = "metadata";
           var pr = v.play(); if (pr && pr.catch) pr.catch(function(){});
-        } else {
-          v.pause();
-          setSound(e.target, false);
-        }
+        } else { v.pause(); setSound(e.target, false); }
       });
     }, {threshold:0.4});
     clips.forEach(function(c){ io.observe(c); });
