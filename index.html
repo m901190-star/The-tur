@@ -64,6 +64,16 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .ic.solid{fill:currentColor;stroke:none}
 .icw{width:38px;height:38px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;
   background:var(--ice-wash);color:var(--ice);border:1px solid var(--edge-soft)}
+/* a real object, cut out — no frame, no plate, just the thing */
+.ob{width:46px;height:46px;flex:0 0 auto;object-fit:contain;display:block;
+  filter:drop-shadow(0 4px 10px rgba(0,0,0,.55))}
+.sect-h .ob{width:60px;height:60px}
+/* the same object ghosted behind the panel it belongs to */
+.glass{position:relative}
+.ghost{position:absolute;z-index:0;pointer-events:none;user-select:none;
+  inset-inline-end:-7%;top:50%;transform:translateY(-50%) rotate(-6deg);
+  width:min(330px,48%);opacity:.075;filter:grayscale(.35)}
+.glass > *:not(.ghost){position:relative;z-index:1}
 .icw.g{background:rgba(95,211,180,.14);color:var(--done);border-color:rgba(95,211,180,.2)}
 .icw.r{background:rgba(255,138,122,.14);color:var(--open);border-color:rgba(255,138,122,.22)}
 .icw.s{background:rgba(118,135,154,.14);color:var(--cold);border-color:rgba(118,135,154,.2)}
@@ -325,17 +335,18 @@ footer.foot p{margin:0;max-width:62ch}
 <section class="sect gut" data-bg="1" aria-labelledby="h-day">
   <div class="inner">
     <div class="sect-h">
-      <span class="icw"><svg class="ic"><use href="#i-takeoff"/></svg></span>
+      <img class="ob" src="obj/plane-up.png" alt="" loading="lazy">
       <div class="tx"><h2 id="h-day">יום ההגעה</h2><p>חמישי, 14 בינואר · הכל לפי הסדר</p></div>
     </div>
     <div class="glass day">
-      <div class="leg"><span class="icw g"><svg class="ic"><use href="#i-car"/></svg></span><div class="bd"><span class="tm">02:00</span><b>יציאה לשדה</b><span class="d">נפגשים ויוצאים</span></div></div>
-      <div class="leg"><span class="icw"><svg class="ic"><use href="#i-takeoff"/></svg></span><div class="bd"><span class="tm">06:00</span><b>המראה מנתב״ג</b><span class="d">טרמינל 1</span></div></div>
-      <div class="leg"><span class="icw"><svg class="ic"><use href="#i-landing"/></svg></span><div class="bd"><span class="tm">09:55</span><b>נחיתה בליון</b><span class="d">שעון צרפת · שעה אחורה מישראל</span></div></div>
-      <div class="leg" data-bg="2"><span class="icw"><svg class="ic"><use href="#i-cart"/></svg></span><div class="bd"><span class="tm">12:00</span><b>לידל</b><span class="d">יוצאים מהשדה. שתייה ומוצרי בסיס לשבוע</span></div></div>
+      <img class="ghost" src="obj/plane-up.png" alt="" aria-hidden="true" loading="lazy">
+      <div class="leg"><img class="ob" src="obj/car-sm.png" alt="" loading="lazy"><div class="bd"><span class="tm">02:00</span><b>יציאה לשדה</b><span class="d">נפגשים ויוצאים</span></div></div>
+      <div class="leg"><img class="ob" src="obj/plane-up-sm.png" alt="" loading="lazy"><div class="bd"><span class="tm">06:00</span><b>המראה מנתב״ג</b><span class="d">טרמינל 1</span></div></div>
+      <div class="leg"><img class="ob" src="obj/plane-down-sm.png" alt="" loading="lazy"><div class="bd"><span class="tm">09:55</span><b>נחיתה בליון</b><span class="d">שעון צרפת · שעה אחורה מישראל</span></div></div>
+      <div class="leg" data-bg="2"><img class="ob" src="obj/cart-sm.png" alt="" loading="lazy"><div class="bd"><span class="tm">12:00</span><b>לידל</b><span class="d">יוצאים מהשדה. שתייה ומוצרי בסיס לשבוע</span></div></div>
       <div class="leg"><span class="icw"><svg class="ic"><use href="#i-shop"/></svg></span><div class="bd"><b>ללי מרקט</b><span class="d">החנות הכשרה בליון — בשר, שניצלים, פלטה לשבת</span><span class="tag">כשר</span></div></div>
-      <div class="leg"><span class="icw"><svg class="ic"><use href="#i-van"/></svg></span><div class="bd"><span class="tm">2:45</span><b>נסיעה לקורשבל</b><span class="d">ישירות מליון, דרך מוטייה</span></div></div>
-      <div class="leg"><span class="icw g"><svg class="ic"><use href="#i-house"/></svg></span><div class="bd"><span class="tm">~17:00</span><b>הגעה לבית</b><span class="d">פריקה וחדר סקי</span></div></div>
+      <div class="leg"><img class="ob" src="obj/van-sm.png" alt="" loading="lazy"><div class="bd"><span class="tm">2:45</span><b>נסיעה לקורשבל</b><span class="d">ישירות מליון, דרך מוטייה</span></div></div>
+      <div class="leg"><img class="ob" src="obj/house-sm.png" alt="" loading="lazy"><div class="bd"><span class="tm">~17:00</span><b>הגעה לבית</b><span class="d">פריקה וחדר סקי</span></div></div>
     </div>
     <dl class="facts">
       <div><dt>מזוודה</dt><dd>20<span style="font-size:.9rem"> ק״ג</span></dd></div>
@@ -348,10 +359,11 @@ footer.foot p{margin:0;max-width:62ch}
 <section class="sect gut" data-bg="3" aria-labelledby="h-house">
   <div class="inner">
     <div class="sect-h">
-      <span class="icw"><svg class="ic"><use href="#i-house"/></svg></span>
+      <img class="ob" src="obj/house.png" alt="" loading="lazy">
       <div class="tx"><h2 id="h-house">הבית</h2><p>בית עץ בקורשבל · 24 תמונות</p></div>
     </div>
     <div class="glass">
+      <img class="ghost" src="obj/house.png" alt="" aria-hidden="true" loading="lazy">
       <div class="peek" id="peek"></div>
       <dl class="facts" style="margin:1.05rem;border-radius:12px">
         <div><dt>מיטות</dt><dd>10</dd></div>
@@ -392,13 +404,14 @@ footer.foot p{margin:0;max-width:62ch}
 <section class="sect gut" data-bg="5" aria-labelledby="h-ret">
   <div class="inner">
     <div class="sect-h">
-      <span class="icw"><svg class="ic"><use href="#i-landing"/></svg></span>
+      <img class="ob" src="obj/plane-down.png" alt="" loading="lazy">
       <div class="tx"><h2 id="h-ret">החזרה</h2><p>חמישי, 21 בינואר · נסיעת לילה</p></div>
     </div>
     <div class="glass day">
-      <div class="leg"><span class="icw"><svg class="ic"><use href="#i-van"/></svg></span><div class="bd"><span class="tm">00:00</span><b>יציאה מהבית</b><span class="d">נוסעים בלילה · בשדה סביב 03:00</span><span class="tag">לארוז ולהעמיס לפני השינה</span></div></div>
-      <div class="leg"><span class="icw"><svg class="ic"><use href="#i-takeoff"/></svg></span><div class="bd"><span class="tm">11:00</span><b>המראה מליון</b><span class="d">שעון צרפת</span></div></div>
-      <div class="leg"><span class="icw g"><svg class="ic"><use href="#i-landing"/></svg></span><div class="bd"><span class="tm">16:30</span><b>נחיתה בנתב״ג</b><span class="d">משוער · שעון ישראל</span></div></div>
+      <img class="ghost" src="obj/plane-down.png" alt="" aria-hidden="true" loading="lazy">
+      <div class="leg"><img class="ob" src="obj/van-sm.png" alt="" loading="lazy"><div class="bd"><span class="tm">00:00</span><b>יציאה מהבית</b><span class="d">נוסעים בלילה · בשדה סביב 03:00</span><span class="tag">לארוז ולהעמיס לפני השינה</span></div></div>
+      <div class="leg"><img class="ob" src="obj/plane-up-sm.png" alt="" loading="lazy"><div class="bd"><span class="tm">11:00</span><b>המראה מליון</b><span class="d">שעון צרפת</span></div></div>
+      <div class="leg"><img class="ob" src="obj/plane-down-sm.png" alt="" loading="lazy"><div class="bd"><span class="tm">16:30</span><b>נחיתה בנתב״ג</b><span class="d">משוער · שעון ישראל</span></div></div>
     </div>
   </div>
 </section>
@@ -406,7 +419,7 @@ footer.foot p{margin:0;max-width:62ch}
 <section class="sect gut" data-bg="3" aria-labelledby="h-pax">
   <div class="inner">
     <div class="sect-h">
-      <span class="icw"><svg class="ic"><use href="#i-passport"/></svg></span>
+      <img class="ob" src="obj/cases.png" alt="" loading="lazy">
       <div class="tx"><h2 id="h-pax">הנוסעים</h2><p>שבעה סגרו כרטיס · שלושה מקומות פנויים</p></div>
     </div>
     <div class="rack" id="rack"></div>
@@ -416,10 +429,11 @@ footer.foot p{margin:0;max-width:62ch}
 <section class="sect gut" data-bg="4" aria-labelledby="h-kit">
   <div class="inner">
     <div class="sect-h">
-      <span class="icw"><svg class="ic"><use href="#i-bag"/></svg></span>
+      <img class="ob" src="obj/cases.png" alt="" loading="lazy">
       <div class="tx"><h2 id="h-kit">הציוד</h2><p>סמן מה כבר ארזת · נשמר בטלפון שלך</p></div>
     </div>
     <div class="glass">
+      <img class="ghost" src="obj/cases.png" alt="" aria-hidden="true" loading="lazy">
       <div style="padding:1.05rem">
         <div class="bar"><span>ארזת</span><div class="track"><i id="kitFill"></i></div><b><span id="kitDone">0</span>/<span id="kitAll">0</span></b></div>
         <div id="kit"></div>
