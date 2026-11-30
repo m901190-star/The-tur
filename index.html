@@ -213,6 +213,79 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .clip[data-on="1"] .snd{background:var(--amber);color:#241403;border-color:var(--amber)}
 
+/* ── house walk teaser ── */
+.lvls{display:grid}
+.lvl{display:grid;grid-template-columns:auto 1fr auto;gap:.85rem;align-items:center;
+  padding:.9rem 1.05rem;border-bottom:1px solid var(--hair);cursor:pointer;background:none;
+  border-inline:0;border-top:0;color:inherit;font:inherit;text-align:start;width:100%;
+  transition:background .2s}
+.lvls .lvl:last-child{border-bottom:0}
+.lvl:hover,.lvl:focus-visible{background:rgba(255,255,255,.045)}
+.lvl .fl{font-family:var(--f-mono);font-size:.74rem;color:var(--amber);width:2.1rem;flex:0 0 auto;direction:ltr}
+.lvl .t{font-weight:600;font-size:1rem;display:block}
+.lvl .d{display:block;color:var(--mut);font-size:.86rem}
+.lvl .thumbs{display:flex;gap:-.4rem}
+.lvl .thumbs img{width:34px;height:34px;border-radius:8px;object-fit:cover;border:1px solid var(--edge);margin-inline-start:-10px}
+.lvl .thumbs img:first-child{margin-inline-start:0}
+.walk-cta{display:flex;align-items:center;gap:.6rem;padding:1rem 1.05rem;width:100%;
+  background:var(--amber);border:0;color:#241403;font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
+.walk-cta:hover{filter:brightness(1.07)}
+
+/* ── overlays (walk + feed) ── */
+.ov{position:fixed;inset:0;z-index:120;background:#04070C;display:flex;flex-direction:column;overscroll-behavior:contain}
+.ov[hidden]{display:none}
+.ov-bar{display:flex;align-items:center;gap:.7rem;z-index:5;
+  padding:calc(env(safe-area-inset-top,0px) + .7rem) max(14px,env(safe-area-inset-right,0px)) .7rem max(14px,env(safe-area-inset-left,0px))}
+.ov-x{width:38px;height:38px;flex:0 0 auto;border-radius:50%;border:1px solid var(--edge);
+  background:rgba(8,12,18,.6);color:var(--fg);font-size:1.05rem;cursor:pointer;line-height:1;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ov-ttl{flex:1;min-width:0}
+.ov-ttl b{display:block;font-family:var(--f-disp);font-size:1.05rem;line-height:1.1}
+.ov-ttl span{display:block;color:var(--mut);font-size:.78rem}
+
+/* walk */
+.walk-stage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:pan-y}
+.walk-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .42s ease}
+.walk-stage img.on{opacity:1}
+.walk-stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to top,rgba(3,6,11,.88) 2%,rgba(3,6,11,.12) 38%,transparent 62%,rgba(3,6,11,.42))}
+.walk-info{position:absolute;inset:auto 0 0 0;z-index:3;
+  padding:0 max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 1rem) max(16px,env(safe-area-inset-left,0px))}
+.walk-info h4{font-family:var(--f-disp);font-size:clamp(1.5rem,6vw,2.1rem);margin:0 0 .25rem;line-height:1.05}
+.walk-info p{margin:0 0 .9rem;color:#C9D4DE;font-size:.92rem;max-width:40ch}
+.walk-dots{display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:.9rem}
+.walk-dots i{width:22px;height:3px;border-radius:99px;background:rgba(255,255,255,.26);display:block;transition:background .2s}
+.walk-dots i.on{background:var(--amber)}
+.walk-nav{display:flex;gap:.4rem;flex-wrap:wrap}
+.walk-nav button{border:1px solid var(--edge);background:rgba(8,12,18,.55);color:var(--fg);
+  border-radius:99px;padding:.4rem .8rem;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.walk-nav button[aria-current="true"]{background:var(--amber);color:#241403;border-color:var(--amber)}
+.walk-hint{position:absolute;top:.4rem;inset-inline:0;text-align:center;z-index:3;color:var(--mut);font-size:.78rem;
+  pointer-events:none;transition:opacity .5s}
+.walk-hint.gone{opacity:0}
+
+/* tiktok-style feed */
+.feed-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;
+  scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.slide{height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;background:#000}
+.slide video{width:100%;height:100%;object-fit:contain;background:#000}
+.slide .meta{position:absolute;inset:auto 0 0 0;z-index:3;pointer-events:none;
+  padding:3rem max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 1.4rem) max(16px,env(safe-area-inset-left,0px));
+  background:linear-gradient(to top,rgba(0,0,0,.8),transparent)}
+.slide .meta b{display:block;font-family:var(--f-disp);font-size:1.3rem;line-height:1.1}
+.slide .meta span{display:block;color:#B9C4CE;font-size:.84rem;margin-top:.2rem}
+.slide .pause{position:absolute;inset:0;display:grid;place-items:center;z-index:2;opacity:0;transition:opacity .2s;pointer-events:none}
+.slide.paused .pause{opacity:1}
+.slide .pause i{width:62px;height:62px;border-radius:50%;background:rgba(8,12,18,.6);border:1px solid var(--edge);
+  display:grid;place-items:center;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.slide .pause i::after{content:"";border-inline-start:15px solid var(--fg);border-top:10px solid transparent;
+  border-bottom:10px solid transparent;margin-inline-start:-3px}
+.feed-rail{position:absolute;top:50%;inset-inline-end:7px;transform:translateY(-50%);z-index:6;
+  display:flex;flex-direction:column;gap:5px;pointer-events:none}
+.feed-rail i{width:3px;height:16px;border-radius:99px;background:rgba(255,255,255,.22);display:block;transition:background .25s}
+.feed-rail i.on{background:var(--amber)}
+
 footer.foot{padding-block:2rem 3rem;color:var(--dim);font-size:.85rem}
 footer.foot p{margin:0;max-width:62ch}
 
@@ -363,6 +436,22 @@ footer.foot p{margin:0;max-width:62ch}
   </div>
 </section>
 
+<section class="sect gut" data-bg="2" aria-labelledby="h-walk">
+  <div class="inner">
+    <div class="sect-h">
+      <h2 id="h-walk">הליכה בשאלה</h2>
+      <p>שלושה מפלסים, חמישה עשר חללים. תיגע ותסתובב — החלקה הצידה עוברת חדר, החלקה למעלה ולמטה מחליפה מפלס.</p>
+    </div>
+    <div class="glass">
+      <div class="lvls" id="lvls"></div>
+      <button class="walk-cta" id="walkOpen" type="button">
+        <span>התחל את ההליכה</span>
+        <span aria-hidden="true">←</span>
+      </button>
+    </div>
+  </div>
+</section>
+
 <section class="sect gut" data-bg="2" aria-labelledby="h-kit">
   <div class="inner">
     <div class="sect-h"><h2 id="h-kit">הציוד</h2></div>
@@ -406,6 +495,31 @@ footer.foot p{margin:0;max-width:62ch}
 </section>
 
 </main>
+
+<div class="ov" id="walk" hidden role="dialog" aria-modal="true" aria-label="הליכה בשאלה">
+  <div class="ov-bar">
+    <button class="ov-x" id="walkX" type="button" aria-label="סגור">✕</button>
+    <div class="ov-ttl"><b id="walkLvl">—</b><span id="walkPos">—</span></div>
+  </div>
+  <div class="walk-stage" id="walkStage">
+    <p class="walk-hint" id="walkHint">החלק הצידה לחדר הבא · למעלה ולמטה להחלפת מפלס</p>
+    <div class="walk-info">
+      <h4 id="walkName">—</h4>
+      <p id="walkNote">—</p>
+      <div class="walk-dots" id="walkDots"></div>
+      <div class="walk-nav" id="walkNav"></div>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="feed" hidden role="dialog" aria-modal="true" aria-label="סרטוני סקי 2026">
+  <div class="ov-bar">
+    <button class="ov-x" id="feedX" type="button" aria-label="סגור">✕</button>
+    <div class="ov-ttl"><b>סקי 2026</b><span>לה מונייר · גלול למעלה ולמטה</span></div>
+  </div>
+  <div class="feed-scroll" id="feedScroll"></div>
+  <div class="feed-rail" id="feedRail" aria-hidden="true"></div>
+</div>
 
 <footer class="foot gut" data-bg="3">
   <div class="inner"><p>קורשבל 2027 · נבנה ל־14—21 בינואר. כל מספר כאן הוא אמיתי או מסומן במפורש כפתוח.</p></div>
@@ -485,17 +599,38 @@ footer.foot p{margin:0;max-width:62ch}
     var running = true;
     document.addEventListener("visibilitychange", function(){ running = !document.hidden; });
 
+    /* the snow gets out of your way */
+    var px = -999, py = -999, pOn = false, pFade = 0, R = 118;
+    window.addEventListener("pointermove", function(e){
+      px = e.clientX; py = e.clientY; pOn = true; pFade = 1;
+    }, {passive:true});
+    window.addEventListener("pointerleave", function(){ pOn = false; }, {passive:true});
+
     function draw(){
       requestAnimationFrame(draw);
       if (!running) return;
       ctx.clearRect(0,0,W,H);
       ctx.fillStyle = "#EAF2FA";
+      if (!pOn && pFade > 0) pFade = Math.max(0, pFade - 0.02);
       for (var i=0;i<flakes.length;i++){
         var f = flakes[i];
         f.ph += 0.012;
         f.y += f.vy;
         f.x += f.vx + Math.sin(f.ph)*0.28;
+
+        if (pFade > 0){
+          var dx = f.x - px, dy = f.y - py;
+          var d2 = dx*dx + dy*dy;
+          if (d2 < R*R && d2 > 0.5){
+            var d = Math.sqrt(d2);
+            var push = (1 - d/R) * 2.3 * pFade * (0.45 + f.r*0.3);
+            f.x += (dx/d) * push;
+            f.y += (dy/d) * push * 0.65;
+          }
+        }
+
         if (f.y > H+6){ f.y = -6; f.x = Math.random()*W; }
+        else if (f.y < -14){ f.y = -6; }
         if (f.x < -8) f.x = W+8; else if (f.x > W+8) f.x = -8;
         ctx.globalAlpha = f.a;
         ctx.beginPath();
@@ -630,36 +765,283 @@ footer.foot p{margin:0;max-width:62ch}
     refresh();
   }
 
-  /* ── album ── */
-  var clips = Array.prototype.slice.call(document.querySelectorAll(".clip"));
-  function setSound(fig, on){
-    var v = fig.querySelector("video"), l = fig.querySelector(".snd");
-    if (!v) return;
-    v.muted = !on;
-    fig.setAttribute("data-on", on ? "1" : "0");
-    if (l) l.textContent = on ? "קול" : "מושתק";
+  /* ══ overlay plumbing ══ */
+  var scrollLock = 0;
+  function lockBody(on){
+    if (on){ scrollLock = window.pageYOffset; document.body.style.overflow = "hidden"; }
+    else { document.body.style.overflow = ""; window.scrollTo(0, scrollLock); }
   }
-  clips.forEach(function(fig){
-    fig.addEventListener("click", function(){
-      var on = fig.getAttribute("data-on") !== "1";
-      if (on) clips.forEach(function(o){ if (o !== fig) setSound(o, false); });
-      setSound(fig, on);
-      var v = fig.querySelector("video");
-      if (v){ var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); }
-    });
+
+  /* ══ album strip → vertical feed ══ */
+  var stripClips = Array.prototype.slice.call(document.querySelectorAll("#album .clip"));
+  var CLIPS = stripClips.map(function(f){
+    var v = f.querySelector("video");
+    var badge = f.querySelector(".snd");
+    if (badge) badge.textContent = "נגן";
+    return { src:v.getAttribute("src"), poster:v.getAttribute("poster"),
+             t:(f.querySelector("figcaption")||{}).textContent || "" };
   });
+
+  var feed = document.getElementById("feed");
+  var feedScroll = document.getElementById("feedScroll");
+  var feedRail = document.getElementById("feedRail");
+  var slides = [], feedBuilt = false, feedObs = null, feedIdx = 0;
+
+  function buildFeed(){
+    if (feedBuilt || !feedScroll) return;
+    CLIPS.forEach(function(c, i){
+      var s = document.createElement("div");
+      s.className = "slide";
+      var v = document.createElement("video");
+      v.src = c.src; v.poster = c.poster; v.loop = true; v.playsInline = true;
+      v.setAttribute("playsinline",""); v.preload = i === 0 ? "auto" : "none";
+      var m = document.createElement("div");
+      m.className = "meta";
+      m.innerHTML = '<b></b><span>לה מונייר · סקי 2026</span>';
+      m.querySelector("b").textContent = c.t;
+      var pz = document.createElement("div");
+      pz.className = "pause"; pz.innerHTML = "<i></i>";
+      s.appendChild(v); s.appendChild(pz); s.appendChild(m);
+      s.addEventListener("click", function(){
+        if (v.paused){ v.play().catch(function(){}); s.classList.remove("paused"); }
+        else { v.pause(); s.classList.add("paused"); }
+      });
+      feedScroll.appendChild(s);
+      slides.push(s);
+      var dot = document.createElement("i");
+      if (feedRail) feedRail.appendChild(dot);
+    });
+
+    if ("IntersectionObserver" in window){
+      feedObs = new IntersectionObserver(function(list){
+        list.forEach(function(e){
+          var i = slides.indexOf(e.target), v = e.target.querySelector("video");
+          if (!v) return;
+          if (e.isIntersecting && e.intersectionRatio > 0.6){
+            feedIdx = i;
+            if (v.preload === "none") v.preload = "auto";
+            v.muted = false;
+            e.target.classList.remove("paused");
+            v.play().catch(function(){ v.muted = true; v.play().catch(function(){}); });
+            if (feedRail) Array.prototype.forEach.call(feedRail.children, function(d,n){ d.classList.toggle("on", n === i); });
+            // warm the neighbour so the next swipe is instant
+            var nx = slides[i+1] && slides[i+1].querySelector("video");
+            if (nx && nx.preload === "none") nx.preload = "metadata";
+          } else {
+            v.pause(); v.muted = true;
+          }
+        });
+      }, {root:feedScroll, threshold:[0, .6, .9]});
+      slides.forEach(function(s){ feedObs.observe(s); });
+    }
+    feedBuilt = true;
+  }
+
+  function openFeed(i){
+    buildFeed();
+    feed.hidden = false;
+    lockBody(true);
+    var target = slides[i];
+    if (target) feedScroll.scrollTop = target.offsetTop;
+    var v = target && target.querySelector("video");
+    if (v){ v.muted = false; v.play().catch(function(){ v.muted = true; v.play().catch(function(){}); }); }
+    var x = document.getElementById("feedX");
+    if (x) x.focus();
+  }
+  function closeFeed(){
+    slides.forEach(function(s){ var v = s.querySelector("video"); if (v){ v.pause(); v.muted = true; } });
+    feed.hidden = true;
+    lockBody(false);
+  }
+  stripClips.forEach(function(f, i){ f.addEventListener("click", function(){ openFeed(i); }); });
+  var fx = document.getElementById("feedX");
+  if (fx) fx.addEventListener("click", closeFeed);
+
+  /* keep the strip alive but quiet */
   if ("IntersectionObserver" in window){
-    var io = new IntersectionObserver(function(list){
+    var sio = new IntersectionObserver(function(list){
       list.forEach(function(e){
         var v = e.target.querySelector("video");
         if (!v) return;
         if (e.isIntersecting){
           if (v.preload === "none") v.preload = "metadata";
-          var pr = v.play(); if (pr && pr.catch) pr.catch(function(){});
-        } else { v.pause(); setSound(e.target, false); }
+          v.muted = true; v.play().catch(function(){});
+        } else v.pause();
       });
     }, {threshold:0.4});
-    clips.forEach(function(c){ io.observe(c); });
+    stripClips.forEach(function(c){ sio.observe(c); });
+  }
+
+  /* ══ walking the chalet ══ */
+  var HOUSE = [
+    { name:"מפלס הכניסה", fl:"−1", rooms:[
+      {img:"skiroom-boots",  t:"חדר הסקי",       d:"מתקן ייבוש מגפיים ודלתות אחסון למגלשיים. נכנסים, זורקים ציוד, ולא גוררים כלום למעלה."},
+      {img:"skiroom-bench",  t:"ספסל הציוד",     d:"ספסל עץ בצורת ר׳, קיר אבן כהה, ושקעי חשמל לייבוש."}
+    ]},
+    { name:"המפלס המרכזי", fl:"0", rooms:[
+      {img:"openplan",       t:"החלל הפתוח",     d:"מטבח, פינת אוכל וסלון — הכל חלל אחד. זאת הבמה המרכזית של השבוע."},
+      {img:"living-fire",    t:"הסלון",          d:"קמין בוער, ספה אדומה פינתית, ושולחן ערוך לעשרה."},
+      {img:"living-closeup", t:"הקמין",          d:"ערימת עצים, טלוויזיה בגומחה, ושולחן קפה מעץ מלא."},
+      {img:"dining",         t:"פינת האוכל",     d:"עשרה מקומות, כיסאות עץ עם לבבות חרוטים."},
+      {img:"kitchen",        t:"המטבח",          d:"תנור, כיריים אינדוקציה, מדיח, ומקרר־מקפיא גדול."},
+      {img:"view-balcony",   t:"המרפסת",         d:"אשוחים מושלגים, הרים, ועננים מתחת לקו הרכס."}
+    ]},
+    { name:"חדרי השינה", fl:"+1", rooms:[
+      {img:"room-master",     t:"החדר הראשי",    d:"מיטה זוגית גדולה, שני חלונות ודלת מרפסת, ספרייה."},
+      {img:"room-attic",      t:"חדר עליית הגג", d:"קורות עץ חשופות ותקרה משופעת, דלת למרפסת."},
+      {img:"room-twin-balcony", t:"חדר התאומים", d:"שתי מיטות יחיד ודלת מרפסת עם נוף."},
+      {img:"room-wardrobe",   t:"חדר הארון",     d:"ארון עץ גבוה, שתי מיטות צמודות, נוף לעצים מושלגים."},
+      {img:"room-bath-open",  t:"החדר עם האמבטיה", d:"שתי מיטות יחיד, ואמבטיה ושירותים צמודים בחדר."},
+      {img:"room-small",      t:"החדר הקטן",     d:"חלון מרובע קטן. הכי אינטימי בבית."},
+      {img:"bath-shower",     t:"חדר הרחצה",     d:"מקלחון, כיור וקולב — באמצע המפלס."}
+    ]}
+  ];
+
+  var FLAT = [];
+  HOUSE.forEach(function(L, li){ L.rooms.forEach(function(R, ri){ FLAT.push({L:li, R:ri, d:R, lv:L}); }); });
+
+  var lvlsBox = document.getElementById("lvls");
+  if (lvlsBox){
+    HOUSE.forEach(function(L, li){
+      var b = document.createElement("button");
+      b.className = "lvl"; b.type = "button";
+      var th = L.rooms.slice(0,4).map(function(r){
+        return '<img src="photos/'+r.img+'-thumb.jpg" alt="" loading="lazy">';
+      }).join("");
+      b.innerHTML = '<span class="fl">'+L.fl+'</span>' +
+        '<span><span class="t"></span><span class="d">'+L.rooms.length+' חללים</span></span>' +
+        '<span class="thumbs">'+th+'</span>';
+      b.querySelector(".t").textContent = L.name;
+      b.addEventListener("click", function(){ openWalk(li, 0); });
+      lvlsBox.appendChild(b);
+    });
+  }
+
+  var walk = document.getElementById("walk");
+  var stage = document.getElementById("walkStage");
+  var wImgs = [], wi = 0, walkReady = false;
+
+  function buildWalk(){
+    if (walkReady || !stage) return;
+    FLAT.forEach(function(f){
+      var im = document.createElement("img");
+      im.alt = f.d.t; im.setAttribute("data-src", "photos/"+f.d.img+".jpg");
+      stage.insertBefore(im, stage.firstChild);
+      wImgs.push(im);
+    });
+    walkReady = true;
+  }
+  function ensure(i){
+    [i-1, i, i+1].forEach(function(n){
+      var im = wImgs[n];
+      if (im && !im.src) im.src = im.getAttribute("data-src");
+    });
+  }
+  function renderWalk(){
+    var f = FLAT[wi];
+    ensure(wi);
+    wImgs.forEach(function(im, n){ im.classList.toggle("on", n === wi); });
+    document.getElementById("walkLvl").textContent = f.lv.name;
+    document.getElementById("walkPos").textContent = "חדר " + (f.R+1) + " מתוך " + f.lv.rooms.length;
+    document.getElementById("walkName").textContent = f.d.t;
+    document.getElementById("walkNote").textContent = f.d.d;
+
+    var dots = document.getElementById("walkDots");
+    dots.innerHTML = "";
+    f.lv.rooms.forEach(function(_, ri){
+      var d = document.createElement("i");
+      if (ri === f.R) d.className = "on";
+      dots.appendChild(d);
+    });
+    var nav = document.getElementById("walkNav");
+    if (nav.children.length !== HOUSE.length){
+      nav.innerHTML = "";
+      HOUSE.forEach(function(L, li){
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = L.name;
+        b.addEventListener("click", function(){ goLevel(li); });
+        nav.appendChild(b);
+      });
+    }
+    Array.prototype.forEach.call(nav.children, function(b, li){
+      b.setAttribute("aria-current", li === f.L ? "true" : "false");
+    });
+  }
+  function step(n){
+    wi = Math.min(FLAT.length-1, Math.max(0, wi + n));
+    renderWalk();
+  }
+  function goLevel(li){
+    for (var i=0;i<FLAT.length;i++){ if (FLAT[i].L === li){ wi = i; break; } }
+    renderWalk();
+  }
+  function openWalk(li, ri){
+    buildWalk();
+    wi = 0;
+    for (var i=0;i<FLAT.length;i++){ if (FLAT[i].L === li && FLAT[i].R === ri){ wi = i; break; } }
+    renderWalk();
+    walk.hidden = false;
+    lockBody(true);
+    var hint = document.getElementById("walkHint");
+    if (hint){ hint.classList.remove("gone"); setTimeout(function(){ hint.classList.add("gone"); }, 3400); }
+    document.getElementById("walkX").focus();
+  }
+  function closeWalk(){ walk.hidden = true; lockBody(false); }
+
+  var wOpen = document.getElementById("walkOpen");
+  if (wOpen) wOpen.addEventListener("click", function(){ openWalk(0,0); });
+  var wX = document.getElementById("walkX");
+  if (wX) wX.addEventListener("click", closeWalk);
+
+  /* swipe: sideways changes room, up/down changes level */
+  if (stage){
+    var sx=0, sy=0, tracking=false;
+    stage.addEventListener("pointerdown", function(e){ sx=e.clientX; sy=e.clientY; tracking=true; });
+    stage.addEventListener("pointerup", function(e){
+      if (!tracking) return;
+      tracking = false;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) > Math.abs(dy)){
+        if (dx < -45) step(1); else if (dx > 45) step(-1);
+      } else {
+        var f = FLAT[wi];
+        if (dy < -45 && f.L < HOUSE.length-1) goLevel(f.L+1);
+        else if (dy > 45 && f.L > 0) goLevel(f.L-1);
+      }
+    });
+    stage.addEventListener("pointercancel", function(){ tracking = false; });
+  }
+
+  document.addEventListener("keydown", function(e){
+    if (walk && !walk.hidden){
+      if (e.key === "Escape") closeWalk();
+      else if (e.key === "ArrowLeft") step(1);
+      else if (e.key === "ArrowRight") step(-1);
+      else if (e.key === "ArrowDown"){ var f=FLAT[wi]; if (f.L < HOUSE.length-1) goLevel(f.L+1); }
+      else if (e.key === "ArrowUp"){ var g=FLAT[wi]; if (g.L > 0) goLevel(g.L-1); }
+    } else if (feed && !feed.hidden && e.key === "Escape") closeFeed();
+  });
+
+  /* ══ the elevation line draws itself when you reach it ══ */
+  var pLine = svg && svg.querySelector(".pf-line");
+  if (pLine && !reduce && pLine.getTotalLength){
+    try {
+      var len = pLine.getTotalLength();
+      pLine.style.strokeDasharray = len;
+      pLine.style.strokeDashoffset = len;
+      if ("IntersectionObserver" in window){
+        var lio = new IntersectionObserver(function(l){
+          l.forEach(function(e){
+            if (e.isIntersecting){
+              pLine.style.transition = "stroke-dashoffset 1.5s cubic-bezier(.3,.7,.3,1)";
+              pLine.style.strokeDashoffset = "0";
+              lio.disconnect();
+            }
+          });
+        }, {threshold:0.4});
+        lio.observe(svg);
+      } else pLine.style.strokeDashoffset = "0";
+    } catch(e){ pLine.style.strokeDashoffset = "0"; }
   }
 })();
 </script>
