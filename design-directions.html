@@ -1,0 +1,573 @@
+<title>שלושה כיוונים לקורשבל</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;800;900&family=Assistant:wght@300;400;600;700&family=Rubik:wght@400;500;600;700;800;900&family=Frank+Ruhl+Libre:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+/* Layout concept: a dark presentation shell framing three full-bleed sample screens,
+   each committing to its own palette; switcher sticky at top, samples swap in place. */
+:root{
+  --shell-bg:#0B0D11;
+  --shell-panel:#14171D;
+  --shell-line:#262B34;
+  --shell-fg:#EDF0F4;
+  --shell-muted:#8A94A3;
+  --shell-accent:#7BE3C4;
+  color-scheme: dark;
+}
+
+*{box-sizing:border-box}
+
+body{
+  background:var(--shell-bg);
+  color:var(--shell-fg);
+  direction:rtl;
+  font-family:"Assistant",system-ui,-apple-system,"Segoe UI",sans-serif;
+  margin:0;
+  -webkit-font-smoothing:antialiased;
+}
+
+body::before{
+  content:"";position:fixed;inset:0 0 auto;
+  height:env(safe-area-inset-top,0px);
+  z-index:40;background:var(--shell-bg);
+}
+
+img,video{max-width:100%;display:block}
+
+/* ============ PRESENTATION SHELL ============ */
+.chrome{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:30;
+  background:rgba(11,13,17,.93);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--shell-line);
+}
+.chrome-in{
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:.7rem;
+  max-width:1180px;margin-inline:auto;
+  display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+}
+.chrome-brand{display:flex;flex-direction:column;gap:.1rem;margin-inline-end:auto;min-width:0}
+.chrome-brand b{font-family:"Heebo",sans-serif;font-weight:800;font-size:.95rem;letter-spacing:-.01em}
+.chrome-brand span{color:var(--shell-muted);font-size:.72rem;letter-spacing:.04em}
+
+.switch{display:flex;gap:.3rem;background:var(--shell-panel);border:1px solid var(--shell-line);border-radius:999px;padding:.25rem}
+.switch button{
+  font-family:"Heebo",sans-serif;font-weight:700;font-size:.78rem;
+  color:var(--shell-muted);background:none;border:0;cursor:pointer;
+  padding:.45rem .85rem;border-radius:999px;transition:color .18s,background .18s;
+  white-space:nowrap;
+}
+.switch button:hover{color:var(--shell-fg)}
+.switch button[aria-selected="true"]{background:var(--shell-accent);color:#07140F}
+.switch button:focus-visible{outline:2px solid var(--shell-accent);outline-offset:2px}
+
+.note{
+  max-width:1180px;margin-inline:auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:1.1rem .4rem;
+  color:var(--shell-muted);font-size:.84rem;line-height:1.65;
+}
+.note b{color:var(--shell-fg);font-weight:600}
+
+.stage{
+  max-width:1180px;margin-inline:auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:1rem 3rem;
+}
+.frame{border-radius:18px;overflow:hidden;border:1px solid var(--shell-line);box-shadow:0 28px 70px rgba(0,0,0,.5)}
+
+/* ============ SHARED SAMPLE STRUCTURE ============ */
+.dir{font-size:16px}
+.wrap{
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  max-width:980px;margin-inline:auto;
+}
+.hero{position:relative;isolation:isolate}
+.hero img.bg{width:100%;height:clamp(300px,52vw,440px);object-fit:cover}
+.hero-body{position:absolute;inset:auto 0 0 0;padding-block:1.4rem 1.6rem}
+.cd{display:flex;gap:.55rem;flex-wrap:wrap}
+.cd-cell{display:flex;flex-direction:column;align-items:center;min-width:62px}
+.cd-n{font-variant-numeric:tabular-nums;line-height:1}
+.cd-l{font-size:.6rem;letter-spacing:.14em;margin-top:.3rem}
+.rowgrid{display:grid;gap:.6rem}
+.filmstrip{display:flex;gap:.55rem;overflow-x:auto;padding-bottom:.5rem;scrollbar-width:thin}
+.filmstrip>*{flex:0 0 auto}
+.clip{position:relative;border-radius:10px;overflow:hidden;width:132px;aspect-ratio:9/16;background:#000}
+.clip video{width:100%;height:100%;object-fit:cover}
+.clip .tag{position:absolute;inset:auto 0 0 0;padding:1.6rem .5rem .45rem;font-size:.66rem;font-weight:700;color:#fff;background:linear-gradient(to top,rgba(0,0,0,.85),transparent)}
+
+/* ============ A — ALPINE INSTRUMENT ============ */
+[data-dir="a"]{
+  --bg:#070B12;--panel:#0D1320;--line:#1C2635;--fg:#E7EEF6;--muted:#79899F;
+  --ice:#5CE1E6;--warm:#F0A64E;
+  background:var(--bg);color:var(--fg);
+  font-family:"Assistant",sans-serif;
+}
+[data-dir="a"] .hero img.bg{filter:saturate(.85) brightness(.62)}
+[data-dir="a"] .hero::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    repeating-linear-gradient(118deg,rgba(92,225,230,.07) 0 1px,transparent 1px 26px),
+    linear-gradient(to top,var(--bg) 2%,rgba(7,11,18,.55) 46%,rgba(7,11,18,.15) 100%);
+}
+[data-dir="a"] .hero-body{z-index:2}
+[data-dir="a"] .eyebrow{
+  font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.3em;
+  color:var(--ice);margin:0 0 .5rem;text-transform:uppercase;
+}
+[data-dir="a"] h1{
+  font-family:"Heebo",sans-serif;font-weight:900;
+  font-size:clamp(2.6rem,10vw,4.6rem);line-height:.88;letter-spacing:-.035em;
+  margin:0 0 .35rem;text-wrap:balance;
+}
+[data-dir="a"] .sub{
+  font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:#B9C7D8;
+  letter-spacing:.06em;margin:0 0 1.1rem;
+}
+[data-dir="a"] .cd-cell{
+  background:rgba(13,19,32,.8);border:1px solid var(--line);
+  border-radius:9px;padding:.55rem .3rem;backdrop-filter:blur(6px);
+}
+[data-dir="a"] .cd-n{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.65rem;color:var(--ice)}
+[data-dir="a"] .cd-l{font-family:"IBM Plex Mono",monospace;color:var(--muted)}
+[data-dir="a"] .sect{padding-block:2.4rem}
+[data-dir="a"] .sect-h{
+  display:flex;align-items:baseline;gap:.7rem;margin:0 0 1.1rem;
+  border-bottom:1px solid var(--line);padding-bottom:.6rem;
+}
+[data-dir="a"] .sect-h h2{font-family:"Heebo",sans-serif;font-weight:800;font-size:1.25rem;margin:0;letter-spacing:-.02em}
+[data-dir="a"] .sect-h .idx{font-family:"IBM Plex Mono",monospace;font-size:.68rem;color:var(--ice);letter-spacing:.2em}
+[data-dir="a"] .tiles{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+[data-dir="a"] .tile{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:.85rem .9rem}
+[data-dir="a"] .tile dt{font-family:"IBM Plex Mono",monospace;font-size:.6rem;letter-spacing:.16em;color:var(--muted);margin:0 0 .4rem}
+[data-dir="a"] .tile dd{margin:0;font-family:"Heebo",sans-serif;font-weight:800;font-size:1.5rem;line-height:1;font-variant-numeric:tabular-nums}
+[data-dir="a"] .tile dd small{font-size:.72rem;font-weight:400;color:var(--muted);font-family:"Assistant",sans-serif;margin-inline-start:.25rem}
+[data-dir="a"] .leg{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}
+[data-dir="a"] .pill{
+  display:inline-flex;align-items:center;gap:.4rem;font-size:.74rem;font-weight:600;
+  border:1px solid var(--line);border-radius:999px;padding:.3rem .7rem;background:var(--panel);
+}
+[data-dir="a"] .dot{width:8px;height:8px;border-radius:50%}
+[data-dir="a"] .chalet{display:grid;grid-template-columns:1.25fr .95fr;gap:.6rem}
+[data-dir="a"] .chalet img{width:100%;height:100%;min-height:150px;object-fit:cover;border-radius:11px}
+[data-dir="a"] .chalet .stack{display:grid;gap:.6rem;grid-template-rows:1fr 1fr}
+[data-dir="a"] .route{display:grid;gap:.45rem}
+[data-dir="a"] .leg-row{
+  display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.7rem .85rem;
+}
+[data-dir="a"] .leg-row .n{font-family:"IBM Plex Mono",monospace;color:var(--ice);font-size:.78rem}
+[data-dir="a"] .leg-row .t{font-family:"IBM Plex Mono",monospace;color:var(--muted);font-size:.76rem;font-variant-numeric:tabular-nums}
+[data-dir="a"] .leg-row b{font-weight:700;font-size:.95rem}
+[data-dir="a"] .leg-row span.d{display:block;color:var(--muted);font-size:.76rem}
+[data-dir="a"] .clip .tag{font-family:"IBM Plex Mono",monospace;font-weight:500}
+
+/* ============ B — PISTE MAP ============ */
+[data-dir="b"]{
+  --bg:#EDF0EE;--panel:#FFFFFF;--line:#CBD3D0;--fg:#101A20;--muted:#5C6B73;
+  --vert:#17914F;--bleu:#0B63CE;--rouge:#D22C2C;--noir:#15181C;
+  background:var(--bg);color:var(--fg);
+  font-family:"Assistant",sans-serif;
+}
+[data-dir="b"] .hero img.bg{height:clamp(240px,42vw,350px);filter:saturate(1.05)}
+[data-dir="b"] .hero-head{
+  background:var(--bg);
+  background-image:repeating-linear-gradient(0deg,rgba(16,26,32,.055) 0 1px,transparent 1px 15px),repeating-linear-gradient(90deg,rgba(16,26,32,.055) 0 1px,transparent 1px 15px);
+  padding-block:1.8rem 1.5rem;border-bottom:3px solid var(--noir);
+}
+[data-dir="b"] .kicker{display:flex;align-items:center;gap:.5rem;margin:0 0 .7rem}
+[data-dir="b"] .kicker i{width:13px;height:13px;border-radius:50%;background:var(--bleu);display:block;flex:0 0 auto}
+[data-dir="b"] .kicker span{font-family:"Rubik",sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.2em;color:var(--muted)}
+[data-dir="b"] h1{
+  font-family:"Rubik",sans-serif;font-weight:800;
+  font-size:clamp(2.2rem,8.5vw,3.7rem);line-height:.94;letter-spacing:-.03em;
+  margin:0 0 .5rem;text-wrap:balance;
+}
+[data-dir="b"] .sub{font-family:"Rubik",sans-serif;font-weight:500;color:var(--muted);font-size:.9rem;margin:0 0 1.2rem}
+[data-dir="b"] .cd-cell{background:var(--panel);border:2px solid var(--noir);border-radius:5px;padding:.5rem .35rem;box-shadow:3px 3px 0 rgba(16,26,32,.14)}
+[data-dir="b"] .cd-n{font-family:"Rubik",sans-serif;font-weight:800;font-size:1.55rem}
+[data-dir="b"] .cd-l{font-family:"Rubik",sans-serif;font-weight:600;color:var(--muted)}
+[data-dir="b"] .sect{padding-block:2rem}
+[data-dir="b"] .sect-h{display:flex;align-items:center;gap:.6rem;margin:0 0 1rem}
+[data-dir="b"] .sect-h h2{font-family:"Rubik",sans-serif;font-weight:700;font-size:1.2rem;margin:0}
+[data-dir="b"] .sect-h .rule{flex:1;height:2px;background:var(--noir);opacity:.18}
+[data-dir="b"] .marker{
+  width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  font-family:"Rubik",sans-serif;font-weight:700;font-size:.72rem;color:#fff;
+}
+[data-dir="b"] .route{display:grid;gap:0;background:var(--panel);border:2px solid var(--noir);border-radius:7px;overflow:hidden}
+[data-dir="b"] .leg-row{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;padding:.8rem .85rem;border-bottom:1px solid var(--line)}
+[data-dir="b"] .leg-row:last-child{border-bottom:0}
+[data-dir="b"] .leg-row b{font-family:"Rubik",sans-serif;font-weight:600;font-size:.95rem}
+[data-dir="b"] .leg-row span.d{display:block;color:var(--muted);font-size:.78rem}
+[data-dir="b"] .leg-row .t{font-family:"Rubik",sans-serif;font-weight:600;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+[data-dir="b"] .status{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+[data-dir="b"] .st{display:flex;align-items:center;gap:.6rem;background:var(--panel);border:2px solid var(--noir);border-radius:7px;padding:.65rem .75rem}
+[data-dir="b"] .st .lbl{font-weight:600;font-size:.88rem;line-height:1.25}
+[data-dir="b"] .st .lbl small{display:block;color:var(--muted);font-weight:400;font-size:.74rem}
+[data-dir="b"] .chalet{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+[data-dir="b"] .chalet figure{margin:0;background:var(--panel);border:2px solid var(--noir);border-radius:7px;overflow:hidden}
+[data-dir="b"] .chalet img{width:100%;aspect-ratio:4/3;object-fit:cover}
+[data-dir="b"] .chalet figcaption{font-family:"Rubik",sans-serif;font-weight:600;font-size:.76rem;padding:.4rem .55rem}
+[data-dir="b"] .clip{border:2px solid var(--noir)}
+[data-dir="b"] .clip .tag{font-family:"Rubik",sans-serif}
+
+/* ============ C — MAGAZINE ============ */
+[data-dir="c"]{
+  --bg:#FFFFFF;--panel:#F4F4F2;--line:#DEDEDA;--fg:#0A0A0A;--muted:#6E6E6A;
+  --red:#D7232B;
+  background:var(--bg);color:var(--fg);
+  font-family:"Assistant",sans-serif;
+}
+[data-dir="c"] .hero img.bg{height:clamp(320px,58vw,500px);filter:brightness(.72) saturate(.92) contrast(1.04)}
+[data-dir="c"] .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,10,.92) 4%,rgba(8,8,10,.62) 42%,rgba(8,8,10,.22) 78%,rgba(8,8,10,.12))}
+[data-dir="c"] .hero-body{z-index:2;color:#fff;text-shadow:0 1px 18px rgba(0,0,0,.45)}
+[data-dir="c"] .eyebrow{
+  font-family:"Heebo",sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.28em;
+  margin:0 0 .6rem;color:#fff;
+}
+[data-dir="c"] .eyebrow i{display:inline-block;width:26px;height:3px;background:var(--red);vertical-align:middle;margin-inline-end:.5rem}
+[data-dir="c"] h1{
+  font-family:"Frank Ruhl Libre",serif;font-weight:900;
+  font-size:clamp(2.7rem,11vw,5.2rem);line-height:.9;letter-spacing:-.02em;
+  margin:0 0 .5rem;text-wrap:balance;
+}
+[data-dir="c"] .sub{font-size:.95rem;color:rgba(255,255,255,.95);margin:0 0 1.1rem;max-width:34ch}
+[data-dir="c"] .cd-cell{align-items:flex-start;min-width:54px}
+[data-dir="c"] .cd-n{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:2rem;color:#fff}
+[data-dir="c"] .cd-l{font-family:"Heebo",sans-serif;font-weight:700;color:rgba(255,255,255,.7)}
+[data-dir="c"] .sect{padding-block:2.6rem;border-top:1px solid var(--line)}
+[data-dir="c"] .sect:first-of-type{border-top:0}
+[data-dir="c"] .sect-h{margin:0 0 1.2rem}
+[data-dir="c"] .sect-h .idx{font-family:"Heebo",sans-serif;font-weight:700;font-size:.64rem;letter-spacing:.26em;color:var(--red);display:block;margin-bottom:.35rem}
+[data-dir="c"] .sect-h h2{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:1.75rem;margin:0;letter-spacing:-.01em}
+[data-dir="c"] .lede{font-size:1.02rem;line-height:1.75;color:#2C2C2A;max-width:62ch;margin:0 0 1.3rem}
+[data-dir="c"] .lede b{font-weight:700;color:var(--fg)}
+[data-dir="c"] .tiles{grid-template-columns:repeat(auto-fit,minmax(118px,1fr));border-top:2px solid var(--fg);padding-top:.9rem}
+[data-dir="c"] .tile dt{font-family:"Heebo",sans-serif;font-weight:700;font-size:.62rem;letter-spacing:.16em;color:var(--muted);margin:0 0 .3rem}
+[data-dir="c"] .tile dd{margin:0;font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:1.9rem;line-height:1;font-variant-numeric:tabular-nums}
+[data-dir="c"] .tile dd small{font-size:.7rem;font-weight:400;font-family:"Assistant",sans-serif;color:var(--muted);margin-inline-start:.2rem}
+[data-dir="c"] .mag{display:grid;grid-template-columns:1.6fr 1fr;gap:.9rem;align-items:start}
+[data-dir="c"] .mag img{width:100%;object-fit:cover}
+[data-dir="c"] .mag .tall{aspect-ratio:3/4}
+[data-dir="c"] .mag .wide{aspect-ratio:4/3}
+[data-dir="c"] figure{margin:0}
+[data-dir="c"] figcaption{font-size:.76rem;color:var(--muted);padding-top:.4rem;border-top:1px solid var(--line);margin-top:.5rem}
+[data-dir="c"] .route{display:grid;gap:0;border-top:2px solid var(--fg)}
+[data-dir="c"] .leg-row{display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:baseline;padding:.85rem 0;border-bottom:1px solid var(--line)}
+[data-dir="c"] .leg-row .n{font-family:"Heebo",sans-serif;font-weight:700;font-size:.7rem;color:var(--red);letter-spacing:.1em}
+[data-dir="c"] .leg-row b{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:1.1rem}
+[data-dir="c"] .leg-row span.d{display:block;color:var(--muted);font-size:.8rem;font-family:"Assistant",sans-serif;font-weight:400}
+[data-dir="c"] .leg-row .t{font-variant-numeric:tabular-nums;font-size:.82rem;color:var(--muted)}
+[data-dir="c"] .clip .tag{font-family:"Heebo",sans-serif;font-weight:700}
+[data-dir="c"] .pull{
+  font-family:"Frank Ruhl Libre",serif;font-weight:500;font-style:normal;
+  font-size:clamp(1.2rem,3.4vw,1.6rem);line-height:1.45;
+  border-right:4px solid var(--red);padding-inline-start:0;padding-inline-end:1rem;
+  margin:1.4rem 0 0;color:#1A1A18;
+}
+
+@media (max-width:620px){
+  [data-dir="a"] .chalet{grid-template-columns:1fr}
+  [data-dir="a"] .chalet .stack{grid-template-rows:none;grid-template-columns:1fr 1fr}
+  [data-dir="b"] .chalet{grid-template-columns:1fr 1fr}
+  [data-dir="c"] .mag{grid-template-columns:1fr}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
+</style>
+
+<header class="chrome">
+  <div class="chrome-in">
+    <div class="chrome-brand">
+      <b>שלושה כיוונים לקורשבל</b>
+      <span>אותו תוכן · שלושה עולמות · בחר אחד</span>
+    </div>
+    <nav class="switch" role="tablist" aria-label="כיווני עיצוב">
+      <button role="tab" id="tab-a" aria-controls="p-a" aria-selected="true">א · Alpine</button>
+      <button role="tab" id="tab-b" aria-controls="p-b" aria-selected="false">ב · מפת מסלולים</button>
+      <button role="tab" id="tab-c" aria-controls="p-c" aria-selected="false">ג · מגזין</button>
+    </nav>
+  </div>
+</header>
+
+<p class="note">
+  שלוש הדגימות למטה מראות <b>בדיוק את אותו תוכן</b> — התמונות של השאלה שלכם, הקליפים מסקי 2026, והספירה לאחור האמיתית ל־14 בינואר.
+  מה שמשתנה הוא השפה הוויזואלית. תפתח בטלפון, תחליק בין השלושה, ותגיד לי איזה.
+</p>
+
+<div class="stage">
+  <div class="frame">
+
+  <!-- ===================== A ===================== -->
+  <section class="dir" data-dir="a" id="p-a" role="tabpanel" aria-labelledby="tab-a">
+    <div class="hero">
+      <img class="bg" src="photos/view-balcony.jpg" alt="נוף ההרים מהמרפסת של השאלה">
+      <div class="hero-body">
+        <div class="wrap">
+          <p class="eyebrow">Les 3 Vallées · Savoie</p>
+          <h1>קורשבל<br>2027</h1>
+          <p class="sub">14—21.01.2027 · 10 נוסעים · 7 לילות</p>
+          <div class="cd" data-countdown>
+            <div class="cd-cell"><span class="cd-n" data-cd="d">—</span><span class="cd-l">ימים</span></div>
+            <div class="cd-cell"><span class="cd-n" data-cd="h">—</span><span class="cd-l">שעות</span></div>
+            <div class="cd-cell"><span class="cd-n" data-cd="m">—</span><span class="cd-l">דקות</span></div>
+            <div class="cd-cell"><span class="cd-n" data-cd="s">—</span><span class="cd-l">שניות</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section class="sect">
+        <div class="sect-h"><span class="idx">01</span><h2>מצב הטיול</h2></div>
+        <dl class="rowgrid tiles">
+          <div class="tile"><dt>נוסעים</dt><dd>10</dd></div>
+          <div class="tile"><dt>רכבים</dt><dd>2</dd></div>
+          <div class="tile"><dt>לילות</dt><dd>7</dd></div>
+          <div class="tile"><dt>נסיעה מליון</dt><dd>2:45<small>שעות</small></dd></div>
+        </dl>
+        <div class="leg">
+          <span class="pill"><i class="dot" style="background:#2BB673"></i> שולם</span>
+          <span class="pill"><i class="dot" style="background:#2E7FD4"></i> בטיפול</span>
+          <span class="pill"><i class="dot" style="background:#E03A3A"></i> דחוף</span>
+          <span class="pill"><i class="dot" style="background:#8A94A3"></i> לא נגענו</span>
+        </div>
+      </section>
+
+      <section class="sect">
+        <div class="sect-h"><span class="idx">02</span><h2>השאלה</h2></div>
+        <div class="chalet">
+          <img src="photos/living-fire.jpg" alt="הסלון עם הקמין הדולק ושולחן האוכל">
+          <div class="stack">
+            <img src="photos/skiroom-boots.jpg" alt="חדר הסקי עם מתקן ייבוש המגפיים">
+            <img src="photos/room-master.jpg" alt="חדר השינה הראשי">
+          </div>
+        </div>
+        <div class="leg">
+          <span class="pill">3 מפלסים</span>
+          <span class="pill">חדר סקי + ייבוש מגפיים</span>
+          <span class="pill">קמין</span>
+          <span class="pill">שולחן ל־10</span>
+        </div>
+      </section>
+
+      <section class="sect">
+        <div class="sect-h"><span class="idx">03</span><h2>המסלול</h2></div>
+        <div class="route">
+          <div class="leg-row"><span class="n">01</span><span><b>נחיתה בליון</b><span class="d">איסוף שני הרכבים</span></span><span class="t">14/01</span></div>
+          <div class="leg-row"><span class="n">02</span><span><b>קניות</b><span class="d">מילוי הרכבים לשבוע</span></span><span class="t">~1:30</span></div>
+          <div class="leg-row"><span class="n">03</span><span><b>נסיעה לקורשבל</b><span class="d">דרך מוטייה · שרשראות ברכב</span></span><span class="t">2:45</span></div>
+          <div class="leg-row"><span class="n">04</span><span><b>צ'ק־אין בשאלה</b><span class="d">פריקה · חלוקת חדרים</span></span><span class="t">—</span></div>
+        </div>
+      </section>
+
+      <section class="sect">
+        <div class="sect-h"><span class="idx">04</span><h2>סקי 2026 · לה מונייר</h2></div>
+        <div class="filmstrip">
+          <div class="clip"><video src="video/lechaim.mp4" poster="poster/lechaim.jpg" muted loop playsinline preload="none"></video><span class="tag">לחיים על ההר</span></div>
+          <div class="clip"><video src="video/pass-3vallees.mp4" poster="poster/pass-3vallees.jpg" muted loop playsinline preload="none"></video><span class="tag">הסקיפס</span></div>
+          <div class="clip"><video src="video/mohawk.mp4" poster="poster/mohawk.jpg" muted loop playsinline preload="none"></video><span class="tag">קסדת מוהוק</span></div>
+          <div class="clip"><video src="video/meribel-park.mp4" poster="poster/meribel-park.jpg" muted loop playsinline preload="none"></video><span class="tag">פארק מריבל</span></div>
+          <div class="clip"><video src="video/village.mp4" poster="poster/village.jpg" muted loop playsinline preload="none"></video><span class="tag">הכפר</span></div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ===================== B ===================== -->
+  <section class="dir" data-dir="b" id="p-b" role="tabpanel" aria-labelledby="tab-b" hidden>
+    <div class="hero-head">
+      <div class="wrap">
+        <p class="kicker"><i></i><span>LES 3 VALLÉES · 600 KM DE PISTES</span></p>
+        <h1>קורשבל 2027</h1>
+        <p class="sub">14—21 בינואר · 10 חבר'ה · 2 רכבים · 7 לילות</p>
+        <div class="cd" data-countdown>
+          <div class="cd-cell"><span class="cd-n" data-cd="d">—</span><span class="cd-l">ימים</span></div>
+          <div class="cd-cell"><span class="cd-n" data-cd="h">—</span><span class="cd-l">שעות</span></div>
+          <div class="cd-cell"><span class="cd-n" data-cd="m">—</span><span class="cd-l">דקות</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero"><img class="bg" src="photos/street.jpg" alt="רחוב מושלג בכפר הסקי"></div>
+
+    <div class="wrap">
+      <section class="sect">
+        <div class="sect-h"><h2>סטטוס המשימות</h2><span class="rule"></span></div>
+        <div class="status">
+          <div class="st"><span class="marker" style="background:#17914F">✓</span><span class="lbl">הלינה<small>שולם במלואו</small></span></div>
+          <div class="st"><span class="marker" style="background:#0B63CE">●</span><span class="lbl">הרכבים<small>הוזמנו, לא שולמו</small></span></div>
+          <div class="st"><span class="marker" style="background:#D22C2C">!</span><span class="lbl">סקיפס<small>לא הוזמן עדיין</small></span></div>
+          <div class="st"><span class="marker" style="background:#15181C">▲</span><span class="lbl">ביטוח סקי<small>לא נגענו</small></span></div>
+        </div>
+        <p class="sub" style="margin-top:.9rem;font-size:.8rem">הצבעים הם קודי המסלולים האמיתיים: ירוק קל, כחול בינוני, אדום קשה, שחור — תתעורר.</p>
+      </section>
+
+      <section class="sect">
+        <div class="sect-h"><h2>המסלול מליון</h2><span class="rule"></span></div>
+        <div class="route">
+          <div class="leg-row"><span class="marker" style="background:#17914F">1</span><span><b>נחיתה בליון</b><span class="d">איסוף שני הרכבים משדה התעופה</span></span><span class="t">14/01</span></div>
+          <div class="leg-row"><span class="marker" style="background:#0B63CE">2</span><span><b>קניות לשבוע</b><span class="d">ממלאים את שני הרכבים</span></span><span class="t">~1:30</span></div>
+          <div class="leg-row"><span class="marker" style="background:#D22C2C">3</span><span><b>העלייה לקורשבל</b><span class="d">דרך מוטייה · שרשראות שלג חובה</span></span><span class="t">2:45</span></div>
+          <div class="leg-row"><span class="marker" style="background:#15181C">4</span><span><b>צ'ק־אין</b><span class="d">פריקה · חדר סקי · חלוקת מיטות</span></span><span class="t">—</span></div>
+        </div>
+      </section>
+
+      <section class="sect">
+        <div class="sect-h"><h2>השאלה</h2><span class="rule"></span></div>
+        <div class="chalet">
+          <figure><img src="photos/exterior-side.jpg" alt="השאלה מבחוץ בין עצי אשוח מושלגים"><figcaption>מבחוץ · 3 מפלסים</figcaption></figure>
+          <figure><img src="photos/dining.jpg" alt="שולחן האוכל ערוך לעשרה"><figcaption>שולחן ל־10</figcaption></figure>
+          <figure><img src="photos/skiroom-bench.jpg" alt="חדר הסקי עם ספסל עץ"><figcaption>חדר סקי</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="sect">
+        <div class="sect-h"><h2>סקי 2026 · לה מונייר</h2><span class="rule"></span></div>
+        <div class="filmstrip">
+          <div class="clip"><video src="video/pass-3vallees.mp4" poster="poster/pass-3vallees.jpg" muted loop playsinline preload="none"></video><span class="tag">הסקיפס</span></div>
+          <div class="clip"><video src="video/lechaim.mp4" poster="poster/lechaim.jpg" muted loop playsinline preload="none"></video><span class="tag">לחיים על ההר</span></div>
+          <div class="clip"><video src="video/slopes-stats.mp4" poster="poster/slopes-stats.jpg" muted loop playsinline preload="none"></video><span class="tag">42.8 ק"מ ביום</span></div>
+          <div class="clip"><video src="video/piste-base.mp4" poster="poster/piste-base.jpg" muted loop playsinline preload="none"></video><span class="tag">תחתית המסלול</span></div>
+          <div class="clip"><video src="video/village.mp4" poster="poster/village.jpg" muted loop playsinline preload="none"></video><span class="tag">הכפר</span></div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ===================== C ===================== -->
+  <section class="dir" data-dir="c" id="p-c" role="tabpanel" aria-labelledby="tab-c" hidden>
+    <div class="hero">
+      <img class="bg" src="photos/exterior-side.jpg" alt="השאלה בשלג מוקפת יער אשוחים">
+      <div class="hero-body">
+        <div class="wrap">
+          <p class="eyebrow"><i></i>ינואר 2027 · סבואה</p>
+          <h1>שבעה לילות<br>בקורשבל</h1>
+          <p class="sub">עשרה חברים, שני רכבים, שאלה אחת על שלושה מפלסים, ושישים קילומטר של עלייה מליון.</p>
+          <div class="cd" data-countdown>
+            <div class="cd-cell"><span class="cd-n" data-cd="d">—</span><span class="cd-l">ימים</span></div>
+            <div class="cd-cell"><span class="cd-n" data-cd="h">—</span><span class="cd-l">שעות</span></div>
+            <div class="cd-cell"><span class="cd-n" data-cd="m">—</span><span class="cd-l">דקות</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section class="sect">
+        <div class="sect-h"><span class="idx">הטיול</span><h2>מה שסגור כבר</h2></div>
+        <p class="lede">
+          הטיסה נוחתת בליון ב־<b>14 בינואר</b>, יום חמישי — ולא בשבת, שהוא יום החלפת האורחים באלפים והכבישים לעמק נתקעים.
+          משם קניות, ואז העלייה דרך מוטייה: <b>שעתיים ושלושת רבעי</b> בתנאים טובים, יותר אם יורד שלג.
+        </p>
+        <dl class="rowgrid tiles">
+          <div class="tile"><dt>נוסעים</dt><dd>10</dd></div>
+          <div class="tile"><dt>לילות</dt><dd>7</dd></div>
+          <div class="tile"><dt>רכבים</dt><dd>2</dd></div>
+          <div class="tile"><dt>מפלסים בשאלה</dt><dd>3</dd></div>
+        </dl>
+        <p class="pull">בסקי 2026 שברנו 42.8 קילומטר ביום אחד. השנה זה רף הפתיחה.</p>
+      </section>
+
+      <section class="sect">
+        <div class="sect-h"><span class="idx">הבית</span><h2>השאלה</h2></div>
+        <div class="mag">
+          <figure><img class="wide" src="photos/openplan.jpg" alt="החלל הפתוח: מטבח, פינת אוכל וסלון"><figcaption>מטבח, פינת אוכל וסלון — חלל אחד פתוח עם קמין בוער.</figcaption></figure>
+          <figure><img class="tall" src="photos/room-attic.jpg" alt="חדר שינה בעליית הגג עם קורות עץ"><figcaption>חדר עליית הגג, עם קורות חשופות ודלת למרפסת.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="sect">
+        <div class="sect-h"><span class="idx">הדרך</span><h2>מליון לעמק</h2></div>
+        <div class="route">
+          <div class="leg-row"><span class="n">01</span><span><b>נחיתה בליון</b><span class="d">איסוף שני הרכבים</span></span><span class="t">14/01</span></div>
+          <div class="leg-row"><span class="n">02</span><span><b>קניות לשבוע</b><span class="d">ממלאים את הרכבים</span></span><span class="t">~1:30</span></div>
+          <div class="leg-row"><span class="n">03</span><span><b>העלייה דרך מוטייה</b><span class="d">שרשראות שלג ברכב</span></span><span class="t">2:45</span></div>
+          <div class="leg-row"><span class="n">04</span><span><b>צ'ק־אין</b><span class="d">פריקה וחלוקת מיטות</span></span><span class="t">—</span></div>
+        </div>
+      </section>
+
+      <section class="sect">
+        <div class="sect-h"><span class="idx">הארכיון</span><h2>סקי 2026, לה מונייר</h2></div>
+        <div class="filmstrip">
+          <div class="clip"><video src="video/mohawk.mp4" poster="poster/mohawk.jpg" muted loop playsinline preload="none"></video><span class="tag">קסדת מוהוק</span></div>
+          <div class="clip"><video src="video/lechaim.mp4" poster="poster/lechaim.jpg" muted loop playsinline preload="none"></video><span class="tag">לחיים על ההר</span></div>
+          <div class="clip"><video src="video/meribel-park.mp4" poster="poster/meribel-park.jpg" muted loop playsinline preload="none"></video><span class="tag">פארק מריבל</span></div>
+          <div class="clip"><video src="video/pass-3vallees.mp4" poster="poster/pass-3vallees.jpg" muted loop playsinline preload="none"></video><span class="tag">הסקיפס</span></div>
+          <div class="clip"><video src="video/slopes-stats.mp4" poster="poster/slopes-stats.jpg" muted loop playsinline preload="none"></video><span class="tag">42.8 ק"מ</span></div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var TARGET = new Date(2027,0,14,0,0,0).getTime(); // 14 Jan 2027, local
+
+  function pad(n){ return n<10 ? "0"+n : ""+n; }
+
+  function tick(){
+    var diff = TARGET - Date.now();
+    if (diff < 0) diff = 0;
+    var s = Math.floor(diff/1000);
+    var d = Math.floor(s/86400);
+    var h = Math.floor((s%86400)/3600);
+    var m = Math.floor((s%3600)/60);
+    var sec = s%60;
+    var vals = {d:String(d), h:pad(h), m:pad(m), s:pad(sec)};
+    var nodes = document.querySelectorAll("[data-cd]");
+    for (var i=0;i<nodes.length;i++){
+      var k = nodes[i].getAttribute("data-cd");
+      if (vals[k] !== undefined && nodes[i].textContent !== vals[k]) nodes[i].textContent = vals[k];
+    }
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // direction switcher
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function show(id){
+    tabs.forEach(function(t){
+      var sel = t.id === id;
+      t.setAttribute("aria-selected", sel ? "true" : "false");
+      var panel = document.getElementById(t.getAttribute("aria-controls"));
+      if (panel) panel.hidden = !sel;
+    });
+    try { window.scrollTo({top:0, behavior:"smooth"}); } catch(e){ window.scrollTo(0,0); }
+  }
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){ show(t.id); });
+  });
+
+  // play clips only while visible, pause otherwise
+  var clips = Array.prototype.slice.call(document.querySelectorAll(".clip video"));
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var v = e.target;
+        if (e.isIntersecting){
+          if (v.preload === "none") v.preload = "metadata";
+          var p = v.play();
+          if (p && p.catch) p.catch(function(){});
+        } else {
+          v.pause();
+        }
+      });
+    }, {threshold:0.35});
+    clips.forEach(function(v){ io.observe(v); });
+  }
+})();
+</script>
