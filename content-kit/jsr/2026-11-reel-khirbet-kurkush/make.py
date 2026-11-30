@@ -8,14 +8,14 @@ HERE = os.path.dirname(os.path.abspath(__file__)); KIT = os.path.abspath(HERE + 
 LANG = sys.argv[1] if len(sys.argv) > 1 else 'he'
 W, H, FPS = 1080, 1920, 30
 BLUE, GOLD_D, GOLD_L, DARK, CREDIT = (47, 77, 114), (150, 114, 45), (204, 193, 139), (16, 26, 42), (214, 206, 170)
-FONT = KIT + ('/fonts/Heebo-Black-he.ttf' if LANG == 'he' else '/fonts/Oswald-Medium.ttf')
+FONT = KIT + ('/fonts/Heebo-Black.ttf' if LANG == 'he' else '/fonts/Oswald-Medium.ttf')
 def F(s): return ImageFont.truetype(FONT, s, layout_engine=ImageFont.Layout.RAQM)
 DIR = 'rtl' if LANG == 'he' else 'ltr'
 def ease(t): t = max(0., min(1., t)); return 1 - (1 - t) ** 3
 def eio(t): t = max(0., min(1., t)); return t * t * (3 - 2 * t)
 
-VO = S + ('אודיו/קריינות עברית.mp3' if LANG == 'he' else 'אודיו/קריינות אנגלית.mp3')
-WORDS = json.load(open(HERE + f'/words_{LANG}.json'))['words']
+VO = (HERE + '/vo_moshe/vo_moshe_he.mp3') if LANG == 'he' else S + 'אודיו/קריינות אנגלית.mp3'   # HE: Moshe's cloned voice
+WORDS = json.load(open(HERE + ('/words_he_moshe.json' if LANG == 'he' else '/words_en.json')))['words']
 WORDS = [w for w in WORDS if w.get('type', 'word') == 'word']
 # caption chunks: (first word idx, last word idx, text) — text spelled correctly by hand
 if LANG == 'he':
@@ -68,8 +68,8 @@ def framed(img, p, z0=1.0, z1=1.12, fx=.5, fy=.5):
         b = ImageOps.fit(img, (W // 4, H // 4)).filter(ImageFilter.GaussianBlur(8)).resize((W, H), Image.BICUBIC)
         BLURCACHE[key] = Image.blend(b, Image.new('RGB', (W, H), DARK), .45)
     im = BLURCACHE[key].copy()
-    ph = kb(img, W, int(W * 1.02), p, z0, z1, fx, fy)
-    im.paste(ph, (0, 170)); return im
+    ph = kb(img, W, 1500, p, z0, z1, fx, fy)          # fill from the top edge down to the title bar (no band at the top)
+    im.paste(ph, (0, 0)); return im
 def full(img, p, z0=1.0, z1=1.1, fx=.5, fy=.5): return kb(img, W, H, p, z0, z1, fx, fy)
 VCACHE = {}
 def vid_frame(t):
