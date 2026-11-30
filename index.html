@@ -143,22 +143,36 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 
 /* ── boarding passes ── */
 .rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:.7rem}
-.bp{position:relative;border:1px solid var(--edge);border-radius:12px;overflow:hidden;
-  background:linear-gradient(135deg,rgba(124,197,240,.10),rgba(8,13,22,.5));display:grid;grid-template-columns:1fr auto}
-.bp.free{background:rgba(255,255,255,.015);border-style:dashed;opacity:.72}
+.bp{position:relative;border-radius:12px;overflow:hidden;display:grid;grid-template-columns:1fr auto;
+  background:#F3F7FA;color:#0D1620;box-shadow:0 12px 30px rgba(0,0,0,.55)}
+/* the notches punched either side of the perforation */
+.bp::before,.bp::after{content:"";position:absolute;inset-inline-end:34px;width:13px;height:13px;
+  border-radius:50%;background:var(--night);z-index:2}
+.bp::before{top:-7px}
+.bp::after{bottom:-7px}
+.bp.free{background:rgba(255,255,255,.045);color:var(--mut);border:1px dashed var(--edge);box-shadow:none}
 .bp-main{padding:.7rem .85rem .75rem;min-width:0}
-.bp-top{display:flex;align-items:center;justify-content:flex-end;gap:.45rem;font-family:var(--f-mono);font-size:.58rem;letter-spacing:.16em;color:var(--dim);direction:ltr;margin-bottom:.5rem}
-.bp-rt{display:flex;align-items:center;justify-content:flex-end;gap:.4rem;font-family:var(--f-mono);font-weight:600;font-size:.84rem;color:var(--ice);direction:ltr;margin-bottom:.45rem}
-.bp-rt .ic{width:15px;height:15px}
-.bp .lat{font-family:var(--f-mono);font-weight:600;font-size:.84rem;letter-spacing:.02em;color:var(--ice-pale);direction:ltr;text-align:right;display:block}
-.bp .heb{font-family:var(--f-disp);font-size:1.15rem;line-height:1.2;display:block;margin-top:.1rem}
-.bp.free .heb{color:var(--dim)}
-.bp-foot{display:flex;justify-content:flex-end;gap:.9rem;margin-top:.6rem;font-family:var(--f-mono);font-size:.6rem;color:var(--dim);direction:ltr}
-.bp-foot i{display:block;font-style:normal;color:var(--ice-pale);font-size:.72rem;margin-top:.05rem}
-.bp-stub{width:40px;border-inline-start:1px dashed var(--edge);display:flex;align-items:center;justify-content:center;
-  background:rgba(124,197,240,.05);padding:.4rem 0}
+.bp-top{display:flex;align-items:center;justify-content:flex-end;gap:.45rem;font-family:var(--f-mono);
+  font-size:.58rem;letter-spacing:.16em;color:#73869A;direction:ltr;margin-bottom:.5rem}
+.bp.free .bp-top{color:var(--dim)}
+.bp-rt{display:flex;align-items:center;justify-content:flex-end;gap:.4rem;font-family:var(--f-mono);
+  font-weight:600;font-size:.86rem;color:#1565C0;direction:ltr;margin-bottom:.45rem}
+.bp.free .bp-rt{color:var(--dim)}
+.bp-rt .ic{width:16px;height:16px}
+.bp .lat{font-family:var(--f-mono);font-weight:600;font-size:.84rem;letter-spacing:.02em;
+  color:#0D1620;direction:ltr;text-align:right;display:block}
+.bp .heb{font-family:var(--f-disp);font-size:1.18rem;line-height:1.2;display:block;margin-top:.1rem;
+  color:#0A1017;min-height:2.3em}
+.bp.free .lat,.bp.free .heb{color:var(--dim)}
+.bp-foot{display:flex;justify-content:flex-end;gap:.9rem;margin-top:.6rem;font-family:var(--f-mono);
+  font-size:.6rem;color:#8395A6;direction:ltr}
+.bp-foot i{display:block;font-style:normal;color:#0D1620;font-size:.74rem;margin-top:.05rem}
+.bp.free .bp-foot i{color:var(--dim)}
+.bp-stub{width:40px;border-inline-start:1.5px dashed #A8BACA;display:flex;align-items:center;
+  justify-content:center;background:#E4EBF2;padding:.4rem 0}
+.bp.free .bp-stub{background:rgba(255,255,255,.03);border-inline-start-color:var(--edge)}
 .bp-bars{display:flex;gap:1.5px;height:62%;align-items:stretch}
-.bp-bars i{display:block;background:var(--ice-pale);opacity:.5;border-radius:1px}
+.bp-bars i{display:block;background:#0D1620;opacity:.85;border-radius:1px}
 .bp.free .bp-bars i{background:var(--cold);opacity:.3}
 
 /* ── kit ── */
