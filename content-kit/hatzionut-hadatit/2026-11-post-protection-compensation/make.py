@@ -30,8 +30,8 @@ y = 128
 d.text((R, y), 'פיילוט הפיצויים', font=F(86), fill=INK, anchor='ra', direction='rtl'); y += 100
 d.text((R, y), 'לעסקים שנפגעו מפרוטקשן', font=F(60), fill=DEEP, anchor='ra', direction='rtl'); y += 98
 d.line((56, y, R, y), fill=(190, 182, 160), width=3); y += 26
-for line in ['לכל בעל עסק שרכושו או ביתו', 'נפגע כתוצאה מסחיטה:', 'להגיש תביעה ולקבל פיצוי']:
-    d.text((R, y), line, font=F(36), fill=(70, 70, 70), anchor='ra', direction='rtl'); y += 48
+for line in ['אני קורא לכל בעל עסק', 'שרכושו או ביתו נפגע', 'כתוצאה מסחיטה להגיש', 'תביעה ולקבל פיצוי']:
+    d.text((R, y), line, font=F(38), fill=(70, 70, 70), anchor='ra', direction='rtl'); y += 50
 def torn(c, seed):
     r = np.random.default_rng(seed); w, h = c.size
     m = Image.new('L', (w, h), 255); md = ImageDraw.Draw(m)
