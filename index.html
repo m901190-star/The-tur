@@ -68,6 +68,7 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .ob{width:46px;height:46px;flex:0 0 auto;object-fit:contain;display:block;
   filter:drop-shadow(0 4px 10px rgba(0,0,0,.55))}
 .sect-h .ob{width:60px;height:60px}
+.ob.sm{width:34px;height:34px}
 /* the same object ghosted behind the panel it belongs to */
 .glass{position:relative}
 .ghost{position:absolute;z-index:0;pointer-events:none;user-select:none;
@@ -381,15 +382,16 @@ footer.foot p{margin:0;max-width:62ch}
 <section class="sect gut" data-bg="4" aria-labelledby="h-mt">
   <div class="inner">
     <div class="sect-h">
-      <span class="icw"><svg class="ic"><use href="#i-mountain"/></svg></span>
+      <img class="ob" src="obj/pass.png" alt="" loading="lazy">
       <div class="tx"><h2 id="h-mt">ההר</h2><p>לה טרואה ואלה · אותו מתחם של 2026</p></div>
     </div>
     <div class="glass">
+      <img class="ghost" src="obj/pass.png" alt="" aria-hidden="true" loading="lazy">
       <div class="prices" style="margin:0;border:0;border-radius:0">
         <div class="ph">מחירים לאדם · עונת 2026/27</div>
         <div class="rows">
-          <div class="row"><span class="icw sm"><svg class="ic"><use href="#i-ticket"/></svg></span><span><span class="t">סקיפס Les 3 Vallées</span><span class="d">6 ימים, מבוגר, עונה גבוהה</span></span><span class="v">€421</span></div>
-          <div class="row"><span class="icw sm"><svg class="ic"><use href="#i-ticket"/></svg></span><span><span class="t">סקיפס קורשבל בלבד</span><span class="d">6 ימים, רק עמק קורשבל</span></span><span class="v">€385</span></div>
+          <div class="row"><img class="ob sm" src="obj/pass-sm.png" alt="" loading="lazy"><span><span class="t">סקיפס Les 3 Vallées</span><span class="d">6 ימים, מבוגר, עונה גבוהה</span></span><span class="v">€421</span></div>
+          <div class="row"><img class="ob sm" src="obj/pass-sm.png" alt="" loading="lazy"><span><span class="t">סקיפס קורשבל בלבד</span><span class="d">6 ימים, רק עמק קורשבל</span></span><span class="v">€385</span></div>
           <div class="row"><span class="icw sm g"><svg class="ic"><use href="#i-check"/></svg></span><span><span class="t">ההפרש</span><span class="d">€360 לכל העשרה — שלושה עמקים מול אחד</span></span><span class="v">€36</span></div>
           <div class="row"><span class="icw sm s"><svg class="ic"><use href="#i-lift"/></svg></span><span><span class="t">השכרת ציוד</span><span class="d">סט ביניים. פרימיום מגיע ל־€300</span></span><span class="v">~€147</span></div>
           <div class="row"><span class="icw sm s"><svg class="ic"><use href="#i-alert"/></svg></span><span><span class="t">ביטוח Carré Neige</span><span class="d">מקורות חלוקים — לאמת בקופה</span></span><span class="v">€21—28</span></div>
