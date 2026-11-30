@@ -297,6 +297,18 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .feed-rail i{width:3px;height:16px;border-radius:99px;background:rgba(255,255,255,.22);display:block;transition:background .25s}
 .feed-rail i.on{background:var(--amber)}
 
+.admin{border-top:1px solid var(--hair);margin-top:1rem}
+.adm-t{display:flex;align-items:center;gap:.8rem;width:100%;text-align:start;cursor:pointer;
+  background:rgba(255,255,255,.03);border:1px solid var(--edge-soft);border-radius:14px;
+  padding:.85rem 1rem;color:inherit;font:inherit;transition:background .2s}
+.adm-t:hover{background:rgba(255,255,255,.06)}
+.adm-l{flex:1;min-width:0}
+.adm-l b{display:block;font-family:var(--f-disp);font-size:1.15rem;font-weight:400}
+.adm-l small{display:block;color:var(--mut);font-size:.84rem}
+.adm-n{font-size:.8rem;font-weight:700;color:#2A0603;background:var(--open);border-radius:99px;padding:.15rem .55rem;white-space:nowrap}
+.adm-c{color:var(--mut);font-size:.9rem;transition:transform .25s}
+.adm-t[aria-expanded="true"] .adm-c{transform:rotate(180deg)}
+
 footer.foot{padding-block:2rem 3rem;color:var(--dim);font-size:.85rem}
 footer.foot p{margin:0;max-width:62ch}
 
@@ -344,36 +356,6 @@ footer.foot p{margin:0;max-width:62ch}
   </div>
 </section>
 
-
-<section class="sect gut" data-bg="0" aria-labelledby="h-st">
-  <div class="inner">
-    <div class="sect-h">
-      <h2 id="h-st">מה פתוח</h2>
-      <p>האדומות עולות כסף אם לא ייסגרו בזמן.</p>
-    </div>
-    <div class="glass">
-      <div class="rows">
-        <div class="row"><span class="mk open">!</span><span><span class="t">שעות טיסה</span><span class="d">בלי שעת נחיתה אי אפשר לתכנן קניות והגעה</span></span><span class="v">אתה</span></div>
-        <div class="row"><span class="mk open">!</span><span><span class="t">שרשראות שלג</span><span class="d">לוודא שכלולות בהשכרה ולא תוספת בדלפק</span></span><span class="v">אתה</span></div>
-        <div class="row"><span class="mk doing">●</span><span><span class="t">סקיפס</span><span class="d">נבדק: €421 כל המתחם מול €385 קורשבל בלבד</span></span><span class="v">לאשר</span></div>
-        <div class="row"><span class="mk doing">●</span><span><span class="t">חלוקת מיטות</span><span class="d">עשר מיטות, ועוד שניים שמצטרפים באמצע</span></span><span class="v">אתה</span></div>
-        <div class="row"><span class="mk doing">●</span><span><span class="t">סופר בעמק</span><span class="d">Lidl או Leclerc — השני גדול יותר לעשרה</span></span><span class="v">אתה</span></div>
-        <div class="row"><span class="mk cold">▲</span><span><span class="t">ביטוח סקי</span><span class="d">חילוץ במדרון הוא סעיף נפרד מביטוח נסיעות</span></span><span class="v">כל אחד</span></div>
-        <div class="row"><span class="mk done">✓</span><span><span class="t">הלינה</span><span class="d">שאלת עץ, שלושה מפלסים, עשר מיטות, חדר סקי וקמין</span></span><span class="v">סגור</span></div>
-        <div class="row"><span class="mk done">✓</span><span><span class="t">התאריכים</span><span class="d">חמישי לחמישי — נמנענו מיום החלפת האורחים</span></span><span class="v">סגור</span></div>
-        <div class="row"><span class="mk done">✓</span><span><span class="t">הרכבים</span><span class="d">תשעה מקומות לחמישה נוסעים, ורכב שני לשאר</span></span><span class="v">סגור</span></div>
-      </div>
-      <div class="key">
-        <span><i class="mk sm done">✓</i> סגור</span>
-        <span><i class="mk sm doing">●</i> בטיפול</span>
-        <span><i class="mk sm open">!</i> דחוף</span>
-        <span><i class="mk sm cold">▲</i> לא נגענו</span>
-      </div>
-      <div style="height:1rem"></div>
-    </div>
-  </div>
-</section>
-
 <section class="sect gut" data-bg="1" aria-labelledby="h-stn">
   <div class="inner">
     <div class="sect-h"><h2 id="h-stn">ארבע התחנות</h2></div>
@@ -384,9 +366,7 @@ footer.foot p{margin:0;max-width:62ch}
         <p>נוחתים, אוספים שני רכבים, ויוצאים מזרחה לעמק הטרנטז.</p>
       </div>
       <div class="rows">
-        <div class="row"><span class="mk sm open">!</span><span><span class="t">טיסה לליון</span><span class="d">שעות הטיסה טרם נמסרו</span></span><span class="v">14/01</span></div>
-        <div class="row"><span class="mk sm open">!</span><span><span class="t">שרשראות שלג</span><span class="d">לוודא שכלולות בהשכרה</span></span><span class="v">חובה</span></div>
-        <div class="row"><span class="mk sm cold">▲</span><span><span class="t">טיסת חזור</span><span class="d">לא נגענו</span></span><span class="v">21/01</span></div>
+        <div class="row"><span class="mk sm open">!</span><span><span class="t">טיסה לליון</span><span class="d">שעת הנחיתה תתעדכן כאן</span></span><span class="v">14/01</span></div>
       </div>
     </article>
 
@@ -396,7 +376,6 @@ footer.foot p{margin:0;max-width:62ch}
         <p>קונים <b>למטה בעמק</b>, לא בקורשבל. ואז <b>2:45</b> של עלייה דרך מוטייה.</p>
       </div>
       <div class="rows">
-        <div class="row"><span class="mk sm doing">●</span><span><span class="t">איזה סופר</span><span class="d">Lidl או Leclerc — טרם הוכרע</span></span><span class="v">?</span></div>
         <div class="row"><span class="mk sm done">✓</span><span><span class="t">העלייה דרך מוטייה</span><span class="d">הקטע המפותל</span></span><span class="v">2:45</span></div>
         <div class="row"><span class="mk sm done">✓</span><span><span class="t">חמישי, לא שבת</span><span class="d">נמנענו מיום החלפת האורחים</span></span><span class="v">✓</span></div>
       </div>
@@ -416,10 +395,6 @@ footer.foot p{margin:0;max-width:62ch}
           <figure><img src="photos/living-fire.jpg" alt="הסלון עם הקמין הדולק ושולחן האוכל"><figcaption>הסלון והקמין</figcaption></figure>
           <figure><img src="photos/skiroom-boots.jpg" alt="חדר הסקי עם מתקן ייבוש מגפיים"><figcaption>חדר הסקי</figcaption></figure>
         </div>
-      </div>
-      <div class="rows">
-        <div class="row"><span class="mk sm doing">●</span><span><span class="t">חלוקת המיטות</span><span class="d">מי בכל חדר — לא חולק</span></span><span class="v">פתוח</span></div>
-        <div class="row"><span class="mk sm cold">▲</span><span><span class="t">מבנה הקומות</span><span class="d">כמה חדרים ובאיזה מפלס — לא אושר</span></span><span class="v">?</span></div>
       </div>
     </article>
 
@@ -441,7 +416,6 @@ footer.foot p{margin:0;max-width:62ch}
         </div>
       </div>
       <div class="rows">
-        <div class="row"><span class="mk sm open">!</span><span><span class="t">השכרת ציוד</span><span class="d">מי שוכר שם ומי מביא משלו</span></span><span class="v">פתוח</span></div>
         <div class="row"><span class="mk sm done">✓</span><span><span class="t">שיא 2026</span><span class="d">42.8 ק״מ ו־12 ירידות ביום אחד</span></span><span class="v">הרף</span></div>
       </div>
     </article>
@@ -490,6 +464,39 @@ footer.foot p{margin:0;max-width:62ch}
 </section>
 
 
+
+
+<section class="sect gut admin" data-bg="2" aria-labelledby="h-adm">
+  <div class="inner">
+    <button class="adm-t" id="admT" type="button" aria-expanded="false" aria-controls="admBox">
+      <span class="adm-l"><b id="h-adm">ניהול הטיול</b><small>מה שעוד צריך לסגור — לא נוגע לנוסעים</small></span>
+      <span class="adm-n">6 פתוחות</span>
+      <span class="adm-c" aria-hidden="true">▾</span>
+    </button>
+    <div id="admBox" hidden>
+      <div class="glass" style="margin-top:.7rem">
+        <div class="rows">
+        <div class="row"><span class="mk open">!</span><span><span class="t">שעות טיסה</span><span class="d">בלי שעת נחיתה אי אפשר לתכנן קניות והגעה</span></span><span class="v">אתה</span></div>
+        <div class="row"><span class="mk open">!</span><span><span class="t">שרשראות שלג</span><span class="d">לוודא שכלולות בהשכרה ולא תוספת בדלפק</span></span><span class="v">אתה</span></div>
+        <div class="row"><span class="mk doing">●</span><span><span class="t">סקיפס</span><span class="d">נבדק: €421 כל המתחם מול €385 קורשבל בלבד</span></span><span class="v">לאשר</span></div>
+        <div class="row"><span class="mk doing">●</span><span><span class="t">חלוקת מיטות</span><span class="d">עשר מיטות, ועוד שניים שמצטרפים באמצע</span></span><span class="v">אתה</span></div>
+        <div class="row"><span class="mk doing">●</span><span><span class="t">סופר בעמק</span><span class="d">Lidl או Leclerc — השני גדול יותר לעשרה</span></span><span class="v">אתה</span></div>
+        <div class="row"><span class="mk cold">▲</span><span><span class="t">ביטוח סקי</span><span class="d">חילוץ במדרון הוא סעיף נפרד מביטוח נסיעות</span></span><span class="v">כל אחד</span></div>
+        <div class="row"><span class="mk done">✓</span><span><span class="t">הלינה</span><span class="d">שאלת עץ, שלושה מפלסים, עשר מיטות, חדר סקי וקמין</span></span><span class="v">סגור</span></div>
+        <div class="row"><span class="mk done">✓</span><span><span class="t">התאריכים</span><span class="d">חמישי לחמישי — נמנענו מיום החלפת האורחים</span></span><span class="v">סגור</span></div>
+        <div class="row"><span class="mk done">✓</span><span><span class="t">הרכבים</span><span class="d">תשעה מקומות לחמישה נוסעים, ורכב שני לשאר</span></span><span class="v">סגור</span></div>
+      </div>
+        <div class="key">
+        <span><i class="mk sm done">✓</i> סגור</span>
+        <span><i class="mk sm doing">●</i> בטיפול</span>
+        <span><i class="mk sm open">!</i> דחוף</span>
+        <span><i class="mk sm cold">▲</i> לא נגענו</span>
+      </div>
+        <div style="height:1rem"></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 </main>
 
@@ -717,6 +724,21 @@ footer.foot p{margin:0;max-width:62ch}
       });
     });
     refresh();
+  }
+
+  /* ── organiser block ── */
+  var admT = document.getElementById("admT"), admBox = document.getElementById("admBox");
+  if (admT && admBox){
+    var AK = "courchevel.admin.open";
+    function setAdmin(on){
+      admBox.hidden = !on;
+      admT.setAttribute("aria-expanded", on ? "true" : "false");
+      try { localStorage.setItem(AK, on ? "1" : "0"); } catch(e){}
+    }
+    var was = "0";
+    try { was = localStorage.getItem(AK) || "0"; } catch(e){}
+    setAdmin(was === "1");
+    admT.addEventListener("click", function(){ setAdmin(admBox.hidden); });
   }
 
   /* ══ overlay plumbing ══ */
