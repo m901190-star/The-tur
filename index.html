@@ -5,35 +5,31 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 
 <style>
-/* Layout concept: looking out of the chalet window on a winter night. A photograph
-   sits fixed behind everything and swaps as you descend; frosted panels float over it;
-   snow drifts between the two. Cold blue outside, warm lamp-amber for anything that acts. */
+/* Layout concept: a winter night seen through the chalet window. A photograph fixed
+   behind everything swaps per section; frosted panels float over it; snow drifts between.
+   One colour family only — snow blue — and the pictograms carry what colour there is. */
 :root{
-  --night:#060910;
-  --fg:#EDF2F6;
-  --mut:#9DABB8;
-  --dim:#73828F;
+  --night:#05080F;
+  --fg:#EEF4F9;
+  --mut:#9FB0C0;
+  --dim:#74869A;
 
   --glass:rgba(255,255,255,.055);
-  --glass-solid:rgba(9,14,22,.74);
-  --edge:rgba(255,255,255,.13);
-  --edge-soft:rgba(255,255,255,.075);
-  --hair:rgba(255,255,255,.085);
+  --glass-solid:rgba(8,13,22,.76);
+  --edge:rgba(160,205,240,.17);
+  --edge-soft:rgba(160,205,240,.10);
+  --hair:rgba(160,205,240,.11);
 
-  --amber:#FFB357;
-  --amber-soft:rgba(255,179,87,.14);
-  --ice:#4FD6E4;
+  /* one family: snow blue */
+  --ice:#7CC5F0;
+  --ice-deep:#3E86D8;
+  --ice-pale:#CFE8F8;
+  --ice-wash:rgba(124,197,240,.13);
 
-  /* altitude ramp — colour means height, not decoration */
-  --a235:#67C98E;
-  --a480:#35BDD0;
-  --a1850:#FFB357;
-  --a2738:#9B8CFF;
-
-  --open:#FF6F60;
-  --doing:#5FAEF2;
-  --done:#46CE86;
-  --cold:#7B8793;
+  --done:#5FD3B4;
+  --doing:#7CC5F0;
+  --open:#FF8A7A;
+  --cold:#76879A;
 
   --f-disp:"Secular One",system-ui,-apple-system,sans-serif;
   --f-body:"Assistant",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -42,289 +38,256 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-
-body{
-  background:var(--night);
-  color:var(--fg);
-  direction:rtl;
-  font-family:var(--f-body);
-  font-size:17px;
-  line-height:1.66;
-  margin:0;
-  -webkit-font-smoothing:antialiased;
-}
+body{background:var(--night);color:var(--fg);direction:rtl;font-family:var(--f-body);
+  font-size:17px;line-height:1.66;margin:0;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
 
-/* ── fixed backdrop + snow ── */
 .bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:var(--night)}
-.bg img{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  opacity:0;transition:opacity 1.1s ease;transform:scale(1.04);
-  filter:brightness(.6) saturate(.92) contrast(1.03);
-}
+.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
+  transition:opacity 1.1s ease;transform:scale(1.04);filter:brightness(.6) saturate(.95) contrast(1.03)}
 .bg img.on{opacity:1}
-.bg::after{
-  content:"";position:absolute;inset:0;
-  background:
-    radial-gradient(120% 80% at 50% 0%,rgba(6,9,16,.14),rgba(6,9,16,.66) 72%),
-    linear-gradient(to bottom,rgba(6,9,16,.40),rgba(6,9,16,.72));
-}
+.bg::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(120% 80% at 50% 0%,rgba(5,8,15,.12),rgba(5,8,15,.66) 72%),
+  linear-gradient(to bottom,rgba(5,8,15,.38),rgba(5,8,15,.74))}
 #snow{position:fixed;inset:0;z-index:-1;pointer-events:none}
 
 .gut{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
 .inner{max-width:1040px;margin-inline:auto}
-
 h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter-spacing:-.015em;text-wrap:balance}
-.lbl{font-family:var(--f-body);font-weight:600;font-size:.84rem;color:var(--mut)}
 .kick{font-family:var(--f-mono);font-size:.67rem;letter-spacing:.26em;color:var(--ice);direction:ltr;margin:0 0 .9rem}
 
+/* ── icons ── */
+.ic{width:22px;height:22px;flex:0 0 auto;display:block;fill:none;stroke:currentColor;
+  stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ic.solid{fill:currentColor;stroke:none}
+.icw{width:38px;height:38px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;
+  background:var(--ice-wash);color:var(--ice);border:1px solid var(--edge-soft)}
+.icw.g{background:rgba(95,211,180,.14);color:var(--done);border-color:rgba(95,211,180,.2)}
+.icw.r{background:rgba(255,138,122,.14);color:var(--open);border-color:rgba(255,138,122,.22)}
+.icw.s{background:rgba(118,135,154,.14);color:var(--cold);border-color:rgba(118,135,154,.2)}
+.icw.sm{width:30px;height:30px;border-radius:9px}
+.icw.sm .ic{width:17px;height:17px}
+
 /* ── glass ── */
-.glass{
-  background:var(--glass-solid);
-  border:1px solid var(--edge);
-  border-radius:16px;
-  box-shadow:0 18px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.085);
-  overflow:hidden;
-}
+.glass{background:var(--glass-solid);border:1px solid var(--edge);border-radius:16px;
+  box-shadow:0 18px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(200,230,255,.09);overflow:hidden}
 @supports (backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px)){
-  .glass{
-    background:var(--glass);
-    -webkit-backdrop-filter:blur(26px) saturate(1.35);
-    backdrop-filter:blur(26px) saturate(1.35);
-  }
+  .glass{background:var(--glass);-webkit-backdrop-filter:blur(26px) saturate(1.3);backdrop-filter:blur(26px) saturate(1.3)}
 }
 
 /* ── hero ── */
-.hero{padding-block:4.2rem 3rem;position:relative;isolation:isolate}
-.hero::before{
-  content:"";position:absolute;inset:-2rem 0 0 0;z-index:-1;pointer-events:none;
-  background:repeating-radial-gradient(ellipse 92% 64% at 72% 22%,
-    transparent 0 30px, rgba(79,214,228,.075) 30px 31px);
-  -webkit-mask-image:linear-gradient(to bottom,#000 0%,transparent 78%);
-  mask-image:linear-gradient(to bottom,#000 0%,transparent 78%);
-}
+.hero{padding-block:4rem 2.6rem;position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-2rem 0 0 0;z-index:-1;pointer-events:none;
+  background:repeating-radial-gradient(ellipse 92% 64% at 72% 22%,transparent 0 30px,rgba(124,197,240,.07) 30px 31px);
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,transparent 78%);mask-image:linear-gradient(to bottom,#000 0%,transparent 78%)}
 .hero h1{font-size:clamp(3rem,12vw,5.8rem);line-height:.94;text-shadow:0 2px 30px rgba(2,5,10,.6)}
-.hero .dek{font-size:1.06rem;color:#C3CFDA;margin:1.1rem 0 0;max-width:42ch;text-shadow:0 1px 16px rgba(2,5,10,.7)}
-.hero .dek b{color:var(--fg);font-weight:600}
-
-.cd{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.9rem}
-.cd .cell{
-  flex:1 1 72px;min-width:72px;max-width:120px;
-  padding:.85rem .5rem .7rem;text-align:center;border-radius:13px;
-}
+.hero .dek{font-size:1.04rem;color:#C3D4E2;margin:1rem 0 0;max-width:42ch;text-shadow:0 1px 16px rgba(2,5,10,.7)}
+.cd{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.8rem}
+.cd .cell{flex:1 1 72px;min-width:72px;max-width:120px;padding:.85rem .5rem .7rem;text-align:center;border-radius:13px}
 .cd .v{display:block;font-family:var(--f-disp);font-size:clamp(1.8rem,6vw,2.4rem);line-height:1;font-variant-numeric:tabular-nums}
-.cd .cell.lead .v{color:var(--amber)}
+.cd .cell.lead .v{color:var(--ice)}
 .cd .u{display:block;font-size:.76rem;color:var(--mut);margin-top:.3rem}
 
-/* ── section shell ── */
-.sect{padding-block:2.6rem}
-.sect-h{margin-bottom:1.1rem}
-.sect-h h2{font-size:clamp(1.65rem,5vw,2.2rem)}
-.sect-h p{margin:.55rem 0 0;color:var(--mut);font-size:.94rem;max-width:56ch}
+.sect{padding-block:2.5rem}
+.sect-h{margin-bottom:1.1rem;display:flex;align-items:center;gap:.75rem}
+.sect-h .icw{width:42px;height:42px}
+.sect-h .tx{min-width:0;flex:1}
+.sect-h h2{font-size:clamp(1.6rem,5vw,2.1rem)}
+.sect-h p{margin:.3rem 0 0;color:var(--mut);font-size:.92rem;max-width:56ch}
+.top-strip{padding-block:.4rem 2.2rem}
+.sh{display:flex;flex-wrap:wrap;gap:.1rem .7rem;align-items:baseline;margin:0 0 .75rem}
+.sh h3{font-family:var(--f-disp);font-size:1.35rem}
+.sh span{color:var(--mut);font-size:.88rem}
 
-/* ── one panel, internal rhythm (no repeated cards) ── */
-.panel-h{display:flex;align-items:center;gap:.7rem;padding:.95rem 1.05rem;border-bottom:1px solid var(--hair)}
-.panel-h h3{font-size:1.22rem;flex:1;min-width:0}
-.panel-h .alt{font-family:var(--f-mono);font-size:.8rem;color:var(--mut);direction:ltr;white-space:nowrap}
-.panel-b{padding:1.05rem}
-.panel-b > p{margin:0 0 .9rem;font-size:.97rem;color:#D9E2EA;max-width:60ch}
-.panel-b > p:last-child{margin-bottom:0}
-.panel-b b{color:var(--fg);font-weight:600}
+/* ── day timeline ── */
+.day{position:relative}
+.leg{display:grid;grid-template-columns:auto 1fr;gap:.9rem;padding:.9rem 1.05rem;border-bottom:1px solid var(--hair);align-items:start}
+.leg:last-child{border-bottom:0}
+.leg .bd{min-width:0}
+.leg .tm{font-family:var(--f-mono);font-size:.82rem;font-weight:600;color:var(--ice);direction:ltr;display:block;margin-bottom:.1rem}
+.leg b{display:block;font-weight:700;font-size:1.02rem;line-height:1.3}
+.leg span.d{display:block;color:var(--mut);font-size:.89rem;line-height:1.5}
+.leg .tag{display:inline-block;margin-top:.35rem;font-size:.74rem;font-weight:700;letter-spacing:.04em;
+  color:var(--ice-pale);background:var(--ice-wash);border:1px solid var(--edge-soft);border-radius:99px;padding:.1rem .5rem}
+
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hair);border-radius:12px;overflow:hidden;margin-top:1rem}
+.facts div{background:rgba(255,255,255,.03);padding:.8rem .5rem;text-align:center}
+.facts dt{font-size:.78rem;color:var(--mut);margin-bottom:.15rem}
+.facts dd{margin:0;font-family:var(--f-disp);font-size:1.6rem;line-height:1;font-variant-numeric:tabular-nums;color:var(--ice-pale)}
 
 .rows{display:grid}
 .row{display:grid;grid-template-columns:auto 1fr auto;gap:.85rem;align-items:center;padding:.85rem 1.05rem;border-bottom:1px solid var(--hair)}
 .rows .row:last-child{border-bottom:0}
 .row .t{font-weight:600;font-size:1rem;line-height:1.3}
 .row .d{display:block;color:var(--mut);font-size:.88rem;font-weight:400;line-height:1.45}
-.tm{font-family:var(--f-mono);font-size:.82rem;font-weight:600;color:var(--c,var(--amber));
-  background:rgba(255,255,255,.07);border:1px solid var(--edge-soft);border-radius:7px;
-  padding:.2rem .45rem;white-space:nowrap;direction:ltr;flex:0 0 auto}
 .row .v{font-family:var(--f-mono);font-size:.8rem;color:var(--dim);direction:ltr;white-space:nowrap}
-.row.inner-pad{padding-inline:0}
 
-.mk{width:26px;height:26px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
-  font-family:var(--f-body);font-weight:700;font-size:.8rem;color:#07121C;line-height:1}
-.mk.done{background:var(--done)}
-.mk.doing{background:var(--doing)}
-.mk.open{background:var(--open);color:#2A0603}
-.mk.cold{background:var(--cold)}
-.mk.sm{width:21px;height:21px;font-size:.68rem}
-
-.key{display:flex;flex-wrap:wrap;gap:.55rem 1.15rem;padding:.9rem 1.05rem 0;font-size:.86rem;color:var(--mut)}
-.key span{display:inline-flex;align-items:center;gap:.45rem}
-
-/* ── stations ── */
-.stn{margin-bottom:.9rem;position:relative}
-.stn::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:var(--c,var(--amber));z-index:3}
-.stn .panel-h .alt{color:var(--c,var(--mut));opacity:.92}
-.stn .panel-h h3{color:var(--fg)}
-.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--hair);margin-top:1.1rem;border-radius:11px;overflow:hidden}
-@media (min-width:520px){ .facts{grid-template-columns:repeat(4,1fr)} }
-.facts div{background:rgba(255,255,255,.03);padding:.75rem .6rem;text-align:center}
-.facts dt{font-size:.78rem;color:var(--mut);margin-bottom:.15rem}
-.facts dd{margin:0;font-family:var(--f-disp);font-size:1.6rem;line-height:1;font-variant-numeric:tabular-nums}
-
-.shots{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:1.1rem}
-.shots figure{margin:0;border-radius:11px;overflow:hidden;border:1px solid var(--edge-soft);position:relative}
-.shots img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.shots figcaption{position:absolute;inset:auto 0 0 0;padding:1.4rem .6rem .5rem;font-size:.8rem;font-weight:600;
-  background:linear-gradient(to top,rgba(4,8,14,.88),transparent)}
-
-.prices{margin-top:1.2rem;border:1px solid var(--edge-soft);border-radius:12px;overflow:hidden;background:var(--amber-soft)}
+.prices{margin-top:1.1rem;border:1px solid var(--edge-soft);border-radius:12px;overflow:hidden;background:var(--ice-wash)}
 .prices .ph{padding:.65rem 1rem;border-bottom:1px solid var(--edge-soft);font-weight:600;font-size:.9rem}
-.prices .row{padding-inline:1rem}
-.rec{padding:.9rem 1rem;font-size:.9rem;border-top:1px solid var(--edge-soft)}
-.rec b{color:var(--amber)}
-.src{padding:0 1rem .85rem;font-size:.79rem;color:var(--dim)}
+.rec{padding:.85rem 1rem;font-size:.9rem;border-top:1px solid var(--edge-soft)}
+.rec b{color:var(--ice)}
+.src{padding:0 1rem .8rem;font-size:.79rem;color:var(--dim)}
 
-/* ── album nested in the timeline ── */
-.top-strip{padding-block:.5rem 2.4rem}
-.sub-block{margin-top:1.5rem}
-.sub-block .sh{display:flex;flex-wrap:wrap;gap:.1rem .7rem;align-items:baseline;margin:0 0 .75rem}
-.sub-block .sh h3{font-family:var(--f-disp);font-size:1.35rem}
-.sub-block .sh span{color:var(--mut);font-size:.88rem}
+/* ── boarding passes ── */
+.rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:.7rem}
+.bp{position:relative;border:1px solid var(--edge);border-radius:12px;overflow:hidden;
+  background:linear-gradient(135deg,rgba(124,197,240,.10),rgba(8,13,22,.5));display:grid;grid-template-columns:1fr auto}
+.bp.free{background:rgba(255,255,255,.015);border-style:dashed;opacity:.72}
+.bp-main{padding:.7rem .85rem .75rem;min-width:0}
+.bp-top{display:flex;align-items:center;justify-content:flex-end;gap:.45rem;font-family:var(--f-mono);font-size:.58rem;letter-spacing:.16em;color:var(--dim);direction:ltr;margin-bottom:.5rem}
+.bp-rt{display:flex;align-items:center;justify-content:flex-end;gap:.4rem;font-family:var(--f-mono);font-weight:600;font-size:.84rem;color:var(--ice);direction:ltr;margin-bottom:.45rem}
+.bp-rt .ic{width:15px;height:15px}
+.bp .lat{font-family:var(--f-mono);font-weight:600;font-size:.84rem;letter-spacing:.02em;color:var(--ice-pale);direction:ltr;text-align:right;display:block}
+.bp .heb{font-family:var(--f-disp);font-size:1.15rem;line-height:1.2;display:block;margin-top:.1rem}
+.bp.free .heb{color:var(--dim)}
+.bp-foot{display:flex;justify-content:flex-end;gap:.9rem;margin-top:.6rem;font-family:var(--f-mono);font-size:.6rem;color:var(--dim);direction:ltr}
+.bp-foot i{display:block;font-style:normal;color:var(--ice-pale);font-size:.72rem;margin-top:.05rem}
+.bp-stub{width:40px;border-inline-start:1px dashed var(--edge);display:flex;align-items:center;justify-content:center;
+  background:rgba(124,197,240,.05);padding:.4rem 0}
+.bp-bars{display:flex;gap:1.5px;height:62%;align-items:stretch}
+.bp-bars i{display:block;background:var(--ice-pale);opacity:.5;border-radius:1px}
+.bp.free .bp-bars i{background:var(--cold);opacity:.3}
 
-/* ── kit + passes ── */
-.two{display:grid;grid-template-columns:1.08fr 1fr;gap:1rem;align-items:start}
+/* ── kit ── */
 .bar{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;font-size:.88rem;color:var(--mut)}
 .bar .track{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.1);position:relative;overflow:hidden;min-width:60px}
-.bar .track i{position:absolute;inset:0 auto 0 0;background:var(--amber);width:0;transition:width .3s;border-radius:99px}
+.bar .track i{position:absolute;inset:0 auto 0 0;background:var(--ice);width:0;transition:width .3s;border-radius:99px}
 .bar b{color:var(--fg);font-family:var(--f-mono);font-variant-numeric:tabular-nums;direction:ltr}
-.gh{font-weight:700;font-size:.84rem;color:var(--amber);margin:1.2rem 0 .1rem}
+.gh{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:.84rem;color:var(--ice);margin:1.2rem 0 .1rem}
 .gh:first-of-type{margin-top:0}
+.gh .ic{width:17px;height:17px}
 .kit{display:flex;align-items:flex-start;gap:.7rem;padding-block:.58rem;border-bottom:1px solid var(--hair);cursor:pointer}
 .kit input{appearance:none;width:19px;height:19px;flex:0 0 auto;margin:.26rem 0 0;border:1.5px solid var(--dim);
   border-radius:5px;background:rgba(255,255,255,.04);cursor:pointer;position:relative}
-.kit input:checked{background:var(--amber);border-color:var(--amber)}
-.kit input:checked::after{content:"";position:absolute;inset:3px 4px 5px 4px;border:solid #241403;border-width:0 0 2.2px 2.2px;transform:rotate(-45deg)}
+.kit input:checked{background:var(--ice);border-color:var(--ice)}
+.kit input:checked::after{content:"";position:absolute;inset:3px 4px 5px 4px;border:solid #05121C;border-width:0 0 2.2px 2.2px;transform:rotate(-45deg)}
 .kit span{font-size:.95rem;line-height:1.42}
 .kit span small{display:block;color:var(--mut);font-size:.82rem;line-height:1.45}
 .kit input:checked + span{color:var(--dim);text-decoration:line-through;text-decoration-color:rgba(255,255,255,.2)}
 
-.rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:.5rem}
-.pass{border:1px solid var(--edge-soft);border-top:3px solid var(--pc,var(--edge));border-radius:11px;
-  padding:.6rem .65rem .55rem;background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:.45rem}
-.pass.free{border-top-color:var(--edge);background:rgba(255,255,255,.015)}
-.pass.free .nm{color:var(--dim);font-size:.95rem}
-.pass .pn{font-family:var(--f-mono);font-size:.66rem;color:var(--dim);direction:ltr}
-.pass .nm{font-family:var(--f-disp);font-size:1.05rem;line-height:1.15;color:var(--fg);min-height:2.3em;display:block}
-.pass .pb{height:5px;border-radius:99px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
-.pass .pb i{position:absolute;inset:0 auto 0 0;background:var(--pc,var(--doing));width:0;border-radius:99px}
-.pass .pc{font-size:.74rem;color:var(--dim)}
-
-/* ── album ── */
+/* ── album strip ── */
 .strip{display:flex;gap:.6rem;overflow-x:auto;padding:.1rem .1rem .7rem;-webkit-overflow-scrolling:touch}
 .strip>*{flex:0 0 auto}
 .clip{width:min(182px,54vw);border-radius:13px;overflow:hidden;border:1px solid var(--edge-soft);
-  background:#05080D;position:relative;cursor:pointer;margin:0}
+  background:#04070D;position:relative;cursor:pointer;margin:0}
 .clip video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
 .clip figcaption{position:absolute;inset:auto 0 0 0;padding:1.5rem .6rem .55rem;font-size:.8rem;font-weight:600;
   background:linear-gradient(to top,rgba(3,6,11,.9),transparent)}
-.clip .snd{position:absolute;top:.5rem;inset-inline-start:.5rem;font-size:.66rem;font-weight:700;
-  background:rgba(6,10,16,.72);border:1px solid var(--edge);border-radius:99px;padding:.12rem .48rem;
+.clip .snd{position:absolute;top:.5rem;inset-inline-start:.5rem;display:grid;place-items:center;
+  width:26px;height:26px;border-radius:50%;background:rgba(6,10,16,.7);border:1px solid var(--edge);color:var(--ice-pale);
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.clip[data-on="1"] .snd{background:var(--amber);color:#241403;border-color:var(--amber)}
+.clip .snd .ic{width:13px;height:13px}
 
-/* ── house walk teaser ── */
-.lvls{display:grid}
-.lvl{display:grid;grid-template-columns:auto 1fr auto;gap:.85rem;align-items:center;
-  padding:.9rem 1.05rem;border-bottom:1px solid var(--hair);cursor:pointer;background:none;
-  border-inline:0;border-top:0;color:inherit;font:inherit;text-align:start;width:100%;
-  transition:background .2s}
-.lvls .lvl:last-child{border-bottom:0}
-.lvl:hover,.lvl:focus-visible{background:rgba(255,255,255,.045)}
-.lvl .fl{font-family:var(--f-mono);font-size:.74rem;color:var(--amber);width:2.1rem;flex:0 0 auto;direction:ltr}
-.lvl .t{font-weight:600;font-size:1rem;display:block}
-.lvl .d{display:block;color:var(--mut);font-size:.86rem}
-.lvl .thumbs{display:flex;gap:-.4rem}
-.lvl .thumbs img{width:34px;height:34px;border-radius:8px;object-fit:cover;border:1px solid var(--edge);margin-inline-start:-10px}
-.lvl .thumbs img:first-child{margin-inline-start:0}
-.walk-cta{display:flex;align-items:center;gap:.6rem;padding:1rem 1.05rem;width:100%;
-  background:var(--amber);border:0;color:#241403;font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
-.walk-cta:hover{filter:brightness(1.07)}
+/* ── house story teaser ── */
+.story-cta{display:flex;align-items:center;gap:.8rem;padding:.9rem 1.05rem;width:100%;cursor:pointer;
+  background:var(--ice);border:0;color:#04121C;font:inherit;font-weight:700;font-size:1rem;text-align:start}
+.story-cta:hover{filter:brightness(1.07)}
+.story-cta .ic{stroke-width:2.1}
+.peek{display:flex;gap:.4rem;overflow:hidden;padding:1.05rem 1.05rem 0}
+.peek img{width:74px;height:74px;border-radius:10px;object-fit:cover;border:1px solid var(--edge-soft);flex:0 0 auto}
 
-/* ── overlays (walk + feed) ── */
-.ov{position:fixed;inset:0;z-index:120;background:#04070C;display:flex;flex-direction:column;overscroll-behavior:contain}
+/* ── overlays ── */
+.ov{position:fixed;inset:0;z-index:120;background:#03060C;display:flex;flex-direction:column;overscroll-behavior:contain}
 .ov[hidden]{display:none}
-.ov-bar{display:flex;align-items:center;gap:.7rem;z-index:5;
-  padding:calc(env(safe-area-inset-top,0px) + .7rem) max(14px,env(safe-area-inset-right,0px)) .7rem max(14px,env(safe-area-inset-left,0px))}
-.ov-x{width:38px;height:38px;flex:0 0 auto;border-radius:50%;border:1px solid var(--edge);
-  background:rgba(8,12,18,.6);color:var(--fg);font-size:1.05rem;cursor:pointer;line-height:1;
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ov-bar{display:flex;align-items:center;gap:.7rem;z-index:6;
+  padding:calc(env(safe-area-inset-top,0px) + .6rem) max(14px,env(safe-area-inset-right,0px)) .6rem max(14px,env(safe-area-inset-left,0px))}
+.ov-x{width:38px;height:38px;flex:0 0 auto;border-radius:50%;border:1px solid var(--edge);display:grid;place-items:center;
+  background:rgba(8,12,18,.6);color:var(--fg);cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .ov-ttl{flex:1;min-width:0}
 .ov-ttl b{display:block;font-family:var(--f-disp);font-size:1.05rem;line-height:1.1}
 .ov-ttl span{display:block;color:var(--mut);font-size:.78rem}
 
-/* walk */
-.walk-stage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:pan-y}
-.walk-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .42s ease}
-.walk-stage img.on{opacity:1}
-.walk-stage::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(to top,rgba(3,6,11,.88) 2%,rgba(3,6,11,.12) 38%,transparent 62%,rgba(3,6,11,.42))}
-.walk-info{position:absolute;inset:auto 0 0 0;z-index:3;
-  padding:0 max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 1rem) max(16px,env(safe-area-inset-left,0px))}
-.walk-info h4{font-family:var(--f-disp);font-size:clamp(1.5rem,6vw,2.1rem);margin:0 0 .25rem;line-height:1.05}
-.walk-info p{margin:0 0 .9rem;color:#C9D4DE;font-size:.92rem;max-width:40ch}
-.walk-dots{display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:.9rem}
-.walk-dots i{width:22px;height:3px;border-radius:99px;background:rgba(255,255,255,.26);display:block;transition:background .2s}
-.walk-dots i.on{background:var(--amber)}
-.walk-nav{display:flex;gap:.4rem;flex-wrap:wrap}
-.walk-nav button{border:1px solid var(--edge);background:rgba(8,12,18,.55);color:var(--fg);
-  border-radius:99px;padding:.4rem .8rem;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.walk-nav button[aria-current="true"]{background:var(--amber);color:#241403;border-color:var(--amber)}
-.walk-hint{position:absolute;top:.4rem;inset-inline:0;text-align:center;z-index:3;color:var(--mut);font-size:.78rem;
-  pointer-events:none;transition:opacity .5s}
-.walk-hint.gone{opacity:0}
+/* story */
+.st-prog{display:flex;gap:3px;padding:0 max(14px,env(safe-area-inset-right,0px)) .5rem max(14px,env(safe-area-inset-left,0px));z-index:6}
+.st-prog i{flex:1;height:2.5px;border-radius:99px;background:rgba(255,255,255,.2);display:block;transition:background .2s}
+.st-prog i.on{background:var(--ice)}
+.st-stage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:pan-y;cursor:pointer}
+.st-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s ease}
+.st-stage img.on{opacity:1}
+.st-stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to top,rgba(3,6,12,.86) 2%,rgba(3,6,12,.1) 34%,transparent 70%)}
+.st-cap{position:absolute;inset:auto 0 0 0;z-index:3;pointer-events:none;
+  padding:0 max(18px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 1.4rem) max(18px,env(safe-area-inset-left,0px))}
+.st-cap h4{font-family:var(--f-disp);font-size:clamp(1.5rem,6vw,2rem);margin:0 0 .2rem;line-height:1.05}
+.st-cap p{margin:0;color:#C6D6E4;font-size:.92rem;max-width:40ch}
+.st-hint{position:absolute;top:.5rem;inset-inline:0;text-align:center;z-index:4;color:var(--mut);font-size:.78rem;
+  pointer-events:none;transition:opacity .6s}
+.st-hint.gone{opacity:0}
 
-/* tiktok-style feed */
-.feed-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;
-  scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+/* feed */
+.feed-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .slide{height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;background:#000}
 .slide video{width:100%;height:100%;object-fit:contain;background:#000}
 .slide .meta{position:absolute;inset:auto 0 0 0;z-index:3;pointer-events:none;
   padding:3rem max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 1.4rem) max(16px,env(safe-area-inset-left,0px));
   background:linear-gradient(to top,rgba(0,0,0,.8),transparent)}
 .slide .meta b{display:block;font-family:var(--f-disp);font-size:1.3rem;line-height:1.1}
-.slide .meta span{display:block;color:#B9C4CE;font-size:.84rem;margin-top:.2rem}
+.slide .meta span{display:block;color:#B9C8D6;font-size:.84rem;margin-top:.2rem}
 .slide .pause{position:absolute;inset:0;display:grid;place-items:center;z-index:2;opacity:0;transition:opacity .2s;pointer-events:none}
 .slide.paused .pause{opacity:1}
 .slide .pause i{width:62px;height:62px;border-radius:50%;background:rgba(8,12,18,.6);border:1px solid var(--edge);
   display:grid;place-items:center;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .slide .pause i::after{content:"";border-inline-start:15px solid var(--fg);border-top:10px solid transparent;
   border-bottom:10px solid transparent;margin-inline-start:-3px}
-.feed-rail{position:absolute;top:50%;inset-inline-end:7px;transform:translateY(-50%);z-index:6;
-  display:flex;flex-direction:column;gap:5px;pointer-events:none}
+.feed-rail{position:absolute;top:50%;inset-inline-end:7px;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:5px;pointer-events:none}
 .feed-rail i{width:3px;height:16px;border-radius:99px;background:rgba(255,255,255,.22);display:block;transition:background .25s}
-.feed-rail i.on{background:var(--amber)}
+.feed-rail i.on{background:var(--ice)}
 
+/* ── organiser ── */
 .admin{border-top:1px solid var(--hair);margin-top:1rem}
 .adm-t{display:flex;align-items:center;gap:.8rem;width:100%;text-align:start;cursor:pointer;
-  background:rgba(255,255,255,.03);border:1px solid var(--edge-soft);border-radius:14px;
-  padding:.85rem 1rem;color:inherit;font:inherit;transition:background .2s}
+  background:rgba(255,255,255,.03);border:1px solid var(--edge-soft);border-radius:14px;padding:.85rem 1rem;color:inherit;font:inherit;transition:background .2s}
 .adm-t:hover{background:rgba(255,255,255,.06)}
 .adm-l{flex:1;min-width:0}
 .adm-l b{display:block;font-family:var(--f-disp);font-size:1.15rem;font-weight:400}
 .adm-l small{display:block;color:var(--mut);font-size:.84rem}
 .adm-n{font-size:.8rem;font-weight:700;color:#2A0603;background:var(--open);border-radius:99px;padding:.15rem .55rem;white-space:nowrap}
-.adm-c{color:var(--mut);font-size:.9rem;transition:transform .25s}
+.adm-c{color:var(--mut);transition:transform .25s;display:grid;place-items:center}
 .adm-t[aria-expanded="true"] .adm-c{transform:rotate(180deg)}
 
 footer.foot{padding-block:2rem 3rem;color:var(--dim);font-size:.85rem}
 footer.foot p{margin:0;max-width:62ch}
-
-@media (max-width:760px){ .two{grid-template-columns:1fr} .shots{grid-template-columns:1fr} }
+@media (max-width:620px){ .facts{grid-template-columns:repeat(3,1fr)} }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 </style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M3 17v-3.2l2-5A2 2 0 0 1 6.9 7.5h10.2A2 2 0 0 1 19 8.8l2 5V17"/><path d="M3 13.8h18"/><circle cx="7" cy="17" r="1.9"/><circle cx="17" cy="17" r="1.9"/><path d="M3 19.2h1.3M19.7 19.2H21"/></symbol>
+<symbol id="i-takeoff" viewBox="0 0 24 24"><path d="M2.5 21h19"/><path d="M4 12.6l2.6.7 2.6-2.3L4.8 6.5l1.7-.5 5.4 3.7 3-2.6a1.75 1.75 0 1 1 2.2 2.7l-8.4 6.1-2-.5-.9-1.8-1.5-.4z"/></symbol>
+<symbol id="i-landing" viewBox="0 0 24 24"><path d="M2.5 21h19"/><path d="M20.4 15.6l-1.4-2.3-3.3-1.1-.7-6.6-1.6-.8-.3 6.6-3.8-1.3-.9-2-1.4-.5.5 3.6-1.3 1.6 10.6 3.6a1.75 1.75 0 0 0 2.2-1.9z"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2.2"/><path d="M8.5 8V5.6A1.6 1.6 0 0 1 10.1 4h3.8a1.6 1.6 0 0 1 1.6 1.6V8"/><path d="M8.5 11.5v5M15.5 11.5v5"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M2.5 4h2.2l2.3 10.4a1.7 1.7 0 0 0 1.7 1.3h8.6a1.7 1.7 0 0 0 1.7-1.3L20.5 8H6"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="16.5" cy="19.5" r="1.4"/></symbol>
+<symbol id="i-shop" viewBox="0 0 24 24"><path d="M4.2 8h15.6l-1.1 11.2a1.8 1.8 0 0 1-1.8 1.6H7.1a1.8 1.8 0 0 1-1.8-1.6z"/><path d="M8.4 8V6.2a3.6 3.6 0 0 1 7.2 0V8"/><path d="M12 11.6l.95 1.95 2.15.3-1.55 1.5.37 2.15L12 16.5l-1.92 1 .37-2.15-1.55-1.5 2.15-.3z"/></symbol>
+<symbol id="i-van" viewBox="0 0 24 24"><path d="M2.6 17V8.4A1.4 1.4 0 0 1 4 7h9.2a2 2 0 0 1 1.6.8l3.4 4.4a2 2 0 0 1 .4 1.2V17"/><path d="M2.6 13.6h16"/><path d="M14 7v5.6"/><path d="M6 10.2h4.6"/><circle cx="7" cy="17.2" r="1.8"/><circle cx="16.4" cy="17.2" r="1.8"/></symbol>
+<symbol id="i-house" viewBox="0 0 24 24"><path d="M3 10.5 12 3.5l9 7"/><path d="M5.2 9.2V20h13.6V9.2"/><path d="M2 13.6h20M2 17h20"/><path d="M10.2 20v-4.1h3.6V20"/></symbol>
+<symbol id="i-mountain" viewBox="0 0 24 24"><path d="M2 19.5 9 7l4.2 7.4"/><path d="M11 19.5 16 10.5l6 9z"/><path d="M2 19.5h20"/><path d="M7.3 9.9l1.7 1.3 1.6-1.1"/></symbol>
+<symbol id="i-lift" viewBox="0 0 24 24"><path d="M2 5.2 22 9.4"/><path d="M7.2 6.3v2.1M15.4 8v2.1"/><rect x="4.4" y="8.4" width="5.6" height="4.6" rx="1"/><rect x="12.6" y="10.1" width="5.6" height="4.6" rx="1"/><path d="M2 20.5h20"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 7.6A1.6 1.6 0 0 1 4.6 6h14.8A1.6 1.6 0 0 1 21 7.6v2.1a2.3 2.3 0 0 0 0 4.6v2.1a1.6 1.6 0 0 1-1.6 1.6H4.6A1.6 1.6 0 0 1 3 16.4v-2.1a2.3 2.3 0 0 0 0-4.6z"/><path d="M14.5 6v2M14.5 11v2M14.5 16v2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.6 9.6 17.6 19.5 6.8"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.4v5.4"/><circle cx="12" cy="16.4" r="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-dash" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-snooze" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.6 15.4h6.8M8.6 15.4 15.4 9h-6.8"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6 18 18M18 6 6 18"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9.5 12 15.5 18 9.5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-jacket" viewBox="0 0 24 24"><path d="M8.6 3.5 12 6l3.4-2.5 4 2.1a2 2 0 0 1 1 1.8V20H3.6V7.4a2 2 0 0 1 1-1.8z"/><path d="M12 6v14"/><path d="M8.6 3.5 8 9.4M15.4 3.5l.6 5.9"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.4A8.6 8.6 0 0 1 9.6 3.8a8.6 8.6 0 1 0 10.6 10.6z"/></symbol>
+<symbol id="i-passport" viewBox="0 0 24 24"><rect x="4.5" y="2.8" width="15" height="18.4" rx="2"/><circle cx="12" cy="10.2" r="3.1"/><path d="M8.6 17.2h6.8"/></symbol>
+<symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2 3.8 16.8"/><path d="M12 6.3 9.9 4.4M12 6.3l2.1-1.9M12 17.7l-2.1 1.9M12 17.7l2.1 1.9"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.3l3.3 2"/></symbol>
+</defs></svg>
 
 <div class="bg" aria-hidden="true">
   <img id="bg0" class="on" src="photos/view-balcony.jpg" alt="">
-  <img id="bg1" src="photos/street.jpg" alt="">
-  <img id="bg2" src="photos/living-fire.jpg" alt="">
-  <img id="bg3" src="photos/pines.jpg" alt="">
-  <img id="bg4" src="photos/exterior-day.jpg" alt="">
+  <img id="bg1" src="photos/takeoff.jpg" alt="">
+  <img id="bg2" src="photos/van.jpg" alt="">
+  <img id="bg3" src="photos/exterior-day.jpg" alt="">
+  <img id="bg4" src="photos/piste.jpg" alt="">
+  <img id="bg5" src="photos/landing.jpg" alt="">
 </div>
 <canvas id="snow" aria-hidden="true"></canvas>
 
@@ -348,169 +311,143 @@ footer.foot p{margin:0;max-width:62ch}
   <div class="inner">
     <div class="sh"><h3 id="h-alb">סקי 2026</h3><span>לה מונייר · השנה שעברה, באותו מתחם</span></div>
     <div class="strip" id="album">
-      <figure class="clip" data-on="0"><span class="snd">מושתק</span><video src="video/mohawk.mp4" poster="poster/mohawk.jpg" muted loop playsinline preload="none"></video><figcaption>קסדת מוהוק</figcaption></figure>
-      <figure class="clip" data-on="0"><span class="snd">מושתק</span><video src="video/lechaim.mp4" poster="poster/lechaim.jpg" muted loop playsinline preload="none"></video><figcaption>לחיים על ההר</figcaption></figure>
-      <figure class="clip" data-on="0"><span class="snd">מושתק</span><video src="video/pass-3vallees.mp4" poster="poster/pass-3vallees.jpg" muted loop playsinline preload="none"></video><figcaption>כרטיס Les 3 Vallées</figcaption></figure>
-      <figure class="clip" data-on="0"><span class="snd">מושתק</span><video src="video/meribel-park.mp4" poster="poster/meribel-park.jpg" muted loop playsinline preload="none"></video><figcaption>פארק הקפיצות, מריבל</figcaption></figure>
-      <figure class="clip" data-on="0"><span class="snd">מושתק</span><video src="video/slopes-stats.mp4" poster="poster/slopes-stats.jpg" muted loop playsinline preload="none"></video><figcaption>42.8 ק״מ ביום אחד</figcaption></figure>
-      <figure class="clip" data-on="0"><span class="snd">מושתק</span><video src="video/piste-base.mp4" poster="poster/piste-base.jpg" muted loop playsinline preload="none"></video><figcaption>תחתית המסלול</figcaption></figure>
-      <figure class="clip" data-on="0"><span class="snd">מושתק</span><video src="video/village.mp4" poster="poster/village.jpg" muted loop playsinline preload="none"></video><figcaption>הכפר</figcaption></figure>
+      <figure class="clip"><span class="snd"><svg class="ic"><use href="#i-play"/></svg></span><video src="video/mohawk.mp4" poster="poster/mohawk.jpg" muted loop playsinline preload="none"></video><figcaption>קסדת מוהוק</figcaption></figure>
+      <figure class="clip"><span class="snd"><svg class="ic"><use href="#i-play"/></svg></span><video src="video/lechaim.mp4" poster="poster/lechaim.jpg" muted loop playsinline preload="none"></video><figcaption>לחיים על ההר</figcaption></figure>
+      <figure class="clip"><span class="snd"><svg class="ic"><use href="#i-play"/></svg></span><video src="video/pass-3vallees.mp4" poster="poster/pass-3vallees.jpg" muted loop playsinline preload="none"></video><figcaption>כרטיס Les 3 Vallées</figcaption></figure>
+      <figure class="clip"><span class="snd"><svg class="ic"><use href="#i-play"/></svg></span><video src="video/meribel-park.mp4" poster="poster/meribel-park.jpg" muted loop playsinline preload="none"></video><figcaption>פארק הקפיצות</figcaption></figure>
+      <figure class="clip"><span class="snd"><svg class="ic"><use href="#i-play"/></svg></span><video src="video/slopes-stats.mp4" poster="poster/slopes-stats.jpg" muted loop playsinline preload="none"></video><figcaption>42.8 ק״מ ביום</figcaption></figure>
+      <figure class="clip"><span class="snd"><svg class="ic"><use href="#i-play"/></svg></span><video src="video/piste-base.mp4" poster="poster/piste-base.jpg" muted loop playsinline preload="none"></video><figcaption>תחתית המסלול</figcaption></figure>
+      <figure class="clip"><span class="snd"><svg class="ic"><use href="#i-play"/></svg></span><video src="video/village.mp4" poster="poster/village.jpg" muted loop playsinline preload="none"></video><figcaption>הכפר</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="sect gut" data-bg="1" aria-labelledby="h-stn">
-  <div class="inner">
-    <div class="sect-h"><h2 id="h-stn">המסלול</h2></div>
-
-    <article class="glass stn" id="s-arrivee" data-alt="235" style="--c:var(--a235)">
-      <div class="panel-h"><span class="mk done">✓</span><h3>01 · ההגעה</h3><span class="alt">235 m</span></div>
-      <div class="panel-b">
-        <p>נוחתים, אוספים שני רכבים, ויוצאים מזרחה לעמק הטרנטז.</p>
-      </div>
-      <div class="rows">
-        <div class="row"><span class="tm">02:00</span><span><span class="t">יציאה לשדה</span><span class="d">נפגשים ויוצאים</span></span><span class="v">14/01</span></div>
-        <div class="row"><span class="tm">06:00</span><span><span class="t">המראה</span><span class="d">נתב״ג · טרמינל 1</span></span><span class="v">TLV</span></div>
-        <div class="row"><span class="tm">09:55</span><span><span class="t">נחיתה בליון</span><span class="d">שעון צרפת · שעה אחורה מישראל</span></span><span class="v">LYS</span></div>
-        <div class="row"><span class="mk sm done">✓</span><span><span class="t">כבודה</span><span class="d">מזוודה 20 ק״ג + טרולי</span></span><span class="v">לאדם</span></div>
-      </div>
-    </article>
-
-    <article class="glass stn" id="s-montee" data-alt="480" style="--c:var(--a480)">
-      <div class="panel-h"><span class="mk doing">●</span><h3>02 · העלייה</h3><span class="alt">480 m</span></div>
-      <div class="panel-b">
-        <p>קונים <b>למטה בעמק</b>, לא בקורשבל. ואז <b>2:45</b> של עלייה דרך מוטייה.</p>
-      </div>
-      <div class="rows">
-        <div class="row"><span class="mk sm done">✓</span><span><span class="t">העלייה דרך מוטייה</span><span class="d">הקטע המפותל</span></span><span class="v">2:45</span></div>
-        <div class="row"><span class="mk sm done">✓</span><span><span class="t">חמישי, לא שבת</span><span class="d">נמנענו מיום החלפת האורחים</span></span><span class="v">✓</span></div>
-      </div>
-    </article>
-
-    <article class="glass stn" id="s-base" data-alt="1850" data-bg="2" style="--c:var(--a1850)">
-      <div class="panel-h"><span class="mk done">✓</span><h3>03 · הבסיס</h3><span class="alt">1,850 m</span></div>
-      <div class="panel-b">
-        <p>שאלת עץ על שלושה מפלסים: חדר סקי למטה, <b>קמין ושולחן לעשרה</b> באמצע, חדרי שינה למעלה.</p>
-        <dl class="facts">
-          <div><dt>מפלסים</dt><dd>3</dd></div>
-          <div><dt>מיטות</dt><dd>10</dd></div>
-          <div><dt>לילות</dt><dd>7</dd></div>
-          <div><dt>לשולחן</dt><dd>10</dd></div>
-        </dl>
-        <div class="shots">
-          <figure><img src="photos/living-fire.jpg" alt="הסלון עם הקמין הדולק ושולחן האוכל"><figcaption>הסלון והקמין</figcaption></figure>
-          <figure><img src="photos/skiroom-boots.jpg" alt="חדר הסקי עם מתקן ייבוש מגפיים"><figcaption>חדר הסקי</figcaption></figure>
-        </div>
-      </div>
-    </article>
-
-    <article class="glass stn" id="s-domaine" data-alt="2738" data-bg="3" style="--c:var(--a2738)">
-      <div class="panel-h"><span class="mk doing">●</span><h3>04 · ההר</h3><span class="alt">2,738 m</span></div>
-      <div class="panel-b">
-        <p>אותו מתחם של 2026 — רק צד אחר שלו.</p>
-        <div class="prices">
-          <div class="ph">מחירים לאדם · עונת 2026/27</div>
-          <div class="rows">
-            <div class="row"><span class="mk sm doing">●</span><span><span class="t">סקיפס Les 3 Vallées</span><span class="d">6 ימים, מבוגר, עונה גבוהה</span></span><span class="v">€421</span></div>
-            <div class="row"><span class="mk sm doing">●</span><span><span class="t">סקיפס קורשבל בלבד</span><span class="d">6 ימים, רק עמק קורשבל</span></span><span class="v">€385</span></div>
-            <div class="row"><span class="mk sm done">✓</span><span><span class="t">ההפרש</span><span class="d">€360 לכל העשרה — על פי שלושה עמקים מול אחד</span></span><span class="v">€36</span></div>
-            <div class="row"><span class="mk sm cold">▲</span><span><span class="t">השכרת ציוד</span><span class="d">סט ביניים. דגמי פרימיום מגיעים ל־€300</span></span><span class="v">~€147</span></div>
-            <div class="row"><span class="mk sm cold">▲</span><span><span class="t">ביטוח Carré Neige</span><span class="d">מקורות חלוקים — לאמת בקופה</span></span><span class="v">€21—28</span></div>
-          </div>
-          <p class="rec"><b>ההמלצה: כרטיס כל המתחם.</b> €36 מפרידים בין עמק אחד לשלושה.</p>
-          <p class="src">מקורות צד־שלישי לעונת 2026/27. לאמת בקופה.</p>
-        </div>
-      </div>
-      <div class="rows">
-        <div class="row"><span class="mk sm done">✓</span><span><span class="t">שיא 2026</span><span class="d">42.8 ק״מ ו־12 ירידות ביום אחד</span></span><span class="v">הרף</span></div>
-      </div>
-    </article>
-
-    <article class="glass stn" id="s-retour" data-alt="235" style="--c:var(--a235)">
-      <div class="panel-h"><span class="mk done">✓</span><h3>05 · החזרה</h3><span class="alt">21/01</span></div>
-      <div class="panel-b">
-        <p>יוצאים מהשאלה בחצות ונוסעים בלילה. <b>לארוז ולהעמיס את הרכבים לפני שיושנים</b> — הלילה האחרון עובר על הכביש.</p>
-      </div>
-      <div class="rows">
-        <div class="row"><span class="tm">00:00</span><span><span class="t">יציאה מהשאלה</span><span class="d">נסיעת לילה · בשדה סביב 03:00</span></span><span class="v">21/01</span></div>
-        <div class="row"><span class="tm">11:00</span><span><span class="t">המראה מליון</span><span class="d">שעון צרפת</span></span><span class="v">LYS</span></div>
-        <div class="row"><span class="tm">16:30</span><span><span class="t">נחיתה בנתב״ג</span><span class="d">משוער · שעון ישראל</span></span><span class="v">TLV</span></div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="sect gut" data-bg="4" aria-labelledby="h-walk">
+<section class="sect gut" data-bg="1" aria-labelledby="h-day">
   <div class="inner">
     <div class="sect-h">
-      <h2 id="h-walk">הליכה בשאלה</h2>
-      <p>שלושה מפלסים, 15 חללים.</p>
+      <span class="icw"><svg class="ic"><use href="#i-takeoff"/></svg></span>
+      <div class="tx"><h2 id="h-day">יום ההגעה</h2><p>חמישי, 14 בינואר · הכל לפי הסדר</p></div>
+    </div>
+    <div class="glass day">
+      <div class="leg"><span class="icw g"><svg class="ic"><use href="#i-car"/></svg></span><div class="bd"><span class="tm">02:00</span><b>יציאה לשדה</b><span class="d">נפגשים ויוצאים</span></div></div>
+      <div class="leg"><span class="icw"><svg class="ic"><use href="#i-takeoff"/></svg></span><div class="bd"><span class="tm">06:00</span><b>המראה מנתב״ג</b><span class="d">טרמינל 1</span></div></div>
+      <div class="leg"><span class="icw"><svg class="ic"><use href="#i-landing"/></svg></span><div class="bd"><span class="tm">09:55</span><b>נחיתה בליון</b><span class="d">שעון צרפת · שעה אחורה מישראל</span></div></div>
+      <div class="leg" data-bg="2"><span class="icw"><svg class="ic"><use href="#i-cart"/></svg></span><div class="bd"><span class="tm">12:00</span><b>לידל</b><span class="d">יוצאים מהשדה. שתייה ומוצרי בסיס לשבוע</span></div></div>
+      <div class="leg"><span class="icw"><svg class="ic"><use href="#i-shop"/></svg></span><div class="bd"><b>ללי מרקט</b><span class="d">החנות הכשרה בליון — בשר, שניצלים, פלטה לשבת</span><span class="tag">כשר</span></div></div>
+      <div class="leg"><span class="icw"><svg class="ic"><use href="#i-van"/></svg></span><div class="bd"><span class="tm">2:45</span><b>נסיעה לקורשבל</b><span class="d">ישירות מליון, דרך מוטייה</span></div></div>
+      <div class="leg"><span class="icw g"><svg class="ic"><use href="#i-house"/></svg></span><div class="bd"><span class="tm">~17:00</span><b>הגעה לבית</b><span class="d">פריקה וחדר סקי</span></div></div>
+    </div>
+    <dl class="facts">
+      <div><dt>מזוודה</dt><dd>20<span style="font-size:.9rem"> ק״ג</span></dd></div>
+      <div><dt>טרולי</dt><dd>1</dd></div>
+      <div><dt>נסיעה</dt><dd>2:45</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sect gut" data-bg="3" aria-labelledby="h-house">
+  <div class="inner">
+    <div class="sect-h">
+      <span class="icw"><svg class="ic"><use href="#i-house"/></svg></span>
+      <div class="tx"><h2 id="h-house">הבית</h2><p>בית עץ בקורשבל · 24 תמונות</p></div>
     </div>
     <div class="glass">
-      <div class="lvls" id="lvls"></div>
-      <button class="walk-cta" id="walkOpen" type="button">
-        <span>התחל את ההליכה</span>
-        <span aria-hidden="true">←</span>
+      <div class="peek" id="peek"></div>
+      <dl class="facts" style="margin:1.05rem;border-radius:12px">
+        <div><dt>מיטות</dt><dd>10</dd></div>
+        <div><dt>לילות</dt><dd>7</dd></div>
+        <div><dt>לשולחן</dt><dd>10</dd></div>
+      </dl>
+      <button class="story-cta" id="storyOpen" type="button">
+        <svg class="ic"><use href="#i-play"/></svg>
+        <span>לראות את כל הבית</span>
       </button>
     </div>
   </div>
 </section>
 
-<section class="sect gut" data-bg="2" aria-labelledby="h-kit">
+<section class="sect gut" data-bg="4" aria-labelledby="h-mt">
   <div class="inner">
-    <div class="sect-h"><h2 id="h-kit">הציוד</h2></div>
-    <div class="two">
-      <div class="glass">
-        <div class="panel-h"><span class="mk doing">●</span><h3>הרשימה שלך</h3></div>
-        <div class="panel-b">
-          <div class="bar">
-            <span>ארזת</span>
-            <div class="track"><i id="kitFill"></i></div>
-            <b><span id="kitDone">0</span>/<span id="kitAll">0</span></b>
-          </div>
-          <div id="kit"></div>
+    <div class="sect-h">
+      <span class="icw"><svg class="ic"><use href="#i-mountain"/></svg></span>
+      <div class="tx"><h2 id="h-mt">ההר</h2><p>לה טרואה ואלה · אותו מתחם של 2026</p></div>
+    </div>
+    <div class="glass">
+      <div class="prices" style="margin:0;border:0;border-radius:0">
+        <div class="ph">מחירים לאדם · עונת 2026/27</div>
+        <div class="rows">
+          <div class="row"><span class="icw sm"><svg class="ic"><use href="#i-ticket"/></svg></span><span><span class="t">סקיפס Les 3 Vallées</span><span class="d">6 ימים, מבוגר, עונה גבוהה</span></span><span class="v">€421</span></div>
+          <div class="row"><span class="icw sm"><svg class="ic"><use href="#i-ticket"/></svg></span><span><span class="t">סקיפס קורשבל בלבד</span><span class="d">6 ימים, רק עמק קורשבל</span></span><span class="v">€385</span></div>
+          <div class="row"><span class="icw sm g"><svg class="ic"><use href="#i-check"/></svg></span><span><span class="t">ההפרש</span><span class="d">€360 לכל העשרה — שלושה עמקים מול אחד</span></span><span class="v">€36</span></div>
+          <div class="row"><span class="icw sm s"><svg class="ic"><use href="#i-lift"/></svg></span><span><span class="t">השכרת ציוד</span><span class="d">סט ביניים. פרימיום מגיע ל־€300</span></span><span class="v">~€147</span></div>
+          <div class="row"><span class="icw sm s"><svg class="ic"><use href="#i-alert"/></svg></span><span><span class="t">ביטוח Carré Neige</span><span class="d">מקורות חלוקים — לאמת בקופה</span></span><span class="v">€21—28</span></div>
         </div>
-      </div>
-      <div class="glass">
-        <div class="panel-h"><span class="mk cold">▲</span><h3>הנוסעים</h3></div>
-        <div class="panel-b">
-          <div class="rack" id="rack"></div>
-        </div>
+        <p class="rec"><b>ההמלצה: כרטיס כל המתחם.</b> €36 מפרידים בין עמק אחד לשלושה.</p>
+        <p class="src">מקורות צד־שלישי לעונת 2026/27. לאמת בקופה. אם לא גולשים בשבת — לבדוק מחיר ל־5 ימים.</p>
       </div>
     </div>
   </div>
 </section>
 
+<section class="sect gut" data-bg="5" aria-labelledby="h-ret">
+  <div class="inner">
+    <div class="sect-h">
+      <span class="icw"><svg class="ic"><use href="#i-landing"/></svg></span>
+      <div class="tx"><h2 id="h-ret">החזרה</h2><p>חמישי, 21 בינואר · נסיעת לילה</p></div>
+    </div>
+    <div class="glass day">
+      <div class="leg"><span class="icw"><svg class="ic"><use href="#i-van"/></svg></span><div class="bd"><span class="tm">00:00</span><b>יציאה מהבית</b><span class="d">נוסעים בלילה · בשדה סביב 03:00</span><span class="tag">לארוז ולהעמיס לפני השינה</span></div></div>
+      <div class="leg"><span class="icw"><svg class="ic"><use href="#i-takeoff"/></svg></span><div class="bd"><span class="tm">11:00</span><b>המראה מליון</b><span class="d">שעון צרפת</span></div></div>
+      <div class="leg"><span class="icw g"><svg class="ic"><use href="#i-landing"/></svg></span><div class="bd"><span class="tm">16:30</span><b>נחיתה בנתב״ג</b><span class="d">משוער · שעון ישראל</span></div></div>
+    </div>
+  </div>
+</section>
 
+<section class="sect gut" data-bg="3" aria-labelledby="h-pax">
+  <div class="inner">
+    <div class="sect-h">
+      <span class="icw"><svg class="ic"><use href="#i-passport"/></svg></span>
+      <div class="tx"><h2 id="h-pax">הנוסעים</h2><p>שבעה סגרו כרטיס · שלושה מקומות פנויים</p></div>
+    </div>
+    <div class="rack" id="rack"></div>
+  </div>
+</section>
 
+<section class="sect gut" data-bg="4" aria-labelledby="h-kit">
+  <div class="inner">
+    <div class="sect-h">
+      <span class="icw"><svg class="ic"><use href="#i-bag"/></svg></span>
+      <div class="tx"><h2 id="h-kit">הציוד</h2><p>סמן מה כבר ארזת · נשמר בטלפון שלך</p></div>
+    </div>
+    <div class="glass">
+      <div style="padding:1.05rem">
+        <div class="bar"><span>ארזת</span><div class="track"><i id="kitFill"></i></div><b><span id="kitDone">0</span>/<span id="kitAll">0</span></b></div>
+        <div id="kit"></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="sect gut admin" data-bg="2" aria-labelledby="h-adm">
   <div class="inner">
     <button class="adm-t" id="admT" type="button" aria-expanded="false" aria-controls="admBox">
       <span class="adm-l"><b id="h-adm">ניהול הטיול</b><small>מה שעוד צריך לסגור — לא נוגע לנוסעים</small></span>
       <span class="adm-n">5 פתוחות</span>
-      <span class="adm-c" aria-hidden="true">▾</span>
+      <span class="adm-c"><svg class="ic"><use href="#i-chev"/></svg></span>
     </button>
     <div id="admBox" hidden>
       <div class="glass" style="margin-top:.7rem">
         <div class="rows">
-        <div class="row"><span class="mk done">✓</span><span><span class="t">שעות טיסה</span><span class="d">02:00 יציאה · 06:00 המראה · 09:55 נחיתה · חזור 11:00</span></span><span class="v">סגור</span></div>
-        <div class="row"><span class="mk open">!</span><span><span class="t">שרשראות שלג</span><span class="d">לוודא שכלולות בהשכרה ולא תוספת בדלפק</span></span><span class="v">אתה</span></div>
-        <div class="row"><span class="mk doing">●</span><span><span class="t">סקיפס</span><span class="d">נבדק: €421 כל המתחם מול €385 קורשבל בלבד</span></span><span class="v">לאשר</span></div>
-        <div class="row"><span class="mk doing">●</span><span><span class="t">חלוקת מיטות</span><span class="d">עשר מיטות, ועוד שניים שמצטרפים באמצע</span></span><span class="v">אתה</span></div>
-        <div class="row"><span class="mk doing">●</span><span><span class="t">סופר בעמק</span><span class="d">Lidl או Leclerc — השני גדול יותר לעשרה</span></span><span class="v">אתה</span></div>
-        <div class="row"><span class="mk cold">▲</span><span><span class="t">ביטוח סקי</span><span class="d">חילוץ במדרון הוא סעיף נפרד מביטוח נסיעות</span></span><span class="v">כל אחד</span></div>
-        <div class="row"><span class="mk done">✓</span><span><span class="t">הלינה</span><span class="d">שאלת עץ, שלושה מפלסים, עשר מיטות, חדר סקי וקמין</span></span><span class="v">סגור</span></div>
-        <div class="row"><span class="mk done">✓</span><span><span class="t">התאריכים</span><span class="d">חמישי לחמישי — נמנענו מיום החלפת האורחים</span></span><span class="v">סגור</span></div>
-        <div class="row"><span class="mk done">✓</span><span><span class="t">הרכבים</span><span class="d">תשעה מקומות לחמישה נוסעים, ורכב שני לשאר</span></span><span class="v">סגור</span></div>
-      </div>
-        <div class="key">
-        <span><i class="mk sm done">✓</i> סגור</span>
-        <span><i class="mk sm doing">●</i> בטיפול</span>
-        <span><i class="mk sm open">!</i> דחוף</span>
-        <span><i class="mk sm cold">▲</i> לא נגענו</span>
-      </div>
-        <div style="height:1rem"></div>
+          <div class="row"><span class="icw sm r"><svg class="ic"><use href="#i-alert"/></svg></span><span><span class="t">שרשראות שלג</span><span class="d">לוודא שכלולות בהשכרה ולא תוספת בדלפק</span></span><span class="v">אתה</span></div>
+          <div class="row"><span class="icw sm"><svg class="ic"><use href="#i-dash"/></svg></span><span><span class="t">אישור הסקיפס</span><span class="d">€421 כל המתחם · לבדוק גם 5 ימים</span></span><span class="v">לאשר</span></div>
+          <div class="row"><span class="icw sm"><svg class="ic"><use href="#i-dash"/></svg></span><span><span class="t">חלוקת מיטות</span><span class="d">עשר מיטות, ועוד שניים שמצטרפים באמצע</span></span><span class="v">אתה</span></div>
+          <div class="row"><span class="icw sm"><svg class="ic"><use href="#i-dash"/></svg></span><span><span class="t">שלושה מקומות פנויים</span><span class="d">7 מתוך 10 סגרו כרטיס</span></span><span class="v">אתה</span></div>
+          <div class="row"><span class="icw sm s"><svg class="ic"><use href="#i-snooze"/></svg></span><span><span class="t">ביטוח סקי</span><span class="d">חילוץ במדרון הוא סעיף נפרד</span></span><span class="v">כל אחד</span></div>
+          <div class="row"><span class="icw sm g"><svg class="ic"><use href="#i-check"/></svg></span><span><span class="t">טיסות</span><span class="d">הלוך ושוב נסגרו</span></span><span class="v">סגור</span></div>
+          <div class="row"><span class="icw sm g"><svg class="ic"><use href="#i-check"/></svg></span><span><span class="t">לינה</span><span class="d">בית עץ, עשר מיטות, חדר סקי וקמין</span></span><span class="v">סגור</span></div>
+          <div class="row"><span class="icw sm g"><svg class="ic"><use href="#i-check"/></svg></span><span><span class="t">רכבים</span><span class="d">תשעה מקומות לחמישה, ורכב שני לשאר</span></span><span class="v">סגור</span></div>
+          <div class="row"><span class="icw sm g"><svg class="ic"><use href="#i-check"/></svg></span><span><span class="t">קניות</span><span class="d">לידל לבסיס, ללי מרקט לכשר</span></span><span class="v">סגור</span></div>
+        </div>
       </div>
     </div>
   </div>
@@ -518,46 +455,40 @@ footer.foot p{margin:0;max-width:62ch}
 
 </main>
 
-<div class="ov" id="walk" hidden role="dialog" aria-modal="true" aria-label="הליכה בשאלה">
+<div class="ov" id="story" hidden role="dialog" aria-modal="true" aria-label="סיור בבית">
   <div class="ov-bar">
-    <button class="ov-x" id="walkX" type="button" aria-label="סגור">✕</button>
-    <div class="ov-ttl"><b id="walkLvl">—</b><span id="walkPos">—</span></div>
+    <button class="ov-x" id="storyX" type="button" aria-label="סגור"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div class="ov-ttl"><b>הבית</b><span id="storyPos">—</span></div>
   </div>
-  <div class="walk-stage" id="walkStage">
-    <p class="walk-hint" id="walkHint">החלק הצידה לחדר הבא · למעלה ולמטה להחלפת מפלס</p>
-    <div class="walk-info">
-      <h4 id="walkName">—</h4>
-      <p id="walkNote">—</p>
-      <div class="walk-dots" id="walkDots"></div>
-      <div class="walk-nav" id="walkNav"></div>
-    </div>
+  <div class="st-prog" id="storyProg"></div>
+  <div class="st-stage" id="storyStage">
+    <p class="st-hint" id="storyHint">גע במסך לתמונה הבאה</p>
+    <div class="st-cap"><h4 id="storyName">—</h4><p id="storyNote">—</p></div>
   </div>
 </div>
 
 <div class="ov" id="feed" hidden role="dialog" aria-modal="true" aria-label="סרטוני סקי 2026">
   <div class="ov-bar">
-    <button class="ov-x" id="feedX" type="button" aria-label="סגור">✕</button>
+    <button class="ov-x" id="feedX" type="button" aria-label="סגור"><svg class="ic"><use href="#i-x"/></svg></button>
     <div class="ov-ttl"><b>סקי 2026</b><span>לה מונייר · גלול למעלה ולמטה</span></div>
   </div>
   <div class="feed-scroll" id="feedScroll"></div>
   <div class="feed-rail" id="feedRail" aria-hidden="true"></div>
 </div>
 
-<footer class="foot gut" data-bg="3">
-  <div class="inner"><p>קורשבל 2027 · נבנה ל־14—21 בינואר. כל מספר כאן הוא אמיתי או מסומן במפורש כפתוח.</p></div>
+<footer class="foot gut" data-bg="5">
+  <div class="inner"><p>קורשבל 2027 · 14—21 בינואר. כל מספר כאן הוא אמיתי או מסומן במפורש כפתוח.</p></div>
 </footer>
-
 <script>
 (function(){
   "use strict";
   var reduce = false;
   try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e){}
-
-  /* ── countdown ── */
-  /* 02:00 Israel time on 14/01/2027. Israel is UTC+2 in January, so this is
-     pinned in UTC and reads the same on every device, wherever it is set. */
-  var T = Date.UTC(2027, 0, 14, 0, 0, 0);
   function p2(n){ return n<10 ? "0"+n : ""+n; }
+  function svgIc(id, cls){ return '<svg class="ic'+(cls?" "+cls:"")+'"><use href="#'+id+'"/></svg>'; }
+
+  /* ── countdown: 02:00 Israel on 14/01/2027 = 00:00 UTC, so every device agrees ── */
+  var T = Date.UTC(2027, 0, 14, 0, 0, 0);
   function tick(){
     var ms = Math.max(0, T - Date.now()), s = Math.floor(ms/1000);
     var v = { d:String(Math.floor(s/86400)), h:p2(Math.floor((s%86400)/3600)),
@@ -570,31 +501,28 @@ footer.foot p{margin:0;max-width:62ch}
   }
   tick(); setInterval(tick,1000);
 
-  /* ── backdrop swap ── */
-  var layers = [0,1,2,3,4].map(function(i){ return document.getElementById("bg"+i); });
-  var current = 0;
-  function showBg(i){
-    if (i === current || !layers[i]) return;
-    layers.forEach(function(L,n){ if (L) L.classList.toggle("on", n === i); });
-    current = i;
-  }
-  var bgMarks = Array.prototype.slice.call(document.querySelectorAll("[data-bg]"));
+  /* ── backdrop ── */
+  var layers = [0,1,2,3,4,5].map(function(i){ return document.getElementById("bg"+i); });
+  var cur = 0;
+  var marks = Array.prototype.slice.call(document.querySelectorAll("[data-bg]"));
   function onScroll(){
     var mid = window.innerHeight * 0.45, pick = 0;
-    for (var i=0;i<bgMarks.length;i++){
-      if (bgMarks[i].getBoundingClientRect().top <= mid) pick = +bgMarks[i].getAttribute("data-bg");
+    for (var i=0;i<marks.length;i++){
+      if (marks[i].getBoundingClientRect().top <= mid) pick = +marks[i].getAttribute("data-bg");
     }
-    showBg(pick);
+    if (pick !== cur && layers[pick]){
+      layers.forEach(function(L,n){ if (L) L.classList.toggle("on", n === pick); });
+      cur = pick;
+    }
   }
   var ticking = false;
   window.addEventListener("scroll", function(){
-    if (ticking) return;
-    ticking = true;
+    if (ticking) return; ticking = true;
     requestAnimationFrame(function(){ ticking = false; onScroll(); });
   }, {passive:true});
   onScroll();
 
-  /* ── snow ── */
+  /* ── snow, and it gets out of your way ── */
   var cv = document.getElementById("snow");
   if (cv && !reduce){
     var ctx = cv.getContext("2d"), W=0, H=0, dpr = Math.min(window.devicePixelRatio||1, 1.5), flakes = [];
@@ -606,88 +534,190 @@ footer.foot p{margin:0;max-width:62ch}
       flakes = [];
       for (var i=0;i<want;i++){
         var depth = Math.random();
-        flakes.push({
-          x: Math.random()*W,
-          y: Math.random()*H,
-          r: 0.7 + depth*2.1,
-          vy: 0.18 + depth*0.55,
-          vx: (Math.random()-0.5)*0.22,
-          a: 0.16 + depth*0.42,
-          ph: Math.random()*Math.PI*2
-        });
+        flakes.push({x:Math.random()*W, y:Math.random()*H, r:0.7+depth*2.1,
+                     vy:0.18+depth*0.55, vx:(Math.random()-0.5)*0.22,
+                     a:0.16+depth*0.42, ph:Math.random()*Math.PI*2});
       }
     }
     sizeIt();
     var rz; window.addEventListener("resize", function(){ clearTimeout(rz); rz = setTimeout(sizeIt, 220); });
-
     var running = true;
     document.addEventListener("visibilitychange", function(){ running = !document.hidden; });
-
-    /* the snow gets out of your way */
-    var px = -999, py = -999, pOn = false, pFade = 0, R = 118;
-    window.addEventListener("pointermove", function(e){
-      px = e.clientX; py = e.clientY; pOn = true; pFade = 1;
-    }, {passive:true});
-    window.addEventListener("pointerleave", function(){ pOn = false; }, {passive:true});
-
+    var px=-999, py=-999, pOn=false, pFade=0, R=118;
+    window.addEventListener("pointermove", function(e){ px=e.clientX; py=e.clientY; pOn=true; pFade=1; }, {passive:true});
+    window.addEventListener("pointerleave", function(){ pOn=false; }, {passive:true});
     function draw(){
       requestAnimationFrame(draw);
       if (!running) return;
       ctx.clearRect(0,0,W,H);
-      ctx.fillStyle = "#EAF2FA";
+      ctx.fillStyle = "#E8F3FC";
       if (!pOn && pFade > 0) pFade = Math.max(0, pFade - 0.02);
       for (var i=0;i<flakes.length;i++){
         var f = flakes[i];
-        f.ph += 0.012;
-        f.y += f.vy;
-        f.x += f.vx + Math.sin(f.ph)*0.28;
-
+        f.ph += 0.012; f.y += f.vy; f.x += f.vx + Math.sin(f.ph)*0.28;
         if (pFade > 0){
-          var dx = f.x - px, dy = f.y - py;
-          var d2 = dx*dx + dy*dy;
+          var dx=f.x-px, dy=f.y-py, d2=dx*dx+dy*dy;
           if (d2 < R*R && d2 > 0.5){
-            var d = Math.sqrt(d2);
-            var push = (1 - d/R) * 2.3 * pFade * (0.45 + f.r*0.3);
-            f.x += (dx/d) * push;
-            f.y += (dy/d) * push * 0.65;
+            var d = Math.sqrt(d2), push = (1-d/R)*2.3*pFade*(0.45+f.r*0.3);
+            f.x += (dx/d)*push; f.y += (dy/d)*push*0.65;
           }
         }
-
-        if (f.y > H+6){ f.y = -6; f.x = Math.random()*W; }
-        else if (f.y < -14){ f.y = -6; }
+        if (f.y > H+6){ f.y=-6; f.x=Math.random()*W; } else if (f.y < -14){ f.y=-6; }
         if (f.x < -8) f.x = W+8; else if (f.x > W+8) f.x = -8;
         ctx.globalAlpha = f.a;
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, 6.283);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,6.283); ctx.fill();
       }
       ctx.globalAlpha = 1;
     }
     draw();
   }
 
-  /* ── passes ── */
-  var PEOPLE = ["מוישי ריינר","שלומי ביטון","יעקב אסייג","יצחק אנדיבו",
-                "אריה אטיאס","שמוליק קורלנסקי","אבי רעני"];
-  var PCOL = ["#67C98E","#35BDD0","#5B9CF5","#9B8CFF","#FF8FA3","#FFB357","#F2C94C"];
+  /* ── overlay plumbing ── */
+  var lockAt = 0;
+  function lockBody(on){
+    if (on){ lockAt = window.pageYOffset; document.body.style.overflow = "hidden"; }
+    else { document.body.style.overflow = ""; window.scrollTo(0, lockAt); }
+  }
+
+  /* ── the house, as one flat story ── */
+  var HOUSE = [
+    ["exterior-day","מבחוץ","שלושה מפלסים, מרפסות לרוחב החזית, ויער אשוחים מסביב"],
+    ["street","הרחוב","הכפר המושלג שבו עומד הבית"],
+    ["skiroom-boots","חדר הסקי","מתקן ייבוש מגפיים ודלתות אחסון למגלשיים"],
+    ["skiroom-bench","ספסל הציוד","ספסל עץ בצורת ר׳, קיר אבן כהה, ושקעי חשמל"],
+    ["openplan","החלל הפתוח","מטבח, פינת אוכל וסלון — הכל חלל אחד"],
+    ["living-fire","הסלון והקמין","קמין בוער, ספה אדומה פינתית, שולחן ערוך לעשרה"],
+    ["living-closeup","הקמין","ערימת עצים, טלוויזיה בגומחה, שולחן קפה מעץ מלא"],
+    ["dining","פינת האוכל","עשרה מקומות, כיסאות עץ עם לבבות חרוטים"],
+    ["kitchen","המטבח","תנור, כיריים אינדוקציה, מדיח ומקרר גדול"],
+    ["view-balcony","המרפסת","אשוחים מושלגים, הרים, ועננים מתחת לקו הרכס"],
+    ["room-master","החדר הראשי","מיטה זוגית גדולה, שני חלונות ודלת מרפסת"],
+    ["room-attic","חדר עליית הגג","קורות עץ חשופות ותקרה משופעת"],
+    ["room-twin-balcony","חדר התאומים","שתי מיטות יחיד ודלת מרפסת"],
+    ["room-wardrobe","חדר הארון","ארון עץ גבוה ונוף לעצים מושלגים"],
+    ["room-balcony-view","חדר עם נוף","מיטה זוגית ומרפסת אל ההרים"],
+    ["room-bath-open","החדר עם האמבטיה","שתי מיטות יחיד, אמבטיה ושירותים בחדר"],
+    ["room-ensuite-twin","חדר עם מקלחת","שתי מיטות יחיד ורחצה צמודה"],
+    ["room-small","החדר הקטן","חלון מרובע קטן. הכי אינטימי בבית"],
+    ["room-doorway","המעבר","הדלת והמראה בין החדרים"],
+    ["bath-shower","חדר הרחצה","מקלחון, כיור וקולב"],
+    ["bath-tub","האמבטיה","כיור על משטח עץ וחלון אל השלג"],
+    ["exterior-front","חזית הבית","המרפסות לרוחב, והחניות למטה"],
+    ["pines","היער","האשוחים שמקיפים את הבית"],
+    ["resort-parking","הכפר מלמעלה","העמק, החניות והרכס ממול"]
+  ];
+
+  var peek = document.getElementById("peek");
+  if (peek){
+    HOUSE.slice(0,8).forEach(function(r){
+      var im = document.createElement("img");
+      im.src = "photos/"+r[0]+"-thumb.jpg"; im.alt = r[1]; im.loading = "lazy";
+      peek.appendChild(im);
+    });
+  }
+
+  var story = document.getElementById("story"), stage = document.getElementById("storyStage");
+  var sImgs = [], si = 0, sReady = false;
+  function buildStory(){
+    if (sReady || !stage) return;
+    var prog = document.getElementById("storyProg");
+    HOUSE.forEach(function(r){
+      var im = document.createElement("img");
+      im.alt = r[1]; im.setAttribute("data-src","photos/"+r[0]+".jpg");
+      stage.insertBefore(im, stage.firstChild);
+      sImgs.push(im);
+      prog.appendChild(document.createElement("i"));
+    });
+    sReady = true;
+  }
+  function ensure(i){
+    [i-1,i,i+1,i+2].forEach(function(n){
+      var im = sImgs[n];
+      if (im && !im.src) im.src = im.getAttribute("data-src");
+    });
+  }
+  function renderStory(){
+    ensure(si);
+    sImgs.forEach(function(im,n){ im.classList.toggle("on", n === si); });
+    var bars = document.getElementById("storyProg").children;
+    for (var i=0;i<bars.length;i++) bars[i].classList.toggle("on", i <= si);
+    document.getElementById("storyName").textContent = HOUSE[si][1];
+    document.getElementById("storyNote").textContent = HOUSE[si][2];
+    document.getElementById("storyPos").textContent = (si+1) + " מתוך " + HOUSE.length;
+  }
+  function stepStory(n){
+    var next = si + n;
+    if (next < 0) next = 0;
+    if (next >= HOUSE.length){ closeStory(); return; }
+    si = next; renderStory();
+  }
+  function openStory(){
+    buildStory(); si = 0; renderStory();
+    story.hidden = false; lockBody(true);
+    var hint = document.getElementById("storyHint");
+    if (hint){ hint.classList.remove("gone"); setTimeout(function(){ hint.classList.add("gone"); }, 3000); }
+    document.getElementById("storyX").focus();
+  }
+  function closeStory(){ story.hidden = true; lockBody(false); }
+  var so = document.getElementById("storyOpen");
+  if (so) so.addEventListener("click", openStory);
+  var sx = document.getElementById("storyX");
+  if (sx) sx.addEventListener("click", closeStory);
+
+  if (stage){
+    /* tap: the start-side quarter goes back, the rest goes forward */
+    stage.addEventListener("click", function(e){
+      var r = stage.getBoundingClientRect();
+      stepStory(e.clientX > r.left + r.width*0.75 ? -1 : 1);
+    });
+    var dx0=0, dy0=0, tracking=false;
+    stage.addEventListener("pointerdown", function(e){ dx0=e.clientX; dy0=e.clientY; tracking=true; });
+    stage.addEventListener("pointerup", function(e){
+      if (!tracking) return; tracking = false;
+      var dx = e.clientX-dx0, dy = e.clientY-dy0;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)){ stepStory(dx < 0 ? 1 : -1); }
+      else if (dy > 70) closeStory();
+    });
+    stage.addEventListener("pointercancel", function(){ tracking = false; });
+  }
+
+  /* ── boarding passes ── */
+  var PAX = [
+    ["מוישי ריינר","REINER/MOISHY"],
+    ["שלומי ביטון","BITON/SHLOMI"],
+    ["יעקב אסייג","ASSAYAG/YAAKOV"],
+    ["יצחק אנדיבו","ANDIBO/YITZHAK"],
+    ["אריה אטיאס","ATIAS/ARIE"],
+    ["שמוליק קורלנסקי","KORLANSKY/SHMULIK"],
+    ["אבי רעני","REANI/AVI"]
+  ];
   var rack = document.getElementById("rack");
   if (rack){
     for (var i=0;i<10;i++){
-      var nm = PEOPLE[i];
+      var p = PAX[i];
       var c = document.createElement("div");
-      c.className = "pass" + (nm ? "" : " free");
-      if (nm) c.style.setProperty("--pc", PCOL[i % PCOL.length]);
-      c.innerHTML = '<span class="pn">'+(nm ? "סגר כרטיס" : "מקום "+p2(i+1))+'</span>' +
-                    '<span class="nm"></span><div class="pb"><i></i></div>' +
-                    '<span class="pc">'+(nm ? "טרם ארז" : "פנוי")+'</span>';
-      c.querySelector(".nm").textContent = nm || "—";
+      c.className = "bp" + (p ? "" : " free");
+      var bars = "";
+      for (var k=0;k<13;k++) bars += '<i style="width:'+(k%3===0?3:1.5)+'px"></i>';
+      c.innerHTML =
+        '<div class="bp-main">' +
+          '<div class="bp-top"><span>BOARDING PASS</span><span>·</span><span>14 JAN 2027</span></div>' +
+          '<div class="bp-rt"><span>TLV</span>' + svgIc('i-takeoff') + '<span>LYS</span></div>' +
+          '<span class="lat"></span><span class="heb"></span>' +
+          '<div class="bp-foot">' +
+            '<span>FLIGHT<i>—</i></span><span>SEAT<i>—</i></span><span>BOARDING<i>' + (p ? "06:00" : "—") + '</i></span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="bp-stub"><div class="bp-bars">' + bars + '</div></div>';
+      c.querySelector(".lat").textContent = p ? p[1] : "SEAT " + p2(i+1) + " — OPEN";
+      c.querySelector(".heb").textContent = p ? p[0] : "מקום פנוי";
       rack.appendChild(c);
     }
   }
 
   /* ── kit ── */
   var GROUPS = [
-    ["על הגוף במדרון", [
+    ["על הגוף במדרון","i-jacket",[
       ["מעיל סקי אטום","שכבה חיצונית אמיתית, לא ג׳קט עירוני"],
       ["מכנסי סקי","עם רוכסני אוורור אם יש"],
       ["שכבת בסיס תרמית","שתיים — אחת מתייבשת, אחת עליך"],
@@ -696,18 +726,18 @@ footer.foot p{margin:0;max-width:62ch}
       ["גרבי סקי גבוהים","שלושה זוגות לפחות"],
       ["באף או נקמן",""]
     ]],
-    ["ראש ועור", [
+    ["ראש ועור","i-sun",[
       ["משקפי סקי","עדשה לאור נמוך לימים מעוננים"],
       ["קסדה","רק אם לא שוכרים שם"],
-      ["קרם הגנה 50","השלג מחזיר את השמש מלמטה — נשרפים גם בעננים"],
+      ["קרם הגנה 50","השלג מחזיר את השמש מלמטה"],
       ["משחת שפתיים עם הגנה",""]
     ]],
-    ["ערב ובית", [
+    ["ערב ובית","i-moon",[
       ["נעליים לשלג","לא סניקרס. הכפור בערב אמיתי"],
-      ["בגדים לערב בשאלה",""],
+      ["בגדים לערב בבית",""],
       ["כפכפים למקלחת",""]
     ]],
-    ["לא לשכוח", [
+    ["לא לשכוח","i-passport",[
       ["דרכון","בתוקף שישה חודשים קדימה"],
       ["ביטוח נסיעות עם כיסוי סקי","חילוץ במדרון הוא סעיף נפרד"],
       ["מטען נייד","הקור מרוקן סוללה מהר"],
@@ -715,24 +745,28 @@ footer.foot p{margin:0;max-width:62ch}
       ["מתאם לשקע צרפתי",""]
     ]]
   ];
-  var kit = document.getElementById("kit"), STORE = "courchevel.kit.v1", saved = {}, boxes = [];
+  var kit = document.getElementById("kit"), STORE = "courchevel.kit.v2", saved = {}, boxes = [];
   try { saved = JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch(e){ saved = {}; }
   function refresh(){
     var done = 0;
     for (var i=0;i<boxes.length;i++) if (boxes[i].checked) done++;
     var a = boxes.length;
-    var d1 = document.getElementById("kitDone"), a1 = document.getElementById("kitAll"), f1 = document.getElementById("kitFill");
+    var d1=document.getElementById("kitDone"), a1=document.getElementById("kitAll"), f1=document.getElementById("kitFill");
     if (d1) d1.textContent = String(done);
     if (a1) a1.textContent = String(a);
     if (f1) f1.style.width = a ? ((done/a)*100).toFixed(1)+"%" : "0";
   }
   if (kit){
     GROUPS.forEach(function(grp, gi){
-      var h = document.createElement("p"); h.className = "gh"; h.textContent = grp[0]; kit.appendChild(h);
-      grp[1].forEach(function(row, ri){
+      var h = document.createElement("p");
+      h.className = "gh";
+      h.innerHTML = svgIc(grp[1]) + "<span></span>";
+      h.querySelector("span").textContent = grp[0];
+      kit.appendChild(h);
+      grp[2].forEach(function(row, ri){
         var id = "kit-"+gi+"-"+ri;
         var lab = document.createElement("label"); lab.className = "kit"; lab.setAttribute("for", id);
-        var inp = document.createElement("input"); inp.type = "checkbox"; inp.id = id; inp.checked = !!saved[id];
+        var inp = document.createElement("input"); inp.type="checkbox"; inp.id=id; inp.checked = !!saved[id];
         var sp = document.createElement("span"); sp.textContent = row[0];
         if (row[1]){ var sm = document.createElement("small"); sm.textContent = row[1]; sp.appendChild(sm); }
         inp.addEventListener("change", function(){
@@ -755,105 +789,75 @@ footer.foot p{margin:0;max-width:62ch}
       admT.setAttribute("aria-expanded", on ? "true" : "false");
       try { localStorage.setItem(AK, on ? "1" : "0"); } catch(e){}
     }
-    var was = "0";
-    try { was = localStorage.getItem(AK) || "0"; } catch(e){}
+    var was = "0"; try { was = localStorage.getItem(AK) || "0"; } catch(e){}
     setAdmin(was === "1");
     admT.addEventListener("click", function(){ setAdmin(admBox.hidden); });
   }
 
-  /* ══ overlay plumbing ══ */
-  var scrollLock = 0;
-  function lockBody(on){
-    if (on){ scrollLock = window.pageYOffset; document.body.style.overflow = "hidden"; }
-    else { document.body.style.overflow = ""; window.scrollTo(0, scrollLock); }
-  }
-
-  /* ══ album strip → vertical feed ══ */
+  /* ── clips → vertical feed ── */
   var stripClips = Array.prototype.slice.call(document.querySelectorAll("#album .clip"));
   var CLIPS = stripClips.map(function(f){
     var v = f.querySelector("video");
-    var badge = f.querySelector(".snd");
-    if (badge) badge.textContent = "נגן";
     return { src:v.getAttribute("src"), poster:v.getAttribute("poster"),
              t:(f.querySelector("figcaption")||{}).textContent || "" };
   });
-
-  var feed = document.getElementById("feed");
-  var feedScroll = document.getElementById("feedScroll");
-  var feedRail = document.getElementById("feedRail");
-  var slides = [], feedBuilt = false, feedObs = null, feedIdx = 0;
+  var feed = document.getElementById("feed"), feedScroll = document.getElementById("feedScroll"),
+      feedRail = document.getElementById("feedRail"), slides = [], built = false;
 
   function buildFeed(){
-    if (feedBuilt || !feedScroll) return;
+    if (built || !feedScroll) return;
     CLIPS.forEach(function(c, i){
-      var s = document.createElement("div");
-      s.className = "slide";
+      var s = document.createElement("div"); s.className = "slide";
       var v = document.createElement("video");
       v.src = c.src; v.poster = c.poster; v.loop = true; v.playsInline = true;
       v.setAttribute("playsinline",""); v.preload = i === 0 ? "auto" : "none";
-      var m = document.createElement("div");
-      m.className = "meta";
+      var m = document.createElement("div"); m.className = "meta";
       m.innerHTML = '<b></b><span>לה מונייר · סקי 2026</span>';
       m.querySelector("b").textContent = c.t;
-      var pz = document.createElement("div");
-      pz.className = "pause"; pz.innerHTML = "<i></i>";
+      var pz = document.createElement("div"); pz.className = "pause"; pz.innerHTML = "<i></i>";
       s.appendChild(v); s.appendChild(pz); s.appendChild(m);
       s.addEventListener("click", function(){
         if (v.paused){ v.play().catch(function(){}); s.classList.remove("paused"); }
         else { v.pause(); s.classList.add("paused"); }
       });
-      feedScroll.appendChild(s);
-      slides.push(s);
-      var dot = document.createElement("i");
-      if (feedRail) feedRail.appendChild(dot);
+      feedScroll.appendChild(s); slides.push(s);
+      if (feedRail) feedRail.appendChild(document.createElement("i"));
     });
-
     if ("IntersectionObserver" in window){
-      feedObs = new IntersectionObserver(function(list){
+      var io = new IntersectionObserver(function(list){
         list.forEach(function(e){
           var i = slides.indexOf(e.target), v = e.target.querySelector("video");
           if (!v) return;
           if (e.isIntersecting && e.intersectionRatio > 0.6){
-            feedIdx = i;
             if (v.preload === "none") v.preload = "auto";
-            v.muted = false;
-            e.target.classList.remove("paused");
+            v.muted = false; e.target.classList.remove("paused");
             v.play().catch(function(){ v.muted = true; v.play().catch(function(){}); });
-            if (feedRail) Array.prototype.forEach.call(feedRail.children, function(d,n){ d.classList.toggle("on", n === i); });
-            // warm the neighbour so the next swipe is instant
+            if (feedRail) Array.prototype.forEach.call(feedRail.children, function(d,n){ d.classList.toggle("on", n===i); });
             var nx = slides[i+1] && slides[i+1].querySelector("video");
             if (nx && nx.preload === "none") nx.preload = "metadata";
-          } else {
-            v.pause(); v.muted = true;
-          }
+          } else { v.pause(); v.muted = true; }
         });
-      }, {root:feedScroll, threshold:[0, .6, .9]});
-      slides.forEach(function(s){ feedObs.observe(s); });
+      }, {root:feedScroll, threshold:[0,.6,.9]});
+      slides.forEach(function(s){ io.observe(s); });
     }
-    feedBuilt = true;
+    built = true;
   }
-
   function openFeed(i){
-    buildFeed();
-    feed.hidden = false;
-    lockBody(true);
-    var target = slides[i];
-    if (target) feedScroll.scrollTop = target.offsetTop;
-    var v = target && target.querySelector("video");
+    buildFeed(); feed.hidden = false; lockBody(true);
+    var t = slides[i];
+    if (t) feedScroll.scrollTop = t.offsetTop;
+    var v = t && t.querySelector("video");
     if (v){ v.muted = false; v.play().catch(function(){ v.muted = true; v.play().catch(function(){}); }); }
-    var x = document.getElementById("feedX");
-    if (x) x.focus();
+    document.getElementById("feedX").focus();
   }
   function closeFeed(){
     slides.forEach(function(s){ var v = s.querySelector("video"); if (v){ v.pause(); v.muted = true; } });
-    feed.hidden = true;
-    lockBody(false);
+    feed.hidden = true; lockBody(false);
   }
   stripClips.forEach(function(f, i){ f.addEventListener("click", function(){ openFeed(i); }); });
   var fx = document.getElementById("feedX");
   if (fx) fx.addEventListener("click", closeFeed);
 
-  /* keep the strip alive but quiet */
   if ("IntersectionObserver" in window){
     var sio = new IntersectionObserver(function(list){
       list.forEach(function(e){
@@ -868,156 +872,12 @@ footer.foot p{margin:0;max-width:62ch}
     stripClips.forEach(function(c){ sio.observe(c); });
   }
 
-  /* ══ walking the chalet ══ */
-  var HOUSE = [
-    { name:"מפלס הכניסה", fl:"−1", rooms:[
-      {img:"exterior-day",   t:"מבחוץ",           d:"שלושה מפלסים, מרפסות לרוחב החזית, ויער אשוחים מסביב."},
-      {img:"skiroom-boots",  t:"חדר הסקי",       d:"מתקן ייבוש מגפיים ודלתות אחסון למגלשיים. נכנסים, זורקים ציוד, ולא גוררים כלום למעלה."},
-      {img:"skiroom-bench",  t:"ספסל הציוד",     d:"ספסל עץ בצורת ר׳, קיר אבן כהה, ושקעי חשמל לייבוש."}
-    ]},
-    { name:"המפלס המרכזי", fl:"0", rooms:[
-      {img:"openplan",       t:"החלל הפתוח",     d:"מטבח, פינת אוכל וסלון — הכל חלל אחד. זאת הבמה המרכזית של השבוע."},
-      {img:"living-fire",    t:"הסלון",          d:"קמין בוער, ספה אדומה פינתית, ושולחן ערוך לעשרה."},
-      {img:"living-closeup", t:"הקמין",          d:"ערימת עצים, טלוויזיה בגומחה, ושולחן קפה מעץ מלא."},
-      {img:"dining",         t:"פינת האוכל",     d:"עשרה מקומות, כיסאות עץ עם לבבות חרוטים."},
-      {img:"kitchen",        t:"המטבח",          d:"תנור, כיריים אינדוקציה, מדיח, ומקרר־מקפיא גדול."},
-      {img:"view-balcony",   t:"המרפסת",         d:"אשוחים מושלגים, הרים, ועננים מתחת לקו הרכס."}
-    ]},
-    { name:"חדרי השינה", fl:"+1", rooms:[
-      {img:"room-master",     t:"החדר הראשי",    d:"מיטה זוגית גדולה, שני חלונות ודלת מרפסת, ספרייה."},
-      {img:"room-attic",      t:"חדר עליית הגג", d:"קורות עץ חשופות ותקרה משופעת, דלת למרפסת."},
-      {img:"room-twin-balcony", t:"חדר התאומים", d:"שתי מיטות יחיד ודלת מרפסת עם נוף."},
-      {img:"room-wardrobe",   t:"חדר הארון",     d:"ארון עץ גבוה, שתי מיטות צמודות, נוף לעצים מושלגים."},
-      {img:"room-bath-open",  t:"החדר עם האמבטיה", d:"שתי מיטות יחיד, ואמבטיה ושירותים צמודים בחדר."},
-      {img:"room-small",      t:"החדר הקטן",     d:"חלון מרובע קטן. הכי אינטימי בבית."},
-      {img:"bath-shower",     t:"חדר הרחצה",     d:"מקלחון, כיור וקולב — באמצע המפלס."}
-    ]}
-  ];
-
-  var FLAT = [];
-  HOUSE.forEach(function(L, li){ L.rooms.forEach(function(R, ri){ FLAT.push({L:li, R:ri, d:R, lv:L}); }); });
-
-  var lvlsBox = document.getElementById("lvls");
-  if (lvlsBox){
-    HOUSE.forEach(function(L, li){
-      var b = document.createElement("button");
-      b.className = "lvl"; b.type = "button";
-      var th = L.rooms.slice(0,4).map(function(r){
-        return '<img src="photos/'+r.img+'-thumb.jpg" alt="" loading="lazy">';
-      }).join("");
-      b.innerHTML = '<span class="fl">'+L.fl+'</span>' +
-        '<span><span class="t"></span><span class="d">'+L.rooms.length+' חללים</span></span>' +
-        '<span class="thumbs">'+th+'</span>';
-      b.querySelector(".t").textContent = L.name;
-      b.addEventListener("click", function(){ openWalk(li, 0); });
-      lvlsBox.appendChild(b);
-    });
-  }
-
-  var walk = document.getElementById("walk");
-  var stage = document.getElementById("walkStage");
-  var wImgs = [], wi = 0, walkReady = false;
-
-  function buildWalk(){
-    if (walkReady || !stage) return;
-    FLAT.forEach(function(f){
-      var im = document.createElement("img");
-      im.alt = f.d.t; im.setAttribute("data-src", "photos/"+f.d.img+".jpg");
-      stage.insertBefore(im, stage.firstChild);
-      wImgs.push(im);
-    });
-    walkReady = true;
-  }
-  function ensure(i){
-    [i-1, i, i+1].forEach(function(n){
-      var im = wImgs[n];
-      if (im && !im.src) im.src = im.getAttribute("data-src");
-    });
-  }
-  function renderWalk(){
-    var f = FLAT[wi];
-    ensure(wi);
-    wImgs.forEach(function(im, n){ im.classList.toggle("on", n === wi); });
-    document.getElementById("walkLvl").textContent = f.lv.name;
-    document.getElementById("walkPos").textContent = "חדר " + (f.R+1) + " מתוך " + f.lv.rooms.length;
-    document.getElementById("walkName").textContent = f.d.t;
-    document.getElementById("walkNote").textContent = f.d.d;
-
-    var dots = document.getElementById("walkDots");
-    dots.innerHTML = "";
-    f.lv.rooms.forEach(function(_, ri){
-      var d = document.createElement("i");
-      if (ri === f.R) d.className = "on";
-      dots.appendChild(d);
-    });
-    var nav = document.getElementById("walkNav");
-    if (nav.children.length !== HOUSE.length){
-      nav.innerHTML = "";
-      HOUSE.forEach(function(L, li){
-        var b = document.createElement("button");
-        b.type = "button"; b.textContent = L.name;
-        b.addEventListener("click", function(){ goLevel(li); });
-        nav.appendChild(b);
-      });
-    }
-    Array.prototype.forEach.call(nav.children, function(b, li){
-      b.setAttribute("aria-current", li === f.L ? "true" : "false");
-    });
-  }
-  function step(n){
-    wi = Math.min(FLAT.length-1, Math.max(0, wi + n));
-    renderWalk();
-  }
-  function goLevel(li){
-    for (var i=0;i<FLAT.length;i++){ if (FLAT[i].L === li){ wi = i; break; } }
-    renderWalk();
-  }
-  function openWalk(li, ri){
-    buildWalk();
-    wi = 0;
-    for (var i=0;i<FLAT.length;i++){ if (FLAT[i].L === li && FLAT[i].R === ri){ wi = i; break; } }
-    renderWalk();
-    walk.hidden = false;
-    lockBody(true);
-    var hint = document.getElementById("walkHint");
-    if (hint){ hint.classList.remove("gone"); setTimeout(function(){ hint.classList.add("gone"); }, 3400); }
-    document.getElementById("walkX").focus();
-  }
-  function closeWalk(){ walk.hidden = true; lockBody(false); }
-
-  var wOpen = document.getElementById("walkOpen");
-  if (wOpen) wOpen.addEventListener("click", function(){ openWalk(0,0); });
-  var wX = document.getElementById("walkX");
-  if (wX) wX.addEventListener("click", closeWalk);
-
-  /* swipe: sideways changes room, up/down changes level */
-  if (stage){
-    var sx=0, sy=0, tracking=false;
-    stage.addEventListener("pointerdown", function(e){ sx=e.clientX; sy=e.clientY; tracking=true; });
-    stage.addEventListener("pointerup", function(e){
-      if (!tracking) return;
-      tracking = false;
-      var dx = e.clientX - sx, dy = e.clientY - sy;
-      if (Math.abs(dx) > Math.abs(dy)){
-        if (dx < -45) step(1); else if (dx > 45) step(-1);
-      } else {
-        var f = FLAT[wi];
-        if (dy < -45 && f.L < HOUSE.length-1) goLevel(f.L+1);
-        else if (dy > 45 && f.L > 0) goLevel(f.L-1);
-      }
-    });
-    stage.addEventListener("pointercancel", function(){ tracking = false; });
-  }
-
   document.addEventListener("keydown", function(e){
-    if (walk && !walk.hidden){
-      if (e.key === "Escape") closeWalk();
-      else if (e.key === "ArrowLeft") step(1);
-      else if (e.key === "ArrowRight") step(-1);
-      else if (e.key === "ArrowDown"){ var f=FLAT[wi]; if (f.L < HOUSE.length-1) goLevel(f.L+1); }
-      else if (e.key === "ArrowUp"){ var g=FLAT[wi]; if (g.L > 0) goLevel(g.L-1); }
+    if (story && !story.hidden){
+      if (e.key === "Escape") closeStory();
+      else if (e.key === "ArrowLeft") stepStory(1);
+      else if (e.key === "ArrowRight") stepStory(-1);
     } else if (feed && !feed.hidden && e.key === "Escape") closeFeed();
   });
-
 })();
 </script>
