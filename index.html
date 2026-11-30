@@ -138,6 +138,9 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .rows .row:last-child{border-bottom:0}
 .row .t{font-weight:600;font-size:1rem;line-height:1.3}
 .row .d{display:block;color:var(--mut);font-size:.88rem;font-weight:400;line-height:1.45}
+.tm{font-family:var(--f-mono);font-size:.82rem;font-weight:600;color:var(--c,var(--amber));
+  background:rgba(255,255,255,.07);border:1px solid var(--edge-soft);border-radius:7px;
+  padding:.2rem .45rem;white-space:nowrap;direction:ltr;flex:0 0 auto}
 .row .v{font-family:var(--f-mono);font-size:.8rem;color:var(--dim);direction:ltr;white-space:nowrap}
 .row.inner-pad{padding-inline:0}
 
@@ -329,7 +332,7 @@ footer.foot p{margin:0;max-width:62ch}
   <div class="inner">
     <p class="kick">COURCHEVEL · LES 3 VALLÉES · 1850 m</p>
     <h1>שבעה לילות<br>בקורשבל</h1>
-    <p class="dek">14—21 בינואר 2027</p>
+    <p class="dek">14—21 בינואר 2027 · יציאה לשדה ב־02:00</p>
     <div class="cd">
       <div class="cell glass lead"><span class="v" data-cd="d">—</span><span class="u">ימים</span></div>
       <div class="cell glass"><span class="v" data-cd="h">—</span><span class="u">שעות</span></div>
@@ -358,15 +361,18 @@ footer.foot p{margin:0;max-width:62ch}
 
 <section class="sect gut" data-bg="1" aria-labelledby="h-stn">
   <div class="inner">
-    <div class="sect-h"><h2 id="h-stn">ארבע התחנות</h2></div>
+    <div class="sect-h"><h2 id="h-stn">המסלול</h2></div>
 
     <article class="glass stn" id="s-arrivee" data-alt="235" style="--c:var(--a235)">
-      <div class="panel-h"><span class="mk open">!</span><h3>01 · ההגעה</h3><span class="alt">235 m</span></div>
+      <div class="panel-h"><span class="mk done">✓</span><h3>01 · ההגעה</h3><span class="alt">235 m</span></div>
       <div class="panel-b">
         <p>נוחתים, אוספים שני רכבים, ויוצאים מזרחה לעמק הטרנטז.</p>
       </div>
       <div class="rows">
-        <div class="row"><span class="mk sm open">!</span><span><span class="t">טיסה לליון</span><span class="d">שעת הנחיתה תתעדכן כאן</span></span><span class="v">14/01</span></div>
+        <div class="row"><span class="tm">02:00</span><span><span class="t">יציאה לשדה</span><span class="d">נפגשים ויוצאים</span></span><span class="v">14/01</span></div>
+        <div class="row"><span class="tm">06:00</span><span><span class="t">המראה</span><span class="d">נתב״ג · טרמינל 1</span></span><span class="v">TLV</span></div>
+        <div class="row"><span class="tm">09:55</span><span><span class="t">נחיתה בליון</span><span class="d">שעון צרפת · שעה אחורה מישראל</span></span><span class="v">LYS</span></div>
+        <div class="row"><span class="mk sm done">✓</span><span><span class="t">כבודה</span><span class="d">מזוודה 20 ק״ג + טרולי</span></span><span class="v">לאדם</span></div>
       </div>
     </article>
 
@@ -417,6 +423,18 @@ footer.foot p{margin:0;max-width:62ch}
       </div>
       <div class="rows">
         <div class="row"><span class="mk sm done">✓</span><span><span class="t">שיא 2026</span><span class="d">42.8 ק״מ ו־12 ירידות ביום אחד</span></span><span class="v">הרף</span></div>
+      </div>
+    </article>
+
+    <article class="glass stn" id="s-retour" data-alt="235" style="--c:var(--a235)">
+      <div class="panel-h"><span class="mk doing">●</span><h3>05 · החזרה</h3><span class="alt">21/01</span></div>
+      <div class="panel-b">
+        <p>טיסה מליון בבוקר. מהשאלה לשדה זה <b>2:45 נסיעה</b> ועוד צ׳ק־אין.</p>
+      </div>
+      <div class="rows">
+        <div class="row"><span class="mk sm doing">●</span><span><span class="t">יציאה מהשאלה</span><span class="d">טרם נקבע — צריך להיות בשדה שעתיים לפני</span></span><span class="v">?</span></div>
+        <div class="row"><span class="tm">11:00</span><span><span class="t">המראה מליון</span><span class="d">שעון צרפת</span></span><span class="v">LYS</span></div>
+        <div class="row"><span class="tm">16:30</span><span><span class="t">נחיתה בנתב״ג</span><span class="d">משוער · שעון ישראל</span></span><span class="v">TLV</span></div>
       </div>
     </article>
   </div>
@@ -470,13 +488,13 @@ footer.foot p{margin:0;max-width:62ch}
   <div class="inner">
     <button class="adm-t" id="admT" type="button" aria-expanded="false" aria-controls="admBox">
       <span class="adm-l"><b id="h-adm">ניהול הטיול</b><small>מה שעוד צריך לסגור — לא נוגע לנוסעים</small></span>
-      <span class="adm-n">6 פתוחות</span>
+      <span class="adm-n">5 פתוחות</span>
       <span class="adm-c" aria-hidden="true">▾</span>
     </button>
     <div id="admBox" hidden>
       <div class="glass" style="margin-top:.7rem">
         <div class="rows">
-        <div class="row"><span class="mk open">!</span><span><span class="t">שעות טיסה</span><span class="d">בלי שעת נחיתה אי אפשר לתכנן קניות והגעה</span></span><span class="v">אתה</span></div>
+        <div class="row"><span class="mk done">✓</span><span><span class="t">שעות טיסה</span><span class="d">02:00 יציאה · 06:00 המראה · 09:55 נחיתה · חזור 11:00</span></span><span class="v">סגור</span></div>
         <div class="row"><span class="mk open">!</span><span><span class="t">שרשראות שלג</span><span class="d">לוודא שכלולות בהשכרה ולא תוספת בדלפק</span></span><span class="v">אתה</span></div>
         <div class="row"><span class="mk doing">●</span><span><span class="t">סקיפס</span><span class="d">נבדק: €421 כל המתחם מול €385 קורשבל בלבד</span></span><span class="v">לאשר</span></div>
         <div class="row"><span class="mk doing">●</span><span><span class="t">חלוקת מיטות</span><span class="d">עשר מיטות, ועוד שניים שמצטרפים באמצע</span></span><span class="v">אתה</span></div>
@@ -536,7 +554,9 @@ footer.foot p{margin:0;max-width:62ch}
   try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e){}
 
   /* ── countdown ── */
-  var T = new Date(2027,0,14,0,0,0).getTime();
+  /* 02:00 Israel time on 14/01/2027. Israel is UTC+2 in January, so this is
+     pinned in UTC and reads the same on every device, wherever it is set. */
+  var T = Date.UTC(2027, 0, 14, 0, 0, 0);
   function p2(n){ return n<10 ? "0"+n : ""+n; }
   function tick(){
     var ms = Math.max(0, T - Date.now()), s = Math.floor(ms/1000);
