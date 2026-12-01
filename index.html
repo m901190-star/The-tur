@@ -289,6 +289,36 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .sign.dest .he{color:#CFE4F8}
 .sign.dest .note2{color:#D8EBFC;font-weight:600}
 .sign.dest .tm2{background:#fff;color:#1F6FC4}
+/* tap a board and it opens: the climbs, the descents, and a height profile */
+.sign{cursor:pointer}
+.sign.dest{cursor:default}
+.sign .chev2{position:absolute;inset-inline-start:.85rem;bottom:.5rem;width:14px;height:14px;
+  color:#8A94A0;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;
+  stroke-linejoin:round;transition:transform .25s}
+.sign[aria-expanded="true"] .chev2{transform:rotate(180deg)}
+.detail{display:none;margin:-.3rem 0 .75rem;padding:.9rem 1rem .95rem;border-radius:12px;
+  background:rgba(255,255,255,.045);border:1px solid var(--edge-soft)}
+.sign[aria-expanded="true"] + .detail{display:block}
+.prof{display:block;width:100%;height:118px;margin-bottom:.6rem;overflow:visible}
+.prof .ln-lift{stroke:var(--ice);stroke-width:3;fill:none;stroke-linecap:round}
+.prof .ln-ski{stroke:#9FB8CC;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-dasharray:1 5}
+.prof .nd{fill:var(--night);stroke:var(--ice);stroke-width:2}
+.prof .lb{fill:var(--mut);font-size:8.5px;font-family:var(--f-mono);
+  direction:ltr;unicode-bidi:isolate}
+.stepl{list-style:none;margin:0;padding:0}
+.stepl li{display:flex;align-items:flex-start;gap:.6rem;padding:.42rem 0;
+  border-top:1px solid var(--hair);font-size:.86rem}
+.stepl li:first-child{border-top:0}
+.stepl .ar{flex:0 0 auto;width:1.35rem;text-align:center;font-weight:700;font-size:1rem;
+  line-height:1.4}
+.stepl .up{color:var(--ice)}
+.stepl .dn{color:#9FB8CC}
+.stepl .nmf{flex:1;min-width:0;direction:ltr;unicode-bidi:isolate;text-align:right;
+  font-weight:600}
+.stepl .kd{flex:0 0 auto;font-size:.76rem;color:var(--dim)}
+.stepl .al{flex:0 0 auto;font-family:var(--f-mono);font-size:.76rem;color:var(--mut);
+  direction:ltr;unicode-bidi:isolate;min-width:3.6rem;text-align:start}
+.dnote{font-size:.76rem;color:var(--dim);margin:.7rem 0 0;line-height:1.6}
 .pfoot{font-size:.78rem;color:var(--dim);margin:.9rem 0 0;line-height:1.7}
 .pfoot b{color:var(--mut)}
 .pfoot .disc{width:9px;height:9px;border-color:var(--dim)}
@@ -886,30 +916,38 @@ footer.foot p{margin:0;max-width:62ch}
         <span class="bd2"><b><span class="fr">LA TANIA</span><span class="he">לה טניה</span></b>
           <span class="note2">זה השם שמחפשים על השלטים — לא Courchevel</span></span>
       </div>
-      <div class="sign far">
+      <div class="sign far" role="button" tabindex="0" aria-expanded="false" data-r="vt">
         <span class="tm2">14:30</span>
         <span class="bd2"><b><span class="fr">VAL THORENS</span><span class="he">ואל טורנס</span></b>
           <span class="rt2"><i class="disc"></i> <em>Mont de la Chambre</em> <u>→</u> <em>Méribel-Mottaret</em> <u>→</u> <em>Méribel Centre</em> <u>→</u> <em>Rhodos</em> <u>→</u> <em>Loze</em></span>
           <span class="note2">3 רכבלים · כשעתיים</span></span>
+        <svg class="chev2" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
       </div>
-      <div class="sign mid s2">
+      <div class="detail" id="d-vt"></div>
+      <div class="sign mid s2" role="button" tabindex="0" aria-expanded="false" data-r="lm">
         <span class="tm2">15:00</span>
         <span class="bd2"><b><span class="fr">LES MENUIRES</span><span class="he">לה מנואר</span></b>
           <span class="rt2"><i class="disc"></i> <em>Mont de la Chambre</em> <u>→</u> <em>Méribel-Mottaret</em> <u>→</u> <em>Méribel Centre</em> <u>→</u> <em>Rhodos</em> <u>→</u> <em>Loze</em></span>
           <span class="note2">3 רכבלים</span></span>
+        <svg class="chev2" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
       </div>
-      <div class="sign mid s3">
+      <div class="detail" id="d-lm"></div>
+      <div class="sign mid s3" role="button" tabindex="0" aria-expanded="false" data-r="mb">
         <span class="tm2">15:30</span>
         <span class="bd2"><b><span class="fr">MÉRIBEL</span><span class="he">מריבל</span></b>
           <span class="rt2"><i class="disc"></i> <em>Rhodos</em> <u>→</u> <em>Loze</em> <u>→</u> <em>Col de la Loze</em> <u>→</u> <em>Loze-est</em> <u>→</u> <em>Arolles</em> <u>→</u> <em>Folyères</em></span>
           <span class="note2">2 רכבלים · ואז כחולים עד הבית</span></span>
+        <svg class="chev2" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
       </div>
-      <div class="sign near s4">
+      <div class="detail" id="d-mb"></div>
+      <div class="sign near s4" role="button" tabindex="0" aria-expanded="false" data-r="cv">
         <span class="tm2">16:00</span>
         <span class="bd2"><b><span class="fr">COURCHEVEL</span><span class="he">קורשבל</span></b>
           <span class="rt2"><i class="disc"></i> <em>Col de la Loze</em> <u>→</u> <em>Dou des Lanches</em> <u>→</u> <em>La Tania</em></span>
           <span class="note2">1—2 רכבלים</span></span>
+        <svg class="chev2" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
       </div>
+      <div class="detail" id="d-cv"></div>
     </div>
     <p class="pfoot"><i class="disc"></i>כל הדרכים הביתה הן מסלולים כחולים · השמות כאן הם <b>בדיוק מה שכתוב על השלטים בהר</b> · השעה היא <b>שעת יציאה</b>, לא שעת סגירה</p>
     <div class="warn">
@@ -1454,6 +1492,95 @@ footer.foot p{margin:0;max-width:62ch}
       ["שקית לבגדים רטובים","בלי זה המזוודה תסריח בחזרה"]
     ]]
   ];
+  /* ── the way home, opened out: climbs, descents, height ──
+     A schematic, not a map. Altitudes marked 1 are sourced; 0 is approximate;
+     -1 is drawn to shape the line but never printed, because I do not know it. */
+  var LEGS = {
+    vt: [["start","Val Thorens",2300,1],
+         ["lift","Mont de la Chambre",2850,1],
+         ["ski","Méribel-Mottaret",1750,1],
+         ["ski","Méribel Centre",1450,0],
+         ["lift","Rhodos",1850,-1],
+         ["lift","Col de la Loze",2304,1,"רכבל Loze"],
+         ["ski","La Tania",1400,0,"Col de la Loze · Loze-est · Arolles · Folyères"]],
+    lm: [["start","Les Menuires",1850,1],
+         ["lift","Mont de la Chambre",2850,1],
+         ["ski","Méribel-Mottaret",1750,1],
+         ["ski","Méribel Centre",1450,0],
+         ["lift","Rhodos",1850,-1],
+         ["lift","Col de la Loze",2304,1,"רכבל Loze"],
+         ["ski","La Tania",1400,0,"Col de la Loze · Loze-est · Arolles · Folyères"]],
+    mb: [["start","Méribel Centre",1450,0],
+         ["lift","Rhodos",1850,-1],
+         ["lift","Col de la Loze",2304,1,"רכבל Loze"],
+         ["ski","La Tania",1400,0,"Col de la Loze · Loze-est · Arolles · Folyères"]],
+    cv: [["start","Courchevel",1850,0],
+         ["lift","Col de la Loze",2304,1,"דרך Dou des Lanches"],
+         ["ski","La Tania",1400,0,"Col de la Loze · Loze-est · Arolles · Folyères"]]
+  };
+
+  function profile(legs){
+    var W = 300, H = 104, pad = 14;
+    var alts = legs.map(function(l){ return l[2]; });
+    var lo = Math.min.apply(null, alts) - 120, hi = Math.max.apply(null, alts) + 120;
+    var pts = legs.map(function(l, i){
+      return { x: pad + i*(W - pad*2)/(legs.length - 1),
+               y: H - pad - (l[2] - lo)/(hi - lo)*(H - pad*2),
+               kind: l[0] };
+    });
+    var svg = '<svg class="prof" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">';
+    for (var i=1;i<pts.length;i++){
+      svg += '<path class="ln-' + (pts[i].kind === "lift" ? "lift" : "ski") + '" d="M' +
+             pts[i-1].x.toFixed(1) + ' ' + pts[i-1].y.toFixed(1) + ' L' +
+             pts[i].x.toFixed(1) + ' ' + pts[i].y.toFixed(1) + '"/>';
+    }
+    pts.forEach(function(pt, i){
+      svg += '<circle class="nd" cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="3.4"/>';
+      if (legs[i][3] === -1) return;
+      /* a dip gets its label underneath so it does not sit across the line */
+      var prev = pts[i-1], next = pts[i+1];
+      var dip = (!prev || pt.y >= prev.y) && (!next || pt.y >= next.y);
+      svg += '<text class="lb" x="' + pt.x.toFixed(1) + '" y="' +
+             (dip ? pt.y + 13 : pt.y - 8).toFixed(1) +
+             '" text-anchor="middle">' + (legs[i][3] === 0 ? "≈" : "") +
+             legs[i][2].toLocaleString("en-US") + '</text>';
+    });
+    return svg + '</svg>';
+  }
+
+  function routeHTML(legs){
+    var html = profile(legs) + '<ul class="stepl">';
+    legs.forEach(function(l, i){
+      if (i === 0){
+        html += '<li><span class="ar">•</span><span class="nmf">' + l[1] +
+                '</span><span class="kd">נקודת פתיחה</span></li>';
+        return;
+      }
+      var up = l[0] === "lift";
+      html += '<li><span class="ar ' + (up ? "up" : "dn") + '">' + (up ? "↑" : "↓") + '</span>' +
+              '<span class="nmf">' + l[1] + (l[4] ? '<br><span style="font-weight:400;color:var(--dim);font-size:.78rem">' + l[4] + '</span>' : '') + '</span>' +
+              '<span class="kd">' + (up ? "רכבל" : "גלישה") + '</span>' +
+              '<span class="al">' + (l[3] === -1 ? "—" : (l[3] === 0 ? "≈" : "") + l[2].toLocaleString("en-US")) + '</span></li>';
+    });
+    return html + '</ul><p class="dnote">תרשים גובה, <b>לא מפה</b> — אין כאן ימין ושמאל. ' +
+           'הקו הרציף הוא רכבל, המקווקו גלישה. גבהים עם ≈ הם קירוב שלא הצלחתי לאמת.</p>';
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".sign[data-r]"), function(sign){
+    var key = sign.getAttribute("data-r"), box = document.getElementById("d-" + key);
+    if (!box || !LEGS[key]) return;
+    var filled = false;
+    function toggle(){
+      var open = sign.getAttribute("aria-expanded") === "true";
+      if (!open && !filled){ box.innerHTML = routeHTML(LEGS[key]); filled = true; }
+      sign.setAttribute("aria-expanded", open ? "false" : "true");
+    }
+    sign.addEventListener("click", toggle);
+    sign.addEventListener("keydown", function(e){
+      if (e.key === " " || e.key === "Enter"){ e.preventDefault(); toggle(); }
+    });
+  });
+
   /* ── the money card ── */
   var ILS_EUR = 0.275;                 /* 1 Dec 2026, mid-market */
   var HEADS = 10;
