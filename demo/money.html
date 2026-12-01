@@ -118,6 +118,9 @@ body{margin:0;background:var(--night);color:var(--fg);font-family:var(--f-body);
   color:inherit;font:inherit;text-align:start;cursor:pointer}
 .sr:first-of-type{border-top:0}
 .sr .k2{color:#9EC8EC;font-size:.84rem;width:3.3rem;flex:0 0 auto}
+/* the bank's own mark, as identification beside its name — nothing else is theirs */
+.sr .mark{width:22px;height:22px;flex:0 0 auto;border-radius:6px;object-fit:contain;
+  margin-inline-end:-.15rem}
 .sr .v2{flex:1;min-width:0;font-weight:700;font-size:1rem;color:#fff}
 .sr .v2.num{font-family:var(--f-mono);direction:ltr;unicode-bidi:isolate;letter-spacing:.04em}
 .sr .msg{font-size:.73rem;color:#BFF3E2;opacity:0;transition:opacity .2s;flex:0 0 auto}
@@ -181,7 +184,9 @@ body{margin:0;background:var(--night);color:var(--fg);font-family:var(--f-body);
       <div class="amt" id="sAmt">—</div>
       <div class="amtk" id="sAmtK"></div>
       <button class="sr" type="button" data-copy="בנק לאומי">
-        <span class="k2">בנק</span><span class="v2">לאומי</span><span class="msg"></span>
+        <span class="k2">בנק</span>
+        <img class="mark" src="leumi-sm.png" alt="" loading="lazy">
+        <span class="v2">לאומי</span><span class="msg"></span>
         <svg class="cp" viewBox="0 0 20 20" aria-hidden="true"><rect x="6.6" y="6.6" width="10.2" height="10.2" rx="2.1"/><path d="M13.4 6.6V5.2a2 2 0 0 0-2-2H5.2a2 2 0 0 0-2 2v6.2a2 2 0 0 0 2 2h1.4"/></svg>
       </button>
       <button class="sr" type="button" data-copy="766">
