@@ -182,7 +182,7 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .bar .track i{position:absolute;inset:0 auto 0 0;background:var(--ice);width:0;transition:width .3s;border-radius:99px}
 .bar b{color:var(--fg);font-family:var(--f-mono);font-variant-numeric:tabular-nums;direction:ltr}
 .gh{display:flex;align-items:center;gap:.55rem;font-weight:700;font-size:.88rem;color:var(--ice);margin:1.3rem 0 .3rem}
-.gh .ic{width:22px;height:22px;stroke-width:1.9;flex:0 0 auto}
+.gh img{width:28px;height:28px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
 .gh:first-of-type{margin-top:0}
 .gh .ic{width:17px;height:17px}
 .kit{display:flex;align-items:flex-start;gap:.7rem;padding-block:.58rem;border-bottom:1px solid var(--hair);cursor:pointer}
@@ -388,7 +388,7 @@ footer.foot p{margin:0;max-width:62ch}
       <div class="leg"><img class="ob" src="obj/plane-up-sm.png" alt="" loading="lazy"><div class="bd"><span class="tm">06:00</span><b>המראה מנתב״ג</b><span class="d">טרמינל 1</span></div></div>
       <div class="leg"><img class="ob" src="obj/plane-down-sm.png" alt="" loading="lazy"><div class="bd"><span class="tm">09:55</span><b>נחיתה בליון</b><span class="d">שעון צרפת · שעה אחורה מישראל</span></div></div>
       <div class="leg" data-bg="2"><img class="ob" src="obj/cart-sm.png" alt="" loading="lazy"><div class="bd"><span class="tm">12:00</span><b>לידל</b><span class="d">יוצאים מהשדה. שתייה ומוצרי בסיס לשבוע</span></div></div>
-      <div class="leg"><span class="icw"><svg class="ic"><use href="#i-shop"/></svg></span><div class="bd"><b>ללי מרקט</b><span class="d">החנות הכשרה בליון — בשר, שניצלים, פלטה לשבת</span><span class="tag">כשר</span></div></div>
+      <div class="leg"><img class="ob" src="obj/bags-sm.png" alt="" loading="lazy"><div class="bd"><b>ללי מרקט</b><span class="d">החנות הכשרה בליון — בשר, שניצלים, פלטה לשבת</span><span class="tag">כשר</span></div></div>
       <div class="leg"><img class="ob" src="obj/van-sm.png" alt="" loading="lazy"><div class="bd"><span class="tm">2:45</span><b>נסיעה לקורשבל</b><span class="d">ישירות מליון, דרך מוטייה</span></div></div>
       <div class="leg"><img class="ob" src="obj/house-sm.png" alt="" loading="lazy"><div class="bd"><span class="tm">~17:00</span><b>הגעה לבית</b><span class="d">פריקה וחדר סקי</span></div></div>
     </div>
@@ -425,19 +425,19 @@ footer.foot p{margin:0;max-width:62ch}
 <section class="sect gut" data-bg="4" aria-labelledby="h-mt">
   <div class="inner">
     <div class="sect-h">
-      <img class="ob" src="obj/pass.png" alt="" loading="lazy">
+      <img class="ob" src="obj/mountain.png" alt="" loading="lazy">
       <div class="tx"><h2 id="h-mt">ההר</h2><p>לה טרואה ואלה · אותו מתחם של 2026</p></div>
     </div>
     <div class="glass">
-      <img class="ghost" src="obj/pass.png" alt="" aria-hidden="true" loading="lazy">
+      <img class="ghost" src="obj/mountain.png" alt="" aria-hidden="true" loading="lazy">
       <div class="prices" style="margin:0;border:0;border-radius:0">
         <div class="ph">מחירים לאדם · עונת 2026/27</div>
         <div class="rows">
           <div class="row"><img class="ob sm" src="obj/pass-sm.png" alt="" loading="lazy"><span><span class="t">סקיפס Les 3 Vallées</span><span class="d">6 ימים, מבוגר, עונה גבוהה</span></span><span class="v">€421</span></div>
           <div class="row"><img class="ob sm" src="obj/pass-sm.png" alt="" loading="lazy"><span><span class="t">סקיפס קורשבל בלבד</span><span class="d">6 ימים, רק עמק קורשבל</span></span><span class="v">€385</span></div>
-          <div class="row"><span class="ob-gap"></span><span><span class="t">ההפרש</span><span class="d">€360 לכל העשרה — שלושה עמקים מול אחד</span></span><span class="v">€36</span></div>
-          <div class="row"><span class="ob-gap"></span><span><span class="t">השכרת ציוד</span><span class="d">סט ביניים. פרימיום מגיע ל־€300</span></span><span class="v">~€147</span></div>
-          <div class="row"><span class="ob-gap"></span><span><span class="t">ביטוח Carré Neige</span><span class="d">מקורות חלוקים — לאמת בקופה</span></span><span class="v">€21—28</span></div>
+          <div class="row"><img class="ob sm" src="obj/euro-sm.png" alt="" loading="lazy"><span><span class="t">ההפרש</span><span class="d">€360 לכל העשרה — שלושה עמקים מול אחד</span></span><span class="v">€36</span></div>
+          <div class="row"><img class="ob sm" src="obj/skis-sm.png" alt="" loading="lazy"><span><span class="t">השכרת ציוד</span><span class="d">סט ביניים. פרימיום מגיע ל־€300</span></span><span class="v">~€147</span></div>
+          <div class="row"><img class="ob sm" src="obj/aid-sm.png" alt="" loading="lazy"><span><span class="t">ביטוח Carré Neige</span><span class="d">מקורות חלוקים — לאמת בקופה</span></span><span class="v">€21—28</span></div>
         </div>
         <p class="rec"><b>ההמלצה: כרטיס כל המתחם.</b> €36 מפרידים בין עמק אחד לשלושה.</p>
         <p class="src">מקורות צד־שלישי לעונת 2026/27. לאמת בקופה. אם לא גולשים בשבת — לבדוק מחיר ל־5 ימים.</p>
@@ -836,7 +836,7 @@ footer.foot p{margin:0;max-width:62ch}
 
   /* ── kit ── */
   var GROUPS = [
-    ["על הגוף במדרון","i-skis",[
+    ["על הגוף במדרון","jacket",[
       ["מעיל סקי אטום","שכבה חיצונית אמיתית, לא ג׳קט עירוני"],
       ["מכנסי סקי","עם רוכסני אוורור אם יש"],
       ["שכבת בסיס תרמית","שתיים — אחת מתייבשת, אחת עליך"],
@@ -847,14 +847,14 @@ footer.foot p{margin:0;max-width:62ch}
       ["באף או נקמן",""],
       ["כובע צמר","למעלה קר גם בלי רוח"]
     ]],
-    ["ראש ועור","i-goggles",[
+    ["ראש ועור","goggles",[
       ["משקפי סקי","עדשה לאור נמוך לימים מעוננים"],
       ["קסדה","רק אם לא שוכרים שם"],
       ["משקפי שמש","לאחרי הסקי"],
       ["קרם הגנה 50","השלג מחזיר את השמש מלמטה"],
       ["משחת שפתיים עם הגנה",""]
     ]],
-    ["בגדים לכל יום","i-tshirt",[
+    ["בגדים לכל יום","clothes",[
       ["בוקסרים","זוג ליום — שמונה"],
       ["גרביים רגילות","שמונה זוגות"],
       ["חולצות טי","4—5"],
@@ -863,17 +863,17 @@ footer.foot p{margin:0;max-width:62ch}
       ["פיג׳מה",""],
       ["מעיל לערב","לא מעיל הסקי — הוא יהיה רטוב"]
     ]],
-    ["שבת","i-flame",[
+    ["שבת","candles",[
       ["בגדי שבת","חולצה לבנה ומכנסיים"],
       ["נעליים לשבת",""],
       ["כיפות","ועוד אחת רזרבית"]
     ]],
-    ["תפילה","i-book",[
+    ["תפילה","book",[
       ["תפילין",""],
       ["סידור",""],
       ["טלית וציצית",""]
     ]],
-    ["רחצה והיגיינה","i-drop",[
+    ["רחצה והיגיינה","wash",[
       ["מברשת שיניים ומשחה",""],
       ["דאודורנט",""],
       ["שמפו וסבון","אריזות קטנות"],
@@ -881,12 +881,12 @@ footer.foot p{margin:0;max-width:62ch}
       ["קרם לחות","האוויר שם יבש מאוד"],
       ["כפכפים למקלחת",""]
     ]],
-    ["ערב ובית","i-boot",[
+    ["ערב ובית","boots",[
       ["נעליים לשלג","לא סניקרס. הכפור בערב אמיתי"],
       ["גרביים עבות לבית",""],
       ["קלפים או משחק","הערבים ארוכים"]
     ]],
-    ["לא לשכוח","i-passport",[
+    ["לא לשכוח","passport",[
       ["דרכון","בתוקף שישה חודשים קדימה"],
       ["ביטוח נסיעות עם כיסוי סקי","חילוץ במדרון הוא סעיף נפרד"],
       ["כרטיס אשראי ומזומן","לא בכל מקום שם יש מכשיר"],
@@ -914,7 +914,7 @@ footer.foot p{margin:0;max-width:62ch}
     GROUPS.forEach(function(grp, gi){
       var h = document.createElement("p");
       h.className = "gh";
-      h.innerHTML = svgIc(grp[1]) + "<span></span>";
+      h.innerHTML = '<img src="obj/' + grp[1] + '-sm.png" alt="" loading="lazy"><span></span>';
       h.querySelector("span").textContent = grp[0];
       kit.appendChild(h);
       grp[2].forEach(function(row, ri){
