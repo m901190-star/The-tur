@@ -100,7 +100,11 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .cd .cell{flex:1 1 72px;min-width:72px;max-width:120px;padding:.85rem .5rem .7rem;text-align:center;border-radius:13px}
 .cd .v{display:block;font-family:var(--f-disp);font-size:clamp(1.8rem,6vw,2.4rem);line-height:1;font-variant-numeric:tabular-nums}
 .cd .cell.lead .v{color:var(--ice)}
-.cd .u{display:block;font-size:.76rem;color:var(--mut);margin-top:.3rem}
+  .cd .u{display:block;font-size:.76rem;color:var(--mut);margin-top:.3rem}
+.rec-line{margin:1.4rem 0 0;font-size:.9rem;color:var(--mut);display:inline-flex;align-items:center;gap:.5rem;
+  border:1px solid var(--edge-soft);border-radius:99px;padding:.35rem .9rem;background:rgba(255,255,255,.04);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.rec-line b{color:var(--ice);font-weight:700;font-family:var(--f-mono);direction:ltr}
 
 .sect{padding-block:2.5rem}
 .sect-h{margin-bottom:1.1rem;display:flex;align-items:center;gap:.75rem}
@@ -372,14 +376,15 @@ footer.foot p{margin:0;max-width:62ch}
 
 <header class="hero gut" data-bg="0">
   <div class="inner">
-    <p class="kick">COURCHEVEL · LES 3 VALLÉES · 1850 m</p>
-    <h1>שבעה לילות<br>בקורשבל</h1>
-    <p class="dek">14—21 בינואר 2027 · יציאה לשדה ב־02:00</p>
+    <p class="kick">VAL THORENS · MÉRIBEL · COURCHEVEL</p>
+    <h1>סקי 2027<br>קורשבל</h1>
+    <p class="dek">14—21 בינואר · שבעה לילות · יציאה לשדה ב־02:00</p>
     <div class="cd">
       <div class="cell glass lead"><span class="v" data-cd="d">—</span><span class="u">ימים</span></div>
       <div class="cell glass"><span class="v" data-cd="h">—</span><span class="u">שעות</span></div>
       <div class="cell glass"><span class="v" data-cd="m">—</span><span class="u">דקות</span></div>
       <div class="cell glass"><span class="v" data-cd="s">—</span><span class="u">שניות</span></div>
+      <p class="rec-line">השיא לשבור: <b>42.8 ק״מ</b> ביום אחד — לה מונייר, 2026</p>
     </div>
   </div>
 </header>
