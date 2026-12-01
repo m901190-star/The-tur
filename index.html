@@ -238,6 +238,44 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .key.free .heb,.key.free .nts{color:var(--dim)}
 .key.free .st{color:var(--cold);background:rgba(118,135,154,.12);border:1px solid var(--edge)}
 
+/* ── what it costs, and what each person still owes ── */
+.pickl{color:var(--mut);font-size:.92rem;margin:1.4rem 0 .5rem}
+.who{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1rem}
+.who button{font:inherit;font-size:.9rem;padding:.42rem .82rem;border-radius:999px;cursor:pointer;
+  background:rgba(255,255,255,.05);border:1px solid var(--edge);color:var(--mut)}
+.who button:hover{color:var(--fg)}
+.who button[aria-pressed="true"]{background:var(--ice-wash);border-color:rgba(124,197,240,.55);
+  color:var(--ice);font-weight:700}
+
+.bill{padding:1.1rem 1rem .95rem}
+.bill .top{display:flex;align-items:baseline;gap:.55rem;flex-wrap:wrap}
+.bill .top b{font-family:var(--f-mono);font-size:2rem;font-weight:600;line-height:1;
+  direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;color:var(--open)}
+.bill.clear .top b{color:var(--done)}
+.bill .top i{font-style:normal;color:var(--mut);font-size:.92rem}
+.bill .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);
+  overflow:hidden;margin:.75rem 0 .3rem}
+.bill .bar span{display:block;height:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--ice-deep),var(--done))}
+.bill .paid{font-size:.84rem;color:var(--dim);margin:0 0 .7rem}
+.br{display:flex;align-items:center;gap:.7rem;width:100%;padding:.62rem .1rem;margin:0;
+  background:none;border:0;border-top:1px solid var(--hair);color:inherit;font:inherit;
+  text-align:start;cursor:pointer}
+.br:first-of-type{border-top:0}
+.br .bx{width:19px;height:19px;flex:0 0 auto;border:1.6px solid var(--dim);
+  border-radius:5px;position:relative}
+.br.on .bx{background:var(--done);border-color:var(--done)}
+.br.on .bx::after{content:"";position:absolute;inset:3px 4px 5px 4px;
+  border:solid #05121C;border-width:0 0 2.2px 2.2px;transform:rotate(-45deg)}
+.br .nx{flex:1;min-width:0}
+.br .nx b{display:block;font-weight:600;font-size:.96rem}
+.br .nx small{display:block;color:var(--dim);font-size:.77rem}
+.br .amt{font-family:var(--f-mono);font-size:.94rem;direction:ltr;unicode-bidi:isolate;
+  font-variant-numeric:tabular-nums;color:var(--mut);flex:0 0 auto}
+.br.on .nx b{color:var(--dim);text-decoration:line-through;
+  text-decoration-color:rgba(95,211,180,.5)}
+.br.on .amt{color:var(--done)}
+
 /* ── where to send the money ── */
 .pt{padding:1.05rem 1rem .95rem}
 .pt .lbl{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.2em;color:var(--ice);
@@ -637,6 +675,35 @@ footer.foot p{margin:0;max-width:62ch}
           <span class="k">חשבון</span><span class="v num">5094608</span>
           <span class="msg"></span><svg class="cp" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-copy"/></svg>
         </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sect gut" data-bg="4" aria-labelledby="h-cost">
+  <div class="inner">
+    <div class="sect-h">
+      <img class="ob" src="obj/euro.png" alt="" loading="lazy">
+      <div class="tx"><h2 id="h-cost">כמה זה עולה</h2><p>רוב הכסף כבר שולם · הנה מה שנשאר</p></div>
+    </div>
+    <div class="glass">
+      <img class="ghost" src="obj/euro.png" alt="" aria-hidden="true" loading="lazy">
+      <div class="prices" style="margin:0;border:0;border-radius:0">
+        <div class="ph">לאדם · כל הטיול</div>
+        <div class="rows" id="costRows"></div>
+        <p class="rec"><b>סה״כ כ־€1,840 לאדם</b> — כ־₪6,700.</p>
+        <p class="src">הדירה והטיסה הם מספרים ודאיים ומהווים יותר ממחצית. השאר לקוח ממחירוני עונת 2026/27 ומהערכות. ההסעה והאוכל מתחלקים בין כולם, ולכן הם ינועו.</p>
+      </div>
+    </div>
+
+    <p class="pickl">מי אתה? בחר שם והחשבון שלך ייפתח.</p>
+    <div class="who" id="who" role="group" aria-label="בחירת נוסע"></div>
+    <div class="glass" id="billWrap" hidden>
+      <div class="bill" id="bill">
+        <div class="top"><b id="billLeft">—</b><i id="billNote"></i></div>
+        <div class="bar"><span id="billBar" style="width:0%"></span></div>
+        <p class="paid" id="billPaid"></p>
+        <div id="billRows"></div>
       </div>
     </div>
   </div>
@@ -1098,6 +1165,106 @@ footer.foot p{margin:0;max-width:62ch}
       ["שקית לבגדים רטובים","בלי זה המזוודה תסריח בחזרה"]
     ]]
   ];
+  /* ── the bill: what the trip costs, and what each person still owes ── */
+  var ILS = 3.636;                    /* ₪ per €, from the 0.275 rate above */
+  var BILL = [
+    ["דירה",          "house",     550, "₪2,000 · ודאי",            1],
+    ["טיסה",          "plane-up",  437, "$480 · ודאי",              1],
+    ["סקיפס 3 עמקים", "pass",      421, "6 ימים · מחירון 2026/27",  0],
+    ["השכרת ציוד",    "skis",      147, "סט ביניים · מוערך",        0],
+    ["Carré Neige",   "aid",        25, "חילוץ במדרון · מוערך",     0],
+    ["הסעה",          "van",       140, "חלק מההסעה · מוערך",       0],
+    ["אוכל",          "bags",      119, "חלק מהקניות · מוערך",      0]
+  ];
+  var TOTAL = BILL.reduce(function(n,r){ return n + r[2]; }, 0);
+  function eu(n){ return "€" + n.toLocaleString("en-US"); }
+  function sh(n){ return "₪" + (Math.round(n*ILS/10)*10).toLocaleString("en-US"); }
+
+  var costRows = document.getElementById("costRows");
+  if (costRows) BILL.forEach(function(r){
+    var d = document.createElement("div");
+    d.className = "row";
+    d.innerHTML = '<img class="ob sm" src="obj/' + r[1] + '-sm.png" alt="" loading="lazy">' +
+      '<span><span class="t"></span><span class="d"></span></span><span class="v"></span>';
+    d.querySelector(".t").textContent = r[0];
+    d.querySelector(".d").textContent = r[3];
+    d.querySelector(".v").textContent = eu(r[2]);
+    costRows.appendChild(d);
+  });
+
+  /* who am I — a label kept on this phone, not a login */
+  var ME = "courchevel.me.v1", BILLK = "courchevel.bill.v1";
+  var me = null, bills = {};
+  try { me = localStorage.getItem(ME); } catch(e){}
+  try { bills = JSON.parse(localStorage.getItem(BILLK) || "{}") || {}; } catch(e){ bills = {}; }
+
+  var whoBox = document.getElementById("who"),
+      wrap = document.getElementById("billWrap"),
+      billRows = document.getElementById("billRows");
+
+  /* the apartment is already known from the keys; everyone has bought a ticket */
+  function preset(name, i){
+    if (i === 0) return PAID.indexOf(name) !== -1 ? 1 : 0;
+    return BILL[i][4];
+  }
+  function stateOf(name, i){
+    var k = name + "|" + i;
+    return Object.prototype.hasOwnProperty.call(bills, k) ? bills[k] : preset(name, i);
+  }
+
+  function drawBill(name){
+    if (!billRows) return;
+    billRows.innerHTML = "";
+    var paid = 0;
+    BILL.forEach(function(r, i){
+      var on = stateOf(name, i) === 1;
+      if (on) paid += r[2];
+      var b = document.createElement("button");
+      b.className = "br" + (on ? " on" : "");
+      b.type = "button"; b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.innerHTML = '<span class="bx"></span><span class="nx"><b></b><small></small></span>' +
+                    '<span class="amt"></span>';
+      b.querySelector("b").textContent = r[0];
+      b.querySelector("small").textContent = r[3];
+      b.querySelector(".amt").textContent = eu(r[2]);
+      b.addEventListener("click", function(){
+        bills[name + "|" + i] = stateOf(name, i) === 1 ? 0 : 1;
+        try { localStorage.setItem(BILLK, JSON.stringify(bills)); } catch(e){}
+        drawBill(name);
+      });
+      billRows.appendChild(b);
+    });
+    var left = TOTAL - paid, done = left <= 0;
+    document.getElementById("bill").classList.toggle("clear", done);
+    document.getElementById("billLeft").textContent = done ? "הכל שולם" : eu(left);
+    document.getElementById("billNote").textContent =
+      done ? "אין מה להשלים" : "נשאר לשלם · כ־" + sh(left);
+    document.getElementById("billBar").style.width =
+      (TOTAL ? paid/TOTAL*100 : 0).toFixed(1) + "%";
+    document.getElementById("billPaid").textContent =
+      "שולם " + eu(paid) + " מתוך " + eu(TOTAL) + " · סמן כל שורה שכבר סגרת";
+  }
+
+  function choose(name){
+    me = name;
+    try { localStorage.setItem(ME, name); } catch(e){}
+    Array.prototype.forEach.call(whoBox.children, function(c){
+      c.setAttribute("aria-pressed", c.textContent === name ? "true" : "false");
+    });
+    wrap.hidden = false;
+    drawBill(name);
+  }
+
+  if (whoBox){
+    PAX.forEach(function(q){
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = q[0]; b.setAttribute("aria-pressed","false");
+      b.addEventListener("click", function(){ choose(q[0]); });
+      whoBox.appendChild(b);
+    });
+    if (me && PAX.some(function(q){ return q[0] === me; })) choose(me);
+  }
+
   /* tap a line to copy it — people are typing this into a banking app */
   Array.prototype.forEach.call(document.querySelectorAll(".ptr"), function(btn){
     var msg = btn.querySelector(".msg"), txt = btn.getAttribute("data-copy"), t;
