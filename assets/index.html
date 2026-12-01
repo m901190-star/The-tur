@@ -210,19 +210,7 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .bp.free .bp-bars i{background:var(--cold);opacity:.3}
 
 /* ── payment keys: who has paid for the house ── */
-.tally{display:flex;align-items:baseline;gap:.55rem;flex-wrap:wrap}
-.tally b{font-family:var(--f-mono);font-size:2.2rem;font-weight:600;line-height:1;
-  direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;color:var(--done)}
-.tally i{font-style:normal;color:var(--mut);font-size:.95rem}
-.tbar{height:9px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:.8rem 0 .9rem}
-.tbar span{display:block;height:100%;border-radius:99px;
-  background:linear-gradient(90deg,var(--ice-deep),var(--done))}
-.towe{font-size:.92rem;color:var(--mut);margin:0}
-.towe b{color:var(--open);font-weight:600}
-.tsum{font-size:.94rem;color:var(--fg);margin:.45rem 0 0}
-.tsum b{font-family:var(--f-mono);font-weight:600;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
-.tsum .miss{color:var(--open)}
-.tnote{font-size:.82rem;color:var(--dim);margin:.55rem 0 0}
+.tnote{font-size:.82rem;color:var(--dim);margin:1rem 0 0}
 
 .keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:.7rem;margin-top:1rem}
 .key{position:relative;border-radius:12px;padding:.8rem .9rem .85rem;overflow:hidden;min-width:0;
@@ -245,6 +233,9 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .key .st{font-size:.73rem;font-weight:700;border-radius:999px;padding:.18rem .6rem;white-space:nowrap}
 .key.ok .st{color:var(--done);background:rgba(95,211,180,.13);border:1px solid rgba(95,211,180,.32)}
 .key.no .st{color:var(--open);background:rgba(255,138,122,.11);border:1px solid rgba(255,138,122,.3)}
+.key.free{background:rgba(255,255,255,.03);border:1px dashed var(--edge)}
+.key.free .heb,.key.free .nts{color:var(--dim)}
+.key.free .st{color:var(--cold);background:rgba(118,135,154,.12);border:1px solid var(--edge)}
 
 /* ── kit ── */
 .meter{display:flex;align-items:center;gap:1rem;padding:.2rem 0 1.1rem;border-bottom:1px solid var(--hair);margin-bottom:.4rem}
@@ -564,17 +555,8 @@ footer.foot p{margin:0;max-width:62ch}
       <img class="ob" src="obj/euro.png" alt="" loading="lazy">
       <div class="tx"><h2 id="h-pay">מי שילם</h2><p>הדירה · מי שסגר קיבל מפתח</p></div>
     </div>
-    <div class="glass">
-      <img class="ghost" src="obj/euro.png" alt="" aria-hidden="true" loading="lazy">
-      <div style="padding:1.15rem 1.1rem 1.1rem">
-        <div class="tally"><b id="pay-n">0/0</b><i>שילמו על הדירה</i></div>
-        <div class="tbar"><span id="pay-bar" style="width:0%"></span></div>
-        <p class="towe" id="pay-owe"></p>
-        <p class="tsum" id="pay-sum"></p>
-        <p class="tnote">₪2,000 לאדם · כ־€550 לפי שער 0.275, 1 בדצמבר 2026</p>
-      </div>
-    </div>
     <div class="keys" id="keys"></div>
+    <p class="tnote">₪2,000 לאדם · כ־€550 לפי שער 0.275, 1 בדצמבר 2026</p>
   </div>
 </section>
 
@@ -947,29 +929,24 @@ footer.foot p{margin:0;max-width:62ch}
   function iso(t){ return '<b>' + t + '</b>'; }
   var keys = document.getElementById("keys");
   if (keys){
-    var paidN = 0, owe = [];
-    for (var j=0;j<PAX.length;j++){
-      var q = PAX[j], ok = PAID.indexOf(q[0]) !== -1;
-      if (ok) paidN++; else owe.push(q[0]);
+    var ordered = [], j, q;
+    for (j=0;j<PAX.length;j++) if (PAID.indexOf(PAX[j][0]) !== -1) ordered.push(PAX[j]);
+    for (j=0;j<PAX.length;j++) if (PAID.indexOf(PAX[j][0]) === -1) ordered.push(PAX[j]);
+    for (j=0;j<10;j++){
+      q = ordered[j];
+      var ok = !!q && PAID.indexOf(q[0]) !== -1;
       var k = document.createElement("div");
-      k.className = "key " + (ok ? "ok" : "no");
+      k.className = "key " + (q ? (ok ? "ok" : "no") : "free");
       k.innerHTML =
         '<div class="brand"><span>CHALET · COURCHEVEL</span><span>14—21 JAN</span></div>' +
         '<div class="chip"></div>' +
         '<span class="heb"></span><span class="lat"></span>' +
         '<div class="ft"><span class="st"></span><span class="nts">' + eur(EUR) + '</span></div>';
-      k.querySelector(".heb").textContent = q[0];
-      k.querySelector(".lat").textContent = q[1];
-      k.querySelector(".st").textContent = ok ? "מפתח פעיל" : "ממתין לתשלום";
+      k.querySelector(".heb").textContent = q ? q[0] : "מקום פנוי";
+      k.querySelector(".lat").textContent = q ? q[1] : "";
+      k.querySelector(".st").textContent = q ? (ok ? "מפתח פעיל" : "ממתין לתשלום") : "פנוי";
       keys.appendChild(k);
     }
-    document.getElementById("pay-n").textContent = paidN + "/" + PAX.length;
-    document.getElementById("pay-bar").style.width = Math.round(paidN/PAX.length*100) + "%";
-    document.getElementById("pay-owe").innerHTML =
-      owe.length ? "ממתינים: <b>" + owe.join(" · ") + "</b>" : "כולם סגרו.";
-    document.getElementById("pay-sum").innerHTML =
-      "נאספו " + iso(eur(paidN*EUR)) + " מתוך " + iso(eur(PAX.length*EUR)) +
-      (owe.length ? " · חסרים <span class=\"miss\">" + iso(eur(owe.length*EUR)) + "</span>" : "");
   }
 
   /* ── kit ── */
