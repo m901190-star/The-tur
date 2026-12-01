@@ -323,12 +323,17 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .pfoot b{color:var(--mut)}
 .pfoot .disc{width:9px;height:9px;border-color:var(--dim)}
 
-.warn{display:flex;gap:.7rem;align-items:flex-start;margin-top:1rem;padding:.9rem 1rem;
-  border-radius:14px;background:rgba(255,138,122,.09);border:1px solid rgba(255,138,122,.28)}
-.warn .ic{width:20px;height:20px;flex:0 0 auto;color:var(--open);margin-top:.1rem}
-.warn div{min-width:0;font-size:.88rem;line-height:1.6}
-.warn b{color:var(--open)}
-.warn a{color:var(--ice)}
+/* a hazard plate, the way the mountain does it: striped edge, yellow triangle */
+.warn{position:relative;overflow:hidden;display:flex;gap:.85rem;align-items:flex-start;
+  margin-top:1.1rem;padding:1.15rem 1rem .95rem;border-radius:4px;
+  background:#F5F1E7;color:#15202C;border:2px solid #15202C;
+  box-shadow:0 12px 26px rgba(0,0,0,.5)}
+.warn::before{content:"";position:absolute;inset:0 0 auto 0;height:9px;
+  background:repeating-linear-gradient(45deg,#15202C 0 9px,#F2C230 9px 18px)}
+.warn .tri{width:38px;height:35px;flex:0 0 auto;margin-top:.1rem}
+.warn div{min-width:0;font-size:.87rem;line-height:1.6}
+.warn b{color:#A5281B}
+.warn a{color:#14538F;font-weight:600}
 
 .shot{font-size:.82rem;color:var(--dim);margin:.85rem 0 0;line-height:1.6}
 .shot b{color:var(--mut)}
@@ -920,7 +925,11 @@ footer.foot p{margin:0;max-width:62ch}
     </div>
     <p class="pfoot"><i class="disc"></i>כל הדרכים הביתה הן מסלולים כחולים · השמות כאן הם <b>בדיוק מה שכתוב על השלטים בהר</b> · השעה היא <b>שעת יציאה</b>, לא שעת סגירה</p>
     <div class="warn">
-      <svg class="ic"><use href="#i-alert"/></svg>
+      <svg class="tri" viewBox="0 0 48 44" aria-hidden="true">
+        <path d="M24 3.5 46 40.5H2Z" fill="#F2C230" stroke="#15202C" stroke-width="3.6" stroke-linejoin="round"/>
+        <path d="M24 17.5v9.5" stroke="#15202C" stroke-width="4.2" stroke-linecap="round"/>
+        <circle cx="24" cy="33.2" r="2.5" fill="#15202C"/>
+      </svg>
       <div><b>Loze הוא הרכבל הקריטי.</b> בלעדיו אי אפשר לגלוש ללה טניה — תסיימו בקורשבל או במריבל, בכפר הלא נכון.
       השעות המדויקות מודבקות בתחנה ומשתנות כל יום — <a href="https://m.latania.co.uk/lastlifts/" target="_blank" rel="noopener">רכבלים אחרונים בלה טניה</a>.
       מי שמפספס: מונית €200—250 דרך מוטייה.</div>
