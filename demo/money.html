@@ -34,41 +34,28 @@ body{margin:0;background:var(--night);color:var(--fg);font-family:var(--f-body);
 
 .eye{font-family:var(--f-mono);font-size:.58rem;letter-spacing:.22em;color:var(--dim)}
 
-/* who — an account selector, the way a statement names its account */
-.acct{display:flex;align-items:center;gap:.75rem;width:100%;margin:0;cursor:pointer;
-  padding:1.15rem 1.25rem .95rem;background:none;border:0;color:inherit;font:inherit;text-align:start}
-.av{width:38px;height:38px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
-  font-family:var(--f-disp);font-size:1rem;background:var(--ice-wash);color:var(--ice);
-  border:1px solid rgba(124,197,240,.3)}
-.ax{flex:1;min-width:0}
-.ax b{display:block;font-family:var(--f-disp);font-weight:400;font-size:1.3rem;line-height:1.25;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ax small{display:block;font-size:.78rem;color:var(--dim);margin-top:.05rem}
-.acct .chev{width:15px;height:15px;flex:0 0 auto;color:var(--dim);fill:none;stroke:currentColor;
-  stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
-.acct[aria-expanded="true"] .chev{transform:rotate(90deg)}
-
-.sheet{border-top:1px solid var(--hair);background:rgba(0,0,0,.18);
-  max-height:17rem;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.srw{display:flex;align-items:center;gap:.7rem;width:100%;margin:0;cursor:pointer;
-  padding:.62rem 1.25rem;background:none;border:0;border-top:1px solid var(--hair);
-  color:inherit;font:inherit;text-align:start}
-.srw:first-child{border-top:0}
-.srw .ic{width:26px;height:26px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
-  font-family:var(--f-disp);font-size:.78rem;background:rgba(255,255,255,.05);color:var(--dim)}
-.srw[aria-current="true"] .ic{background:var(--ice-wash);color:var(--ice)}
-.srw .nmx{flex:1;min-width:0;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.srw[aria-current="true"] .nmx{font-weight:700;color:var(--ice)}
-.srw .owe{font-family:var(--f-mono);font-size:.84rem;color:var(--mut);flex:0 0 auto;
-  direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
-.srw.clear .owe{color:var(--done)}
-/* the tenth bed is not taken yet, so it sits in the roster unfilled */
-.srw.free{cursor:default;opacity:.62}
-.srw.free .ic{background:none;border:1px dashed var(--edge);color:var(--dim)}
-.srw.free .nmx,.srw.free .owe{color:var(--dim)}
+/* who — names only. the rule under each is both the tab marker and that
+   person's payment progress, so the control carries information instead of chrome */
+.roster{display:flex;gap:1.5rem;overflow-x:auto;padding:1.25rem 1.25rem .1rem;
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.roster::-webkit-scrollbar{height:0}
+.rp{position:relative;flex:0 0 auto;scroll-snap-align:center;cursor:pointer;
+  background:none;border:0;margin:0;padding:0 0 .6rem;font:inherit;font-size:1rem;
+  white-space:nowrap;color:var(--dim);transition:color .18s}
+.rp:hover{color:var(--mut)}
+.rp[aria-pressed="true"]{color:var(--fg);font-weight:700}
+.rp .trk{position:absolute;inset:auto 0 0 0;height:2px;border-radius:99px;
+  background:rgba(255,255,255,.1);overflow:hidden}
+.rp[aria-pressed="true"] .trk{height:3px;background:rgba(255,255,255,.17)}
+.rp .trk i{display:block;height:100%;border-radius:99px;background:var(--done);
+  opacity:.5;transition:width .4s cubic-bezier(.3,.8,.3,1)}
+.rp[aria-pressed="true"] .trk i{opacity:1}
+.rp.free{cursor:default;color:var(--dim);opacity:.6}
+.rp.free .trk{background:none;border-bottom:1px dashed var(--edge);height:0}
 
 /* the balance block — the one large thing, and it is calm, not red */
-.head{padding:1.15rem 1.25rem 1.4rem}
+.head{padding:1.05rem 1.25rem 1.4rem}
+.who{font-family:var(--f-disp);font-size:1.4rem;line-height:1.2;margin-bottom:1.1rem}
 .who{font-family:var(--f-disp);font-size:1.45rem;line-height:1.2;margin-bottom:1.15rem}
 .bal .k{color:var(--mut);font-size:.84rem;margin-bottom:.15rem}
 .bal .n{font-family:var(--f-mono);font-size:clamp(2.9rem,15vw,4.1rem);font-weight:600;
@@ -157,14 +144,10 @@ body{margin:0;background:var(--night);color:var(--fg);font-family:var(--f-body);
   <p class="lead">דוגמה · לא עלה לאתר</p>
 
   <div class="card">
-    <button class="acct" id="acct" type="button" aria-expanded="false" aria-controls="sheet">
-      <span class="av" id="av"></span>
-      <span class="ax"><b id="me">—</b><small>החשבון שלך · החלף</small></span>
-      <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
-    </button>
-    <div class="sheet" id="sheet" role="listbox" aria-label="בחירת נוסע" hidden></div>
+    <div class="roster" id="roster" role="group" aria-label="בחירת נוסע"></div>
 
     <div class="head">
+      <div class="who" id="me">—</div>
       <div class="bal" id="bal">
         <div class="k" id="balK">יתרה לתשלום</div>
         <div class="n" id="balN">—</div>
@@ -250,17 +233,17 @@ sorted.forEach(function(r){
 });
 
 var bills = {}, current = null;
-var acct = document.getElementById("acct"), sheet = document.getElementById("sheet");
+var roster = document.getElementById("roster");
 
 function stateOf(name, i){
   var k = name + "|" + i;
   if (Object.prototype.hasOwnProperty.call(bills, k)) return bills[k];
   return i === 0 ? (PAID.indexOf(name) !== -1 ? 1 : 0) : BILL[i][3];
 }
-function owedBy(name){
-  var open = 0;
-  BILL.forEach(function(r, i){ if (stateOf(name, i) !== 1) open += r[1]; });
-  return open;
+function paidBy(name){
+  var paid = 0;
+  BILL.forEach(function(r, i){ if (stateOf(name, i) === 1) paid += r[1]; });
+  return paid;
 }
 
 function draw(name){
@@ -281,7 +264,7 @@ function draw(name){
     b.querySelector(".amt small").textContent = eur(r[1]);
     b.addEventListener("click", function(){
       bills[name + "|" + i] = stateOf(name, i) === 1 ? 0 : 1;
-      draw(name); fillSheet();
+      draw(name); paintRoster();
     });
     host.appendChild(b);
   });
@@ -297,41 +280,35 @@ function draw(name){
     (done ? "" : eur(open) + "  ·  ") + "חלקך בטיול " + ils(TOTAL);
 }
 
-/* the picker doubles as a roster: every name carries its own balance */
-function fillSheet(){
-  sheet.innerHTML = "";
-  PAX.forEach(function(n){
-    var open = owedBy(n), done = open <= 0;
-    var b = document.createElement("button");
-    b.className = "srw" + (done ? " clear" : ""); b.type = "button"; b.setAttribute("role","option");
-    b.setAttribute("aria-current", n === current ? "true" : "false");
-    b.setAttribute("aria-selected", n === current ? "true" : "false");
-    b.innerHTML = '<span class="ic"></span><span class="nmx"></span><span class="owe"></span>';
-    b.querySelector(".ic").textContent = n.charAt(0);
-    b.querySelector(".nmx").textContent = n;
-    b.querySelector(".owe").textContent = done ? "סגור" : ils(open);
-    b.addEventListener("click", function(){ pick(n); close(); });
-    sheet.appendChild(b);
+/* every rule redraws, so a payment shows on its own name and on everyone else's row */
+function paintRoster(){
+  Array.prototype.forEach.call(roster.children, function(el){
+    var n = el.getAttribute("data-n");
+    if (!n) return;
+    el.setAttribute("aria-pressed", n === current ? "true" : "false");
+    el.querySelector(".trk i").style.width = (paidBy(n)/TOTAL*100).toFixed(1) + "%";
   });
-  var free = document.createElement("div");
-  free.className = "srw free";
-  free.innerHTML = '<span class="ic">+</span><span class="nmx">מקום פנוי</span>' +
-                   '<span class="owe">טרם נסגר</span>';
-  sheet.appendChild(free);
 }
 function pick(name){
   current = name;
   document.getElementById("me").textContent = name;
-  document.getElementById("av").textContent = name.charAt(0);
-  draw(name); fillSheet();
+  draw(name); paintRoster();
 }
-function open_(){ sheet.hidden = false; acct.setAttribute("aria-expanded","true"); }
-function close(){ sheet.hidden = true; acct.setAttribute("aria-expanded","false"); }
-acct.addEventListener("click", function(){
-  if (sheet.hidden) open_(); else close();
+
+PAX.forEach(function(n){
+  var b = document.createElement("button");
+  b.className = "rp"; b.type = "button"; b.setAttribute("data-n", n);
+  b.setAttribute("aria-pressed","false"); b.setAttribute("aria-label", n);
+  b.innerHTML = n.split(" ")[0] + '<span class="trk"><i style="width:0"></i></span>';
+  b.addEventListener("click", function(){ pick(n); });
+  roster.appendChild(b);
 });
+var free = document.createElement("span");
+free.className = "rp free";
+free.innerHTML = 'פנוי<span class="trk"></span>';
+roster.appendChild(free);
+
 pick(PAX[2]);
-close();
 
 Array.prototype.forEach.call(document.querySelectorAll(".sr"), function(btn){
   var msg = btn.querySelector(".msg"), txt = btn.getAttribute("data-copy"), t;
