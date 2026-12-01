@@ -62,6 +62,10 @@ body{margin:0;background:var(--night);color:var(--fg);font-family:var(--f-body);
 .srw .owe{font-family:var(--f-mono);font-size:.84rem;color:var(--mut);flex:0 0 auto;
   direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .srw.clear .owe{color:var(--done)}
+/* the tenth bed is not taken yet, so it sits in the roster unfilled */
+.srw.free{cursor:default;opacity:.62}
+.srw.free .ic{background:none;border:1px dashed var(--edge);color:var(--dim)}
+.srw.free .nmx,.srw.free .owe{color:var(--dim)}
 
 /* the balance block — the one large thing, and it is calm, not red */
 .head{padding:1.15rem 1.25rem 1.4rem}
@@ -203,7 +207,7 @@ body{margin:0;background:var(--night);color:var(--fg);font-family:var(--f-body);
     </summary>
     <div class="body">
       <div id="cost"></div>
-      <p class="note">הדירה והטיסה הם מספרים ודאיים. השאר לקוח ממחירוני עונת 2026/27 ומהערכות, וההסעה והאוכל מתחלקים בין כולם — לכן הם ינועו. כסף כיס הוא הערכה גסה לארוחות בהר, שתייה, טיפים ומס עירייה.</p>
+      <p class="note">הדירה והטיסה הם מספרים ודאיים. השאר לקוח ממחירוני עונת 2026/27 ומהערכות, וההסעה והאוכל מתחלקים בין כולם — לכן הם ינועו. כסף כיס הוא הערכה גסה לארוחות בהר, שתייה, טיפים ומס עירייה. החישוב הוא לעשרה; אם המקום העשירי יישאר פנוי, האוכל יתחלק בתשעה והחלק לאדם יעלה בכ־₪45.</p>
     </div>
   </details>
 </div>
@@ -309,6 +313,11 @@ function fillSheet(){
     b.addEventListener("click", function(){ pick(n); close(); });
     sheet.appendChild(b);
   });
+  var free = document.createElement("div");
+  free.className = "srw free";
+  free.innerHTML = '<span class="ic">+</span><span class="nmx">מקום פנוי</span>' +
+                   '<span class="owe">טרם נסגר</span>';
+  sheet.appendChild(free);
 }
 function pick(name){
   current = name;
