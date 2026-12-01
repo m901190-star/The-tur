@@ -7,7 +7,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Gveret+Levin+AlefAlefAlef&display=swap">
 
 <style>
 /* Layout concept: a winter night seen through the chalet window. A photograph fixed
@@ -36,6 +36,7 @@
   --open:#FF8A7A;
   --cold:#76879A;
 
+  --f-hand:"Gveret Levin AlefAlefAlef","Assistant",cursive;
   --f-disp:"Secular One",system-ui,-apple-system,sans-serif;
   --f-body:"Assistant",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
@@ -237,48 +238,82 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .key.free .heb,.key.free .nts{color:var(--dim)}
 .key.free .st{color:var(--cold);background:rgba(118,135,154,.12);border:1px solid var(--edge)}
 
-/* ── kit ── */
-.meter{display:flex;align-items:center;gap:1rem;padding:.2rem 0 1.1rem;border-bottom:1px solid var(--hair);margin-bottom:.4rem}
-.case{position:relative;width:74px;height:74px;flex:0 0 auto}
-.case img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.case .dim{filter:grayscale(1) brightness(.42)}
-.case .lit{clip-path:inset(100% 0 0 0);transition:clip-path .45s cubic-bezier(.3,.8,.3,1);
-  filter:drop-shadow(0 0 12px rgba(124,197,240,.35))}
-.meter .mx{flex:1;min-width:0}
-.meter .big{font-family:var(--f-disp);font-size:1.5rem;line-height:1.1;font-variant-numeric:tabular-nums;direction:ltr;text-align:start}
-.meter .sub{color:var(--mut);font-size:.86rem;margin-top:.1rem}
-.meter .track{height:5px;border-radius:99px;background:rgba(255,255,255,.1);position:relative;overflow:hidden;margin-top:.55rem}
-.meter .track i{position:absolute;inset:0 auto 0 0;background:var(--ice);width:0;transition:width .35s;border-radius:99px}
+/* ── kit: a ruled notebook sheet ── */
+.sheet{--rule:32px;--paper:#F8F4E9;--ink:#1C2733;--rl:#C3D7E6;--pen:#2F6FB5;
+  --soft:#6E7D8C;--skipc:#B4603F;--okc:#1E7A5F;
+  position:relative;border-radius:3px;overflow:hidden;background:var(--paper);color:var(--ink);
+  box-shadow:0 20px 48px rgba(0,0,0,.55);padding:var(--rule) 1.05rem calc(var(--rule)*1.2)}
+.sheet::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:repeating-linear-gradient(to bottom,
+    transparent 0 calc(var(--rule) - 1px), var(--rl) calc(var(--rule) - 1px) var(--rule));
+  background-position:0 var(--rule);opacity:.5}
+.sheet::after{content:"";position:absolute;top:0;bottom:0;inset-inline-start:2.45rem;width:1.5px;
+  background:#E09A95;opacity:.7;pointer-events:none;z-index:0}
+.sheet > *{position:relative;z-index:1}
 
-.grp{border-bottom:1px solid var(--hair)}
+.meter{display:flex;align-items:center;gap:.9rem;height:calc(var(--rule)*3);
+  border-bottom:2px solid #C9BFA8;margin-bottom:calc(var(--rule)/2)}
+.case{position:relative;width:76px;height:76px;flex:0 0 auto}
+.case img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.case .dim{filter:grayscale(1) contrast(.9);opacity:.34}
+.case .lit{clip-path:inset(100% 0 0 0);transition:clip-path .45s cubic-bezier(.3,.8,.3,1)}
+.meter .mx{flex:1;min-width:0}
+.meter .big{font-family:var(--f-hand);font-size:1.7rem;line-height:1.1;color:#2B4B6B;
+  font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;text-align:start}
+.meter .sub{color:var(--soft);font-size:.86rem;margin-top:.1rem}
+.meter .track{height:5px;border-radius:99px;background:rgba(43,75,107,.14);
+  position:relative;overflow:hidden;margin-top:.5rem}
+.meter .track i{position:absolute;inset:0 auto 0 0;background:var(--pen);width:0;
+  transition:width .35s;border-radius:99px}
+
+.grp{border-bottom:1px dashed #CEC5B1}
 .grp:last-child{border-bottom:0}
-.grp-h{display:flex;align-items:center;gap:.7rem;width:100%;padding:.8rem 0;cursor:pointer;
-  background:none;border:0;color:inherit;font:inherit;text-align:start}
-.grp-h img{width:30px;height:30px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5));transition:filter .3s}
-.grp-h .nm{flex:1;min-width:0;font-weight:700;font-size:.98rem;color:var(--ice)}
-.grp-h .cnt{font-family:var(--f-mono);font-size:.76rem;color:var(--mut);direction:ltr;font-variant-numeric:tabular-nums}
+.grp-h{display:flex;align-items:center;gap:.6rem;width:100%;height:calc(var(--rule)*2);
+  padding:0;cursor:pointer;background:none;border:0;color:inherit;font:inherit;text-align:start}
+.grp-h img{width:34px;height:34px;object-fit:contain;flex:0 0 auto;transition:opacity .3s}
+.grp-h .nm{flex:1;min-width:0;font-family:var(--f-hand);font-weight:400;font-size:1.26rem;color:#2B4B6B}
+.grp-h .cnt{font-family:var(--f-mono);font-size:.76rem;color:var(--soft);
+  direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .ring{width:26px;height:26px;flex:0 0 auto;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:3}
-.ring .rb{stroke:rgba(255,255,255,.13)}
-.ring .rf{stroke:var(--ice);stroke-linecap:round;transition:stroke-dashoffset .4s}
-.grp-h .chev{width:16px;height:16px;flex:0 0 auto;color:var(--dim);transition:transform .25s;stroke-width:2.2}
+.ring .rb{stroke:rgba(43,75,107,.16)}
+.ring .rf{stroke:var(--pen);stroke-linecap:round;transition:stroke-dashoffset .4s}
+.grp-h .chev{width:16px;height:16px;flex:0 0 auto;color:var(--soft);
+  transition:transform .25s;stroke-width:2.2}
 .grp[data-open="0"] .chev{transform:rotate(-90deg)}
 .grp[data-open="0"] .grp-b{display:none}
-.grp.done .nm{color:var(--done)}
-.grp.done .ring .rf{stroke:var(--done)}
-.grp.done .grp-h img{filter:grayscale(.5) brightness(.8)}
-.gh{display:flex;align-items:center;gap:.55rem;font-weight:700;font-size:.88rem;color:var(--ice);margin:1.3rem 0 .3rem}
-.gh img{width:28px;height:28px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
-.gh:first-of-type{margin-top:0}
-.gh .ic{width:17px;height:17px}
-.kit{display:flex;align-items:flex-start;gap:.7rem;padding-block:.58rem;border-bottom:1px solid var(--hair);cursor:pointer}
-.kit input{appearance:none;width:19px;height:19px;flex:0 0 auto;margin:.26rem 0 0;border:1.5px solid var(--dim);
-  border-radius:5px;background:rgba(255,255,255,.04);cursor:pointer;position:relative}
-.kit input:checked{background:var(--ice);border-color:var(--ice)}
-.kit input:checked::after{content:"";position:absolute;inset:3px 4px 5px 4px;border:solid #05121C;border-width:0 0 2.2px 2.2px;transform:rotate(-45deg)}
-.kit span{font-size:.95rem;line-height:1.42}
-.kit span small{display:block;color:var(--mut);font-size:.82rem;line-height:1.45}
-.kit input:checked + span{color:var(--dim);text-decoration:line-through;text-decoration-color:rgba(255,255,255,.2)}
+.grp-b{padding-bottom:calc(var(--rule)/2)}
+.grp.done .nm{color:var(--okc)}
+.grp.done .ring .rf{stroke:var(--okc)}
+.grp.done .grp-h img{opacity:.42}
+
+.kit{display:flex;align-items:flex-start;gap:.65rem;min-height:calc(var(--rule)*2);cursor:pointer}
+.kit .bx{flex:0 0 auto;width:19px;height:19px;margin-top:calc((var(--rule) - 19px)/2);
+  border:2px solid #7E93A6;border-radius:4px 5px 4px 6px;position:relative;background:transparent}
+.kit .bx svg{position:absolute;inset:-5px -4px;width:26px;height:26px;stroke:var(--pen);
+  stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .22s ease-out}
+.kit .tx{flex:1;min-width:0}
+.kit .t{display:block;font-size:1rem;line-height:var(--rule);font-weight:600}
+.kit .d{display:block;font-size:.83rem;line-height:var(--rule);color:var(--soft)}
+.kit.on .bx{border-color:var(--pen)}
+.kit.on .bx svg{stroke-dashoffset:0}
+.kit.on .t{color:#8A97A4;text-decoration:line-through;
+  text-decoration-color:var(--pen);text-decoration-thickness:1.6px}
+.kit.on .d{color:#9AA6B2}
+.skip{appearance:none;background:none;border:0;cursor:pointer;padding:.35rem;margin:0;
+  margin-top:calc((var(--rule) - 26px)/2);flex:0 0 auto;line-height:0;
+  color:#8A96A2;opacity:.32;transition:opacity .15s,color .15s}
+.skip:hover,.skip:focus-visible{opacity:.85}
+.skip svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round}
+.kit.off .skip{opacity:1;color:var(--skipc)}
+.kit.off .bx{opacity:.26}
+.kit.off .t{color:#A3AEB9;text-decoration:line-through;
+  text-decoration-color:#A3AEB9;text-decoration-thickness:1.4px}
+.kit.off .d{color:#B6BFC8}
+.sheet .legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:var(--soft);
+  margin-top:calc(var(--rule)/2);padding-top:.5rem;border-top:1px dashed #CEC5B1}
+.sheet .legend b{color:#2B4B6B}
 
 /* ── album strip ── */
 .strip{display:flex;gap:.6rem;overflow-x:auto;padding:.1rem .1rem .7rem;-webkit-overflow-scrolling:touch}
@@ -566,22 +601,20 @@ footer.foot p{margin:0;max-width:62ch}
       <img class="ob" src="obj/cases.png" alt="" loading="lazy">
       <div class="tx"><h2 id="h-kit">הציוד</h2><p>סמן מה כבר ארזת · נשמר בטלפון שלך</p></div>
     </div>
-    <div class="glass">
-      <img class="ghost" src="obj/cases.png" alt="" aria-hidden="true" loading="lazy">
-      <div style="padding:1.05rem">
-        <div class="meter">
-          <div class="case">
-            <img class="dim" src="obj/cases.png" alt="" aria-hidden="true">
-            <img class="lit" id="caseLit" src="obj/cases.png" alt="" aria-hidden="true">
-          </div>
-          <div class="mx">
-            <div class="big"><span id="kitDone">0</span> / <span id="kitAll">0</span></div>
-            <div class="sub" id="kitLeft">—</div>
-            <div class="track"><i id="kitFill"></i></div>
-          </div>
+    <div class="sheet">
+      <div class="meter">
+        <div class="case">
+          <img class="dim" src="obj/pcase.png" alt="" aria-hidden="true">
+          <img class="lit" id="caseLit" src="obj/pcase.png" alt="" aria-hidden="true">
         </div>
-        <div id="kit"></div>
+        <div class="mx">
+          <div class="big"><span id="kitDone">0</span> / <span id="kitAll">0</span></div>
+          <div class="sub" id="kitLeft">—</div>
+          <div class="track"><i id="kitFill"></i></div>
+        </div>
       </div>
+      <div id="kit"></div>
+      <p class="legend"><span>לחיצה על שורה — <b>ארזתי</b></span><span>לחיצה על ה־✕ — <b>לא רלוונטי</b></span></p>
     </div>
   </div>
 </section>
@@ -1018,45 +1051,59 @@ footer.foot p{margin:0;max-width:62ch}
       ["שקית לבגדים רטובים","בלי זה המזוודה תסריח בחזרה"]
     ]]
   ];
-  var kit = document.getElementById("kit"), STORE = "courchevel.kit.v3", saved = {}, boxes = [];
+  var kit = document.getElementById("kit"), STORE = "courchevel.kit.v4", saved = {}, rows = [];
   try { saved = JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch(e){ saved = {}; }
   var RING = 2 * Math.PI * 15;
+  var TICK  = '<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 13.4 10.6 18 20 7.6"/></svg>';
+  var XMARK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>';
 
+  function save(){ try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch(e){} }
+
+  /* a group counts what is packed against what is still relevant,
+     so a list full of things you do not own can still be finished */
   function paintGroup(g){
-    var ins = g.querySelectorAll('input'), done = 0;
-    for (var i=0;i<ins.length;i++) if (ins[i].checked) done++;
-    var all = ins.length, full = done === all;
-    g.querySelector('.cnt').textContent = done + '/' + all;
-    g.querySelector('.rf').style.strokeDashoffset = String(RING * (1 - done/all));
+    var mine = g._rows, done = 0, live = 0;
+    for (var i=0;i<mine.length;i++){
+      if (mine[i].state === 2) continue;
+      live++;
+      if (mine[i].state === 1) done++;
+    }
+    var full = live === 0 || done === live;
+    g.querySelector('.cnt').textContent = done + '/' + live;
+    g.querySelector('.rf').style.strokeDashoffset =
+      String(live ? RING * (1 - done/live) : 0);
     var was = g.classList.contains('done');
     g.classList.toggle('done', full);
-    /* a group that has just been finished folds itself away */
     if (full && !was) g.setAttribute('data-open','0');
     if (!full && was) g.setAttribute('data-open','1');
   }
 
   function refresh(){
-    var done = 0;
-    for (var i=0;i<boxes.length;i++) if (boxes[i].checked) done++;
-    var all = boxes.length, pct = all ? done/all : 0;
+    var done = 0, live = 0;
+    for (var i=0;i<rows.length;i++){
+      if (rows[i].state === 2) continue;
+      live++;
+      if (rows[i].state === 1) done++;
+    }
+    var pct = live ? done/live : 1;
     var d = document.getElementById("kitDone"), a2 = document.getElementById("kitAll"),
         f = document.getElementById("kitFill"), l = document.getElementById("kitLeft"),
         lit = document.getElementById("caseLit");
     if (d) d.textContent = String(done);
-    if (a2) a2.textContent = String(all);
+    if (a2) a2.textContent = String(live);
     if (f) f.style.width = (pct*100).toFixed(1) + "%";
     if (lit) lit.style.clipPath = "inset(" + ((1-pct)*100).toFixed(1) + "% 0 0 0)";
     if (l) l.textContent = done === 0 ? "עוד לא התחלת"
-          : done === all ? "הכל ארוז" : "נשארו " + (all-done) + " פריטים";
+          : done === live ? "הכל ארוז" : "נשארו " + (live-done) + " פריטים";
   }
 
   if (kit){
     GROUPS.forEach(function(grp, gi){
       var g = document.createElement("section");
-      g.className = "grp"; g.setAttribute("data-open","1");
+      g.className = "grp"; g.setAttribute("data-open","1"); g._rows = [];
       var h = document.createElement("button");
       h.className = "grp-h"; h.type = "button";
-      h.innerHTML = '<img src="obj/' + grp[1] + '-sm.png" alt="" loading="lazy">' +
+      h.innerHTML = '<img src="obj/p' + grp[1] + '-sm.png" alt="" loading="lazy">' +
         '<span class="nm"></span><span class="cnt">0/0</span>' +
         '<svg class="ring" viewBox="0 0 36 36"><circle class="rb" cx="18" cy="18" r="15"/>' +
         '<circle class="rf" cx="18" cy="18" r="15" stroke-dasharray="' + RING.toFixed(2) +
@@ -1066,21 +1113,47 @@ footer.foot p{margin:0;max-width:62ch}
       h.addEventListener("click", function(){
         g.setAttribute("data-open", g.getAttribute("data-open") === "1" ? "0" : "1");
       });
+
       var body = document.createElement("div");
       body.className = "grp-b";
       grp[2].forEach(function(row, ri){
-        var id = "kit-"+gi+"-"+ri;
-        var lab = document.createElement("label"); lab.className = "kit"; lab.setAttribute("for", id);
-        var inp = document.createElement("input"); inp.type="checkbox"; inp.id=id; inp.checked = !!saved[id];
-        var sp = document.createElement("span"); sp.textContent = row[0];
-        if (row[1]){ var sm = document.createElement("small"); sm.textContent = row[1]; sp.appendChild(sm); }
-        inp.addEventListener("change", function(){
-          if (inp.checked) saved[id] = 1; else delete saved[id];
-          try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch(e){}
-          paintGroup(g); refresh();
+        var id = "kit-" + gi + "-" + ri;
+        var el = document.createElement("div");
+        el.className = "kit";
+        el.innerHTML =
+          '<span class="bx" role="checkbox" tabindex="0" aria-checked="false">' + TICK + '</span>' +
+          '<span class="tx"><span class="t"></span>' + (row[1] ? '<span class="d"></span>' : '') + '</span>' +
+          '<button class="skip" type="button" aria-pressed="false" aria-label="לא רלוונטי">' + XMARK + '</button>';
+        el.querySelector(".t").textContent = row[0];
+        if (row[1]) el.querySelector(".d").textContent = row[1];
+
+        var box = el.querySelector(".bx"), skipBtn = el.querySelector(".skip");
+        var rec = { state: saved[id] === 1 ? 1 : saved[id] === 2 ? 2 : 0 };
+
+        function paint(){
+          el.classList.toggle("on",  rec.state === 1);
+          el.classList.toggle("off", rec.state === 2);
+          box.setAttribute("aria-checked", rec.state === 1 ? "true" : "false");
+          skipBtn.setAttribute("aria-pressed", rec.state === 2 ? "true" : "false");
+        }
+        function commit(){
+          if (rec.state) saved[id] = rec.state; else delete saved[id];
+          save(); paint(); paintGroup(g); refresh();
+        }
+        function pack(){ if (rec.state === 2) return; rec.state = rec.state === 1 ? 0 : 1; commit(); }
+        function drop(e){ e.stopPropagation(); rec.state = rec.state === 2 ? 0 : 2; commit(); }
+
+        el.addEventListener("click", pack);
+        box.addEventListener("keydown", function(e){
+          if (e.key === " " || e.key === "Enter"){ e.preventDefault(); pack(); }
         });
-        lab.appendChild(inp); lab.appendChild(sp); body.appendChild(lab); boxes.push(inp);
+        skipBtn.addEventListener("click", drop);
+
+        paint();
+        body.appendChild(el);
+        rows.push(rec); g._rows.push(rec);
       });
+
       g.appendChild(h); g.appendChild(body); kit.appendChild(g);
       paintGroup(g);
     });
