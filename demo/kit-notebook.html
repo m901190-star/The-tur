@@ -36,6 +36,20 @@ section{margin-bottom:3.6rem}
 .swatch img{width:100%;max-width:120px;height:auto;display:block;margin:0 auto}
 .swatch figcaption{font-size:.76rem;color:#6E7D8C;margin-top:.3rem}
 .ic-h{width:34px;height:34px;flex:0 0 auto;object-fit:contain}
+.skip{appearance:none;background:none;border:0;cursor:pointer;padding:.35rem;margin:0;
+  flex:0 0 auto;line-height:0;color:#8A96A2;opacity:.34;transition:opacity .15s,color .15s}
+.skip:hover,.skip:focus-visible{opacity:.85}
+.skip svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round}
+.it.off .skip,.pit.off .skip{opacity:1;color:#B4603F}
+
+.it.off .bx,.pit.off .bx{opacity:.28}
+.it.off .t,.pit.off .t{text-decoration:line-through;text-decoration-thickness:1.4px}
+.it.off .t{color:#A3AEB9;text-decoration-color:#A3AEB9}
+.it.off .d{color:#B6BFC8}
+.pit.off .t{color:#A6ACA0;text-decoration-color:#A6ACA0}
+.pit.off .d{color:#B6BBB0}
+.legend{display:flex;gap:1.1rem;flex-wrap:wrap;font-size:.84rem;color:var(--mut);margin:.9rem 0 0}
+.legend b{color:var(--fg);font-weight:600}
 .try{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.06em;color:var(--dim);
   margin:.75rem 0 0;text-align:center}
 
@@ -59,6 +73,7 @@ section{margin-bottom:3.6rem}
 
 .it{display:flex;align-items:flex-start;gap:.7rem;cursor:pointer;
   min-height:calc(var(--rule)*2);user-select:none}
+.it .skip{margin-top:calc((var(--rule) - 26px)/2)}
 .it .bx{flex:0 0 auto;width:19px;height:19px;margin-top:calc((var(--rule) - 19px)/2);
   border:2px solid #7E93A6;border-radius:4px 5px 4px 6px;position:relative;background:transparent}
 .it .tx{min-width:0;flex:1}
@@ -125,7 +140,7 @@ section{margin-bottom:3.6rem}
       <p class="hdr" style="display:flex;align-items:center;gap:.5rem">
         <img class="ic-h" src="obj/pjacket.png" alt="">על הגוף במדרון <small>10 פריטים</small></p>
     </div>
-    <p class="try">↑ לחץ על שורה</p>
+    <p class="legend"><span>לחיצה על השורה — <b>ארזתי</b></span><span>לחיצה על ה־✕ — <b>לא רלוונטי</b></span></p>
   </section>
 
   <section>
@@ -136,7 +151,7 @@ section{margin-bottom:3.6rem}
         <img class="ic-h" src="obj/pjacket.png" alt="">על הגוף במדרון</b><i id="pc">0 / 10</i></div>
       <div class="body" id="pd"></div>
     </div>
-    <p class="try">↑ לחץ על שורה</p>
+    <p class="legend"><span>לחיצה על השורה — <b>ארזתי</b></span><span>לחיצה על ה־✕ — <b>לא רלוונטי</b></span></p>
   </section>
 </div>
 
@@ -154,33 +169,49 @@ var ITEMS = [
   ["כובע צמר","לערב, אחרי שיורדים מההר"]
 ];
 var TICK = '<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 13.4 10.6 18 20 7.6"/></svg>';
+var XMARK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>';
 
 function build(host, cls, after){
   ITEMS.forEach(function(it){
     var r = document.createElement("div");
     r.className = cls;
-    r.setAttribute("role","checkbox");
-    r.setAttribute("tabindex","0");
-    r.setAttribute("aria-checked","false");
-    r.innerHTML = '<span class="bx">' + TICK + '</span><span class="tx">' +
-      '<span class="t"></span>' + (it[1] ? '<span class="d"></span>' : '') + '</span>';
+    r.innerHTML =
+      '<span class="bx" role="checkbox" tabindex="0" aria-checked="false">' + TICK + '</span>' +
+      '<span class="tx"><span class="t"></span>' + (it[1] ? '<span class="d"></span>' : '') + '</span>' +
+      '<button class="skip" type="button" aria-pressed="false" aria-label="לא רלוונטי">' + XMARK + '</button>';
     r.querySelector(".t").textContent = it[0];
     if (it[1]) r.querySelector(".d").textContent = it[1];
-    function flip(){
+    var box = r.querySelector(".bx"), skip = r.querySelector(".skip");
+
+    function pack(){
+      if (r.classList.contains("off")) return;   /* skipped rows cannot be packed */
       r.classList.toggle("on");
-      r.setAttribute("aria-checked", r.classList.contains("on") ? "true" : "false");
+      box.setAttribute("aria-checked", r.classList.contains("on") ? "true" : "false");
       if (after) after();
     }
-    r.addEventListener("click", flip);
-    r.addEventListener("keydown", function(e){
-      if (e.key === " " || e.key === "Enter"){ e.preventDefault(); flip(); }
+    function drop(e){
+      e.stopPropagation();
+      var off = r.classList.toggle("off");
+      skip.setAttribute("aria-pressed", off ? "true" : "false");
+      if (off){ r.classList.remove("on"); box.setAttribute("aria-checked","false"); }
+      if (after) after();
+    }
+    r.addEventListener("click", pack);
+    box.addEventListener("keydown", function(e){
+      if (e.key === " " || e.key === "Enter"){ e.preventDefault(); pack(); }
     });
+    skip.addEventListener("click", drop);
     host.appendChild(r);
   });
 }
+
 build(document.getElementById("nb"), "it", null);
 var pd = document.getElementById("pd"), pc = document.getElementById("pc");
-build(pd, "pit", function(){
-  pc.textContent = pd.querySelectorAll(".pit.on").length + " / " + ITEMS.length;
-});
+function tally(){
+  var done = pd.querySelectorAll(".pit.on").length;
+  var live = ITEMS.length - pd.querySelectorAll(".pit.off").length;
+  pc.textContent = done + " / " + live;
+}
+build(pd, "pit", tally);
+tally();
 </script>
