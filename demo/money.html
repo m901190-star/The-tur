@@ -53,28 +53,33 @@ body{margin:0;background:var(--night);color:var(--fg);font-family:var(--f-body);
 .rp.free{cursor:default;color:var(--dim);opacity:.6}
 .rp.free .trk{background:none;border-bottom:1px dashed var(--edge);height:0}
 
-/* the balance block — the one large thing, and it is calm, not red */
-.head{padding:1.05rem 1.25rem 1.4rem}
-.who{font-family:var(--f-disp);font-size:1.4rem;line-height:1.2;margin-bottom:1.1rem}
-.who{font-family:var(--f-disp);font-size:1.45rem;line-height:1.2;margin-bottom:1.15rem}
-.bal .k{color:var(--mut);font-size:.84rem;margin-bottom:.15rem}
+/* the balance sits on colour with a ridge behind it, not on the neutral surface */
+.hero{position:relative;overflow:hidden;color:#F2F8FE;
+  background:linear-gradient(162deg,#3E86D8 0%,#2A63AC 52%,#1C4780 100%);
+  padding:1.15rem 1.25rem 1.55rem}
+.hero .ridge{position:absolute;inset:auto 0 -1px 0;width:100%;height:118px;display:block;
+  pointer-events:none}
+.hero > *:not(.ridge){position:relative;z-index:1}
+.hero .hi{font-size:.95rem;color:#CFE4F8;margin-bottom:.9rem}
+.hero .hi b{color:#fff;font-weight:700}
+.bal .k{color:#C3DCF5;font-size:.84rem;margin-bottom:.15rem}
 .bal .n{font-family:var(--f-mono);font-size:clamp(2.9rem,15vw,4.1rem);font-weight:600;
   line-height:.94;letter-spacing:-.035em;direction:ltr;unicode-bidi:isolate;
-  font-variant-numeric:tabular-nums;color:var(--fg)}
-.bal.clear .n{color:var(--done)}
-.bal .alt{font-family:var(--f-mono);color:var(--dim);font-size:.95rem;margin-top:.3rem;
+  font-variant-numeric:tabular-nums;color:#fff}
+.bal.clear .n{color:#BFF3E2}
+.bal .alt{font-family:var(--f-mono);color:#B9D5F1;font-size:.95rem;margin-top:.3rem;
   direction:ltr;unicode-bidi:isolate}
 
-.split{display:flex;gap:2px;height:7px;margin:1.3rem 0 .6rem;border-radius:99px;overflow:hidden}
+.split{display:flex;gap:2px;height:7px;margin:1.25rem 0 .6rem;border-radius:99px;overflow:hidden}
 .split i{display:block;height:100%;transition:width .45s cubic-bezier(.3,.8,.3,1)}
-.split .sp{background:var(--done)}
-.split .so{background:var(--wait);opacity:.5}
-.legend{display:flex;justify-content:space-between;gap:1rem;font-size:.84rem;color:var(--mut)}
+.split .sp{background:#7BE8C6}
+.split .so{background:rgba(255,255,255,.3)}
+.legend{display:flex;justify-content:space-between;gap:1rem;font-size:.84rem;color:#C3DCF5}
 .legend span{display:flex;align-items:center;gap:.42rem}
 .legend u{width:8px;height:8px;border-radius:2px;text-decoration:none;flex:0 0 auto}
-.legend .p u{background:var(--done)}
-.legend .o u{background:var(--wait);opacity:.5}
-.legend b{font-family:var(--f-mono);direction:ltr;unicode-bidi:isolate;color:var(--fg);font-weight:600}
+.legend .p u{background:#7BE8C6}
+.legend .o u{background:rgba(255,255,255,.3)}
+.legend b{font-family:var(--f-mono);direction:ltr;unicode-bidi:isolate;color:#fff;font-weight:600}
 
 /* movements */
 .sec{border-top:1px solid var(--hair);padding:1.05rem 1.25rem 1.1rem}
@@ -161,8 +166,12 @@ body{margin:0;background:var(--night);color:var(--fg);font-family:var(--f-body);
   <div class="card">
     <div class="roster" id="roster" role="group" aria-label="בחירת נוסע"></div>
 
-    <div class="head">
-      <div class="who" id="me">—</div>
+    <div class="hero">
+      <svg class="ridge" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 120 L0 74 L58 20 L112 66 L176 6 L248 60 L306 24 L364 58 L400 36 L400 120 Z" fill="#fff" opacity=".09"/>
+        <path d="M0 120 L0 96 L48 56 L98 90 L154 40 L214 88 L272 52 L334 90 L382 62 L400 76 L400 120 Z" fill="#fff" opacity=".14"/>
+      </svg>
+      <div class="hi" id="hi">—</div>
       <div class="bal" id="bal">
         <div class="k" id="balK">יתרה לתשלום</div>
         <div class="n" id="balN">—</div>
@@ -318,9 +327,16 @@ function paintRoster(){
     el.querySelector(".trk i").style.width = (paidBy(n)/TOTAL*100).toFixed(1) + "%";
   });
 }
+function greet(){
+  var h = new Date().getHours();
+  return h >= 5 && h < 12 ? "בוקר טוב" :
+         h >= 12 && h < 17 ? "צהריים טובים" :
+         h >= 17 && h < 21 ? "ערב טוב" : "לילה טוב";
+}
 function pick(name){
   current = name;
-  document.getElementById("me").textContent = name;
+  document.getElementById("hi").innerHTML =
+    greet() + ", <b>" + name.split(" ")[0] + "</b>";
   draw(name); paintRoster();
 }
 
