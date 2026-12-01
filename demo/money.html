@@ -99,22 +99,32 @@ body{margin:0;background:var(--night);color:var(--fg);font-family:var(--f-body);
   direction:ltr;unicode-bidi:isolate}
 .mv.on .amt b{color:var(--done)}
 
-/* transfer */
-.send{border-top:1px solid var(--hair);background:rgba(124,197,240,.045);
-  padding:1.05rem 1.25rem 1.15rem}
-.send .to{font-family:var(--f-disp);font-size:1.12rem;margin:.3rem 0 .55rem}
-.sr{display:flex;align-items:center;gap:.7rem;width:100%;padding:.5rem .1rem;margin:0;
-  background:none;border:0;border-top:1px solid var(--hair);color:inherit;font:inherit;
-  text-align:start;cursor:pointer}
+/* transfer — the one saturated block on the card: this is the part you act on */
+.send{position:relative;overflow:hidden;border-top:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(145deg,#1F63AE 0%,#164277 58%,#102E56 100%);
+  color:#EAF4FD;padding:1.3rem 1.25rem 1.35rem}
+.send::before{content:"";position:absolute;inset:auto -25% -70% auto;width:280px;height:280px;
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(124,197,240,.3),transparent 70%)}
+.send > *{position:relative;z-index:1}
+.send .lbl{font-family:var(--f-mono);font-size:.58rem;letter-spacing:.22em;color:#9EC8EC}
+.send .to{font-family:var(--f-disp);font-size:1.3rem;margin:.3rem 0 .1rem;color:#fff}
+.send .amt{font-family:var(--f-mono);font-size:2.1rem;font-weight:600;line-height:1.05;
+  letter-spacing:-.025em;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;
+  color:#fff;margin-bottom:.25rem}
+.send .amtk{font-size:.82rem;color:#A9CDEB;margin-bottom:1rem}
+.sr{display:flex;align-items:center;gap:.7rem;width:100%;padding:.58rem .1rem;margin:0;
+  background:none;border:0;border-top:1px solid rgba(255,255,255,.15);
+  color:inherit;font:inherit;text-align:start;cursor:pointer}
 .sr:first-of-type{border-top:0}
-.sr .k2{color:var(--mut);font-size:.85rem;width:3.4rem;flex:0 0 auto}
-.sr .v2{flex:1;min-width:0;font-weight:600;font-size:.97rem}
-.sr .v2.num{font-family:var(--f-mono);direction:ltr;unicode-bidi:isolate;letter-spacing:.03em}
-.sr .msg{font-size:.73rem;color:var(--done);opacity:0;transition:opacity .2s;flex:0 0 auto}
+.sr .k2{color:#9EC8EC;font-size:.84rem;width:3.3rem;flex:0 0 auto}
+.sr .v2{flex:1;min-width:0;font-weight:700;font-size:1rem;color:#fff}
+.sr .v2.num{font-family:var(--f-mono);direction:ltr;unicode-bidi:isolate;letter-spacing:.04em}
+.sr .msg{font-size:.73rem;color:#BFF3E2;opacity:0;transition:opacity .2s;flex:0 0 auto}
 .sr.ok .msg{opacity:1}
-.sr .cp{width:15px;height:15px;flex:0 0 auto;color:var(--dim);fill:none;stroke:currentColor;
+.sr .cp{width:16px;height:16px;flex:0 0 auto;color:#9EC8EC;fill:none;stroke:currentColor;
   stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:color .2s}
-.sr:hover .cp{color:var(--ice)} .sr.ok .cp{color:var(--done)}
+.sr:hover .cp{color:#fff} .sr.ok .cp{color:#BFF3E2}
 
 /* the group figure, quiet and folded */
 .tot{margin-top:.85rem;border-radius:16px;border:1px solid var(--edge-soft);
@@ -166,8 +176,10 @@ body{margin:0;background:var(--night);color:var(--fg);font-family:var(--f-body);
     </div>
 
     <div class="send">
-      <div class="eye">להעברה</div>
+      <div class="lbl">להעברה</div>
       <div class="to">דוד כלפה</div>
+      <div class="amt" id="sAmt">—</div>
+      <div class="amtk" id="sAmtK"></div>
       <button class="sr" type="button" data-copy="בנק לאומי">
         <span class="k2">בנק</span><span class="v2">לאומי</span><span class="msg"></span>
         <svg class="cp" viewBox="0 0 20 20" aria-hidden="true"><rect x="6.6" y="6.6" width="10.2" height="10.2" rx="2.1"/><path d="M13.4 6.6V5.2a2 2 0 0 0-2-2H5.2a2 2 0 0 0-2 2v6.2a2 2 0 0 0 2 2h1.4"/></svg>
@@ -278,6 +290,10 @@ function draw(name){
   document.getElementById("balN").textContent = done ? ils(0) : ils(open);
   document.getElementById("balAlt").textContent =
     (done ? "" : eur(open) + "  ·  ") + "חלקך בטיול " + ils(TOTAL);
+  /* the block you act on carries the figure you actually transfer */
+  document.getElementById("sAmt").textContent = done ? "—" : ils(open);
+  document.getElementById("sAmtK").textContent =
+    done ? "סגרת הכל · אין מה להעביר" : "הסכום שנשאר לך · " + eur(open);
 }
 
 /* every rule redraws, so a payment shows on its own name and on everyone else's row */
