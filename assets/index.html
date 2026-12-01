@@ -242,7 +242,12 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .pt{padding:1.05rem 1rem .95rem}
 .pt .lbl{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.2em;color:var(--ice);
   margin-bottom:.4rem}
-.pt .nm{font-family:var(--f-disp);font-size:1.3rem;line-height:1.2;margin-bottom:.7rem}
+.pt .nm{font-family:var(--f-disp);font-size:1.3rem;line-height:1.2}
+.pt .amt{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap;
+  margin:.5rem 0 .8rem;padding-bottom:.75rem;border-bottom:1px solid var(--edge-soft)}
+.pt .amt b{font-family:var(--f-mono);font-size:1.75rem;font-weight:600;line-height:1;
+  direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;color:var(--ice)}
+.pt .amt i{font-style:normal;color:var(--mut);font-size:.86rem}
 .ptr{display:flex;align-items:center;gap:.7rem;width:100%;padding:.62rem .15rem;margin:0;
   background:none;border:0;border-top:1px solid var(--hair);color:inherit;font:inherit;
   text-align:start;cursor:pointer}
@@ -619,6 +624,7 @@ footer.foot p{margin:0;max-width:62ch}
       <div class="pt">
         <div class="lbl">לתשלום</div>
         <div class="nm">דוד כלפה</div>
+        <div class="amt"><b>₪2,000</b><i>לאדם · כ־€550</i></div>
         <button class="ptr" type="button" data-copy="בנק לאומי">
           <span class="k">בנק</span><span class="v">לאומי</span>
           <span class="msg"></span><svg class="cp" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-copy"/></svg>
