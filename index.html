@@ -239,6 +239,59 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .key.free .st{color:var(--cold);background:rgba(118,135,154,.12);border:1px solid var(--edge)}
 
 /* ── what it costs, and what each person still owes ── */
+/* ── getting home, and the numbers you need when it goes wrong ── */
+.home{background:var(--glass-solid);border:1px solid var(--edge);border-radius:16px;overflow:hidden}
+@supports (backdrop-filter:blur(2px)){
+  .home{background:var(--glass);backdrop-filter:blur(26px) saturate(1.3)}}
+.leg2{display:flex;align-items:flex-start;gap:.85rem;padding:.95rem 1.05rem;
+  border-top:1px solid var(--hair)}
+.leg2:first-child{border-top:0}
+.leg2 .when{flex:0 0 auto;width:4.4rem;text-align:start}
+.leg2 .when b{display:block;font-family:var(--f-mono);font-size:1.15rem;font-weight:600;
+  line-height:1.1;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.leg2 .when i{display:block;font-style:normal;font-size:.66rem;color:var(--dim);margin-top:.1rem}
+.leg2.far .when b{color:var(--open)}
+.leg2.mid .when b{color:#FFC98A}
+.leg2.near .when b{color:var(--done)}
+.leg2 .rt{flex:1;min-width:0}
+.leg2 .rt b{display:block;font-size:1rem;font-weight:700;margin-bottom:.1rem}
+.leg2 .rt span{display:block;font-size:.85rem;color:var(--mut);line-height:1.55}
+.leg2 .rt span em{font-style:normal;color:var(--ice);font-weight:600;direction:ltr;unicode-bidi:isolate}
+
+.warn{display:flex;gap:.7rem;align-items:flex-start;margin-top:.9rem;padding:.9rem 1rem;
+  border-radius:14px;background:rgba(255,138,122,.09);border:1px solid rgba(255,138,122,.28)}
+.warn .ic{width:20px;height:20px;flex:0 0 auto;color:var(--open);margin-top:.1rem}
+.warn div{min-width:0;font-size:.88rem;line-height:1.6}
+.warn b{color:var(--open)}
+.warn a{color:var(--ice)}
+
+.sos{background:var(--glass-solid);border:1px solid var(--edge);border-radius:16px;overflow:hidden}
+@supports (backdrop-filter:blur(2px)){
+  .sos{background:var(--glass);backdrop-filter:blur(26px) saturate(1.3)}}
+.adr{padding:1.05rem 1.05rem .95rem;border-bottom:1px solid var(--hair)}
+.adr .lab{font-family:var(--f-mono);font-size:.58rem;letter-spacing:.22em;color:var(--ice);
+  margin-bottom:.35rem}
+.adr .l1{font-size:1.12rem;font-weight:700;line-height:1.35;
+  direction:ltr;unicode-bidi:isolate;text-align:right}
+.adr .l2{color:var(--mut);font-size:.92rem;margin-top:.1rem;
+  direction:ltr;unicode-bidi:isolate;text-align:right}
+.cpy{display:flex;align-items:center;gap:.75rem;width:100%;padding:.72rem 1.05rem;margin:0;
+  background:none;border:0;border-top:1px solid var(--hair);color:inherit;font:inherit;
+  text-align:start;cursor:pointer}
+.cpy .k3{flex:1;min-width:0}
+.cpy .k3 b{display:block;font-size:.95rem;font-weight:600}
+.cpy .k3 small{display:block;font-size:.75rem;color:var(--dim)}
+.cpy .v2{flex:0 0 auto;font-family:var(--f-mono);font-size:.95rem;font-weight:600;
+  direction:ltr;unicode-bidi:isolate;color:var(--ice)}
+.cpy.big .v2{font-size:1.3rem}
+.cpy .msg{font-size:.72rem;color:var(--done);opacity:0;transition:opacity .2s;flex:0 0 auto}
+.cpy.ok .msg{opacity:1}
+.cpy .cp{width:15px;height:15px;flex:0 0 auto;color:var(--dim);transition:color .2s}
+.cpy:hover .cp{color:var(--ice)}
+.cpy.ok .cp{color:var(--done)}
+.shot{font-size:.82rem;color:var(--dim);margin:.85rem 0 0;line-height:1.6}
+.shot b{color:var(--mut)}
+
 /* ── the money card: roster, balance on a ridge, movements, transfer ── */
 .mcard{position:relative;border-radius:18px;overflow:hidden;background:var(--glass-solid);
   border:1px solid var(--edge);box-shadow:0 26px 60px rgba(0,0,0,.5)}
@@ -579,6 +632,7 @@ footer.foot p{margin:0;max-width:62ch}
 <symbol id="i-dash" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-snooze" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.6 15.4h6.8M8.6 15.4 15.4 9h-6.8"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6 18 18M18 6 6 18"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.6 1.9 20.4h20.2z"/><path d="M12 10v4.2"/><path d="M12 17.4v.1"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9.5 12 15.5 18 9.5"/></symbol>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5z" fill="currentColor" stroke="none"/></symbol>
@@ -736,7 +790,7 @@ footer.foot p{margin:0;max-width:62ch}
   <div class="inner">
     <div class="sect-h">
       <img class="ob" src="obj/house.png" alt="" loading="lazy">
-      <div class="tx"><h2 id="h-house">הבית</h2><p>בית עץ בקורשבל · 24 תמונות</p></div>
+      <div class="tx"><h2 id="h-house">הבית</h2><p>לה טניה · 5 חדרים, 10 מיטות, 4 מקלחות · ski-in/ski-out</p></div>
     </div>
     <div class="glass">
       <img class="ghost" src="obj/house.png" alt="" aria-hidden="true" loading="lazy">
@@ -776,6 +830,78 @@ footer.foot p{margin:0;max-width:62ch}
         <p class="src">מחירי הסקיפס ממקורות צד־שלישי לעונת 2026/27, לא הצעות מחיר. מחיר הביטוח תלוי גיל ומספר ימים — לקבל הצעה מפספורטכארד. אם לא גולשים בשבת — לבדוק מחיר סקיפס ל־5 ימים.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="sect gut" data-bg="4" aria-labelledby="h-ski">
+  <div class="inner">
+    <div class="sect-h">
+      <img class="ob" src="obj/skis.png" alt="" loading="lazy">
+      <div class="tx"><h2 id="h-ski">חזרה בסקי</h2><p>הבית בלה טניה · מתי לצאת מכל עמק</p></div>
+    </div>
+    <div class="home">
+      <div class="leg2 far">
+        <span class="when"><b>14:30</b><i>צא עד</i></span>
+        <span class="rt"><b>ואל טורנס</b><span>מון דה לה שאמבר ← מוטארה ← מריבל מרכז ← <em>Rhodos</em> ← <em>Loze</em> ← כחולים ללה טניה · כשעתיים</span></span>
+      </div>
+      <div class="leg2 mid">
+        <span class="when"><b>15:00</b><i>צא עד</i></span>
+        <span class="rt"><b>לה מנואר</b><span>מון דה לה שאמבר ← מוטארה ← מריבל מרכז ← <em>Rhodos</em> ← <em>Loze</em></span></span>
+      </div>
+      <div class="leg2 mid">
+        <span class="when"><b>15:30</b><i>צא עד</i></span>
+        <span class="rt"><b>מריבל</b><span>ממרכז מריבל ← <em>Rhodos</em> ← <em>Loze</em> ← ואז הכחולים <em>Col de la Loze · Loze-est · Arolles · Folyères</em></span></span>
+      </div>
+      <div class="leg2 near">
+        <span class="when"><b>16:00</b><i>צא עד</i></span>
+        <span class="rt"><b>קורשבל</b><span>דרך <em>Col de la Loze</em> ו‑<em>Dou des Lanches</em> חזרה ללה טניה</span></span>
+      </div>
+    </div>
+    <div class="warn">
+      <svg class="ic"><use href="#i-alert"/></svg>
+      <div><b>Loze הוא הרכבל הקריטי.</b> בלעדיו אי אפשר לגלוש ללה טניה — תסיימו בקורשבל או במריבל, בכפר הלא נכון.
+      השעות המדויקות מודבקות בתחנה ומשתנות כל יום — <a href="https://m.latania.co.uk/lastlifts/" target="_blank" rel="noopener">רכבלים אחרונים בלה טניה</a>.
+      מי שמפספס: מונית €200—250 דרך מוטייה.</div>
+    </div>
+    <p class="shot">בינואר הרכבלים פועלים בערך <b>09:00—16:30</b>. השעות שלמעלה הן שעות יציאה מומלצות, לא שעות סגירה.</p>
+  </div>
+</section>
+
+<section class="sect gut" data-bg="4" aria-labelledby="h-sos">
+  <div class="inner">
+    <div class="sect-h">
+      <img class="ob" src="obj/aid.png" alt="" loading="lazy">
+      <div class="tx"><h2 id="h-sos">חירום</h2><p>צלם את זה לגלריה לפני הטיסה</p></div>
+    </div>
+    <div class="sos">
+      <div class="adr">
+        <div class="lab">הבית</div>
+        <div class="l1">2 Chemin de Morettaz</div>
+        <div class="l2">La Tania · 73120 Courchevel · France</div>
+      </div>
+      <button class="cpy big" type="button" data-copy="112">
+        <span class="k3"><b>חירום · כל אירופה</b><small>משטרה, אמבולנס, כיבוי</small></span>
+        <span class="v2">112</span><span class="msg"></span>
+        <svg class="cp ic"><use href="#i-copy"/></svg>
+      </button>
+      <button class="cpy" type="button" data-copy="+33479089900">
+        <span class="k3"><b>חילוץ במדרון</b><small>תאונת סקי · הם מחליטים אמבולנס או מסוק</small></span>
+        <span class="v2">+33 4 79 08 99 00</span><span class="msg"></span>
+        <svg class="cp ic"><use href="#i-copy"/></svg>
+      </button>
+      <button class="cpy" type="button" data-copy="+33479082960">
+        <span class="k3"><b>מרפאה</b><small>לה טניה · ייתכן שעברה לקורשבל 1850</small></span>
+        <span class="v2">+33 4 79 08 29 60</span><span class="msg"></span>
+        <svg class="cp ic"><use href="#i-copy"/></svg>
+      </button>
+      <button class="cpy" type="button" data-copy="+33479083469">
+        <span class="k3"><b>משטרה · לה טניה</b><small>לא חירום</small></span>
+        <span class="v2">+33 4 79 08 34 69</span><span class="msg"></span>
+        <svg class="cp ic"><use href="#i-copy"/></svg>
+      </button>
+    </div>
+    <p class="shot"><b>ביטוח:</b> מספר התביעות של פספורטכארד מופיע על הכרטיס ובאפליקציה — לא רשמתי אותו כאן כדי לא לרשום מספר שגוי.<br>
+    <b>המשכיר:</b> Thibault, דרך הצ׳אט באפליקציית Airbnb.</p>
   </div>
 </section>
 
@@ -1405,7 +1531,7 @@ footer.foot p{margin:0;max-width:62ch}
   }
 
   /* tap a line to copy it — people are typing this into a banking app */
-  Array.prototype.forEach.call(document.querySelectorAll(".msr"), function(btn){
+  Array.prototype.forEach.call(document.querySelectorAll(".msr, .cpy"), function(btn){
     var msg = btn.querySelector(".msg"), txt = btn.getAttribute("data-copy"), t;
     function flash(word){
       msg.textContent = word; btn.classList.add("ok");
