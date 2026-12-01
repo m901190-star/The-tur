@@ -238,6 +238,27 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .key.free .heb,.key.free .nts{color:var(--dim)}
 .key.free .st{color:var(--cold);background:rgba(118,135,154,.12);border:1px solid var(--edge)}
 
+/* ── where to send the money ── */
+.pt{padding:1.05rem 1rem .95rem}
+.pt .lbl{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.2em;color:var(--ice);
+  margin-bottom:.4rem}
+.pt .nm{font-family:var(--f-disp);font-size:1.3rem;line-height:1.2;margin-bottom:.7rem}
+.ptr{display:flex;align-items:center;gap:.7rem;width:100%;padding:.62rem .15rem;margin:0;
+  background:none;border:0;border-top:1px solid var(--hair);color:inherit;font:inherit;
+  text-align:start;cursor:pointer}
+.ptr:first-of-type{border-top:0}
+.ptr .k{color:var(--mut);font-size:.88rem;width:4rem;flex:0 0 auto}
+.ptr .v{flex:1;min-width:0;font-size:1.02rem;font-weight:600}
+.ptr .v.num{font-family:var(--f-mono);direction:ltr;unicode-bidi:isolate;
+  font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.ptr .msg{font-size:.76rem;color:var(--done);flex:0 0 auto;opacity:0;transition:opacity .2s;
+  white-space:nowrap}
+.ptr.ok .msg{opacity:1}
+.ptr .cp{width:16px;height:16px;flex:0 0 auto;color:var(--dim);fill:none;stroke:currentColor;
+  stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:color .2s}
+.ptr:hover .cp,.ptr:focus-visible .cp{color:var(--ice)}
+.ptr.ok .cp{color:var(--done)}
+
 /* ── kit: a ruled notebook sheet ── */
 .sheet{--rule:32px;--paper:#F8F4E9;--ink:#1C2733;--rl:#C3D7E6;--pen:#2F6FB5;
   --soft:#6E7D8C;--skipc:#B4603F;--okc:#1E7A5F;
@@ -419,6 +440,7 @@ footer.foot p{margin:0;max-width:62ch}
 <symbol id="i-shop" viewBox="0 0 24 24"><path d="M4.2 8h15.6l-1.1 11.2a1.8 1.8 0 0 1-1.8 1.6H7.1a1.8 1.8 0 0 1-1.8-1.6z"/><path d="M8.4 8V6.2a3.6 3.6 0 0 1 7.2 0V8"/><path d="M12 11.6l.95 1.95 2.15.3-1.55 1.5.37 2.15L12 16.5l-1.92 1 .37-2.15-1.55-1.5 2.15-.3z"/></symbol>
 <symbol id="i-van" viewBox="0 0 24 24"><path d="M2.6 17V8.4A1.4 1.4 0 0 1 4 7h9.2a2 2 0 0 1 1.6.8l3.4 4.4a2 2 0 0 1 .4 1.2V17"/><path d="M2.6 13.6h16"/><path d="M14 7v5.6"/><path d="M6 10.2h4.6"/><circle cx="7" cy="17.2" r="1.8"/><circle cx="16.4" cy="17.2" r="1.8"/></symbol>
 <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 10.5 12 3.5l9 7"/><path d="M5.2 9.2V20h13.6V9.2"/><path d="M2 13.6h20M2 17h20"/><path d="M10.2 20v-4.1h3.6V20"/></symbol>
+<symbol id="i-copy" viewBox="0 0 20 20"><rect x="6.6" y="6.6" width="10.2" height="10.2" rx="2.1"/><path d="M13.4 6.6V5.2a2 2 0 0 0-2-2H5.2a2 2 0 0 0-2 2v6.2a2 2 0 0 0 2 2h1.4"/></symbol>
 <symbol id="i-mountain" viewBox="0 0 24 24"><path d="M2 19.5 9 7l4.2 7.4"/><path d="M11 19.5 16 10.5l6 9z"/><path d="M2 19.5h20"/><path d="M7.3 9.9l1.7 1.3 1.6-1.1"/></symbol>
 <symbol id="i-lift" viewBox="0 0 24 24"><path d="M2 5.2 22 9.4"/><path d="M7.2 6.3v2.1M15.4 8v2.1"/><rect x="4.4" y="8.4" width="5.6" height="4.6" rx="1"/><rect x="12.6" y="10.1" width="5.6" height="4.6" rx="1"/><path d="M2 20.5h20"/></symbol>
 <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 7.6A1.6 1.6 0 0 1 4.6 6h14.8A1.6 1.6 0 0 1 21 7.6v2.1a2.3 2.3 0 0 0 0 4.6v2.1a1.6 1.6 0 0 1-1.6 1.6H4.6A1.6 1.6 0 0 1 3 16.4v-2.1a2.3 2.3 0 0 0 0-4.6z"/><path d="M14.5 6v2M14.5 11v2M14.5 16v2"/></symbol>
@@ -592,6 +614,25 @@ footer.foot p{margin:0;max-width:62ch}
     </div>
     <div class="keys" id="keys"></div>
     <p class="tnote">₪2,000 לאדם · כ־€550 לפי שער 0.275, 1 בדצמבר 2026</p>
+    <div class="glass" style="margin-top:1.1rem">
+      <img class="ghost" src="obj/euro.png" alt="" aria-hidden="true" loading="lazy">
+      <div class="pt">
+        <div class="lbl">לתשלום</div>
+        <div class="nm">דוד כלפה</div>
+        <button class="ptr" type="button" data-copy="בנק לאומי">
+          <span class="k">בנק</span><span class="v">לאומי</span>
+          <span class="msg"></span><svg class="cp" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-copy"/></svg>
+        </button>
+        <button class="ptr" type="button" data-copy="766">
+          <span class="k">סניף</span><span class="v num">766</span>
+          <span class="msg"></span><svg class="cp" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-copy"/></svg>
+        </button>
+        <button class="ptr" type="button" data-copy="5094608">
+          <span class="k">חשבון</span><span class="v num">5094608</span>
+          <span class="msg"></span><svg class="cp" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-copy"/></svg>
+        </button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1051,6 +1092,29 @@ footer.foot p{margin:0;max-width:62ch}
       ["שקית לבגדים רטובים","בלי זה המזוודה תסריח בחזרה"]
     ]]
   ];
+  /* tap a line to copy it — people are typing this into a banking app */
+  Array.prototype.forEach.call(document.querySelectorAll(".ptr"), function(btn){
+    var msg = btn.querySelector(".msg"), txt = btn.getAttribute("data-copy"), t;
+    function flash(word){
+      msg.textContent = word; btn.classList.add("ok");
+      clearTimeout(t); t = setTimeout(function(){ btn.classList.remove("ok"); }, 1800);
+    }
+    function pick(){   /* clipboard refused — select it so it can be copied by hand */
+      try {
+        var r = document.createRange(); r.selectNodeContents(btn.querySelector(".v"));
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        flash("מסומן — העתק ידנית");
+      } catch(e){}
+    }
+    btn.addEventListener("click", function(){
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText)
+          navigator.clipboard.writeText(txt).then(function(){ flash("הועתק"); }, pick);
+        else pick();
+      } catch(e){ pick(); }
+    });
+  });
+
   var kit = document.getElementById("kit"), STORE = "courchevel.kit.v4", saved = {}, rows = [];
   try { saved = JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch(e){ saved = {}; }
   var RING = 2 * Math.PI * 15;
