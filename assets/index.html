@@ -219,6 +219,9 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
   background:linear-gradient(90deg,var(--ice-deep),var(--done))}
 .towe{font-size:.92rem;color:var(--mut);margin:0}
 .towe b{color:var(--open);font-weight:600}
+.tsum{font-size:.94rem;color:var(--fg);margin:.45rem 0 0}
+.tsum b{font-family:var(--f-mono);font-weight:600;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.tsum .miss{color:var(--open)}
 .tnote{font-size:.82rem;color:var(--dim);margin:.55rem 0 0}
 
 .keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:.7rem;margin-top:1rem}
@@ -567,7 +570,8 @@ footer.foot p{margin:0;max-width:62ch}
         <div class="tally"><b id="pay-n">0/0</b><i>שילמו על הדירה</i></div>
         <div class="tbar"><span id="pay-bar" style="width:0%"></span></div>
         <p class="towe" id="pay-owe"></p>
-        <p class="tnote">הסכום לאדם טרם הוזן כאן.</p>
+        <p class="tsum" id="pay-sum"></p>
+        <p class="tnote">₪2,000 לאדם · כ־€550 לפי שער 0.275, 1 בדצמבר 2026</p>
       </div>
     </div>
     <div class="keys" id="keys"></div>
@@ -938,6 +942,9 @@ footer.foot p{margin:0;max-width:62ch}
   /* ── payment keys ── */
   var PAID = ["מוישי ריינר","שלומי ביטון","אבי רעני",
               "יצחק אנדיבו","אריה אטיאס","שמוליק קורלנסקי"];
+  var EUR = 550;  /* ₪2,000 at ~0.275, 1 Dec 2026 */
+  function eur(n){ return "€" + n.toLocaleString("en-US"); }
+  function iso(t){ return '<b>' + t + '</b>'; }
   var keys = document.getElementById("keys");
   if (keys){
     var paidN = 0, owe = [];
@@ -950,7 +957,7 @@ footer.foot p{margin:0;max-width:62ch}
         '<div class="brand"><span>CHALET · COURCHEVEL</span><span>14—21 JAN</span></div>' +
         '<div class="chip"></div>' +
         '<span class="heb"></span><span class="lat"></span>' +
-        '<div class="ft"><span class="st"></span><span class="nts">7 NIGHTS</span></div>';
+        '<div class="ft"><span class="st"></span><span class="nts">' + eur(EUR) + '</span></div>';
       k.querySelector(".heb").textContent = q[0];
       k.querySelector(".lat").textContent = q[1];
       k.querySelector(".st").textContent = ok ? "מפתח פעיל" : "ממתין לתשלום";
@@ -960,6 +967,9 @@ footer.foot p{margin:0;max-width:62ch}
     document.getElementById("pay-bar").style.width = Math.round(paidN/PAX.length*100) + "%";
     document.getElementById("pay-owe").innerHTML =
       owe.length ? "ממתינים: <b>" + owe.join(" · ") + "</b>" : "כולם סגרו.";
+    document.getElementById("pay-sum").innerHTML =
+      "נאספו " + iso(eur(paidN*EUR)) + " מתוך " + iso(eur(PAX.length*EUR)) +
+      (owe.length ? " · חסרים <span class=\"miss\">" + iso(eur(owe.length*EUR)) + "</span>" : "");
   }
 
   /* ── kit ── */
