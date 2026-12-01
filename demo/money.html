@@ -113,6 +113,8 @@ body{margin:0;background:var(--night);color:var(--fg);font-family:var(--f-body);
   letter-spacing:-.025em;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;
   color:#fff;margin-bottom:.25rem}
 .send .amtk{font-size:.82rem;color:#A9CDEB;margin-bottom:1rem}
+.send.settled{background:linear-gradient(145deg,#15406F 0%,#102F55 58%,#0C2440 100%)}
+.send.settled .amt{color:#BFF3E2;font-size:1.5rem}
 .sr{display:flex;align-items:center;gap:.7rem;width:100%;padding:.58rem .1rem;margin:0;
   background:none;border:0;border-top:1px solid rgba(255,255,255,.15);
   color:inherit;font:inherit;text-align:start;cursor:pointer}
@@ -179,7 +181,7 @@ body{margin:0;background:var(--night);color:var(--fg);font-family:var(--f-body);
     </div>
 
     <div class="send">
-      <div class="lbl">להעברה</div>
+      <div class="lbl" id="sLbl">להעברה · הדירה בלבד</div>
       <div class="to">דוד כלפה</div>
       <div class="amt" id="sAmt">—</div>
       <div class="amtk" id="sAmtK"></div>
@@ -295,10 +297,16 @@ function draw(name){
   document.getElementById("balN").textContent = done ? ils(0) : ils(open);
   document.getElementById("balAlt").textContent =
     (done ? "" : eur(open) + "  ·  ") + "חלקך בטיול " + ils(TOTAL);
-  /* the block you act on carries the figure you actually transfer */
-  document.getElementById("sAmt").textContent = done ? "—" : ils(open);
-  document.getElementById("sAmtK").textContent =
-    done ? "סגרת הכל · אין מה להעביר" : "הסכום שנשאר לך · " + eur(open);
+  /* only the apartment is transferred to David; everything else is paid elsewhere,
+     so this block must never show the running balance */
+  var flatPaid = stateOf(name, 0) === 1, flat = BILL[0][1];
+  document.querySelector(".send").classList.toggle("settled", flatPaid);
+  document.getElementById("sLbl").textContent =
+    flatPaid ? "הדירה · שולם" : "להעברה · הדירה בלבד";
+  document.getElementById("sAmt").textContent = flatPaid ? "שולם" : ils(flat);
+  document.getElementById("sAmtK").textContent = flatPaid
+    ? "אין מה להעביר · שאר הסעיפים אינם עוברים לדוד"
+    : "חלקך בדירה · " + eur(flat) + " · שאר הסעיפים אינם עוברים לדוד";
 }
 
 /* every rule redraws, so a payment shows on its own name and on everyone else's row */
