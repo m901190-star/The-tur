@@ -34,17 +34,34 @@ body{margin:0;background:var(--night);color:var(--fg);font-family:var(--f-body);
 
 .eye{font-family:var(--f-mono);font-size:.58rem;letter-spacing:.22em;color:var(--dim)}
 
-/* who — one scrolling row of first names, all of which happen to be unique */
-.faces{display:flex;gap:.45rem;overflow-x:auto;padding:1.1rem 1.15rem .2rem;
-  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
-.faces::-webkit-scrollbar{height:0}
-.face{flex:0 0 auto;scroll-snap-align:center;border-radius:999px;cursor:pointer;
-  padding:.4rem .9rem;font:inherit;font-size:.88rem;white-space:nowrap;
-  background:rgba(255,255,255,.04);border:1px solid var(--edge-soft);color:var(--dim);
-  transition:color .18s,border-color .18s,background .18s}
-.face:hover{color:var(--fg)}
-.face[aria-pressed="true"]{background:var(--ice-wash);border-color:var(--ice);color:var(--ice);
-  font-weight:600}
+/* who — an account selector, the way a statement names its account */
+.acct{display:flex;align-items:center;gap:.75rem;width:100%;margin:0;cursor:pointer;
+  padding:1.15rem 1.25rem .95rem;background:none;border:0;color:inherit;font:inherit;text-align:start}
+.av{width:38px;height:38px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--f-disp);font-size:1rem;background:var(--ice-wash);color:var(--ice);
+  border:1px solid rgba(124,197,240,.3)}
+.ax{flex:1;min-width:0}
+.ax b{display:block;font-family:var(--f-disp);font-weight:400;font-size:1.3rem;line-height:1.25;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ax small{display:block;font-size:.78rem;color:var(--dim);margin-top:.05rem}
+.acct .chev{width:15px;height:15px;flex:0 0 auto;color:var(--dim);fill:none;stroke:currentColor;
+  stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.acct[aria-expanded="true"] .chev{transform:rotate(90deg)}
+
+.sheet{border-top:1px solid var(--hair);background:rgba(0,0,0,.18);
+  max-height:17rem;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.srw{display:flex;align-items:center;gap:.7rem;width:100%;margin:0;cursor:pointer;
+  padding:.62rem 1.25rem;background:none;border:0;border-top:1px solid var(--hair);
+  color:inherit;font:inherit;text-align:start}
+.srw:first-child{border-top:0}
+.srw .ic{width:26px;height:26px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--f-disp);font-size:.78rem;background:rgba(255,255,255,.05);color:var(--dim)}
+.srw[aria-current="true"] .ic{background:var(--ice-wash);color:var(--ice)}
+.srw .nmx{flex:1;min-width:0;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srw[aria-current="true"] .nmx{font-weight:700;color:var(--ice)}
+.srw .owe{font-family:var(--f-mono);font-size:.84rem;color:var(--mut);flex:0 0 auto;
+  direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.srw.clear .owe{color:var(--done)}
 
 /* the balance block — the one large thing, and it is calm, not red */
 .head{padding:1.15rem 1.25rem 1.4rem}
@@ -136,10 +153,14 @@ body{margin:0;background:var(--night);color:var(--fg);font-family:var(--f-body);
   <p class="lead">דוגמה · לא עלה לאתר</p>
 
   <div class="card">
-    <div class="faces" id="faces" role="group" aria-label="בחירת נוסע"></div>
+    <button class="acct" id="acct" type="button" aria-expanded="false" aria-controls="sheet">
+      <span class="av" id="av"></span>
+      <span class="ax"><b id="me">—</b><small>החשבון שלך · החלף</small></span>
+      <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+    </button>
+    <div class="sheet" id="sheet" role="listbox" aria-label="בחירת נוסע" hidden></div>
 
     <div class="head">
-      <div class="who" id="me">—</div>
       <div class="bal" id="bal">
         <div class="k" id="balK">יתרה לתשלום</div>
         <div class="n" id="balN">—</div>
@@ -224,12 +245,20 @@ sorted.forEach(function(r){
   cost.appendChild(l); cost.appendChild(bar);
 });
 
-var bills = {}, faces = document.getElementById("faces");
+var bills = {}, current = null;
+var acct = document.getElementById("acct"), sheet = document.getElementById("sheet");
+
 function stateOf(name, i){
   var k = name + "|" + i;
   if (Object.prototype.hasOwnProperty.call(bills, k)) return bills[k];
   return i === 0 ? (PAID.indexOf(name) !== -1 ? 1 : 0) : BILL[i][3];
 }
+function owedBy(name){
+  var open = 0;
+  BILL.forEach(function(r, i){ if (stateOf(name, i) !== 1) open += r[1]; });
+  return open;
+}
+
 function draw(name){
   var host = document.getElementById("mv");
   host.innerHTML = "";
@@ -248,7 +277,7 @@ function draw(name){
     b.querySelector(".amt small").textContent = eur(r[1]);
     b.addEventListener("click", function(){
       bills[name + "|" + i] = stateOf(name, i) === 1 ? 0 : 1;
-      draw(name);
+      draw(name); fillSheet();
     });
     host.appendChild(b);
   });
@@ -263,20 +292,37 @@ function draw(name){
   document.getElementById("balAlt").textContent =
     (done ? "" : eur(open) + "  ·  ") + "חלקך בטיול " + ils(TOTAL);
 }
-PAX.forEach(function(n){
-  var b = document.createElement("button");
-  b.className = "face"; b.type = "button"; b.textContent = n.split(" ")[0];
-  b.setAttribute("aria-pressed","false"); b.setAttribute("aria-label", n);
-  b.addEventListener("click", function(){
-    Array.prototype.forEach.call(faces.children, function(c){
-      c.setAttribute("aria-pressed", c === b ? "true" : "false");
-    });
-    document.getElementById("me").textContent = n;
-    draw(n);
+
+/* the picker doubles as a roster: every name carries its own balance */
+function fillSheet(){
+  sheet.innerHTML = "";
+  PAX.forEach(function(n){
+    var open = owedBy(n), done = open <= 0;
+    var b = document.createElement("button");
+    b.className = "srw" + (done ? " clear" : ""); b.type = "button"; b.setAttribute("role","option");
+    b.setAttribute("aria-current", n === current ? "true" : "false");
+    b.setAttribute("aria-selected", n === current ? "true" : "false");
+    b.innerHTML = '<span class="ic"></span><span class="nmx"></span><span class="owe"></span>';
+    b.querySelector(".ic").textContent = n.charAt(0);
+    b.querySelector(".nmx").textContent = n;
+    b.querySelector(".owe").textContent = done ? "סגור" : ils(open);
+    b.addEventListener("click", function(){ pick(n); close(); });
+    sheet.appendChild(b);
   });
-  faces.appendChild(b);
+}
+function pick(name){
+  current = name;
+  document.getElementById("me").textContent = name;
+  document.getElementById("av").textContent = name.charAt(0);
+  draw(name); fillSheet();
+}
+function open_(){ sheet.hidden = false; acct.setAttribute("aria-expanded","true"); }
+function close(){ sheet.hidden = true; acct.setAttribute("aria-expanded","false"); }
+acct.addEventListener("click", function(){
+  if (sheet.hidden) open_(); else close();
 });
-faces.children[2].click();
+pick(PAX[2]);
+close();
 
 Array.prototype.forEach.call(document.querySelectorAll(".sr"), function(btn){
   var msg = btn.querySelector(".msg"), txt = btn.getAttribute("data-copy"), t;
