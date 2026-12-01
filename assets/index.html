@@ -239,26 +239,42 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .key.free .st{color:var(--cold);background:rgba(118,135,154,.12);border:1px solid var(--edge)}
 
 /* ── what it costs, and what each person still owes ── */
-/* ── getting home, and the numbers you need when it goes wrong ── */
-.home{background:var(--glass-solid);border:1px solid var(--edge);border-radius:16px;overflow:hidden}
-@supports (backdrop-filter:blur(2px)){
-  .home{background:var(--glass);backdrop-filter:blur(26px) saturate(1.3)}}
-.leg2{display:flex;align-items:flex-start;gap:.85rem;padding:.95rem 1.05rem;
-  border-top:1px solid var(--hair)}
-.leg2:first-child{border-top:0}
-.leg2 .when{flex:0 0 auto;width:4.4rem;text-align:start}
-.leg2 .when b{display:block;font-family:var(--f-mono);font-size:1.15rem;font-weight:600;
-  line-height:1.1;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
-.leg2 .when i{display:block;font-style:normal;font-size:.66rem;color:var(--dim);margin-top:.1rem}
-.leg2.far .when b{color:var(--open)}
-.leg2.mid .when b{color:#FFC98A}
-.leg2.near .when b{color:var(--done)}
-.leg2 .rt{flex:1;min-width:0}
-.leg2 .rt b{display:block;font-size:1rem;font-weight:700;margin-bottom:.1rem}
-.leg2 .rt span{display:block;font-size:.85rem;color:var(--mut);line-height:1.55}
-.leg2 .rt span em{font-style:normal;color:var(--ice);font-weight:600;direction:ltr;unicode-bidi:isolate}
+/* ── getting home: an alpine signpost, boards bolted to a pole ── */
+.post{position:relative;padding-inline-start:30px;padding-block:.35rem}
+.post::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:11px;width:8px;
+  border-radius:5px;box-shadow:0 3px 14px rgba(0,0,0,.55);
+  background:linear-gradient(90deg,#55606B,#A4B0BC 38%,#737E89 62%,#48525C)}
+.sign{position:relative;display:flex;align-items:center;gap:.8rem;
+  background:#F5F1E7;color:#15202C;margin-bottom:.6rem;
+  padding:.72rem .95rem .72rem 2.3rem;
+  clip-path:polygon(0 50%,24px 0,100% 0,100% 100%,24px 100%);
+  box-shadow:0 12px 26px rgba(0,0,0,.5)}
+.sign:last-child{margin-bottom:0}
+/* real signposts are not all the same length */
+.sign.s2{margin-inline-end:14px}
+.sign.s3{margin-inline-end:6px}
+.sign.s4{margin-inline-end:20px}
 
-.warn{display:flex;gap:.7rem;align-items:flex-start;margin-top:.9rem;padding:.9rem 1rem;
+.sign .tm2{flex:0 0 auto;font-family:var(--f-mono);font-size:.95rem;font-weight:600;
+  direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;
+  background:#15202C;color:#F5F1E7;border-radius:4px;padding:.28rem .5rem;line-height:1.1}
+.sign.far .tm2{background:#B3382A}
+.sign.mid .tm2{background:#B06A12}
+.sign.near .tm2{background:#1E6B4E}
+.sign .bd2{flex:1;min-width:0}
+.sign .bd2 b{display:block;font-family:var(--f-disp);font-weight:400;font-size:1.22rem;
+  line-height:1.2;letter-spacing:-.01em}
+.sign .rt2{display:block;font-size:.8rem;color:#4A5663;line-height:1.5;margin-top:.1rem}
+.sign .rt2 em{font-style:normal;font-weight:700;color:#15202C;
+  direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+/* the piste disc: every way home to La Tania is a blue run */
+.disc{display:inline-block;width:11px;height:11px;border-radius:50%;background:#1F6FC4;
+  border:1.5px solid #15202C;margin-inline-end:.35rem;vertical-align:-1px}
+.pfoot{font-size:.78rem;color:var(--dim);margin:.9rem 0 0;line-height:1.7}
+.pfoot b{color:var(--mut)}
+.pfoot .disc{width:9px;height:9px;border-color:var(--dim)}
+
+.warn{display:flex;gap:.7rem;align-items:flex-start;margin-top:1rem;padding:.9rem 1rem;
   border-radius:14px;background:rgba(255,138,122,.09);border:1px solid rgba(255,138,122,.28)}
 .warn .ic{width:20px;height:20px;flex:0 0 auto;color:var(--open);margin-top:.1rem}
 .warn div{min-width:0;font-size:.88rem;line-height:1.6}
@@ -845,24 +861,29 @@ footer.foot p{margin:0;max-width:62ch}
       <img class="ob" src="obj/skis.png" alt="" loading="lazy">
       <div class="tx"><h2 id="h-ski">חזרה בסקי</h2><p>הבית בלה טניה · מתי לצאת מכל עמק</p></div>
     </div>
-    <div class="home">
-      <div class="leg2 far">
-        <span class="when"><b>14:30</b><i>צא עד</i></span>
-        <span class="rt"><b>ואל טורנס</b><span>מון דה לה שאמבר ← מוטארה ← מריבל מרכז ← <em>Rhodos</em> ← <em>Loze</em> ← כחולים ללה טניה · כשעתיים</span></span>
+    <div class="post">
+      <div class="sign far">
+        <span class="tm2">14:30</span>
+        <span class="bd2"><b>ואל טורנס</b>
+          <span class="rt2"><i class="disc"></i>מון דה לה שאמבר ← מוטארה ← מריבל מרכז ← <em>Rhodos</em> ← <em>Loze</em> · כשעתיים</span></span>
       </div>
-      <div class="leg2 mid">
-        <span class="when"><b>15:00</b><i>צא עד</i></span>
-        <span class="rt"><b>לה מנואר</b><span>מון דה לה שאמבר ← מוטארה ← מריבל מרכז ← <em>Rhodos</em> ← <em>Loze</em></span></span>
+      <div class="sign mid s2">
+        <span class="tm2">15:00</span>
+        <span class="bd2"><b>לה מנואר</b>
+          <span class="rt2"><i class="disc"></i>מון דה לה שאמבר ← מוטארה ← מריבל מרכז ← <em>Rhodos</em> ← <em>Loze</em></span></span>
       </div>
-      <div class="leg2 mid">
-        <span class="when"><b>15:30</b><i>צא עד</i></span>
-        <span class="rt"><b>מריבל</b><span>ממרכז מריבל ← <em>Rhodos</em> ← <em>Loze</em> ← ואז הכחולים <em>Col de la Loze · Loze-est · Arolles · Folyères</em></span></span>
+      <div class="sign mid s3">
+        <span class="tm2">15:30</span>
+        <span class="bd2"><b>מריבל</b>
+          <span class="rt2"><i class="disc"></i>ממרכז מריבל ← <em>Rhodos</em> ← <em>Loze</em> ← <em>Col de la Loze</em> · <em>Loze-est</em> · <em>Arolles</em> · <em>Folyères</em></span></span>
       </div>
-      <div class="leg2 near">
-        <span class="when"><b>16:00</b><i>צא עד</i></span>
-        <span class="rt"><b>קורשבל</b><span>דרך <em>Col de la Loze</em> ו‑<em>Dou des Lanches</em> חזרה ללה טניה</span></span>
+      <div class="sign near s4">
+        <span class="tm2">16:00</span>
+        <span class="bd2"><b>קורשבל</b>
+          <span class="rt2"><i class="disc"></i>דרך <em>Col de la Loze</em> ו‑<em>Dou des&nbsp;Lanches</em> חזרה ללה טניה</span></span>
       </div>
     </div>
+    <p class="pfoot"><i class="disc"></i>כל הדרכים הביתה ללה טניה הן מסלולים כחולים · השעה היא <b>שעת יציאה</b>, לא שעת סגירה</p>
     <div class="warn">
       <svg class="ic"><use href="#i-alert"/></svg>
       <div><b>Loze הוא הרכבל הקריטי.</b> בלעדיו אי אפשר לגלוש ללה טניה — תסיימו בקורשבל או במריבל, בכפר הלא נכון.
