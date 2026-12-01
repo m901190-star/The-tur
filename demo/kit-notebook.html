@@ -29,6 +29,13 @@ h1{font-family:var(--f-disp);font-size:clamp(1.6rem,6vw,2.2rem);margin:0 0 .45re
 .hd h2{font-family:var(--f-disp);font-weight:400;font-size:1.25rem;margin:0}
 .note{color:var(--mut);font-size:.92rem;margin:.1rem 0 1.1rem;max-width:54ch}
 section{margin-bottom:3.6rem}
+.swatch{background:#F8F4E9;border-radius:6px;padding:1.1rem .6rem;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;
+  box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.swatch figure{margin:0;text-align:center}
+.swatch img{width:100%;max-width:120px;height:auto;display:block;margin:0 auto}
+.swatch figcaption{font-size:.76rem;color:#6E7D8C;margin-top:.3rem}
+.ic-h{width:34px;height:34px;flex:0 0 auto;object-fit:contain}
 .try{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.06em;color:var(--dim);
   margin:.75rem 0 0;text-align:center}
 
@@ -102,10 +109,21 @@ section{margin-bottom:3.6rem}
   <p class="sub">אותה רשימה, שתי גרסאות של נייר. תלחץ על השורות — זה אינטראקטיבי.</p>
 
   <section>
+    <div class="hd"><span>◆</span><h2>הסגנון</h2></div>
+    <p class="note">פסטל שמן — משיכות גיר רכות, צבעים עמומים, קו לא מושלם. שלושה שייצרתי לבדיקה, על נייר.</p>
+    <div class="swatch">
+      <figure><img src="obj/pcase.png" alt=""><figcaption>מזוודה</figcaption></figure>
+      <figure><img src="obj/pjacket.png" alt=""><figcaption>מעיל</figcaption></figure>
+      <figure><img src="obj/pgoggles.png" alt=""><figcaption>משקפי סקי</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
     <div class="hd"><span>א</span><h2>מחברת שורות</h2></div>
     <p class="note">דף משובץ שורות עם שוליים אדומים. הווי הופך לסימון בעט כחול, והשורה נמחקת בקו. הכי קרוב לרשימה שכתבת ביד לפני טיול.</p>
     <div class="nb" id="nb">
-      <p class="hdr">על הגוף במדרון <small>10 פריטים</small></p>
+      <p class="hdr" style="display:flex;align-items:center;gap:.5rem">
+        <img class="ic-h" src="obj/pjacket.png" alt="">על הגוף במדרון <small>10 פריטים</small></p>
     </div>
     <p class="try">↑ לחץ על שורה</p>
   </section>
@@ -114,7 +132,8 @@ section{margin-bottom:3.6rem}
     <div class="hd"><span>ב</span><h2>פנקס תלוש</h2></div>
     <p class="note">פנקס משימות עם כותרת כהה וקצה תלוש למטה. נקי יותר, קריא יותר, והסימון ירוק כמו "בוצע".</p>
     <div class="pad">
-      <div class="band"><b>על הגוף במדרון</b><i id="pc">0 / 10</i></div>
+      <div class="band"><b style="display:flex;align-items:center;gap:.5rem">
+        <img class="ic-h" src="obj/pjacket.png" alt="">על הגוף במדרון</b><i id="pc">0 / 10</i></div>
       <div class="body" id="pd"></div>
     </div>
     <p class="try">↑ לחץ על שורה</p>
