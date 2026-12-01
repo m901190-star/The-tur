@@ -36,6 +36,26 @@
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 
   color-scheme:dark;
+
+  /* night is the default sky; the others are set by the hour */
+  --sky-bright:.52; --sky-sat:.95;
+  --sun-c:rgba(120,170,230,.10); --sun-x:70%; --sun-y:8%;
+  --scrim-a:rgba(5,8,15,.40); --scrim-b:rgba(5,8,15,.76);
+}
+:root[data-tod="dawn"]{
+  --sky-bright:.70; --sky-sat:1;
+  --sun-c:rgba(255,190,120,.24); --sun-x:78%; --sun-y:72%;
+  --scrim-a:rgba(8,12,22,.32); --scrim-b:rgba(6,10,18,.70);
+}
+:root[data-tod="noon"]{
+  --sky-bright:.86; --sky-sat:1.06;
+  --sun-c:rgba(195,228,255,.22); --sun-x:50%; --sun-y:4%;
+  --scrim-a:rgba(8,14,24,.24); --scrim-b:rgba(6,10,18,.64);
+}
+:root[data-tod="dusk"]{
+  --sky-bright:.66; --sky-sat:1.06;
+  --sun-c:rgba(255,138,88,.26); --sun-x:22%; --sun-y:76%;
+  --scrim-a:rgba(16,10,18,.32); --scrim-b:rgba(6,8,16,.74);
 }
 *{box-sizing:border-box}
 body{background:var(--night);color:var(--fg);direction:rtl;font-family:var(--f-body);
@@ -44,13 +64,17 @@ img{max-width:100%;display:block}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--ice);outline-offset:3px}
 
-.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:var(--night)}
+.bg{position:fixed;inset:0;z-index:-3;overflow:hidden;background:var(--night)}
 .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
-  transition:opacity 1.1s ease;transform:scale(1.04);filter:brightness(.6) saturate(.95) contrast(1.03)}
+  transition:opacity 1.1s ease, filter 1.6s ease;transform:scale(1.04);
+  filter:brightness(var(--sky-bright)) saturate(var(--sky-sat)) contrast(1.03)}
 .bg img.on{opacity:1}
-.bg::after{content:"";position:absolute;inset:0;background:
-  radial-gradient(120% 80% at 50% 0%,rgba(5,8,15,.12),rgba(5,8,15,.66) 72%),
-  linear-gradient(to bottom,rgba(5,8,15,.38),rgba(5,8,15,.74))}
+.bg::after{content:"";position:absolute;inset:0;transition:background 1.6s ease;background:
+  radial-gradient(120% 80% at 50% 0%,rgba(5,8,15,.10),var(--scrim-b) 74%),
+  linear-gradient(to bottom,var(--scrim-a),var(--scrim-b))}
+/* the sun, where it would be at this hour */
+.sky{position:fixed;inset:0;z-index:-2;pointer-events:none;transition:background 1.8s ease;
+  background:radial-gradient(58% 42% at var(--sun-x) var(--sun-y),var(--sun-c),transparent 72%)}
 #snow{position:fixed;inset:0;z-index:-1;pointer-events:none}
 
 .gut{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
@@ -372,6 +396,7 @@ footer.foot p{margin:0;max-width:62ch}
   <img id="bg4" src="photos/piste.jpg" alt="">
   <img id="bg5" src="photos/landing.jpg" alt="">
 </div>
+<div class="sky" aria-hidden="true"></div>
 <canvas id="snow" aria-hidden="true"></canvas>
 
 <header class="hero gut" data-bg="0">
@@ -586,6 +611,17 @@ footer.foot p{margin:0;max-width:62ch}
   try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e){}
   function p2(n){ return n<10 ? "0"+n : ""+n; }
   function svgIc(id, cls){ return '<svg class="ic'+(cls?" "+cls:"")+'"><use href="#'+id+'"/></svg>'; }
+
+  /* ── the sky follows the clock of whoever opened the page ── */
+  function sky(){
+    var h = new Date().getHours();
+    var tod = (h >= 5 && h < 10) ? "dawn"
+            : (h >= 10 && h < 16) ? "noon"
+            : (h >= 16 && h < 21) ? "dusk" : "night";
+    if (document.documentElement.getAttribute("data-tod") !== tod)
+      document.documentElement.setAttribute("data-tod", tod);
+  }
+  sky(); setInterval(sky, 300000);
 
   /* ── countdown: 02:00 Israel on 14/01/2027 = 00:00 UTC, so every device agrees ── */
   var T = Date.UTC(2027, 0, 14, 0, 0, 0);
