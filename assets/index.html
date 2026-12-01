@@ -262,20 +262,33 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .sign.mid .tm2{background:#B06A12}
 .sign.near .tm2{background:#1E6B4E}
 .sign .bd2{flex:1;min-width:0}
-.sign .bd2 b{display:block;font-family:var(--f-disp);font-weight:400;font-size:1.22rem;
-  line-height:1.2;letter-spacing:-.01em}
-.sign .rt2{display:block;font-size:.8rem;color:#4A5663;line-height:1.5;margin-top:.1rem}
+.sign .bd2 b{display:block;line-height:1.15}
+/* the name as painted on the mountain comes first; Hebrew sits under it */
+.sign .fr{display:block;font-family:var(--f-body);font-weight:700;font-size:1.12rem;
+  letter-spacing:.055em;color:#15202C;direction:ltr;unicode-bidi:isolate;text-align:right}
+.sign .he{display:block;font-family:var(--f-disp);font-weight:400;font-size:.92rem;
+  color:#5A6673;margin-top:.02rem}
+/* the route is all French now, so it reads left to right like the signs do */
+.sign .rt2{display:block;font-size:.79rem;color:#38424E;line-height:1.55;margin-top:.4rem;
+  direction:ltr;unicode-bidi:isolate;text-align:right}
+.sign .note2{display:block;font-size:.76rem;color:#6B7682;margin-top:.2rem}
 /* the valleys are split by ridges, so every way home is a climb — say how many */
 .lifts{display:inline-flex;align-items:center;gap:.28rem;font-size:.72rem;font-weight:700;
   color:#15202C;background:#DFD8C6;border-radius:999px;padding:.12rem .45rem;
   margin-inline-start:.4rem;vertical-align:1px;white-space:nowrap}
 .lifts svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.1;
   stroke-linecap:round;stroke-linejoin:round}
-.sign .rt2 em{font-style:normal;font-weight:700;color:#15202C;
-  direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.sign .rt2 em{font-style:normal;font-weight:700;color:#15202C;white-space:nowrap}
+.sign .rt2 u{text-decoration:none;color:#9AA4AE;padding:0 .12rem}
 /* the piste disc: every way home to La Tania is a blue run */
 .disc{display:inline-block;width:11px;height:11px;border-radius:50%;background:#1F6FC4;
   border:1.5px solid #15202C;margin-inline-end:.35rem;vertical-align:-1px}
+/* the top board on a real post names where you are heading */
+.sign.dest{background:#1F6FC4;color:#fff;margin-bottom:.9rem}
+.sign.dest .fr{color:#fff;font-size:1.3rem}
+.sign.dest .he{color:#CFE4F8}
+.sign.dest .note2{color:#D8EBFC;font-weight:600}
+.sign.dest .tm2{background:#fff;color:#1F6FC4}
 .pfoot{font-size:.78rem;color:var(--dim);margin:.9rem 0 0;line-height:1.7}
 .pfoot b{color:var(--mut)}
 .pfoot .disc{width:9px;height:9px;border-color:var(--dim)}
@@ -868,28 +881,37 @@ footer.foot p{margin:0;max-width:62ch}
       <div class="tx"><h2 id="h-ski">חזרה בסקי</h2><p>הבית בלה טניה · מתי לצאת מכל עמק</p></div>
     </div>
     <div class="post">
+      <div class="sign dest">
+        <span class="tm2">הבית</span>
+        <span class="bd2"><b><span class="fr">LA TANIA</span><span class="he">לה טניה</span></b>
+          <span class="note2">זה השם שמחפשים על השלטים — לא Courchevel</span></span>
+      </div>
       <div class="sign far">
         <span class="tm2">14:30</span>
-        <span class="bd2"><b>ואל טורנס<span class="lifts"><svg viewBox="0 0 24 24"><use href="#i-lift"/></svg>3 רכבלים</span></b>
-          <span class="rt2"><i class="disc"></i>מון דה לה שאמבר ← מוטארה ← מריבל מרכז ← <em>Rhodos</em> ← <em>Loze</em> · כשעתיים</span></span>
+        <span class="bd2"><b><span class="fr">VAL THORENS</span><span class="he">ואל טורנס</span></b>
+          <span class="rt2"><i class="disc"></i> <em>Mont de la Chambre</em> <u>→</u> <em>Méribel-Mottaret</em> <u>→</u> <em>Méribel Centre</em> <u>→</u> <em>Rhodos</em> <u>→</u> <em>Loze</em></span>
+          <span class="note2">3 רכבלים · כשעתיים</span></span>
       </div>
       <div class="sign mid s2">
         <span class="tm2">15:00</span>
-        <span class="bd2"><b>לה מנואר<span class="lifts"><svg viewBox="0 0 24 24"><use href="#i-lift"/></svg>3 רכבלים</span></b>
-          <span class="rt2"><i class="disc"></i>מון דה לה שאמבר ← מוטארה ← מריבל מרכז ← <em>Rhodos</em> ← <em>Loze</em></span></span>
+        <span class="bd2"><b><span class="fr">LES MENUIRES</span><span class="he">לה מנואר</span></b>
+          <span class="rt2"><i class="disc"></i> <em>Mont de la Chambre</em> <u>→</u> <em>Méribel-Mottaret</em> <u>→</u> <em>Méribel Centre</em> <u>→</u> <em>Rhodos</em> <u>→</u> <em>Loze</em></span>
+          <span class="note2">3 רכבלים</span></span>
       </div>
       <div class="sign mid s3">
         <span class="tm2">15:30</span>
-        <span class="bd2"><b>מריבל<span class="lifts"><svg viewBox="0 0 24 24"><use href="#i-lift"/></svg>2 רכבלים</span></b>
-          <span class="rt2"><i class="disc"></i>ממרכז מריבל ← <em>Rhodos</em> ← <em>Loze</em> ← <em>Col de la Loze</em> · <em>Loze-est</em> · <em>Arolles</em> · <em>Folyères</em></span></span>
+        <span class="bd2"><b><span class="fr">MÉRIBEL</span><span class="he">מריבל</span></b>
+          <span class="rt2"><i class="disc"></i> <em>Rhodos</em> <u>→</u> <em>Loze</em> <u>→</u> <em>Col de la Loze</em> <u>→</u> <em>Loze-est</em> <u>→</u> <em>Arolles</em> <u>→</u> <em>Folyères</em></span>
+          <span class="note2">2 רכבלים · ואז כחולים עד הבית</span></span>
       </div>
       <div class="sign near s4">
         <span class="tm2">16:00</span>
-        <span class="bd2"><b>קורשבל<span class="lifts"><svg viewBox="0 0 24 24"><use href="#i-lift"/></svg>1—2 רכבלים</span></b>
-          <span class="rt2"><i class="disc"></i>דרך <em>Col de la Loze</em> ו‑<em>Dou des&nbsp;Lanches</em> חזרה ללה טניה</span></span>
+        <span class="bd2"><b><span class="fr">COURCHEVEL</span><span class="he">קורשבל</span></b>
+          <span class="rt2"><i class="disc"></i> <em>Col de la Loze</em> <u>→</u> <em>Dou des Lanches</em> <u>→</u> <em>La Tania</em></span>
+          <span class="note2">1—2 רכבלים</span></span>
       </div>
     </div>
-    <p class="pfoot"><i class="disc"></i>כל הדרכים הביתה ללה טניה הן מסלולים כחולים · השעה היא <b>שעת יציאה</b>, לא שעת סגירה</p>
+    <p class="pfoot"><i class="disc"></i>כל הדרכים הביתה הן מסלולים כחולים · השמות כאן הם <b>בדיוק מה שכתוב על השלטים בהר</b> · השעה היא <b>שעת יציאה</b>, לא שעת סגירה</p>
     <div class="warn">
       <svg class="ic"><use href="#i-alert"/></svg>
       <div><b>Loze הוא הרכבל הקריטי.</b> בלעדיו אי אפשר לגלוש ללה טניה — תסיימו בקורשבל או במריבל, בכפר הלא נכון.
