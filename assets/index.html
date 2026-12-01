@@ -239,6 +239,21 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .key.free .st{color:var(--cold);background:rgba(118,135,154,.12);border:1px solid var(--edge)}
 
 /* ── what it costs, and what each person still owes ── */
+.gt{padding:1.15rem 1.1rem 1.05rem}
+.gt .l{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.2em;color:var(--ice);
+  margin-bottom:.35rem}
+.gt .n{font-family:var(--f-mono);font-size:2.5rem;font-weight:600;line-height:1;
+  direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;color:var(--fg)}
+.gt .s{color:var(--mut);font-size:.9rem;margin-top:.45rem}
+.gt .s b{color:var(--fg);font-weight:600}
+
+.bgrp{margin-top:1rem}
+.bgh{display:flex;align-items:baseline;gap:.5rem;font-size:.82rem;font-weight:700;
+  padding-bottom:.35rem;border-bottom:1px solid var(--hair);margin-bottom:.15rem}
+.bgh span{font-family:var(--f-mono);font-weight:600;direction:ltr;unicode-bidi:isolate;
+  font-variant-numeric:tabular-nums;margin-inline-start:auto;color:var(--mut)}
+.bgh.ok{color:var(--done)}
+.bgh.open{color:var(--open)}
 .pickl{color:var(--mut);font-size:.92rem;margin:1.4rem 0 .5rem}
 .who{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1rem}
 .who button{font:inherit;font-size:.9rem;padding:.42rem .82rem;border-radius:999px;cursor:pointer;
@@ -686,10 +701,17 @@ footer.foot p{margin:0;max-width:62ch}
       <img class="ob" src="obj/euro.png" alt="" loading="lazy">
       <div class="tx"><h2 id="h-cost">כמה זה עולה</h2><p>רוב הכסף כבר שולם · הנה מה שנשאר</p></div>
     </div>
-    <div class="glass">
+    <div class="glass" style="margin-bottom:.9rem">
       <img class="ghost" src="obj/euro.png" alt="" aria-hidden="true" loading="lazy">
+      <div class="gt">
+        <div class="l">הטיול כולו</div>
+        <div class="n">€16,500</div>
+        <div class="s">כ־<b>₪60,000</b> · תשעה נוסעים · <b>€1,840</b> לאדם</div>
+      </div>
+    </div>
+    <div class="glass">
       <div class="prices" style="margin:0;border:0;border-radius:0">
-        <div class="ph">לאדם · כל הטיול</div>
+        <div class="ph">הפירוק · לאדם</div>
         <div class="rows" id="costRows"></div>
         <p class="rec"><b>סה״כ כ־€1,840 לאדם</b> — כ־₪6,700.</p>
         <p class="src">הדירה והטיסה הם מספרים ודאיים ומהווים יותר ממחצית. השאר לקוח ממחירוני עונת 2026/27 ומהערכות. ההסעה והאוכל מתחלקים בין כולם, ולכן הם ינועו.</p>
@@ -703,7 +725,14 @@ footer.foot p{margin:0;max-width:62ch}
         <div class="top"><b id="billLeft">—</b><i id="billNote"></i></div>
         <div class="bar"><span id="billBar" style="width:0%"></span></div>
         <p class="paid" id="billPaid"></p>
-        <div id="billRows"></div>
+        <div class="bgrp" id="gPaid" hidden>
+          <div class="bgh ok">שילמת<span id="sPaid"></span></div>
+          <div id="rPaid"></div>
+        </div>
+        <div class="bgrp" id="gOpen" hidden>
+          <div class="bgh open">לא שילמת<span id="sOpen"></span></div>
+          <div id="rOpen"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -1213,36 +1242,45 @@ footer.foot p{margin:0;max-width:62ch}
   }
 
   function drawBill(name){
-    if (!billRows) return;
-    billRows.innerHTML = "";
-    var paid = 0;
+    var rp = document.getElementById("rPaid"), ro = document.getElementById("rOpen");
+    if (!rp || !ro) return;
+    rp.innerHTML = ""; ro.innerHTML = "";
+    var paid = 0, open = 0;
+
     BILL.forEach(function(r, i){
       var on = stateOf(name, i) === 1;
-      if (on) paid += r[2];
-      var b = document.createElement("button");
-      b.className = "br" + (on ? " on" : "");
-      b.type = "button"; b.setAttribute("aria-pressed", on ? "true" : "false");
-      b.innerHTML = '<span class="bx"></span><span class="nx"><b></b><small></small></span>' +
-                    '<span class="amt"></span>';
-      b.querySelector("b").textContent = r[0];
-      b.querySelector("small").textContent = r[3];
-      b.querySelector(".amt").textContent = eu(r[2]);
-      b.addEventListener("click", function(){
+      if (on) paid += r[2]; else open += r[2];
+      var btn = document.createElement("button");
+      btn.className = "br" + (on ? " on" : "");
+      btn.type = "button"; btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.innerHTML = '<span class="bx"></span><span class="nx"><b></b><small></small></span>' +
+                      '<span class="amt"></span>';
+      btn.querySelector("b").textContent = r[0];
+      btn.querySelector("small").textContent = r[3];
+      btn.querySelector(".amt").textContent = eu(r[2]);
+      btn.addEventListener("click", function(){
         bills[name + "|" + i] = stateOf(name, i) === 1 ? 0 : 1;
         try { localStorage.setItem(BILLK, JSON.stringify(bills)); } catch(e){}
         drawBill(name);
       });
-      billRows.appendChild(b);
+      (on ? rp : ro).appendChild(btn);
     });
-    var left = TOTAL - paid, done = left <= 0;
+
+    /* a list with nothing in it is noise, so each one hides when empty */
+    document.getElementById("gPaid").hidden = paid === 0;
+    document.getElementById("gOpen").hidden = open === 0;
+    document.getElementById("sPaid").textContent = eu(paid);
+    document.getElementById("sOpen").textContent = eu(open);
+
+    var done = open <= 0;
     document.getElementById("bill").classList.toggle("clear", done);
-    document.getElementById("billLeft").textContent = done ? "הכל שולם" : eu(left);
+    document.getElementById("billLeft").textContent = done ? "הכל שולם" : eu(open);
     document.getElementById("billNote").textContent =
-      done ? "אין מה להשלים" : "נשאר לשלם · כ־" + sh(left);
+      done ? "אין מה להשלים" : "נשאר לשלם · כ־" + sh(open);
     document.getElementById("billBar").style.width =
       (TOTAL ? paid/TOTAL*100 : 0).toFixed(1) + "%";
     document.getElementById("billPaid").textContent =
-      "שולם " + eu(paid) + " מתוך " + eu(TOTAL) + " · סמן כל שורה שכבר סגרת";
+      "שולם " + eu(paid) + " מתוך " + eu(TOTAL) + " · לחיצה על שורה מעבירה אותה בין הרשימות";
   }
 
   function choose(name){
