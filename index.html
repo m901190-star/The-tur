@@ -177,10 +177,35 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .bp.free .bp-bars i{background:var(--cold);opacity:.3}
 
 /* ── kit ── */
-.bar{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;font-size:.88rem;color:var(--mut)}
-.bar .track{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.1);position:relative;overflow:hidden;min-width:60px}
-.bar .track i{position:absolute;inset:0 auto 0 0;background:var(--ice);width:0;transition:width .3s;border-radius:99px}
-.bar b{color:var(--fg);font-family:var(--f-mono);font-variant-numeric:tabular-nums;direction:ltr}
+.meter{display:flex;align-items:center;gap:1rem;padding:.2rem 0 1.1rem;border-bottom:1px solid var(--hair);margin-bottom:.4rem}
+.case{position:relative;width:74px;height:74px;flex:0 0 auto}
+.case img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.case .dim{filter:grayscale(1) brightness(.42)}
+.case .lit{clip-path:inset(100% 0 0 0);transition:clip-path .45s cubic-bezier(.3,.8,.3,1);
+  filter:drop-shadow(0 0 12px rgba(124,197,240,.35))}
+.meter .mx{flex:1;min-width:0}
+.meter .big{font-family:var(--f-disp);font-size:1.5rem;line-height:1.1;font-variant-numeric:tabular-nums;direction:ltr;text-align:start}
+.meter .sub{color:var(--mut);font-size:.86rem;margin-top:.1rem}
+.meter .track{height:5px;border-radius:99px;background:rgba(255,255,255,.1);position:relative;overflow:hidden;margin-top:.55rem}
+.meter .track i{position:absolute;inset:0 auto 0 0;background:var(--ice);width:0;transition:width .35s;border-radius:99px}
+
+.grp{border-bottom:1px solid var(--hair)}
+.grp:last-child{border-bottom:0}
+.grp-h{display:flex;align-items:center;gap:.7rem;width:100%;padding:.8rem 0;cursor:pointer;
+  background:none;border:0;color:inherit;font:inherit;text-align:start}
+.grp-h img{width:30px;height:30px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5));transition:filter .3s}
+.grp-h .nm{flex:1;min-width:0;font-weight:700;font-size:.98rem;color:var(--ice)}
+.grp-h .cnt{font-family:var(--f-mono);font-size:.76rem;color:var(--mut);direction:ltr;font-variant-numeric:tabular-nums}
+.ring{width:26px;height:26px;flex:0 0 auto;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:3}
+.ring .rb{stroke:rgba(255,255,255,.13)}
+.ring .rf{stroke:var(--ice);stroke-linecap:round;transition:stroke-dashoffset .4s}
+.grp-h .chev{width:16px;height:16px;flex:0 0 auto;color:var(--dim);transition:transform .25s;stroke-width:2.2}
+.grp[data-open="0"] .chev{transform:rotate(-90deg)}
+.grp[data-open="0"] .grp-b{display:none}
+.grp.done .nm{color:var(--done)}
+.grp.done .ring .rf{stroke:var(--done)}
+.grp.done .grp-h img{filter:grayscale(.5) brightness(.8)}
 .gh{display:flex;align-items:center;gap:.55rem;font-weight:700;font-size:.88rem;color:var(--ice);margin:1.3rem 0 .3rem}
 .gh img{width:28px;height:28px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
 .gh:first-of-type{margin-top:0}
@@ -481,7 +506,17 @@ footer.foot p{margin:0;max-width:62ch}
     <div class="glass">
       <img class="ghost" src="obj/cases.png" alt="" aria-hidden="true" loading="lazy">
       <div style="padding:1.05rem">
-        <div class="bar"><span>ארזת</span><div class="track"><i id="kitFill"></i></div><b><span id="kitDone">0</span>/<span id="kitAll">0</span></b></div>
+        <div class="meter">
+          <div class="case">
+            <img class="dim" src="obj/cases.png" alt="" aria-hidden="true">
+            <img class="lit" id="caseLit" src="obj/cases.png" alt="" aria-hidden="true">
+          </div>
+          <div class="mx">
+            <div class="big"><span id="kitDone">0</span> / <span id="kitAll">0</span></div>
+            <div class="sub" id="kitLeft">—</div>
+            <div class="track"><i id="kitFill"></i></div>
+          </div>
+        </div>
         <div id="kit"></div>
       </div>
     </div>
@@ -902,22 +937,54 @@ footer.foot p{margin:0;max-width:62ch}
   ];
   var kit = document.getElementById("kit"), STORE = "courchevel.kit.v3", saved = {}, boxes = [];
   try { saved = JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch(e){ saved = {}; }
+  var RING = 2 * Math.PI * 15;
+
+  function paintGroup(g){
+    var ins = g.querySelectorAll('input'), done = 0;
+    for (var i=0;i<ins.length;i++) if (ins[i].checked) done++;
+    var all = ins.length, full = done === all;
+    g.querySelector('.cnt').textContent = done + '/' + all;
+    g.querySelector('.rf').style.strokeDashoffset = String(RING * (1 - done/all));
+    var was = g.classList.contains('done');
+    g.classList.toggle('done', full);
+    /* a group that has just been finished folds itself away */
+    if (full && !was) g.setAttribute('data-open','0');
+    if (!full && was) g.setAttribute('data-open','1');
+  }
+
   function refresh(){
     var done = 0;
     for (var i=0;i<boxes.length;i++) if (boxes[i].checked) done++;
-    var a = boxes.length;
-    var d1=document.getElementById("kitDone"), a1=document.getElementById("kitAll"), f1=document.getElementById("kitFill");
-    if (d1) d1.textContent = String(done);
-    if (a1) a1.textContent = String(a);
-    if (f1) f1.style.width = a ? ((done/a)*100).toFixed(1)+"%" : "0";
+    var all = boxes.length, pct = all ? done/all : 0;
+    var d = document.getElementById("kitDone"), a2 = document.getElementById("kitAll"),
+        f = document.getElementById("kitFill"), l = document.getElementById("kitLeft"),
+        lit = document.getElementById("caseLit");
+    if (d) d.textContent = String(done);
+    if (a2) a2.textContent = String(all);
+    if (f) f.style.width = (pct*100).toFixed(1) + "%";
+    if (lit) lit.style.clipPath = "inset(" + ((1-pct)*100).toFixed(1) + "% 0 0 0)";
+    if (l) l.textContent = done === 0 ? "עוד לא התחלת"
+          : done === all ? "הכל ארוז" : "נשארו " + (all-done) + " פריטים";
   }
+
   if (kit){
     GROUPS.forEach(function(grp, gi){
-      var h = document.createElement("p");
-      h.className = "gh";
-      h.innerHTML = '<img src="obj/' + grp[1] + '-sm.png" alt="" loading="lazy"><span></span>';
-      h.querySelector("span").textContent = grp[0];
-      kit.appendChild(h);
+      var g = document.createElement("section");
+      g.className = "grp"; g.setAttribute("data-open","1");
+      var h = document.createElement("button");
+      h.className = "grp-h"; h.type = "button";
+      h.innerHTML = '<img src="obj/' + grp[1] + '-sm.png" alt="" loading="lazy">' +
+        '<span class="nm"></span><span class="cnt">0/0</span>' +
+        '<svg class="ring" viewBox="0 0 36 36"><circle class="rb" cx="18" cy="18" r="15"/>' +
+        '<circle class="rf" cx="18" cy="18" r="15" stroke-dasharray="' + RING.toFixed(2) +
+        '" stroke-dashoffset="' + RING.toFixed(2) + '"/></svg>' +
+        '<svg class="chev ic"><use href="#i-chev"/></svg>';
+      h.querySelector(".nm").textContent = grp[0];
+      h.addEventListener("click", function(){
+        g.setAttribute("data-open", g.getAttribute("data-open") === "1" ? "0" : "1");
+      });
+      var body = document.createElement("div");
+      body.className = "grp-b";
       grp[2].forEach(function(row, ri){
         var id = "kit-"+gi+"-"+ri;
         var lab = document.createElement("label"); lab.className = "kit"; lab.setAttribute("for", id);
@@ -927,10 +994,12 @@ footer.foot p{margin:0;max-width:62ch}
         inp.addEventListener("change", function(){
           if (inp.checked) saved[id] = 1; else delete saved[id];
           try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch(e){}
-          refresh();
+          paintGroup(g); refresh();
         });
-        lab.appendChild(inp); lab.appendChild(sp); kit.appendChild(lab); boxes.push(inp);
+        lab.appendChild(inp); lab.appendChild(sp); body.appendChild(lab); boxes.push(inp);
       });
+      g.appendChild(h); g.appendChild(body); kit.appendChild(g);
+      paintGroup(g);
     });
     refresh();
   }
