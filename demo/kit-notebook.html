@@ -1,0 +1,167 @@
+<title>מחברת הציוד</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@400;600;700&family=Gveret+Levin+AlefAlefAlef&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* layout: dark ground, two paper specimens of the same packing list */
+:root{
+  --night:#05080F; --fg:#EEF4F9; --mut:#9FB0C0; --dim:#74869A;
+  --ice:#7CC5F0; --ice-deep:#3E86D8; --done:#5FD3B4; --edge:rgba(160,205,240,.17);
+  --f-disp:"Secular One",system-ui,sans-serif;
+  --f-body:"Assistant",system-ui,sans-serif;
+  --f-hand:"Gveret Levin AlefAlefAlef","Assistant",cursive;
+  --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--fg);font-family:var(--f-body);
+  font-size:16px;line-height:1.6;direction:rtl;
+  background-image:radial-gradient(1000px 560px at 74% -8%,rgba(62,134,216,.15),transparent 62%)}
+.wrap{max-width:560px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:2.4rem 4rem}
+h1{font-family:var(--f-disp);font-size:clamp(1.6rem,6vw,2.2rem);margin:0 0 .45rem}
+.sub{color:var(--mut);margin:0 0 2.4rem;max-width:52ch}
+.hd{display:flex;align-items:baseline;gap:.6rem;margin-bottom:.15rem}
+.hd span{font-family:var(--f-disp);font-size:.88rem;color:var(--ice);
+  width:1.85rem;height:1.85rem;flex:0 0 auto;display:grid;place-items:center;
+  border:1px solid rgba(124,197,240,.4);border-radius:50%}
+.hd h2{font-family:var(--f-disp);font-weight:400;font-size:1.25rem;margin:0}
+.note{color:var(--mut);font-size:.92rem;margin:.1rem 0 1.1rem;max-width:54ch}
+section{margin-bottom:3.6rem}
+.try{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.06em;color:var(--dim);
+  margin:.75rem 0 0;text-align:center}
+
+/* ─── א · מחברת שורות ──────────────────────────── */
+.nb{--rule:32px;--paper:#F8F4E9;--ink:#1C2733;--line:#C3D7E6;
+  position:relative;border-radius:3px;overflow:hidden;
+  background:var(--paper);color:var(--ink);
+  box-shadow:0 18px 40px rgba(0,0,0,.55);
+  padding:calc(var(--rule)*1.5) 1.1rem var(--rule) 1.1rem}
+/* the ruled lines, and the margin rule down the right edge */
+.nb::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:repeating-linear-gradient(to bottom,
+    transparent 0 calc(var(--rule) - 1px), var(--line) calc(var(--rule) - 1px) var(--rule));
+  background-position:0 calc(var(--rule)*1.5);opacity:.55}
+.nb::after{content:"";position:absolute;top:0;bottom:0;inset-inline-end:2.6rem;
+  width:1.5px;background:#E09A95;opacity:.75;pointer-events:none}
+.nb > *{position:relative;z-index:1}
+.nb .hdr{font-family:var(--f-hand);font-size:1.5rem;line-height:var(--rule);
+  color:#2B4B6B;margin:0 0 var(--rule)}
+.nb .hdr small{font-family:var(--f-body);font-size:.78rem;color:#7C8A99;margin-inline-start:.5rem}
+
+.it{display:flex;align-items:flex-start;gap:.7rem;cursor:pointer;
+  min-height:calc(var(--rule)*2);user-select:none}
+.it .bx{flex:0 0 auto;width:19px;height:19px;margin-top:calc((var(--rule) - 19px)/2);
+  border:2px solid #7E93A6;border-radius:4px 5px 4px 6px;position:relative;background:transparent}
+.it .tx{min-width:0;flex:1}
+.it .t{display:block;font-size:1.02rem;line-height:var(--rule);font-weight:600}
+.it .d{display:block;font-size:.84rem;line-height:var(--rule);color:#6E7D8C}
+/* the tick is drawn, not a glyph */
+.it .bx svg{position:absolute;inset:-5px -4px;width:26px;height:26px;
+  stroke:#2F6FB5;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .22s ease-out}
+.it.on .bx{border-color:#2F6FB5}
+.it.on .bx svg{stroke-dashoffset:0}
+.it.on .t{color:#8A97A4;text-decoration:line-through;text-decoration-color:#2F6FB5;
+  text-decoration-thickness:1.6px}
+.it.on .d{color:#9AA6B2}
+
+/* ─── ב · פנקס תלוש ────────────────────────────── */
+.pad{--z:7px;--paper:#FCFBF7;--ink:#141A21;position:relative;
+  background:var(--paper);color:var(--ink);box-shadow:0 18px 40px rgba(0,0,0,.55);
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px var(--z) repeat-x,
+    linear-gradient(#000 0 0) top/100% calc(100% - var(--z)) no-repeat;
+  mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px var(--z) repeat-x,
+    linear-gradient(#000 0 0) top/100% calc(100% - var(--z)) no-repeat}
+.pad .band{background:#16304A;color:#DCEEFB;padding:.7rem 1.1rem;
+  display:flex;align-items:baseline;justify-content:space-between;gap:.6rem}
+.pad .band b{font-family:var(--f-disp);font-weight:400;font-size:1.1rem}
+.pad .band i{font-style:normal;font-family:var(--f-mono);font-size:.72rem;
+  letter-spacing:.08em;color:#8FB6D4;direction:ltr;unicode-bidi:isolate}
+.pad .body{padding:.3rem 1.1rem 1.5rem}
+.pit{display:flex;align-items:center;gap:.75rem;padding:.62rem 0;cursor:pointer;
+  border-bottom:1px solid #E4E0D4;user-select:none}
+.pit:last-child{border-bottom:0}
+.pit .bx{flex:0 0 auto;width:21px;height:21px;border:2px solid #9AA394;border-radius:3px;
+  position:relative;background:#fff}
+.pit .bx svg{position:absolute;inset:-5px -4px;width:28px;height:28px;
+  stroke:#1E7A5F;stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .2s ease-out}
+.pit .tx{min-width:0;flex:1}
+.pit .t{display:block;font-size:1rem;font-weight:600;line-height:1.3}
+.pit .d{display:block;font-size:.82rem;color:#6E7366;line-height:1.35}
+.pit.on .bx{border-color:#1E7A5F;background:#EAF7F1}
+.pit.on .bx svg{stroke-dashoffset:0}
+.pit.on .t{color:#8E948A;text-decoration:line-through;text-decoration-thickness:1.6px}
+.pit.on .d{color:#A4A99E}
+</style>
+
+<div class="wrap">
+  <h1>מחברת הציוד</h1>
+  <p class="sub">אותה רשימה, שתי גרסאות של נייר. תלחץ על השורות — זה אינטראקטיבי.</p>
+
+  <section>
+    <div class="hd"><span>א</span><h2>מחברת שורות</h2></div>
+    <p class="note">דף משובץ שורות עם שוליים אדומים. הווי הופך לסימון בעט כחול, והשורה נמחקת בקו. הכי קרוב לרשימה שכתבת ביד לפני טיול.</p>
+    <div class="nb" id="nb">
+      <p class="hdr">על הגוף במדרון <small>10 פריטים</small></p>
+    </div>
+    <p class="try">↑ לחץ על שורה</p>
+  </section>
+
+  <section>
+    <div class="hd"><span>ב</span><h2>פנקס תלוש</h2></div>
+    <p class="note">פנקס משימות עם כותרת כהה וקצה תלוש למטה. נקי יותר, קריא יותר, והסימון ירוק כמו "בוצע".</p>
+    <div class="pad">
+      <div class="band"><b>על הגוף במדרון</b><i id="pc">0 / 10</i></div>
+      <div class="body" id="pd"></div>
+    </div>
+    <p class="try">↑ לחץ על שורה</p>
+  </section>
+</div>
+
+<script>
+var ITEMS = [
+  ["מעיל סקי אטום","שכבה חיצונית אמיתית, לא ג׳קט עירוני"],
+  ["מכנסי סקי","עם רוכסני אוורור אם יש"],
+  ["שכבת בסיס תרמית","שתיים — אחת מתייבשת, אחת עליך"],
+  ["גופיות תרמיות","2—3"],
+  ["פליז או שכבה אמצעית",""],
+  ["כפפות סקי","ועוד זוג רזרבי. כפפה רטובה הורסת יום שלם"],
+  ["גרבי סקי גבוהים","שלושה זוגות לפחות"],
+  ["חם צוואר","שכבה לצוואר, נכנסת מתחת לקסדה"],
+  ["כיסוי פנים","לימים עם רוח — הלחיים נשרפות מהקור"],
+  ["כובע צמר","לערב, אחרי שיורדים מההר"]
+];
+var TICK = '<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 13.4 10.6 18 20 7.6"/></svg>';
+
+function build(host, cls, after){
+  ITEMS.forEach(function(it){
+    var r = document.createElement("div");
+    r.className = cls;
+    r.setAttribute("role","checkbox");
+    r.setAttribute("tabindex","0");
+    r.setAttribute("aria-checked","false");
+    r.innerHTML = '<span class="bx">' + TICK + '</span><span class="tx">' +
+      '<span class="t"></span>' + (it[1] ? '<span class="d"></span>' : '') + '</span>';
+    r.querySelector(".t").textContent = it[0];
+    if (it[1]) r.querySelector(".d").textContent = it[1];
+    function flip(){
+      r.classList.toggle("on");
+      r.setAttribute("aria-checked", r.classList.contains("on") ? "true" : "false");
+      if (after) after();
+    }
+    r.addEventListener("click", flip);
+    r.addEventListener("keydown", function(e){
+      if (e.key === " " || e.key === "Enter"){ e.preventDefault(); flip(); }
+    });
+    host.appendChild(r);
+  });
+}
+build(document.getElementById("nb"), "it", null);
+var pd = document.getElementById("pd"), pc = document.getElementById("pc");
+build(pd, "pit", function(){
+  pc.textContent = pd.querySelectorAll(".pit.on").length + " / " + ITEMS.length;
+});
+</script>
