@@ -1,0 +1,307 @@
+<title>החשבון שלך</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* one statement object: who you are, what you owe, where to send it */
+:root{
+  --night:#05080F; --fg:#EEF4F9; --mut:#9FB0C0; --dim:#74869A;
+  --glass:rgba(255,255,255,.055); --glass-solid:rgba(8,13,22,.82);
+  --edge:rgba(160,205,240,.17); --edge-soft:rgba(160,205,240,.10);
+  --hair:rgba(160,205,240,.11);
+  --ice:#7CC5F0; --ice-deep:#3E86D8; --ice-wash:rgba(124,197,240,.13);
+  --done:#5FD3B4; --open:#FF8A7A;
+  --f-disp:"Secular One",system-ui,sans-serif;
+  --f-body:"Assistant",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--fg);font-family:var(--f-body);
+  font-size:16px;line-height:1.6;direction:rtl;
+  background-image:radial-gradient(1100px 620px at 74% -6%,rgba(62,134,216,.17),transparent 62%)}
+.wrap{max-width:620px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:2.4rem 4rem}
+.lead{color:var(--dim);font-size:.82rem;margin:0 0 1.6rem;
+  font-family:var(--f-mono);letter-spacing:.04em}
+
+.card{position:relative;border-radius:18px;overflow:hidden;
+  background:var(--glass-solid);border:1px solid var(--edge);
+  box-shadow:0 26px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.09)}
+@supports (backdrop-filter:blur(2px)){
+  .card{background:var(--glass);backdrop-filter:blur(28px) saturate(1.35)}}
+/* a single bright seam along the top edge, the one flourish */
+.card::before{content:"";position:absolute;inset:0 0 auto;height:2px;
+  background:linear-gradient(90deg,transparent,var(--ice),transparent);opacity:.55}
+.pad{padding:1.5rem 1.25rem 1.3rem}
+
+.eye{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.22em;color:var(--ice)}
+
+/* who — initials in a row that scrolls, not a wall of pills */
+.faces{display:flex;gap:.5rem;overflow-x:auto;padding:.9rem .1rem .55rem;
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.faces::-webkit-scrollbar{height:0}
+.face{flex:0 0 auto;scroll-snap-align:center;border-radius:999px;cursor:pointer;
+  padding:.46rem .95rem;font:inherit;font-size:.92rem;white-space:nowrap;
+  background:rgba(255,255,255,.045);border:1px solid var(--edge-soft);color:var(--dim);
+  transition:color .18s,border-color .18s,background .18s}
+.face:hover{color:var(--fg)}
+.face[aria-pressed="true"]{background:var(--ice-wash);border-color:var(--ice);color:var(--ice);
+  box-shadow:0 0 0 3px rgba(124,197,240,.13)}
+.me{font-family:var(--f-disp);font-size:1.5rem;line-height:1.2;margin-top:.35rem}
+.rule{height:1px;background:var(--hair);margin:1.15rem 0}
+
+.bal .k{color:var(--mut);font-size:.88rem}
+.bal .n{font-family:var(--f-mono);font-size:clamp(2.8rem,15vw,4rem);font-weight:600;
+  line-height:.94;letter-spacing:-.03em;direction:ltr;unicode-bidi:isolate;
+  font-variant-numeric:tabular-nums;color:var(--open);margin-top:.15rem}
+.bal.clear .n{color:var(--done)}
+.bal .s{color:var(--dim);font-size:.9rem;margin-top:.35rem}
+
+.split{display:flex;gap:2px;height:9px;margin:1.1rem 0 .55rem}
+.split i{display:block;height:100%;border-radius:99px;transition:width .4s cubic-bezier(.3,.8,.3,1)}
+.split .sp{background:var(--done)}
+.split .so{background:var(--open);opacity:.78}
+.key{display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.8rem;color:var(--mut)}
+.key span{display:flex;align-items:center;gap:.4rem}
+.key u{width:8px;height:8px;border-radius:2px;text-decoration:none;flex:0 0 auto}
+.key .p u{background:var(--done)} .key .o u{background:var(--open);opacity:.78}
+.key b{font-family:var(--f-mono);direction:ltr;unicode-bidi:isolate;color:var(--fg);font-weight:600}
+
+.grp{margin-top:1.3rem}
+.gh{display:flex;align-items:baseline;gap:.5rem;font-size:.78rem;font-weight:700;
+  letter-spacing:.03em;padding-bottom:.4rem;border-bottom:1px solid var(--hair)}
+.gh span{font-family:var(--f-mono);font-weight:600;direction:ltr;unicode-bidi:isolate;
+  margin-inline-start:auto;color:var(--mut)}
+.gh.p{color:var(--done)} .gh.o{color:var(--open)}
+.row{display:flex;align-items:center;gap:.75rem;width:100%;padding:.66rem .1rem;margin:0;
+  background:none;border:0;border-top:1px solid var(--hair);color:inherit;font:inherit;
+  text-align:start;cursor:pointer}
+.row:first-of-type{border-top:0}
+.row .bx{width:19px;height:19px;flex:0 0 auto;border:1.6px solid var(--dim);
+  border-radius:5px;position:relative}
+.row.on .bx{background:var(--done);border-color:var(--done)}
+.row.on .bx::after{content:"";position:absolute;inset:3px 4px 5px 4px;
+  border:solid #05121C;border-width:0 0 2.2px 2.2px;transform:rotate(-45deg)}
+.row .tx{flex:1;min-width:0}
+.row .tx b{display:block;font-weight:600;font-size:.95rem}
+.row .tx small{display:block;color:var(--dim);font-size:.76rem}
+.row .v{font-family:var(--f-mono);font-size:.93rem;direction:ltr;unicode-bidi:isolate;
+  font-variant-numeric:tabular-nums;color:var(--mut);flex:0 0 auto}
+.row.on .tx b{color:var(--dim);text-decoration:line-through;text-decoration-color:rgba(95,211,180,.5)}
+.row.on .v{color:var(--done)}
+
+/* where to send it — a quiet footer on the same object */
+.send{background:rgba(124,197,240,.055);border-top:1px solid var(--hair);
+  padding:1.1rem 1.25rem 1.2rem}
+.send .to{font-family:var(--f-disp);font-size:1.15rem;margin:.25rem 0 .7rem}
+.sr{display:flex;align-items:center;gap:.7rem;width:100%;padding:.52rem .1rem;margin:0;
+  background:none;border:0;border-top:1px solid var(--hair);color:inherit;font:inherit;
+  text-align:start;cursor:pointer}
+.sr:first-of-type{border-top:0}
+.sr .k2{color:var(--mut);font-size:.86rem;width:3.6rem;flex:0 0 auto}
+.sr .v2{flex:1;min-width:0;font-weight:600;font-size:.98rem}
+.sr .v2.num{font-family:var(--f-mono);direction:ltr;unicode-bidi:isolate;letter-spacing:.03em}
+.sr .msg{font-size:.74rem;color:var(--done);opacity:0;transition:opacity .2s;flex:0 0 auto}
+.sr.ok .msg{opacity:1}
+.sr .cp{width:15px;height:15px;flex:0 0 auto;color:var(--dim);fill:none;stroke:currentColor;
+  stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:color .2s}
+.sr:hover .cp{color:var(--ice)} .sr.ok .cp{color:var(--done)}
+
+/* the whole-trip figure, folded away: it is context, not the point */
+.tot{margin-top:.9rem;border-radius:16px;border:1px solid var(--edge-soft);
+  background:rgba(255,255,255,.028);overflow:hidden}
+.tot summary{list-style:none;cursor:pointer;padding:.95rem 1.1rem;
+  display:flex;align-items:center;gap:.6rem;font-size:.92rem;color:var(--mut)}
+.tot summary::-webkit-details-marker{display:none}
+.tot summary b{font-family:var(--f-mono);font-size:1.05rem;color:var(--fg);
+  direction:ltr;unicode-bidi:isolate;margin-inline-start:auto}
+.tot summary .ch{width:14px;height:14px;flex:0 0 auto;fill:none;stroke:currentColor;
+  stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.tot[open] summary .ch{transform:rotate(90deg)}
+.tot .body{padding:.2rem 1.1rem 1.15rem}
+.cb{display:flex;align-items:center;gap:.6rem;margin-bottom:.28rem}
+.cb .nm{flex:1;min-width:0;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cb .nm i{font-style:normal;color:var(--dim);font-size:.74rem;margin-inline-start:.35rem}
+.cb .v{font-family:var(--f-mono);font-size:.85rem;font-weight:600;color:var(--mut);
+  direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.cbar{height:5px;border-radius:99px;background:rgba(255,255,255,.055);
+  overflow:hidden;margin-bottom:.8rem}
+.cbar i{display:block;height:100%;border-radius:99px;background:var(--ice);opacity:.8}
+.tot .note{font-size:.78rem;color:var(--dim);margin:.5rem 0 0;line-height:1.6}
+</style>
+
+<div class="wrap">
+  <p class="lead">דוגמה · לא עלה לאתר</p>
+
+  <div class="card">
+    <div class="pad">
+      <div class="eye">החשבון שלך</div>
+      <div class="faces" id="faces" role="group" aria-label="בחירת נוסע"></div>
+      <div class="me" id="me">בחר שם</div>
+      <div class="rule"></div>
+
+      <div class="bal" id="bal">
+        <div class="k" id="balK">נשאר לשלם</div>
+        <div class="n" id="balN">—</div>
+        <div class="s" id="balS"></div>
+      </div>
+
+      <div class="split"><i class="sp" id="segP" style="width:0"></i><i class="so" id="segO" style="width:100%"></i></div>
+      <div class="key">
+        <span class="p"><u></u>שולם <b id="kP">€0</b></span>
+        <span class="o"><u></u>נשאר <b id="kO">€0</b></span>
+      </div>
+
+      <div class="grp" id="gP" hidden>
+        <div class="gh p">שילמת<span id="sP"></span></div>
+        <div id="rP"></div>
+      </div>
+      <div class="grp" id="gO" hidden>
+        <div class="gh o">לא שילמת<span id="sO"></span></div>
+        <div id="rO"></div>
+      </div>
+    </div>
+
+    <div class="send">
+      <div class="eye">להעברה</div>
+      <div class="to">דוד כלפה</div>
+      <button class="sr" type="button" data-copy="בנק לאומי">
+        <span class="k2">בנק</span><span class="v2">לאומי</span>
+        <span class="msg"></span>
+        <svg class="cp" viewBox="0 0 20 20" aria-hidden="true"><rect x="6.6" y="6.6" width="10.2" height="10.2" rx="2.1"/><path d="M13.4 6.6V5.2a2 2 0 0 0-2-2H5.2a2 2 0 0 0-2 2v6.2a2 2 0 0 0 2 2h1.4"/></svg>
+      </button>
+      <button class="sr" type="button" data-copy="766">
+        <span class="k2">סניף</span><span class="v2 num">766</span>
+        <span class="msg"></span>
+        <svg class="cp" viewBox="0 0 20 20" aria-hidden="true"><rect x="6.6" y="6.6" width="10.2" height="10.2" rx="2.1"/><path d="M13.4 6.6V5.2a2 2 0 0 0-2-2H5.2a2 2 0 0 0-2 2v6.2a2 2 0 0 0 2 2h1.4"/></svg>
+      </button>
+      <button class="sr" type="button" data-copy="5094608">
+        <span class="k2">חשבון</span><span class="v2 num">5094608</span>
+        <span class="msg"></span>
+        <svg class="cp" viewBox="0 0 20 20" aria-hidden="true"><rect x="6.6" y="6.6" width="10.2" height="10.2" rx="2.1"/><path d="M13.4 6.6V5.2a2 2 0 0 0-2-2H5.2a2 2 0 0 0-2 2v6.2a2 2 0 0 0 2 2h1.4"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <details class="tot">
+    <summary>
+      <svg class="ch" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+      כמה עולה הטיול כולו<b>€16,500</b>
+    </summary>
+    <div class="body">
+      <div id="cost"></div>
+      <p class="note">הדירה והטיסה הן מספרים ודאיים, והן יותר ממחצית הסכום. השאר לקוח ממחירוני עונת 2026/27 ומהערכות. ההסעה והאוכל מתחלקים בין כולם, ולכן הם ינועו.</p>
+    </div>
+  </details>
+</div>
+
+<script>
+var PAX = ["מוישי ריינר","שלומי ביטון","יעקב אסייג","יצחק אנדיבו","אריה אטיאס",
+           "שמוליק קורלנסקי","אבי רעני","שלמה אסייג","דוד משרקי זביב"];
+var PAID = ["מוישי ריינר","שלומי ביטון","אבי רעני","יצחק אנדיבו","אריה אטיאס","שמוליק קורלנסקי"];
+var BILL = [
+  ["דירה",          550, "ודאי",           1],
+  ["טיסה",          437, "ודאי",           1],
+  ["סקיפס 3 עמקים", 421, "מחירון 2026/27", 0],
+  ["השכרת ציוד",    147, "מוערך",          0],
+  ["הסעה",          140, "מוערך",          0],
+  ["אוכל",          119, "מוערך",          0],
+  ["Carré Neige",    25, "מוערך",          0]
+];
+var TOTAL = BILL.reduce(function(n,r){ return n + r[1]; }, 0);
+var ILS = 3.636;
+function eu(n){ return "€" + n.toLocaleString("en-US"); }
+function sh(n){ return "₪" + (Math.round(n*ILS/10)*10).toLocaleString("en-US"); }
+
+/* the whole-trip breakdown, biggest first */
+var cost = document.getElementById("cost");
+var sorted = BILL.slice().sort(function(a,b){ return b[1]-a[1]; });
+var maxAmt = sorted[0][1];   /* not `top`: window.top is read-only and the assignment is dropped */
+sorted.forEach(function(r){
+  var l = document.createElement("div"); l.className = "cb";
+  l.innerHTML = '<span class="nm"><span></span><i></i></span><span class="v"></span>';
+  l.querySelector(".nm span").textContent = r[0];
+  l.querySelector(".nm i").textContent = r[2];
+  l.querySelector(".v").textContent = eu(r[1]);
+  var bar = document.createElement("div"); bar.className = "cbar";
+  bar.innerHTML = '<i style="width:' + (r[1]/maxAmt*100).toFixed(1) + '%"></i>';
+  cost.appendChild(l); cost.appendChild(bar);
+});
+
+var bills = {}, faces = document.getElementById("faces");
+function stateOf(name, i){
+  var k = name + "|" + i;
+  if (Object.prototype.hasOwnProperty.call(bills, k)) return bills[k];
+  return i === 0 ? (PAID.indexOf(name) !== -1 ? 1 : 0) : BILL[i][3];
+}
+function draw(name){
+  var rP = document.getElementById("rP"), rO = document.getElementById("rO");
+  rP.innerHTML = ""; rO.innerHTML = "";
+  var paid = 0, open = 0;
+  BILL.forEach(function(r, i){
+    var on = stateOf(name, i) === 1;
+    if (on) paid += r[1]; else open += r[1];
+    var b = document.createElement("button");
+    b.className = "row" + (on ? " on" : ""); b.type = "button";
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.innerHTML = '<span class="bx"></span><span class="tx"><b></b><small></small></span><span class="v"></span>';
+    b.querySelector("b").textContent = r[0];
+    b.querySelector("small").textContent = r[2];
+    b.querySelector(".v").textContent = eu(r[1]);
+    b.addEventListener("click", function(){
+      bills[name + "|" + i] = stateOf(name, i) === 1 ? 0 : 1;
+      draw(name);
+    });
+    (on ? rP : rO).appendChild(b);
+  });
+  document.getElementById("gP").hidden = paid === 0;
+  document.getElementById("gO").hidden = open === 0;
+  document.getElementById("sP").textContent = eu(paid);
+  document.getElementById("sO").textContent = eu(open);
+  document.getElementById("segP").style.width = (paid/TOTAL*100).toFixed(1) + "%";
+  document.getElementById("segO").style.width = (open/TOTAL*100).toFixed(1) + "%";
+  document.getElementById("kP").textContent = eu(paid);
+  document.getElementById("kO").textContent = eu(open);
+  var done = open <= 0;
+  document.getElementById("bal").classList.toggle("clear", done);
+  document.getElementById("balK").textContent = done ? "סגרת הכל" : "נשאר לשלם";
+  document.getElementById("balN").textContent = done ? "שולם" : eu(open);
+  document.getElementById("balS").textContent = done ? "אין מה להשלים" : "כ־" + sh(open);
+}
+PAX.forEach(function(n){
+  var b = document.createElement("button");
+  b.className = "face"; b.type = "button"; b.textContent = n.split(" ")[0];
+  b.setAttribute("aria-pressed","false"); b.setAttribute("aria-label", n);
+  b.addEventListener("click", function(){
+    Array.prototype.forEach.call(faces.children, function(c){
+      c.setAttribute("aria-pressed", c === b ? "true" : "false");
+    });
+    document.getElementById("me").textContent = n;
+    draw(n);
+  });
+  faces.appendChild(b);
+});
+faces.children[2].click();   /* opens on someone who still owes, so the page shows its job */
+
+Array.prototype.forEach.call(document.querySelectorAll(".sr"), function(btn){
+  var msg = btn.querySelector(".msg"), txt = btn.getAttribute("data-copy"), t;
+  function flash(w){ msg.textContent = w; btn.classList.add("ok");
+    clearTimeout(t); t = setTimeout(function(){ btn.classList.remove("ok"); }, 1800); }
+  function pick(){
+    try {
+      var r = document.createRange(); r.selectNodeContents(btn.querySelector(".v2"));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      flash("מסומן — העתק ידנית");
+    } catch(e){}
+  }
+  btn.addEventListener("click", function(){
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText)
+        navigator.clipboard.writeText(txt).then(function(){ flash("הועתק"); }, pick);
+      else pick();
+    } catch(e){ pick(); }
+  });
+});
+</script>
