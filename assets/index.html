@@ -239,22 +239,35 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .key.free .st{color:var(--cold);background:rgba(118,135,154,.12);border:1px solid var(--edge)}
 
 /* ── what it costs, and what each person still owes ── */
-.gt{padding:1.15rem 1.1rem 1.05rem}
-.gt .l{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.2em;color:var(--ice);
-  margin-bottom:.35rem}
-.gt .n{font-family:var(--f-mono);font-size:2.5rem;font-weight:600;line-height:1;
-  direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;color:var(--fg)}
-.gt .s{color:var(--mut);font-size:.9rem;margin-top:.45rem}
-.gt .s b{color:var(--fg);font-weight:600}
+/* ── the bill: one sheet with an internal rhythm, not three identical boxes ── */
+.cost{padding:1.35rem 1.15rem 1.2rem}
+.cost .eye{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.2em;color:var(--ice);
+  margin-bottom:.5rem}
+.cost .hero{font-family:var(--f-mono);font-size:clamp(2.7rem,13vw,3.7rem);font-weight:600;
+  line-height:.92;letter-spacing:-.025em;direction:ltr;unicode-bidi:isolate;
+  font-variant-numeric:tabular-nums}
+.cost .heros{color:var(--mut);font-size:.92rem;margin-top:.55rem}
+.cost .heros b{color:var(--fg);font-weight:600}
+.cost .rule{height:1px;background:var(--hair);margin:1.3rem 0 1.05rem}
+.cost .ph2{display:flex;align-items:baseline;justify-content:space-between;gap:.7rem;
+  margin-bottom:1rem}
+.cost .ph2 span{font-size:.86rem;color:var(--mut)}
+.cost .ph2 b{font-family:var(--f-mono);font-size:1.1rem;font-weight:600;
+  direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 
-.bgrp{margin-top:1rem}
-.bgh{display:flex;align-items:baseline;gap:.5rem;font-size:.82rem;font-weight:700;
-  padding-bottom:.35rem;border-bottom:1px solid var(--hair);margin-bottom:.15rem}
-.bgh span{font-family:var(--f-mono);font-weight:600;direction:ltr;unicode-bidi:isolate;
-  font-variant-numeric:tabular-nums;margin-inline-start:auto;color:var(--mut)}
-.bgh.ok{color:var(--done)}
-.bgh.open{color:var(--open)}
-.pickl{color:var(--mut);font-size:.92rem;margin:1.4rem 0 .5rem}
+/* one bar per line, all the same blue — the name carries identity, the length carries size */
+.cb{display:flex;align-items:center;gap:.6rem;margin-bottom:.3rem}
+.cb img{width:21px;height:21px;object-fit:contain;flex:0 0 auto}
+.cb .nm{flex:1;min-width:0;font-size:.93rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cb .nm i{font-style:normal;color:var(--dim);font-size:.76rem;margin-inline-start:.4rem}
+.cb .v{font-family:var(--f-mono);font-size:.88rem;font-weight:600;color:var(--mut);
+  direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.cbar{height:6px;border-radius:99px;background:rgba(255,255,255,.055);overflow:hidden;
+  margin:0 0 .85rem calc(21px + .6rem);margin-inline-start:calc(21px + .6rem);margin-inline-end:0}
+.cbar i{display:block;height:100%;border-radius:99px;background:var(--ice);opacity:.8}
+.cost .note{font-size:.8rem;color:var(--dim);margin:.3rem 0 0;line-height:1.6}
+
+.pickl{color:var(--mut);font-size:.92rem;margin:1.6rem 0 .5rem}
 .who{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1rem}
 .who button{font:inherit;font-size:.9rem;padding:.42rem .82rem;border-radius:999px;cursor:pointer;
   background:rgba(255,255,255,.05);border:1px solid var(--edge);color:var(--mut)}
@@ -262,17 +275,32 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .who button[aria-pressed="true"]{background:var(--ice-wash);border-color:rgba(124,197,240,.55);
   color:var(--ice);font-weight:700}
 
-.bill{padding:1.1rem 1rem .95rem}
+.bill{padding:1.2rem 1.15rem 1.05rem}
 .bill .top{display:flex;align-items:baseline;gap:.55rem;flex-wrap:wrap}
-.bill .top b{font-family:var(--f-mono);font-size:2rem;font-weight:600;line-height:1;
-  direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;color:var(--open)}
+.bill .top b{font-family:var(--f-mono);font-size:2.2rem;font-weight:600;line-height:1;
+  letter-spacing:-.02em;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;
+  color:var(--open)}
 .bill.clear .top b{color:var(--done)}
 .bill .top i{font-style:normal;color:var(--mut);font-size:.92rem}
-.bill .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);
-  overflow:hidden;margin:.75rem 0 .3rem}
-.bill .bar span{display:block;height:100%;border-radius:99px;
-  background:linear-gradient(90deg,var(--ice-deep),var(--done))}
-.bill .paid{font-size:.84rem;color:var(--dim);margin:0 0 .7rem}
+/* two segments only — paid against outstanding, each named underneath */
+.split{display:flex;gap:2px;height:9px;margin:.9rem 0 .5rem}
+.split i{display:block;height:100%;border-radius:99px;transition:width .35s}
+.split .sp{background:var(--done)}
+.split .so{background:var(--open);opacity:.75}
+.splitk{display:flex;gap:1.1rem;flex-wrap:wrap;font-size:.8rem;color:var(--mut);margin-bottom:1rem}
+.splitk span{display:flex;align-items:center;gap:.35rem}
+.splitk u{width:8px;height:8px;border-radius:2px;text-decoration:none;flex:0 0 auto}
+.splitk .kp u{background:var(--done)}
+.splitk .ko u{background:var(--open);opacity:.75}
+.splitk b{font-family:var(--f-mono);direction:ltr;unicode-bidi:isolate;color:var(--fg)}
+
+.bgrp{margin-top:1.05rem}
+.bgh{display:flex;align-items:baseline;gap:.5rem;font-size:.8rem;font-weight:700;
+  letter-spacing:.02em;padding-bottom:.35rem;border-bottom:1px solid var(--hair);margin-bottom:.15rem}
+.bgh span{font-family:var(--f-mono);font-weight:600;direction:ltr;unicode-bidi:isolate;
+  font-variant-numeric:tabular-nums;margin-inline-start:auto;color:var(--mut)}
+.bgh.ok{color:var(--done)}
+.bgh.open{color:var(--open)}
 .br{display:flex;align-items:center;gap:.7rem;width:100%;padding:.62rem .1rem;margin:0;
   background:none;border:0;border-top:1px solid var(--hair);color:inherit;font:inherit;
   text-align:start;cursor:pointer}
@@ -701,20 +729,16 @@ footer.foot p{margin:0;max-width:62ch}
       <img class="ob" src="obj/euro.png" alt="" loading="lazy">
       <div class="tx"><h2 id="h-cost">כמה זה עולה</h2><p>רוב הכסף כבר שולם · הנה מה שנשאר</p></div>
     </div>
-    <div class="glass" style="margin-bottom:.9rem">
-      <img class="ghost" src="obj/euro.png" alt="" aria-hidden="true" loading="lazy">
-      <div class="gt">
-        <div class="l">הטיול כולו</div>
-        <div class="n">€16,500</div>
-        <div class="s">כ־<b>₪60,000</b> · תשעה נוסעים · <b>€1,840</b> לאדם</div>
-      </div>
-    </div>
     <div class="glass">
-      <div class="prices" style="margin:0;border:0;border-radius:0">
-        <div class="ph">הפירוק · לאדם</div>
-        <div class="rows" id="costRows"></div>
-        <p class="rec"><b>סה״כ כ־€1,840 לאדם</b> — כ־₪6,700.</p>
-        <p class="src">הדירה והטיסה הם מספרים ודאיים ומהווים יותר ממחצית. השאר לקוח ממחירוני עונת 2026/27 ומהערכות. ההסעה והאוכל מתחלקים בין כולם, ולכן הם ינועו.</p>
+      <img class="ghost" src="obj/euro.png" alt="" aria-hidden="true" loading="lazy">
+      <div class="cost">
+        <div class="eye">הטיול כולו</div>
+        <div class="hero">€16,500</div>
+        <div class="heros">כ־<b>₪60,000</b> · תשעה נוסעים</div>
+        <div class="rule"></div>
+        <div class="ph2"><span>לאדם, מהגדול לקטן</span><b id="perHead">—</b></div>
+        <div id="costRows"></div>
+        <p class="note">הדירה והטיסה הן מספרים ודאיים, והן יותר ממחצית הסכום. השאר לקוח ממחירוני עונת 2026/27 ומהערכות. ההסעה והאוכל מתחלקים בין כולם, ולכן הם ינועו.</p>
       </div>
     </div>
 
@@ -723,8 +747,11 @@ footer.foot p{margin:0;max-width:62ch}
     <div class="glass" id="billWrap" hidden>
       <div class="bill" id="bill">
         <div class="top"><b id="billLeft">—</b><i id="billNote"></i></div>
-        <div class="bar"><span id="billBar" style="width:0%"></span></div>
-        <p class="paid" id="billPaid"></p>
+        <div class="split"><i class="sp" id="segPaid"></i><i class="so" id="segOpen"></i></div>
+        <div class="splitk">
+          <span class="kp"><u></u>שולם <b id="kPaid"></b></span>
+          <span class="ko"><u></u>נשאר <b id="kOpen"></b></span>
+        </div>
         <div class="bgrp" id="gPaid" hidden>
           <div class="bgh ok">שילמת<span id="sPaid"></span></div>
           <div id="rPaid"></div>
@@ -1210,16 +1237,26 @@ footer.foot p{margin:0;max-width:62ch}
   function sh(n){ return "₪" + (Math.round(n*ILS/10)*10).toLocaleString("en-US"); }
 
   var costRows = document.getElementById("costRows");
-  if (costRows) BILL.forEach(function(r){
-    var d = document.createElement("div");
-    d.className = "row";
-    d.innerHTML = '<img class="ob sm" src="obj/' + r[1] + '-sm.png" alt="" loading="lazy">' +
-      '<span><span class="t"></span><span class="d"></span></span><span class="v"></span>';
-    d.querySelector(".t").textContent = r[0];
-    d.querySelector(".d").textContent = r[3];
-    d.querySelector(".v").textContent = eu(r[2]);
-    costRows.appendChild(d);
-  });
+  if (costRows){
+    var head = document.getElementById("perHead");
+    if (head) head.textContent = eu(TOTAL);
+    /* biggest first, so the two that are already paid sit at the top */
+    var bySize = BILL.slice().sort(function(x,y){ return y[2] - x[2]; });
+    var top = bySize[0][2];
+    bySize.forEach(function(r){
+      var line = document.createElement("div");
+      line.className = "cb";
+      line.innerHTML = '<img src="obj/' + r[1] + '-sm.png" alt="" loading="lazy">' +
+        '<span class="nm"><span></span><i></i></span><span class="v"></span>';
+      line.querySelector(".nm span").textContent = r[0];
+      line.querySelector(".nm i").textContent = r[3].split(" · ").pop();
+      line.querySelector(".v").textContent = eu(r[2]);
+      var bar = document.createElement("div");
+      bar.className = "cbar";
+      bar.innerHTML = '<i style="width:' + (r[2]/top*100).toFixed(1) + '%"></i>';
+      costRows.appendChild(line); costRows.appendChild(bar);
+    });
+  }
 
   /* who am I — a label kept on this phone, not a login */
   var ME = "courchevel.me.v1", BILLK = "courchevel.bill.v1";
@@ -1277,10 +1314,10 @@ footer.foot p{margin:0;max-width:62ch}
     document.getElementById("billLeft").textContent = done ? "הכל שולם" : eu(open);
     document.getElementById("billNote").textContent =
       done ? "אין מה להשלים" : "נשאר לשלם · כ־" + sh(open);
-    document.getElementById("billBar").style.width =
-      (TOTAL ? paid/TOTAL*100 : 0).toFixed(1) + "%";
-    document.getElementById("billPaid").textContent =
-      "שולם " + eu(paid) + " מתוך " + eu(TOTAL) + " · לחיצה על שורה מעבירה אותה בין הרשימות";
+    document.getElementById("segPaid").style.width = (paid/TOTAL*100).toFixed(1) + "%";
+    document.getElementById("segOpen").style.width = (open/TOTAL*100).toFixed(1) + "%";
+    document.getElementById("kPaid").textContent = eu(paid);
+    document.getElementById("kOpen").textContent = eu(open);
   }
 
   function choose(name){
