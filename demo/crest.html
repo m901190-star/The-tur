@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>סמל · סקי 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap">
+<style>
+  body{margin:0;background:#070C13;display:grid;place-items:center;min-height:100vh;padding:30px}
+  .wrap{width:640px}
+  svg{width:100%;display:block}
+  text{font-family:"Secular One",sans-serif}
+  .mono{font-family:"IBM Plex Mono",monospace;font-weight:700}
+  .body8{font-family:"Assistant",sans-serif;font-weight:800}
+</style>
+</head>
+<body>
+<div class="wrap">
+<svg viewBox="0 0 620 680" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2B5F9E"/><stop offset="1" stop-color="#132C4C"/>
+    </linearGradient>
+    <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4E7CB0"/><stop offset="1" stop-color="#20405F"/>
+    </linearGradient>
+    <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9DCEE"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9FD3F7"/><stop offset=".55" stop-color="#2E79BE"/>
+      <stop offset="1" stop-color="#14365C"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2F7FD4"/><stop offset="1" stop-color="#17457C"/>
+    </linearGradient>
+    <linearGradient id="skiG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E8F2FB"/><stop offset=".5" stop-color="#9CC2E4"/>
+      <stop offset="1" stop-color="#50789F"/>
+    </linearGradient>
+    <clipPath id="lensClip">
+      <path d="M190 268 q0-30 30-32 h180 q30 2 30 32 v34 q0 30-30 32 h-180 q-30-2-30-32 z"/>
+    </clipPath>
+    <clipPath id="shieldClip">
+      <path d="M72 150 h476 v300 q0 108-238 190 Q72 558 72 450 z"/>
+    </clipPath>
+  </defs>
+
+  <!-- ski poles and skis, crossed behind -->
+  <g stroke="#0E1B2B" stroke-width="7" stroke-linejoin="round">
+    <g transform="rotate(-24 310 340)">
+      <rect x="282" y="30" width="56" height="620" rx="28" fill="url(#skiG)"/>
+      <rect x="282" y="250" width="56" height="26" fill="#1B3A5C" stroke="none"/>
+      <rect x="282" y="300" width="56" height="16" fill="#1B3A5C" stroke="none"/>
+    </g>
+    <g transform="rotate(24 310 340)">
+      <rect x="282" y="30" width="56" height="620" rx="28" fill="url(#skiG)"/>
+      <rect x="282" y="250" width="56" height="26" fill="#1B3A5C" stroke="none"/>
+      <rect x="282" y="300" width="56" height="16" fill="#1B3A5C" stroke="none"/>
+    </g>
+  </g>
+
+  <!-- the shield -->
+  <path d="M72 150 h476 v300 q0 108-238 190 Q72 558 72 450 z"
+        fill="url(#sky)" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round"/>
+
+  <g clip-path="url(#shieldClip)">
+    <!-- far ridge -->
+    <path d="M72 300 L150 222 L206 268 L262 206 L330 264 L392 200 L470 272 L548 214 L548 460 L72 460 Z"
+          fill="#1C3C62" opacity=".85"/>
+    <!-- the peak -->
+    <path d="M310 168 L452 384 L168 384 Z" fill="url(#rock)"/>
+    <path d="M310 168 L368 256 L344 246 L322 268 L298 244 L274 262 L252 256 Z" fill="url(#snow)"/>
+    <!-- slope -->
+    <path d="M72 384 h476 v96 H72 Z" fill="#E9F2FA"/>
+    <path d="M72 384 q140 34 238 34 q98 0 238-34 v96 H72 Z" fill="#FFFFFF"/>
+    <!-- pines -->
+    <g fill="#143354">
+      <g transform="translate(108 300) scale(1.05)">
+        <path d="M0 84 L-26 84 L0 24 L26 84 Z"/><path d="M0 56 L-20 56 L0 8 L20 56 Z"/>
+        <rect x="-5" y="80" width="10" height="16"/>
+      </g>
+      <g transform="translate(160 322) scale(.82)">
+        <path d="M0 84 L-26 84 L0 24 L26 84 Z"/><path d="M0 56 L-20 56 L0 8 L20 56 Z"/>
+        <rect x="-5" y="80" width="10" height="16"/>
+      </g>
+      <g transform="translate(512 300) scale(1.05)">
+        <path d="M0 84 L-26 84 L0 24 L26 84 Z"/><path d="M0 56 L-20 56 L0 8 L20 56 Z"/>
+        <rect x="-5" y="80" width="10" height="16"/>
+      </g>
+      <g transform="translate(460 322) scale(.82)">
+        <path d="M0 84 L-26 84 L0 24 L26 84 Z"/><path d="M0 56 L-20 56 L0 8 L20 56 Z"/>
+        <rect x="-5" y="80" width="10" height="16"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- goggles -->
+  <g>
+    <path d="M150 286 q-16-4-18-22 q-2-20 18-24" fill="none" stroke="#1B3A5C" stroke-width="22" stroke-linecap="round"/>
+    <path d="M470 286 q16-4 18-22 q2-20-18-24" fill="none" stroke="#1B3A5C" stroke-width="22" stroke-linecap="round"/>
+    <path d="M178 252 q-4-34 34-36 h196 q38 2 34 36 v54 q4 34-34 36 h-196 q-38-2-34-36 z"
+          fill="url(#band)" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M190 268 q0-30 30-32 h180 q30 2 30 32 v34 q0 30-30 32 h-180 q-30-2-30-32 z" fill="url(#lens)"/>
+    <g clip-path="url(#lensClip)">
+      <path d="M190 322 L246 282 L286 308 L330 272 L380 310 L430 280 L430 340 L190 340 Z" fill="#DCEDFB"/>
+      <path d="M310 272 L348 312 L272 312 Z" fill="#F4FAFF"/>
+      <path d="M190 246 L430 246 L430 272 L190 288 Z" fill="#FFFFFF" opacity=".22"/>
+    </g>
+    <path d="M190 268 q0-30 30-32 h180 q30 2 30 32 v34 q0 30-30 32 h-180 q-30-2-30-32 z"
+          fill="none" stroke="#0F2946" stroke-width="5"/>
+  </g>
+
+  <!-- the wordmark -->
+  <text x="310" y="470" text-anchor="middle" font-size="96" fill="#FFFFFF"
+        stroke="#0E1B2B" stroke-width="14" paint-order="stroke" letter-spacing="-1">סקי 2027</text>
+
+  <!-- ribbon -->
+  <path d="M34 500 L78 530 L34 560 Z" fill="#153A64"/>
+  <path d="M586 500 L542 530 L586 560 Z" fill="#153A64"/>
+  <path d="M78 498 h464 v64 H78 Z" fill="#2A74C4" stroke="#FFFFFF" stroke-width="7"/>
+  <text x="310" y="543" text-anchor="middle" font-size="36" fill="#FFFFFF">קורשבל · לה טניה</text>
+
+  <!-- footer -->
+  <text class="body8" x="310" y="606" text-anchor="middle" font-size="27" fill="#CFE3F6"
+        letter-spacing="2">בוגרי בוסייר</text>
+  <g fill="#9FD3F7" transform="translate(310 636)">
+    <path d="M0-15 V15 M-13-7.5 L13 7.5 M-13 7.5 L13-7.5" stroke="#9FD3F7" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M-5-10 L0-15 L5-10 M-5 10 L0 15 L5 10" stroke="#9FD3F7" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>
+</div>
+</body>
+</html>
