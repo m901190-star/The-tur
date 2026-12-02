@@ -239,6 +239,36 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .key.free .st{color:var(--cold);background:rgba(118,135,154,.12);border:1px solid var(--edge)}
 
 /* ── what it costs, and what each person still owes ── */
+/* ── weather: eight day cards I fill once a real forecast exists ── */
+.wrow{display:flex;gap:.55rem;overflow-x:auto;padding:.1rem .1rem .6rem;
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.wrow::-webkit-scrollbar{height:0}
+.wd{flex:0 0 auto;scroll-snap-align:start;width:88px;border-radius:14px;padding:.7rem .6rem .75rem;
+  background:var(--glass-solid);border:1px solid var(--edge-soft);text-align:center;position:relative}
+@supports (backdrop-filter:blur(2px)){
+  .wd{background:var(--glass);backdrop-filter:blur(20px) saturate(1.25)}}
+.wd.shab{border-color:rgba(124,197,240,.4);background:var(--ice-wash)}
+.wd .dw{font-size:.78rem;color:var(--mut);font-weight:600}
+.wd .dt{font-family:var(--f-mono);font-size:.72rem;color:var(--dim);
+  direction:ltr;unicode-bidi:isolate;margin-top:.02rem}
+.wd .ic2{width:26px;height:26px;margin:.5rem auto .35rem;color:var(--cold);display:block}
+.wd .tp{font-family:var(--f-mono);font-size:1.05rem;font-weight:600;color:var(--dim);
+  direction:ltr;unicode-bidi:isolate;line-height:1.1}
+.wd .st2{font-size:.68rem;color:var(--dim);margin-top:.18rem}
+.wd.shab .dw{color:var(--ice)}
+
+.wnorm{display:flex;flex-wrap:wrap;gap:.9rem 1.4rem;padding:1rem 1.05rem;border-radius:14px;
+  background:rgba(255,255,255,.035);border:1px solid var(--edge-soft);margin-top:.3rem}
+.wnorm div{min-width:0}
+.wnorm dt{font-size:.74rem;color:var(--dim);margin-bottom:.1rem}
+.wnorm dd{margin:0;font-family:var(--f-mono);font-size:1.02rem;font-weight:600;
+  direction:ltr;unicode-bidi:isolate}
+/* a Hebrew value has no business in an LTR field */
+.wnorm dd.heb2{font-family:var(--f-body);direction:rtl;unicode-bidi:normal;font-size:.98rem}
+.wnote{font-size:.8rem;color:var(--dim);margin:.85rem 0 0;line-height:1.65}
+.wnote a{color:var(--ice)}
+.wnote b{color:var(--mut)}
+
 /* ── getting home: an alpine signpost, boards bolted to a pole ── */
 .post{position:relative;padding-inline-start:30px;padding-block:.35rem}
 .post::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:11px;width:8px;
@@ -938,6 +968,24 @@ footer.foot p{margin:0;max-width:62ch}
   </div>
 </section>
 
+<section class="sect gut" data-bg="4" aria-labelledby="h-wx">
+  <div class="inner">
+    <div class="sect-h">
+      <img class="ob" src="obj/goggles.png" alt="" loading="lazy">
+      <div class="tx"><h2 id="h-wx">מזג האוויר</h2><p>שמונת הימים שלכם · התחזית נפתחת בתחילת ינואר</p></div>
+    </div>
+    <div class="wrow" id="wrow"></div>
+    <div class="wnorm">
+      <div><dt>עומק בבסיס · ס״מ</dt><dd>63</dd></div>
+      <div><dt>עומק בפסגה · ס״מ</dt><dd>96</dd></div>
+      <div><dt>ימים עם שלג · מתוך 31</dt><dd>16—18</dd></div>
+      <div><dt>טמפרטורה</dt><dd class="heb2">מתחת לאפס</dd></div>
+    </div>
+    <p class="wnote">אלה <b>ממוצעים רב־שנתיים לינואר בקורשבל</b>, לא תחזית. תחזית אמינה קיימת ל־7—10 ימים קדימה בלבד, כלומר <b>מה‑4 בינואר בערך</b> — ואז הכרטיסים יתמלאו.<br>
+    העונה הנוכחית התחילה <b>כ‑59% מעל הממוצע</b> במצבור שלג (נתוני 21 בנובמבר) · <a href="https://www.snow-forecast.com/resorts/Courchevel/6day/mid" target="_blank" rel="noopener">תחזית חיה לקורשבל</a></p>
+  </div>
+</section>
+
 <section class="sect gut" data-bg="5" aria-labelledby="h-ret">
   <div class="inner">
     <div class="sect-h">
@@ -1427,6 +1475,23 @@ footer.foot p{margin:0;max-width:62ch}
       ["שקית לבגדים רטובים","בלי זה המזוודה תסריח בחזרה"]
     ]]
   ];
+  /* ── the eight days. Filled in once a forecast exists; until then they say so. ── */
+  var WX = [
+    ["חמישי","14.01"], ["שישי","15.01"], ["שבת","16.01"], ["ראשון","17.01"],
+    ["שני","18.01"],   ["שלישי","19.01"], ["רביעי","20.01"], ["חמישי","21.01"]
+  ];
+  var wrow = document.getElementById("wrow");
+  if (wrow) WX.forEach(function(d, i){
+    var c = document.createElement("div");
+    c.className = "wd" + (i === 2 ? " shab" : "");
+    c.innerHTML = '<div class="dw"></div><div class="dt"></div>' +
+      '<svg class="ic2 ic"><use href="#i-snow"/></svg>' +
+      '<div class="tp">—</div><div class="st2">טרם</div>';
+    c.querySelector(".dw").textContent = d[0];
+    c.querySelector(".dt").textContent = d[1];
+    wrow.appendChild(c);
+  });
+
   /* ── the way home, opened out: climbs, descents, height ──
      A schematic, not a map. Altitudes marked 1 are sourced; 0 is approximate;
      -1 is drawn to shape the line but never printed, because I do not know it. */
