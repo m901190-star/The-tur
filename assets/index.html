@@ -237,6 +237,43 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .bp-bars i{display:block;background:#0D1620;opacity:.85;border-radius:1px}
 .bp.free .bp-bars i{background:var(--cold);opacity:.3}
 
+
+/* ── the official piste map, with our way home drawn on it ── */
+.rmap{position:relative;margin:0 0 1rem;border-radius:12px;overflow:hidden;
+  border:1px solid var(--edge);background:#0A131E;direction:ltr}
+.rmap svg{display:block;width:100%;height:auto}
+.rmap .rm-open{position:absolute;inset-inline-end:.5rem;top:.5rem;z-index:2;
+  display:inline-flex;align-items:center;gap:.35rem;direction:rtl;
+  font:600 .68rem/1 var(--f-ui);color:var(--fg);cursor:pointer;
+  background:rgba(8,16,26,.8);border:1px solid rgba(255,255,255,.2);
+  border-radius:999px;padding:.3rem .55rem;backdrop-filter:blur(3px)}
+.rmap .rm-open svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.9}
+.rm-trail{fill:none;stroke:#FFF1C2;stroke-opacity:.34;stroke-linecap:round;stroke-linejoin:round}
+.rm-line{fill:none;stroke:#FFC53D;stroke-linecap:round;stroke-linejoin:round}
+.rm-flow{fill:none;stroke:#FFFDF5;stroke-linecap:round;stroke-linejoin:round;
+  animation:rmflow 2.6s linear infinite}
+@keyframes rmflow{to{stroke-dashoffset:-1000}}
+@media (prefers-reduced-motion:reduce){.rm-flow{animation:none}}
+.rm-dot{fill:#0B1522;stroke:#FFC53D}
+.rm-dot.home{fill:#FFC53D;stroke:#0B1522}
+.rm-lb{font-family:var(--f-mono);font-weight:700;fill:#fff;
+  paint-order:stroke;stroke:#0A1420;stroke-linejoin:round}
+
+/* full-screen version */
+.om-stage{flex:1;min-height:0;position:relative;overflow:hidden;background:#0A131E;
+  direction:ltr;touch-action:none;cursor:grab}
+.om-stage.drag{cursor:grabbing}
+.om-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.om-chips{display:flex;gap:.4rem;overflow-x:auto;padding:.6rem .9rem;
+  background:#0A131E;border-top:1px solid var(--hair);scrollbar-width:none}
+.om-chips::-webkit-scrollbar{display:none}
+.om-chips button{flex:0 0 auto;font:600 .82rem/1 var(--f-ui);color:var(--mut);
+  background:rgba(255,255,255,.05);border:1px solid var(--edge);border-radius:999px;
+  padding:.42rem .8rem;cursor:pointer}
+.om-chips button[aria-pressed="true"]{color:#0B1522;background:#FFC53D;border-color:#FFC53D}
+.om-hint{position:absolute;inset-inline:0;bottom:.6rem;text-align:center;direction:rtl;
+  font-size:.74rem;color:var(--mut);pointer-events:none;text-shadow:0 1px 4px #000}
+
 /* ── payment keys: who has paid for the house ── */
 .tnote{font-size:.82rem;color:var(--dim);margin:1rem 0 0}
 
@@ -374,20 +411,6 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
   background:rgba(255,255,255,.045);border:1px solid var(--edge-soft)}
 .sign[aria-expanded="true"] + .detail{display:block}
 /* three valleys side by side, the ridges between them, and where you cross */
-.vmap{display:block;width:100%;height:auto;margin-bottom:.55rem;overflow:visible}
-.vmap .vcol{stroke:rgba(255,255,255,.07);stroke-width:26;stroke-linecap:round}
-.vmap .vname{fill:var(--dim);font-size:7.5px;font-family:var(--f-mono);letter-spacing:.08em}
-.vmap .lnk{stroke:rgba(255,255,255,.14);stroke-width:1.6;fill:none}
-.vmap .lnk.on{stroke:var(--ice);stroke-width:2.6}
-.vmap .sp{fill:var(--night);stroke:rgba(255,255,255,.3);stroke-width:1.6}
-.vmap .sp.on{stroke:var(--ice);stroke-width:2.2}
-.vmap .sp.home{fill:var(--ice);stroke:#fff}
-.vmap .tx2{fill:var(--mut);font-size:7.5px}
-.vmap .tx2.on{fill:var(--fg);font-weight:700}
-.vmap .col2{fill:#F2C230;stroke:#15202C;stroke-width:1.4}
-.vmap .cname{fill:var(--mut);font-size:7px;font-family:var(--f-mono)}
-.vmap .cname.on{fill:#F2C230}
-.vmap .compass{fill:var(--dim);font-size:7px;font-family:var(--f-mono);letter-spacing:.1em}
 .prof{display:block;width:100%;height:118px;margin-bottom:.6rem;overflow:visible}
 /* a lift is a hop, so it is dashed; a piste is continuous, so it is solid */
 .prof .ln-lift{stroke:var(--mut);stroke-width:2.2;fill:none;stroke-linecap:round;
@@ -1141,6 +1164,15 @@ footer.foot p{margin:0;max-width:62ch}
   </div>
 </div>
 
+<div class="ov" id="omap" hidden role="dialog" aria-modal="true" aria-label="המפה הרשמית">
+  <div class="ov-bar">
+    <button class="ov-x" id="omapX" type="button" aria-label="סגור"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div class="ov-ttl"><b>המפה הרשמית</b><span>גררו להזזה · צביטה להגדלה</span></div>
+  </div>
+  <div class="om-stage" id="omStage"><p class="om-hint">הקו הצהוב — הדרך הביתה ללה טניה</p></div>
+  <div class="om-chips" id="omChips"></div>
+</div>
+
 <div class="ov" id="pcard" hidden role="dialog" aria-modal="true" aria-label="נוסע">
   <div class="ov-bar">
     <button class="ov-x" id="pcardX" type="button" aria-label="סגור"><svg class="ic"><use href="#i-x"/></svg></button>
@@ -1654,21 +1686,21 @@ footer.foot p{margin:0;max-width:62ch}
          ["ski","Méribel Centre",1450,1],
          ["lift","Rhodos",1850,-1,"","gondola"],
          ["lift","Col de la Loze",2304,1,"Loze","chair"],
-         ["ski","La Tania",1400,1,"Col de la Loze · Loze-est · Arolles · Folyères","blue"]],
+         ["ski","La Tania",1400,1,"Dou des Lanches · Folyères","blue"]],
     lm: [["start","Les Menuires",1850,1],
          ["lift","Col de la Chambre",2850,1,"Mont de la Chambre","bubble"],
          ["ski","Méribel-Mottaret",1750,1],
          ["ski","Méribel Centre",1450,1],
          ["lift","Rhodos",1850,-1,"","gondola"],
          ["lift","Col de la Loze",2304,1,"Loze","chair"],
-         ["ski","La Tania",1400,1,"Col de la Loze · Loze-est · Arolles · Folyères","blue"]],
+         ["ski","La Tania",1400,1,"Dou des Lanches · Folyères","blue"]],
     mb: [["start","Méribel Centre",1450,1],
          ["lift","Rhodos",1850,-1,"","gondola"],
          ["lift","Col de la Loze",2304,1,"Loze","chair"],
-         ["ski","La Tania",1400,1,"Col de la Loze · Loze-est · Arolles · Folyères","blue"]],
+         ["ski","La Tania",1400,1,"Dou des Lanches · Folyères","blue"]],
     cv: [["start","Courchevel",1850,1],
          ["lift","Col de la Loze",2304,1,"Dou des Lanches","chair"],
-         ["ski","La Tania",1400,1,"Col de la Loze · Loze-est · Arolles · Folyères","blue"]]
+         ["ski","La Tania",1400,1,"Dou des Lanches · Folyères","blue"]]
   };
   var GRADES = {blue:"כחול", red:"אדום", green:"ירוק", black:"שחור"};
   var LIFTKIND = {gondola:"גונדולה סגורה", chair:"כיסא פתוח", bubble:"כיסא עם כיפה"};
@@ -1677,70 +1709,6 @@ footer.foot p{margin:0;max-width:62ch}
   /* Laid out as the official map lays it out, not by compass. That map is a drawn
      panorama: Courchevel on the left, Val Thorens on the right — the reverse of
      west-to-east. It matches the sheet people will actually be holding. */
-  var VAL = [
-    {he:"סן־בון",  fr:"SAINT-BON",  spots:[["cv","Courchevel",1850],["lt","La Tania",1400]]},
-    {he:"לה זאלו", fr:"ALLUES",     spots:[["mot","Méribel-Mottaret",1750],["mb","Méribel",1450]]},
-    {he:"בלוויל", fr:"BELLEVILLE", spots:[["vt","Val Thorens",2300],["lm","Les Menuires",1850]]}
-  ];
-  /* crossings named as the official map names them; dx separates two on one ridge */
-  var COLS = [
-    ["sau","Saulire",2740,0,-28],
-    ["cdl","Col de la Loze",2304,0,22],
-    ["cdc","Col de la Chambre",2850,1,0]
-  ];
-  var PATHS = {
-    vt: ["vt","cdc","mot","mb","cdl","lt"],
-    lm: ["lm","cdc","mot","mb","cdl","lt"],
-    mb: ["mb","cdl","lt"],
-    cv: ["cv","cdl","lt"]
-  };
-
-  function valleyMap(key){
-    var W = 320, H = 200, top = 26, bot = H - 36, LO = 1330, HI = 2920;
-    var path = PATHS[key] || [], on = {};
-    path.forEach(function(id){ on[id] = true; });
-    function y(alt){ return bot - (alt - LO)/(HI - LO)*(bot - top); }
-    var xs = [54, 160, 266], pos = {};
-
-    var g = '<svg class="vmap" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">';
-    VAL.forEach(function(v, i){
-      g += '<line class="vcol" x1="' + xs[i] + '" y1="' + (top + 6) + '" x2="' + xs[i] + '" y2="' + bot + '"/>';
-      g += '<text class="vname" x="' + xs[i] + '" y="' + (H - 8) + '" text-anchor="middle">' + v.fr + '</text>';
-      v.spots.forEach(function(sp, si){
-        pos[sp[0]] = { x: xs[i], y: y(sp[2]), label: sp[1], above: si === 0 };
-      });
-    });
-    COLS.forEach(function(c){
-      pos[c[0]] = { x: (xs[c[3]] + xs[c[3]+1])/2 + (c[4] || 0), y: y(c[2]),
-                    label: c[1], col: true };
-    });
-
-    for (var i=1;i<path.length;i++){
-      var a = pos[path[i-1]], b = pos[path[i]];
-      if (!a || !b) continue;
-      g += '<path class="lnk on" d="M' + a.x + ' ' + a.y + ' L' + b.x + ' ' + b.y + '"/>';
-    }
-
-    Object.keys(pos).forEach(function(id){
-      var q = pos[id], lit = !!on[id];
-      if (q.col){
-        g += '<rect class="col2" x="' + (q.x-5) + '" y="' + (q.y-5) + '" width="10" height="10" rx="2" ' +
-             'transform="rotate(45 ' + q.x + ' ' + q.y + ')" opacity="' + (lit ? 1 : .35) + '"/>' +
-             '<text class="cname' + (lit ? " on" : "") + '" x="' + q.x + '" y="' + (q.y - 10) +
-             '" text-anchor="middle">' + q.label + '</text>';
-      } else {
-        g += '<circle class="sp' + (lit ? " on" : "") + (id === "lt" ? " home" : "") +
-             '" cx="' + q.x + '" cy="' + q.y + '" r="4.2"/>' +
-             '<text class="tx2' + (lit ? " on" : "") + '" x="' + q.x + '" y="' +
-             (q.above ? q.y - 9 : q.y + 15) + '" text-anchor="middle">' + q.label + '</text>';
-      }
-    });
-    /* a drawn panorama has no compass, so name what the order follows instead */
-    g += '<text class="compass" x="' + (W/2) + '" y="12" text-anchor="middle">' +
-         'הסדר כמו במפה הרשמית</text>';
-    return g + '</svg>';
-  }
-
   function profile(legs){
     var W = 300, H = 104, pad = 14;
     var alts = legs.map(function(l){ return l[2]; });
@@ -1780,8 +1748,189 @@ footer.foot p{margin:0;max-width:62ch}
     return svg + marks + '</svg>';
   }
 
+
+  /* ───────── the official piste map, marked up ─────────
+     Every coordinate below was read off the map's own artwork
+     (3vallees.pdf rasterised at 5315x2788), not computed.      */
+  var MAPW = 5315, MAPH = 2788;
+  var HOME = [[1485,1663],[1455,1716],[1420,1790],[1390,1860],[1358,1920],
+              [1368,1992],[1372,2062],[1365,2142],[1360,2218],[1355,2290]];
+  var MB2LOZE = [[2110,2012],[2010,1962],[1900,1930],[1760,1905],
+                 [1680,1842],[1600,1772],[1540,1716]];
+  var MR = {
+    cv: { pts: [[712,1800],[800,1795],[900,1781],[1000,1770],[1100,1763],[1188,1759],
+                [1252,1731],[1322,1701],[1402,1678]].concat(HOME),
+          stops: [[712,1800,"Courchevel 1850"],[1188,1759,"Chenus"],
+                  [1485,1663,"Col de la Loze"],[1358,1920,"Dou des Lanches"],
+                  [1355,2290,"La Tania",1]] },
+    mb: { pts: [[2200,2055]].concat(MB2LOZE).concat(HOME),
+          stops: [[2200,2055,"Méribel Centre"],[1760,1905,"Altiport"],
+                  [1485,1663,"Col de la Loze"],[1355,2290,"La Tania",1]] },
+    vt: { pts: [[3470,1215],[3300,1140],[3130,1070],[2990,1010],[2870,975],
+                [2740,1072],[2630,1190],[2540,1302],[2440,1432],[2350,1580],
+                [2305,1700],[2290,1795],[2255,1882],[2225,1966],[2200,2055]]
+                .concat(MB2LOZE).concat(HOME),
+          stops: [[3470,1215,"Val Thorens"],[2870,975,"Col de la Chambre"],
+                  [2290,1795,"Mottaret"],[2200,2055,"Méribel Centre"],
+                  [1485,1663,"Col de la Loze"],[1355,2290,"La Tania",1]] },
+    lm: { pts: [[3790,1815],[3550,1762],[3300,1690],[3080,1630],[2820,1570],
+                [2700,1662],[2580,1762],[2450,1872],[2340,1962],[2200,2055]]
+                .concat(MB2LOZE).concat(HOME),
+          stops: [[3790,1815,"Les Menuires"],[2820,1570,"Tougnète"],
+                  [2200,2055,"Méribel Centre"],[1485,1663,"Col de la Loze"],
+                  [1355,2290,"La Tania",1]] }
+  };
+
+  /* catmull-rom through the read-off points, so the line flows like a highlighter */
+  function smooth(p){
+    if (p.length < 3) return "M" + p.map(function(q){ return q[0] + " " + q[1]; }).join(" L");
+    var d = "M" + p[0][0] + " " + p[0][1];
+    for (var i=0;i<p.length-1;i++){
+      var p0 = p[i ? i-1 : 0], p1 = p[i], p2 = p[i+1], p3 = p[i+2] || p2;
+      d += " C" + (p1[0] + (p2[0]-p0[0])/6).toFixed(1) + " " + (p1[1] + (p2[1]-p0[1])/6).toFixed(1) +
+           " " + (p2[0] - (p3[0]-p1[0])/6).toFixed(1) + " " + (p2[1] - (p3[1]-p1[1])/6).toFixed(1) +
+           " " + p2[0] + " " + p2[1];
+    }
+    return d;
+  }
+  function mapBox(pts, padf){
+    var x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;
+    pts.forEach(function(q){ x1=Math.min(x1,q[0]); y1=Math.min(y1,q[1]);
+                             x2=Math.max(x2,q[0]); y2=Math.max(y2,q[1]); });
+    var pad = Math.max(x2-x1, y2-y1) * padf;
+    x1-=pad; y1-=pad; x2+=pad; y2+=pad;
+    return [Math.max(0,x1), Math.max(0,y1),
+            Math.min(MAPW,x2)-Math.max(0,x1), Math.min(MAPH,y2)-Math.max(0,y1)];
+  }
+  /* draw the route over the real map; vb = [x,y,w,h] of the view */
+  function mapSVG(key, vb, cls, pxw){
+    var r = MR[key]; if (!r) return "";
+    var u = vb[2] / (pxw || 360);            /* map units per screen pixel at this zoom */
+    var g = '<svg class="' + (cls || "") + '" viewBox="' + vb.map(function(v){ return v.toFixed(0); }).join(" ") +
+            '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="המפה הרשמית עם הדרך הביתה">' +
+            '<image href="map/3v.jpg" x="0" y="0" width="' + MAPW + '" height="' + MAPH + '"/>' +
+            '<rect x="0" y="0" width="' + MAPW + '" height="' + MAPH + '" fill="#071018" opacity=".34"/>';
+    var d = smooth(r.pts);
+    g += '<path class="rm-trail" d="' + d + '" stroke-width="' + (u*17).toFixed(1) + '"/>' +
+         '<path class="rm-line"  d="' + d + '" stroke-width="' + (u*7).toFixed(1) + '"/>' +
+         '<path class="rm-flow"  d="' + d + '" stroke-width="' + (u*2.6).toFixed(1) +
+           '" stroke-dasharray="' + (u*9).toFixed(1) + ' ' + (u*32).toFixed(1) + '"/>';
+    r.stops.forEach(function(st){
+      /* keep the label inside the view even when its stop sits at the edge */
+      var half = st[2].length * u * 13 * 0.3 + u * 6,
+          lx = Math.min(Math.max(st[0], vb[0] + half), vb[0] + vb[2] - half),
+          ly = Math.max(st[1] - u*11, vb[1] + u*14);
+      g += '<circle class="rm-dot' + (st[3] ? " home" : "") + '" cx="' + st[0] + '" cy="' + st[1] +
+           '" r="' + (u*6).toFixed(1) + '" stroke-width="' + (u*2.2).toFixed(1) + '"/>' +
+           '<text class="rm-lb" x="' + lx.toFixed(0) + '" y="' + ly.toFixed(0) +
+           '" text-anchor="middle" font-size="' + (u*13).toFixed(1) +
+           '" stroke-width="' + (u*3.6).toFixed(1) + '">' + st[2] + '</text>';
+    });
+    return g + '</svg>';
+  }
+  function realMap(key){
+    return MR[key] ? '<div class="rmap" data-r="' + key + '"></div>' : "";
+  }
+  function paintMaps(root){
+    Array.prototype.forEach.call(root.querySelectorAll(".rmap"), function(el){
+      var key = el.getAttribute("data-r"), w = el.clientWidth || 360;
+      el.innerHTML = mapSVG(key, mapBox(MR[key].pts, .06), "", w) +
+        '<button class="rm-open" type="button"><svg viewBox="0 0 24 24">' +
+        '<path d="M15 3h6v6M21 3l-8 8M9 21H3v-6M3 21l8-8"/></svg>המפה המלאה</button>';
+    });
+  }
+
+  /* ── full-screen map: drag to pan, pinch or wheel to zoom ── */
+  var omOv = document.getElementById("omap"),
+      omStage = document.getElementById("omStage"),
+      omChips = document.getElementById("omChips");
+  var omKey = "vt", omVB = null;
+  var RNAMES = { vt:"ואל טורנס", lm:"לה מנואר", mb:"מריבל", cv:"קורשבל 1850" };
+  function omDraw(){
+    var old = omStage.querySelector("svg");
+    if (old) old.remove();
+    omStage.insertAdjacentHTML("afterbegin",
+      mapSVG(omKey, omVB, "", omStage.getBoundingClientRect().width));
+  }
+  function omOpen(key){
+    if (!omOv) return;
+    omKey = key || omKey;
+    omOv.hidden = false;
+    omVB = mapBox(MR[omKey].pts, .10);
+    document.body.style.overflow = "hidden";
+    Array.prototype.forEach.call(omChips.children, function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-r") === omKey ? "true" : "false");
+    });
+    omDraw();
+  }
+  function omClose(){ if (omOv){ omOv.hidden = true; document.body.style.overflow = ""; } }
+  if (omOv){
+    Object.keys(RNAMES).forEach(function(k){
+      var b = document.createElement("button");
+      b.type = "button"; b.setAttribute("data-r", k); b.setAttribute("aria-pressed", "false");
+      b.textContent = RNAMES[k];
+      b.addEventListener("click", function(){ omOpen(k); });
+      omChips.appendChild(b);
+    });
+    document.getElementById("omapX").addEventListener("click", omClose);
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !omOv.hidden) omClose(); });
+
+    var pts = {}, last = null, pinch = 0;
+    function rel(e){ var r = omStage.getBoundingClientRect();
+      return { x:(e.clientX-r.left)/r.width, y:(e.clientY-r.top)/r.height, w:r.width, h:r.height }; }
+    function zoomAt(f, ax, ay){
+      if (!omVB) return;
+      var nw = Math.min(MAPW, Math.max(MAPW/14, omVB[2]*f));
+      f = nw / omVB[2];
+      var nh = omVB[3]*f;
+      omVB = [omVB[0] + (omVB[2]-nw)*ax, omVB[1] + (omVB[3]-nh)*ay, nw, nh];
+      clampVB(); omDraw();
+    }
+    function clampVB(){
+      omVB[0] = Math.max(-omVB[2]*.15, Math.min(MAPW - omVB[2]*.85, omVB[0]));
+      omVB[1] = Math.max(-omVB[3]*.15, Math.min(MAPH - omVB[3]*.85, omVB[1]));
+    }
+    omStage.addEventListener("pointerdown", function(e){
+      omStage.setPointerCapture(e.pointerId);
+      pts[e.pointerId] = { x:e.clientX, y:e.clientY };
+      omStage.classList.add("drag");
+      var ks = Object.keys(pts);
+      if (ks.length === 2) pinch = Math.hypot(pts[ks[0]].x-pts[ks[1]].x, pts[ks[0]].y-pts[ks[1]].y);
+      last = { x:e.clientX, y:e.clientY };
+    });
+    omStage.addEventListener("pointermove", function(e){
+      if (!pts[e.pointerId] || !omVB) return;
+      pts[e.pointerId] = { x:e.clientX, y:e.clientY };
+      var ks = Object.keys(pts), r = omStage.getBoundingClientRect();
+      if (ks.length === 2){
+        var d = Math.hypot(pts[ks[0]].x-pts[ks[1]].x, pts[ks[0]].y-pts[ks[1]].y);
+        if (pinch) zoomAt(pinch/d, .5, .5);
+        pinch = d; return;
+      }
+      if (!last) return;
+      omVB[0] -= (e.clientX - last.x) / r.width  * omVB[2];
+      omVB[1] -= (e.clientY - last.y) / r.height * omVB[3];
+      last = { x:e.clientX, y:e.clientY };
+      clampVB(); omDraw();
+    });
+    function up(e){ delete pts[e.pointerId]; last = null; pinch = 0;
+      if (!Object.keys(pts).length) omStage.classList.remove("drag"); }
+    omStage.addEventListener("pointerup", up);
+    omStage.addEventListener("pointercancel", up);
+    omStage.addEventListener("wheel", function(e){
+      e.preventDefault(); var q = rel(e);
+      zoomAt(e.deltaY > 0 ? 1.18 : 1/1.18, q.x, q.y);
+    }, { passive:false });
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest(".rm-open");
+    if (!b) return;
+    var holder = b.closest(".rmap");
+    omOpen(holder && holder.getAttribute("data-r"));
+  });
+
   function routeHTML(legs, key){
-    var html = valleyMap(key) + profile(legs) + '<ul class="stepl">';
+    var html = realMap(key) + profile(legs) + '<ul class="stepl">';
     legs.forEach(function(l, i){
       if (i === 0){
         html += '<li><span class="ar">•</span><span class="nmf">' + l[1] +
@@ -1800,10 +1949,12 @@ footer.foot p{margin:0;max-width:62ch}
                                         : (grade ? "מסלול " + GRADES[grade] : "גלישה")) + '</span>' +
               '<span class="al">' + (l[3] === -1 ? "—" : l[2].toLocaleString("en-US")) + '</span></li>';
     });
-    return html + '</ul><p class="dnote">למעלה: שלושת העמקים <b>בסדר של המפה הרשמית</b> — קורשבל משמאל, ואל טורנס מימין. היהלומים הצהובים הם <b>נקודות החצייה ברכס</b>. מתחת: פרופיל גובה. <b>שניהם תרשימים, לא מפה</b> — המרחקים אינם לפי קנה מידה. ' +
-           '<b>Saulire מוביל לקורשבל 1850, לא ללה טניה</b> — הדרך הביתה עוברת ב‑Col de la Loze. ' +
-           '<b>מקווקו = רכבל, רציף = גלישה</b>, והמסלול צבוע בצבע הדרגה שלו. ' +
-           'רק המסלולים הנקובים בשם יש להם דרגה מאומתת; לשאר הירידות יש כמה אפשרויות. הגבהים מהמפה הרשמית.</p>';
+    return html + '</ul><p class="dnote">למעלה: <b>המפה הרשמית של שלושת העמקים</b> עצמה, והקו הצהוב הוא הדרך הביתה. ' +
+           'לחצו על <b>המפה המלאה</b> כדי לפתוח אותה על מסך מלא ולהזיז ולהגדיל. ' +
+           'הנקודות מסומנות על השמות המודפסים במפה; <b>הקו מראה את הכיוון והתחנות</b>, לא כל פנייה בשטח. ' +
+           '<b>Saulire מוביל לקורשבל 1850, לא ללה טניה</b> — הדרך הביתה עוברת ב‑Col de la Loze, ומשם ' +
+           '<b>Dou des Lanches</b> ו‑<b>Folyères</b>, שניהם כחולים. מתחת: פרופיל גובה (תרשים, לא לפי קנה מידה). ' +
+           'הגבהים ושמות הרכבלים והמסלולים — מהמפה הרשמית.</p>';
   }
 
   Array.prototype.forEach.call(document.querySelectorAll(".sign[data-r]"), function(sign){
@@ -1812,7 +1963,7 @@ footer.foot p{margin:0;max-width:62ch}
     var filled = false;
     function toggle(){
       var open = sign.getAttribute("aria-expanded") === "true";
-      if (!open && !filled){ box.innerHTML = routeHTML(LEGS[key], key); filled = true; }
+      if (!open && !filled){ box.innerHTML = routeHTML(LEGS[key], key); paintMaps(box); filled = true; }
       sign.setAttribute("aria-expanded", open ? "false" : "true");
     }
     sign.addEventListener("click", toggle);
