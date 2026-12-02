@@ -104,45 +104,88 @@ def cap_img(text):
     d.text((im.width // 2, 22 - bb[1]), text, font=f, fill='white', anchor='ms', direction='rtl'); return im
 CAPS = [(s, e, cap_img(t)) for s, e, t in CH]
 
-# ---------------- video replacements (audio stays): crowd shots with non-RZ imagery -> clean crowd shots ----------------
-# 327.17-328.10 big screen with a portrait; 368.5-384.6 yellow flag with a face (client: no Ben Gvir visuals)
-VREPL = [(327.17, 328.10, [(203.50, .93)]), (368.50, 384.60, [(241.20, 5.6), (449.80, 6.8), (291.90, 3.7)])]   # (alt start, alt duration)
+# ---------------- video replacements (audio stays) ----------------
+# client: no Ben Gvir visuals. Crowd cutaways of the broadcast are replaced by the client's own footage/photos (src/user)
+# and, for the 1s big-screen shot, a clean crowd shot from the broadcast. Alt kinds:
+#   (start, dur)                         -> broadcast footage
+#   ('vid', file, start, dur)            -> client's vertical video, centre 4:5 crop
+#   ('img', file, dur, box0, box1)       -> client's photo, slow push from box0 to box1 (x0, y0, w) in source px, 4:5
+U = HERE + '/src/user/'
+VREPL = [(247.50, 248.04, [('vid', 'v2520.mov', 2.8, .54)]),
+         (262.83, 281.13, [('vid', 'v2519.mov', .3, 6.9), ('img', 'p2531.jpg', 4.0, (888, 0, 1160), (1000, 200, 900)),
+                           ('vid', 'v2567.mov', 0, 4.8), ('vid', 'v2520.mov', .2, 2.6)]),
+         (327.17, 328.10, [(203.50, .93)]),
+         (368.50, 384.60, [('img', 'p2510.jpg', 5.0, (160, 0, 1160), (420, 250, 900)), ('vid', 'v2566.mov', 0, 2.8),
+                           ('img', 'p2509.jpg', 4.5, (450, 0, 1160), (560, 200, 900)), ('vid', 'v1.mov', 10, 3.8)])]
 def video_pieces(a, b):
-    """split [a,b) into (vid_start, dur, fixed_cx or None) pieces, swapping the replaced ranges for clean crowd shots"""
+    """split [a,b) into pieces: ('src', start, dur) or an alt with its own offset/duration"""
     out, t = [], a
     for ra, rb, alts in VREPL:
         if rb <= t or ra >= b: continue
-        if ra > t: out.append((t, ra - t, None))
+        if ra > t: out.append(('src', t, ra - t))
         s0, e0 = max(ra, t), min(rb, b); lo = 0.
-        for aa, dd in alts:
+        for al in alts:
+            dd = al[1] if not isinstance(al[0], str) else (al[3] if al[0] == 'vid' else al[2])
             x0, x1 = max(lo, s0 - ra), min(lo + dd, e0 - ra)
-            if x1 > x0: out.append((aa + x0 - lo, x1 - x0, .5))
+            if x1 > x0:
+                if not isinstance(al[0], str): out.append(('alt', al[0] + x0 - lo, x1 - x0))
+                elif al[0] == 'vid': out.append(('vid', al[1], al[2] + x0 - lo, x1 - x0))
+                else: out.append(('img', al[1], x0 - lo, x1 - x0, al[2], al[3], al[4]))
             lo += dd
         t = e0
-    if t < b: out.append((t, b - t, None))
+    if t < b: out.append(('src', t, b - t))
     return out
 # ---------------- render ----------------
 def seg_frames(a, b):
-    sf, n = int(round(a * FPS)), int(round((b - a) * FPS)); pre = max(0, sf - 60)
+    sf, n = int(round(a * FPS)), int(round((b - a) * FPS + 1e-6)); pre = max(0, sf - 60)
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{pre / FPS:.4f}', '-i', SRC, '-vf', f'trim=start_frame={sf - pre}:end_frame={sf - pre + n},setpts=PTS-STARTPTS', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
     for k in range(n):
         buf = p.stdout.read(1920 * 1080 * 3)
         if len(buf) < 1920 * 1080 * 3: break
         yield (sf + k) / FPS, np.frombuffer(buf, np.uint8).reshape(1080, 1920, 3)
     p.stdout.close(); p.wait()
+def vid_frames(fn, a, d):
+    n = int(round(d * FPS)); last = None
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{a:.3f}', '-i', U + fn, '-vf', f'fps={FPS},scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,crop=1080:1350:0:285',
+                          '-frames:v', str(n), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+    for k in range(n):
+        buf = p.stdout.read(1080 * 1350 * 3)
+        if len(buf) == 1080 * 1350 * 3: last = Image.frombytes('RGB', (1080, 1350), buf)
+        yield last
+    p.stdout.close(); p.wait()
+IMGC = {}
+def img_frame(fn, p, b0, b1):
+    if fn not in IMGC: IMGC[fn] = Image.open(U + fn).convert('RGB')
+    e = p * p * (3 - 2 * p); x, y, w = [b0[k] + (b1[k] - b0[k]) * e for k in range(3)]
+    return IMGC[fn].crop((int(x), int(y), int(x + w), int(y + w * 1.25))).resize((VW, VH), Image.LANCZOS)
+def window(piece, n):
+    """yields (src_time or None, window image VWxVH RGB) for one piece"""
+    global cx_s
+    if piece[0] in ('src', 'alt'):
+        _, va, vd = piece
+        for st, fr in seg_frames(va, va + n / FPS):
+            c = .5 if piece[0] == 'alt' else (face_cx(st) or .5)
+            cx_s = c if cx_s is None or abs(c - cx_s) > .07 else cx_s + (c - cx_s) * .12
+            x0 = int(min(max(cx_s * 1920 - CW / 2, 0), 1920 - CW))
+            yield Image.fromarray(fr[:, x0:x0 + CW]).resize((VW, VH), Image.LANCZOS)
+    elif piece[0] == 'vid':
+        for im in vid_frames(piece[1], piece[2], n / FPS): yield im
+    else:
+        _, fn, off, d, full, b0, b1 = piece
+        for k in range(n): yield img_frame(fn, (off + k / FPS) / full, b0, b1)
 enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                         '-c:v', 'libx264', '-crf', '21', '-preset', 'medium', '-pix_fmt', 'yuv420p', HERE + f'/_v{REEL}.mp4'], stdin=subprocess.PIPE)
 cx_s = None; i = 0
 PREVIEW = [float(x) for x in os.environ.get('PREVIEW', '').split(',') if x]
+cum = 0.
 for a, b, o in TL:
-  for va, vd, fcx in video_pieces(a, b):
-    for st, fr in seg_frames(va, va + vd):
+  for pc in video_pieces(a, b):
+    d = pc[-1] if pc[0] in ('src', 'alt', 'vid') else pc[3]
+    n = int(round((cum + d) * FPS)) - int(round(cum * FPS)); cum += d
+    for vimg in window(pc, n):
         t = i / FPS; i += 1
         if PREVIEW and not any(abs(t - p) < .02 for p in PREVIEW): continue
-        c = fcx if fcx is not None else face_cx(st); c = .5 if c is None else c
-        cx_s = c if cx_s is None or abs(c - cx_s) > .07 else cx_s + (c - cx_s) * .12   # follow gently, jump on cuts
-        x0 = int(min(max(cx_s * 1920 - CW / 2, 0), 1920 - CW))
-        v = Image.fromarray(fr[:, x0:x0 + CW]).resize((VW, VH), Image.LANCZOS).convert('RGBA'); v.alpha_composite(SHADE)
+        v = vimg.convert('RGBA'); v.alpha_composite(SHADE)
         im = BAND.copy(); im.paste(v, (VX, VY))
         for s, e, ci in CAPS:
             if s - .04 <= t < e + .1:
