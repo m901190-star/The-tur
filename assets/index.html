@@ -318,14 +318,6 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
   background:linear-gradient(145deg,#D8BC72,#A8853C)}
 .key.no .chip{background:linear-gradient(145deg,#4C5664,#333B46)}
 .key .chip::after{content:"";position:absolute;inset:4px 5px;border:1px solid rgba(0,0,0,.28)}
-/* the person stands in the card and fades into it, like a poster */
-.key .kfig{position:absolute;left:0;bottom:-10%;height:109%;width:auto;max-width:52%;
-  object-fit:contain;object-position:left bottom;pointer-events:none;z-index:1;
-  -webkit-mask-image:linear-gradient(to right,#000 34%,rgba(0,0,0,.62) 64%,transparent 93%);
-  mask-image:linear-gradient(to right,#000 34%,rgba(0,0,0,.62) 64%,transparent 93%)}
-.key.fig > .brand,.key.fig > .chip,.key.fig > .nmrow,.key.fig > .ft{position:relative;z-index:2}
-.key.fig > .brand,.key.fig > .nmrow,.key.fig > .ft{padding-left:43%}
-.key.fig .heb{font-size:1.08rem}
 .key .nmrow{display:flex;align-items:center;gap:.6rem}
 .key .nmrow>.nm{flex:1;min-width:0}
 .key .kph.none{background:none;overflow:visible;box-shadow:none;
@@ -1658,18 +1650,12 @@ footer.foot p{margin:0;max-width:62ch}
         '<div class="brand"><span>CHALET · COURCHEVEL</span><span>14—21 JAN</span></div>' +
         '<div class="chip"></div>' +
         '<div class="nmrow"><div class="nm"><span class="heb"></span><span class="lat"></span></div>' +
-          (q && !q[2] ? '<div class="kph none" aria-hidden="true"><svg viewBox="0 0 24 24">' +
+          (q ? (q[2] ? '<div class="kph"><img src="pax/' + q[2] + '.png" alt="" loading="lazy"></div>'
+                      : '<div class="kph none" aria-hidden="true"><svg viewBox="0 0 24 24">' +
                         '<circle cx="12" cy="8.4" r="3.6"/>' +
-                        '<path d="M4.9 20.2c.5-3.9 3.5-6 7.1-6s6.6 2.1 7.1 6"/></svg></div>' : '') +
+                        '<path d="M4.9 20.2c.5-3.9 3.5-6 7.1-6s6.6 2.1 7.1 6"/></svg></div>') : '') +
         '</div>' +
         '<div class="ft"><span class="st"></span><span class="nts">₪2,000</span></div>';
-      if (q && q[2]){
-        k.classList.add("fig");
-        var fg = document.createElement("img");
-        fg.className = "kfig"; fg.src = "pax/" + q[2] + "-card.png";
-        fg.alt = ""; fg.loading = "lazy"; fg.setAttribute("aria-hidden", "true");
-        k.insertBefore(fg, k.firstChild);
-      }
       k.querySelector(".heb").textContent = q ? q[0] : "מקום פנוי";
       k.querySelector(".lat").textContent = q ? q[1] : "";
       k.querySelector(".st").textContent = q ? (ok ? "מפתח פעיל" : "ממתין לתשלום") : "פנוי";
