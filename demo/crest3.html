@@ -9,104 +9,89 @@
 <style>
   body{margin:0;background:#070C13;display:grid;place-items:center;min-height:100vh;padding:20px;
     font-family:"Assistant",sans-serif}
-
-  /* no frame and no window: the objects themselves make the silhouette */
-  .crest{position:relative;width:900px;height:940px}
+  .lock{position:relative;width:900px;height:1150px}
+  .crest{position:relative;width:900px;height:900px}
   .crest img{display:block}
 
-  .skis{position:absolute;left:50%;top:34px;width:830px;margin-left:-415px;z-index:1;
-    filter:drop-shadow(0 0 0 #fff) drop-shadow(0 14px 24px rgba(0,0,0,.55))}
-  .peak{position:absolute;left:50%;top:30px;width:560px;margin-left:-280px;z-index:2;
-    filter:drop-shadow(0 10px 20px rgba(0,0,0,.45))}
+  .skis{position:absolute;left:50%;top:62px;width:840px;margin-left:-420px;z-index:1;
+    filter:drop-shadow(0 12px 22px rgba(0,0,0,.55))}
+  .peak{position:absolute;left:50%;top:52px;width:546px;margin-left:-273px;z-index:2;
+    filter:drop-shadow(0 10px 18px rgba(0,0,0,.4))}
 
-  .tree{position:absolute;width:168px;z-index:3;
-    filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
-  .tree.l{left:10px;top:300px}
-  .tree.r{right:10px;top:300px;transform:scaleX(-1)}
-  .tree.l2{left:134px;top:342px;width:124px;opacity:.95}
-  .tree.r2{right:134px;top:342px;width:124px;opacity:.95;transform:scaleX(-1)}
+  .tree{position:absolute;z-index:3;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+  .tree.l{left:4px;top:214px;width:212px}
+  .tree.r{right:4px;top:214px;width:212px;transform:scaleX(-1)}
+  .tree.l2{left:164px;top:300px;width:134px;opacity:.96}
+  .tree.r2{right:164px;top:300px;width:134px;opacity:.96;transform:scaleX(-1)}
 
-  /* the navy field that carries the type, pointed at the bottom */
-  .field{position:absolute;left:0;top:0;width:900px;height:900px;z-index:4}
-  .field svg{width:100%;height:100%;display:block}
+  /* shield, ribbon and the slope inside the shield */
+  .art{position:absolute;left:0;top:0;width:900px;height:900px;z-index:4}
+  .art svg{width:100%;height:100%;display:block}
+  .art .shield{stroke:#FFFFFF;stroke-width:13;stroke-linejoin:round}
+  .art .band{fill:url(#rb);stroke:#1B4877;stroke-width:7;stroke-linejoin:round}
+  .art .tail{fill:#8FB4D8;stroke:#1B4877;stroke-width:7;stroke-linejoin:round}
+  .art .ridge{fill:#EAF4FF;opacity:.92}
+  .art .wm{font-family:"Secular One",sans-serif;font-size:96px;fill:#143761}
+  .art .wmy{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:92px}
 
-  .gog{position:absolute;left:50%;top:214px;width:430px;margin-left:-215px;z-index:6;
+  .gog{position:absolute;left:50%;top:292px;width:392px;margin-left:-196px;z-index:6;
     filter:drop-shadow(0 14px 22px rgba(0,0,0,.6))}
 
-  /* the wordmark across the field */
-  .wm{position:absolute;left:50%;top:508px;width:820px;margin-left:-410px;z-index:7}
-  .wm svg{width:100%;display:block;overflow:visible}
-  .wm text{font-family:"Secular One",sans-serif;font-size:132px;fill:#F3F9FF;
-    stroke:#0B2340;stroke-width:26;paint-order:stroke;stroke-linejoin:round}
-  .wm tspan.y{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:126px}
-
-  /* ribbon */
-  .rib{position:absolute;left:50%;top:686px;width:700px;margin-left:-350px;z-index:8}
-  .rib .tail{position:absolute;top:14px;width:66px;height:66px;background:#123A66}
-  .rib .tail.l{left:0;clip-path:polygon(0 0,100% 16%,100% 84%,0 100%,26% 50%)}
-  .rib .tail.r{right:0;clip-path:polygon(100% 0,0 16%,0 84%,100% 100%,74% 50%)}
-  .rib .band{position:relative;margin:0 50px;height:92px;
-    background:linear-gradient(180deg,#2F7FD3,#1C5796 60%,#164377);
-    box-shadow:0 8px 18px rgba(0,0,0,.4),inset 0 0 0 6px #FFFFFF;
-    display:grid;place-items:center}
-  .rib .band span{font-family:"Secular One",sans-serif;font-size:50px;color:#fff;line-height:1;
-    transform:translateY(3px);text-shadow:0 2px 0 rgba(0,0,0,.3)}
-
-  .foot{position:absolute;left:0;right:0;top:790px;z-index:9;text-align:center}
-  .foot .row{display:flex;align-items:center;justify-content:center;gap:16px}
-  .foot .row i{display:block;width:54px;height:4px;background:#CFE4F8;border-radius:3px;opacity:.9}
-  .foot .nm{font-family:"Secular One",sans-serif;font-size:33px;color:#fff}
-  .foot .fk{margin-top:8px}
-  .foot .fk svg{width:34px;height:34px;stroke:#DCEDFB;fill:none;stroke-width:2.6;stroke-linecap:round}
+  /* the lines under the emblem */
+  .under{position:absolute;left:0;right:0;top:904px;text-align:center;z-index:8}
+  .under .pl{font-family:"Secular One",sans-serif;font-size:58px;color:#fff;line-height:1.1}
+  .under .sub{font-weight:800;font-size:28px;letter-spacing:.22em;color:#9CC6EE;margin-top:18px}
+  .under .ln{width:240px;height:5px;background:#2D6CA8;margin:26px auto 0;border-radius:3px}
 </style>
 </head>
 <body>
+<div class="lock">
 <div class="crest">
 
   <img class="skis" src="crest/parts/skis.png" alt="">
   <img class="peak" src="crest/parts/peak2.png" alt="">
-
   <img class="tree l2" src="crest/parts/tree.png" alt="">
   <img class="tree r2" src="crest/parts/tree.png" alt="">
   <img class="tree l"  src="crest/parts/tree.png" alt="">
   <img class="tree r"  src="crest/parts/tree.png" alt="">
 
-  <div class="field">
+  <div class="art">
     <svg viewBox="0 0 900 900">
       <defs>
-        <linearGradient id="fg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#1E4878"/><stop offset="1" stop-color="#0B2341"/>
+        <linearGradient id="sh2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#275C97"/><stop offset="1" stop-color="#0D2748"/>
         </linearGradient>
+        <linearGradient id="rb" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#E4EFFA"/>
+          <stop offset="1" stop-color="#BFD6EC"/>
+        </linearGradient>
+        <clipPath id="shclip">
+          <path d="M202 404 h496 v236 q0 116-248 198 q-248-82-248-198 z"/>
+        </clipPath>
       </defs>
-      <!-- the navy field: wide across the middle, tapering to a point -->
-      <path d="M78 470 H822 V690 Q822 742 760 772 L450 862 L140 772 Q78 742 78 690 Z"
-            fill="url(#fg)" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round"/>
-      <!-- the slope sweeping across it -->
-      <path d="M78 596 Q300 520 560 544 Q720 558 822 528 L822 584 Q700 616 540 602 Q320 584 78 652 Z"
-            fill="#F2F8FF" opacity=".95"/>
-      <path d="M78 652 Q320 584 540 602 Q700 616 822 584 L822 606 Q700 640 540 626 Q320 608 78 676 Z"
-            fill="#9FC6E8" opacity=".5"/>
+
+      <!-- the shield -->
+      <path class="shield" d="M202 404 h496 v236 q0 116-248 198 q-248-82-248-198 z" fill="url(#sh2)"/>
+      <g clip-path="url(#shclip)">
+        <path class="ridge" d="M202 848 L318 776 L378 812 L450 762 L528 810 L586 778 L698 846 L698 880 L202 880 Z"/>
+      </g>
+
+      <!-- the ribbon -->
+      <path class="tail" d="M60 652 L172 676 L166 790 L60 772 L96 712 Z"/>
+      <path class="tail" d="M840 652 L728 676 L734 790 L840 772 L804 712 Z"/>
+      <path class="band" d="M128 672 Q450 586 772 672 L772 782 Q450 696 128 782 Z"/>
+      <text class="wm" x="450" y="738" text-anchor="middle">סקי <tspan class="wmy">2027</tspan></text>
     </svg>
   </div>
 
   <img class="gog" src="crest/parts/goggles.png" alt="">
+</div>
 
-  <div class="wm">
-    <svg viewBox="0 0 820 170"><text x="410" y="130" text-anchor="middle">סקי <tspan class="y">2027</tspan></text></svg>
-  </div>
-
-  <div class="rib">
-    <div class="tail l"></div><div class="tail r"></div>
-    <div class="band"><span>קורשבל · לה טניה</span></div>
-  </div>
-
-  <div class="foot">
-    <div class="row"><i></i><div class="nm">בוגרי בוסייר</div><i></i></div>
-    <div class="fk">
-      <svg viewBox="0 0 24 24"><path d="M12 2.5v19M3.9 7.2 20.1 16.8M3.9 16.8 20.1 7.2M12 6.6 8.7 3.3M12 6.6l3.3-3.3M12 17.4l-3.3 3.3M12 17.4l3.3 3.3M7.6 9.3 3.4 8.6M7.6 14.7l-4.2.7M16.4 9.3l4.2-.7M16.4 14.7l4.2.7"/></svg>
-    </div>
-  </div>
-
+<div class="under">
+  <div class="pl">קורשבל · לה טניה</div>
+  <div class="sub">בוגרי בוסייר</div>
+  <div class="ln"></div>
+</div>
 </div>
 </body>
 </html>
