@@ -796,7 +796,7 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .feed-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;
   -webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .slide{height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;background:#000}
-.slide video{width:100%;height:100%;object-fit:contain;background:#000}
+.slide video,.slide img.ph{display:block;width:100%;height:100%;object-fit:contain;background:#000}
 .slide .meta{position:absolute;inset:auto 0 0 0;z-index:3;pointer-events:none;
   padding:3rem max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 1.4rem) max(16px,env(safe-area-inset-left,0px));
   background:linear-gradient(to top,rgba(0,0,0,.8),transparent)}
@@ -2421,16 +2421,27 @@ footer.foot p{margin:0;max-width:62ch}
     if (feedRail) feedRail.innerHTML = "";
     list.forEach(function(c, i){
       var s = document.createElement("div"); s.className = "slide";
-      var v = document.createElement("video");
-      v.src = c.src; if (c.poster) v.poster = c.poster;
-      v.loop = true; v.playsInline = true;
-      v.setAttribute("playsinline",""); v.preload = i === 0 ? "auto" : "none";
+      var v;
+      if (c.photo){
+        v = document.createElement("img");
+        v.className = "ph"; v.src = c.src; v.alt = c.t || "";
+        v.loading = i === 0 ? "eager" : "lazy";
+      } else {
+        v = document.createElement("video");
+        v.src = c.src; if (c.poster) v.poster = c.poster;
+        v.loop = true; v.playsInline = true;
+        v.setAttribute("playsinline",""); v.preload = i === 0 ? "auto" : "none";
+      }
       var m = document.createElement("div"); m.className = "meta";
       m.innerHTML = '<b></b><span></span>';
       m.querySelector("b").textContent = c.t;
       m.querySelector("span").textContent = c.sub || sub || "";
-      var pz = document.createElement("div"); pz.className = "pause"; pz.innerHTML = "<i></i>";
-      s.appendChild(v); s.appendChild(pz); s.appendChild(m);
+      s.appendChild(v);
+      if (!c.photo){
+        var pz = document.createElement("div"); pz.className = "pause"; pz.innerHTML = "<i></i>";
+        s.appendChild(pz);
+      }
+      s.appendChild(m);
       /* the original. In Drive it is a link; on the site the viewer has to
          be handed the file through the downloads capability — a plain
          download attribute does nothing inside the artifact viewer. */
@@ -2452,7 +2463,7 @@ footer.foot p{margin:0;max-width:62ch}
         });
         s.appendChild(bt);
       }
-      s.addEventListener("click", function(){
+      if (!c.photo) s.addEventListener("click", function(){
         if (v.paused){ v.play().catch(function(){}); s.classList.remove("paused"); }
         else { v.pause(); s.classList.add("paused"); }
       });
@@ -2509,7 +2520,11 @@ footer.foot p{margin:0;max-width:62ch}
      ALBUM holds the clips already copied into the site:
        {src, poster, t, who, day, dl}  — dl is the original, in Drive.   */
   var ALBUM_URL = "https://drive.google.com/drive/folders/1tQScwz1UbfrX8qaeAcqeZRX_uwjGSDHK";
-  var ALBUM = [];
+  var ALBUM = [
+    {src:"album/a1.jpg", poster:"album/a1-th.jpg", photo:1, t:"על המסלול",
+     who:"", sub:"מהתיקייה המשותפת",
+     dl:"https://drive.google.com/file/d/1SDEG3PXD0kuXcSOk3xPN32l6MYaNBbgo/view"}
+  ];
 
   (function album(){
     var sec = document.getElementById("alb27");
@@ -2531,23 +2546,31 @@ footer.foot p{margin:0;max-width:62ch}
 
     if (!ALBUM.length){ if (empty) empty.hidden = false; return; }
 
+    var UNNAMED = "מהאלבום";
     var order = [], byWho = {};
     ALBUM.forEach(function(c){
-      if (!byWho[c.who]){ byWho[c.who] = []; order.push(c.who); }
-      byWho[c.who].push(c);
+      var k = c.who || UNNAMED;
+      if (!byWho[k]){ byWho[k] = []; order.push(k); }
+      byWho[k].push(c);
     });
     order.forEach(function(who){
       var mine = byWho[who], first = mine[0];
       var pax = null;
       for (var i=0;i<PAX.length;i++) if (PAX[i][0] === who) pax = PAX[i];
-      var face = pax && pax[2] ? "pax/" + pax[2] + ".png" : (first.poster || "");
+      var face = pax && pax[2] ? "pax/" + pax[2] + ".png"
+                               : (first.poster || first.src || "");
       var b = document.createElement("button");
       b.type = "button"; b.className = "sring";
       b.innerHTML = '<span class="rr"><span class="in"><img alt="" loading="lazy"></span></span>' +
                     '<span class="nm"></span><span class="ct"></span>';
       b.querySelector("img").src = face;
-      b.querySelector(".nm").textContent = who.split(" ")[0];
-      b.querySelector(".ct").textContent = mine.length === 1 ? "סרטון" : mine.length + " סרטונים";
+      b.querySelector(".nm").textContent = who === UNNAMED ? who : who.split(" ")[0];
+      var pics = 0;
+      mine.forEach(function(c){ if (c.photo) pics++; });
+      b.querySelector(".ct").textContent =
+        pics === mine.length ? (mine.length === 1 ? "תמונה" : mine.length + " תמונות")
+      : pics === 0 ? (mine.length === 1 ? "סרטון" : mine.length + " סרטונים")
+      : mine.length + " פריטים";
       b.addEventListener("click", function(){
         openFeed(mine, 0, { tag:"a27-" + who, sub:who,
                             title:who, bar:"סקי 2027 · גלול למעלה ולמטה" });
