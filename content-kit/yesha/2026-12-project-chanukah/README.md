@@ -62,6 +62,14 @@ Materials received: (logged below as they arrive)
 - src/09-ariel-spokes/park-atgari-2.mp4: 16.2s, 4K 60fps drone shot slowly circling the adventure park (rope/climbing tower, paths, pine hills).
 - Fits Ariel item 05: 11.12.26 "אריאל חוגגת חנוכה בטבע ... התנסות אתגרית במתקני הפארק". Credit: דוברות עיריית אריאל.
 
+## 10 - מדליקים את האור בשומרון (מועצה אזורית שומרון, משרד המורשת, דרך ארץ מורשת, מרכז סיור ולימוד שומרון) – שבוע המורשת
+- Flyer: src/10-shomron/flyer.jpg. All activities by advance registration only: https://tickchak.co.il/117279
+- שלישי-רביעי | כ"ח-כ"ט כסלו | 8-9.12 | שבי שומרון | 10:00-15:00: "בואו לגלות את אוצרות השומרון ולהיות ארכאולוג ליום אחד" –
+  סינון עפר מגן לאומי שומרון, שטיפת חרסים, מיון וגילוי אוצרות מהעבר
+- רביעי | כ"ט כסלו | 9.12 | סיורים בעקבות המכבים: סיור בהתיישבות החדשה בצפון השומרון – גנים, כדים ונעה; סיור בהתיישבות החדשה בגבע, שא-נור ותל דותן
+- חמישי | ל' כסלו | 10.12 | 19:00 | סיור עששיות – לאורה של העלייה השמימית לשומרון, כולל הדלקת נרות חגיגית בתחנת הרכבת בסבסטיה
+- Dates verified against the Hebrew calendar.
+
 ## Open items before design
 - Givat Zeev: event list (inside the two booklets) - not received
 - Jordan Valley: per-day/place schedule (website) + photos (credits משק אורן / שניר לוי) - not received
