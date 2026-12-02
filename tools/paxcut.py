@@ -39,11 +39,13 @@ def main():
     ap.add_argument("photo"); ap.add_argument("slug")
     ap.add_argument("--cx", type=int); ap.add_argument("--cy", type=int)
     ap.add_argument("--side", type=int)
+    ap.add_argument("--model", default="isnet-general-use",
+                    help="u2net_human_seg keeps light clothing that isnet drops")
     a = ap.parse_args()
 
     os.makedirs(OUT, exist_ok=True)
     src = Image.open(a.photo).convert("RGBA")
-    cut = remove(src, session=new_session("isnet-general-use"),
+    cut = remove(src, session=new_session(a.model),
                  alpha_matting=True, alpha_matting_foreground_threshold=250,
                  alpha_matting_background_threshold=15, alpha_matting_erode_size=8)
     try:
