@@ -19,7 +19,7 @@ REEL = sys.argv[1] if len(sys.argv) > 1 else '1'
 if REEL == '1':
     SEGS = [(247.50, 284.85), (311.60, 328.10), (346.80, 399.90)]          # abs seconds
     HOOK = ['״תהיו שיקלי.', 'תהיו גיבורים.״']; HOOK_RED = 1
-    OUT = HERE + '/rz-rally-reel1-tihyu-shikli.mp4'
+    OUT = HERE + ('/rz-rally-reel1-tihyu-shikli-no-captions.mp4' if os.environ.get('NOCAPS') else '/rz-rally-reel1-tihyu-shikli.mp4')
 else:
     SEGS = [(400.84, 450.90), (474.60, 494.80)]
     HOOK = ['אחיי החרדים:', '״הם לא אוהבים אתכם,', 'הם משתמשים בכם״']; HOOK_RED = 2
@@ -102,7 +102,7 @@ def cap_img(text):
     im = Image.new('RGBA', (int(tw + 64), th + 44), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.rounded_rectangle((0, 0, im.width - 1, im.height - 1), 16, fill=DEEP + (235,))
     d.text((im.width // 2, 22 - bb[1]), text, font=f, fill='white', anchor='ms', direction='rtl'); return im
-CAPS = [(s, e, cap_img(t)) for s, e, t in CH]
+CAPS = [] if os.environ.get('NOCAPS') else [(s, e, cap_img(t)) for s, e, t in CH]   # NOCAPS=1: client captions it himself
 
 # ---------------- video replacements (audio stays) ----------------
 # client: no Ben Gvir visuals. Crowd cutaways of the broadcast are replaced by the client's own footage/photos (src/user)
