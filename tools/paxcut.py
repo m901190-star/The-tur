@@ -73,6 +73,17 @@ def main():
     full.thumbnail((560, 560), Image.LANCZOS)
     full.save(os.path.join(OUT, a.slug + "-full.png"))
 
+    # head and torso, for the figure that bleeds off a key card
+    cw, ch = int(side * 2.0), int(side * 2.7)
+    ctop = int(cy - side * 0.62)
+    card = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+    card.paste(cut.crop((cx - cw // 2, ctop, cx + cw // 2, ctop + ch)), (0, 0))
+    bb = card.getbbox()
+    if bb:
+        card = card.crop(bb)
+    card.thumbnail((620, 620), Image.LANCZOS)
+    card.save(os.path.join(OUT, a.slug + "-card.png"))
+
     print("%s: figure %dx%d · head box %s · wrote %s.png + %s-full.png %s"
           % (a.slug, W, H, box, a.slug, a.slug, full.size))
 
