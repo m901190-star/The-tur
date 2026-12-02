@@ -13,10 +13,10 @@ def ease(t): t = max(0., min(1., t)); return 1 - (1 - t) ** 3
 BEAT = 60 / 115; D = 4 * BEAT
 # client: no Ben Gvir visuals -> the broadcast's close crowd shots are out; wide broadcast shots + client's own footage/photos
 U = HERE + '/src/user/'
-CROWD = [('b', 17.2, .5), ('v', 'v2519.mov', .3), ('i', 'p2531.jpg', (1050, 0, 816), (1110, 140, 660)), ('v', 'v2567.mov', .2),
-         ('v', 'v1.mov', 21.0), ('b', 450.0, .55), ('v', 'v2520.mov', .4), ('i', 'p2510.jpg', (500, 0, 816), (560, 160, 660)),
-         ('v', 'v2519.mov', 4.6), ('v', 'v2566.mov', .3), ('i', 'p2509.jpg', (560, 0, 816), (640, 140, 660)), ('b', 99.9, .62)]
-LINE = (237.15, 241.0)                                     # 'לא יקום ולא יהיה' (Scribe: 237.38-239.04) + the crowd after it
+CROWD = [('b', 17.2, .5), ('i', 'p2531.jpg', (1050, 0, 816), (1110, 140, 660)), ('b', 98.6, .5), ('v', 'v1.mov', 19.6),
+         ('i', 'p2510.jpg', (500, 0, 816), (560, 160, 660)), ('b', 449.8, .55), ('b', 21.4, .5), ('i', 'p2509.jpg', (560, 0, 816), (640, 140, 660)),
+         ('b', 102.0, .62), ('v', 'v1.mov', 22.0), ('b', 452.3, .5), ('b', 105.0, .45)]   # no yellow flags anywhere (client)
+LINE = (237.15, 241.0)                                     # 'לא יקום ולא יהיה' + the crowd after it
 SHOTS = list(CROWD) + [('line',)]
 T_LINE = len(CROWD) * D; TAIL = 1.4; TOTAL = T_LINE + (LINE[1] - LINE[0]) + TAIL
 TR = {float(k): v for k, v in json.load(open(HERE + '/track_230_500.json')).items()}; KEYS = np.array(sorted(TR))

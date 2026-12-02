@@ -111,12 +111,13 @@ CAPS = [(s, e, cap_img(t)) for s, e, t in CH]
 #   ('vid', file, start, dur)            -> client's vertical video, centre 4:5 crop
 #   ('img', file, dur, box0, box1)       -> client's photo, slow push from box0 to box1 (x0, y0, w) in source px, 4:5
 U = HERE + '/src/user/'
-VREPL = [(247.50, 248.04, [('vid', 'v2520.mov', 2.8, .54)]),
-         (262.83, 281.13, [('vid', 'v2519.mov', .3, 6.9), ('img', 'p2531.jpg', 4.0, (888, 0, 1160), (1000, 200, 900)),
-                           ('vid', 'v2567.mov', 0, 4.8), ('vid', 'v2520.mov', .2, 2.6)]),
+VREPL = [(247.50, 248.04, [(456.20, .54)]),
+         (262.83, 281.13, [(17.20, 6.4), ('img', 'p2531.jpg', 5.0, (888, 0, 1160), (1000, 200, 900)), (449.80, 6.9)]),
          (327.17, 328.10, [('vid', 'v1.mov', 24.4, .93)]),
-         (368.50, 384.60, [('img', 'p2510.jpg', 5.0, (160, 0, 1160), (420, 250, 900)), ('vid', 'v2566.mov', 0, 2.8),
-                           ('img', 'p2509.jpg', 4.5, (450, 0, 1160), (560, 200, 900)), ('vid', 'v1.mov', 20.0, 3.8)])]
+         (368.50, 384.60, [('img', 'p2510.jpg', 5.0, (160, 0, 1160), (420, 250, 900)), (98.20, 6.0),
+                           ('img', 'p2509.jpg', 5.1, (450, 0, 1160), (560, 200, 900))])]
+# client: no yellow flags of any kind and no Ben Gvir -> only the broadcast's wide shots (17-24, 98-108, 449-457),
+# the client's photos (cropped) and the clean part of the client's wide video (v1 20-25s)
 def video_pieces(a, b):
     """split [a,b) into pieces: ('src', start, dur) or an alt with its own offset/duration"""
     out, t = [], a
