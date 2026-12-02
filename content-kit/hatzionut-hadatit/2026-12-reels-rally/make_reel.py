@@ -104,24 +104,42 @@ def cap_img(text):
     d.text((im.width // 2, 22 - bb[1]), text, font=f, fill='white', anchor='ms', direction='rtl'); return im
 CAPS = [(s, e, cap_img(t)) for s, e, t in CH]
 
+# ---------------- video replacements (audio stays): crowd shots with non-RZ imagery -> clean crowd shots ----------------
+# 327.17-328.10 big screen with a portrait; 368.5-384.6 yellow flag with a face (client: no Ben Gvir visuals)
+VREPL = [(327.17, 328.10, [(203.50, .93)]), (368.50, 384.60, [(241.20, 5.6), (449.80, 6.8), (291.90, 3.7)])]   # (alt start, alt duration)
+def video_pieces(a, b):
+    """split [a,b) into (vid_start, dur, fixed_cx or None) pieces, swapping the replaced ranges for clean crowd shots"""
+    out, t = [], a
+    for ra, rb, alts in VREPL:
+        if rb <= t or ra >= b: continue
+        if ra > t: out.append((t, ra - t, None))
+        s0, e0 = max(ra, t), min(rb, b); lo = 0.
+        for aa, dd in alts:
+            x0, x1 = max(lo, s0 - ra), min(lo + dd, e0 - ra)
+            if x1 > x0: out.append((aa + x0 - lo, x1 - x0, .5))
+            lo += dd
+        t = e0
+    if t < b: out.append((t, b - t, None))
+    return out
 # ---------------- render ----------------
 def seg_frames(a, b):
-    sf, n = int(round(a * FPS)), int(round((b - a) * FPS))
-    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', SRC, '-vf', f'trim=start_frame={sf}:end_frame={sf + n},setpts=PTS-STARTPTS', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+    sf, n = int(round(a * FPS)), int(round((b - a) * FPS)); pre = max(0, sf - 60)
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{pre / FPS:.4f}', '-i', SRC, '-vf', f'trim=start_frame={sf - pre}:end_frame={sf - pre + n},setpts=PTS-STARTPTS', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
     for k in range(n):
         buf = p.stdout.read(1920 * 1080 * 3)
         if len(buf) < 1920 * 1080 * 3: break
         yield (sf + k) / FPS, np.frombuffer(buf, np.uint8).reshape(1080, 1920, 3)
     p.stdout.close(); p.wait()
 enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                        '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-pix_fmt', 'yuv420p', HERE + f'/_v{REEL}.mp4'], stdin=subprocess.PIPE)
+                        '-c:v', 'libx264', '-crf', '21', '-preset', 'medium', '-pix_fmt', 'yuv420p', HERE + f'/_v{REEL}.mp4'], stdin=subprocess.PIPE)
 cx_s = None; i = 0
 PREVIEW = [float(x) for x in os.environ.get('PREVIEW', '').split(',') if x]
 for a, b, o in TL:
-    for st, fr in seg_frames(a, b):
+  for va, vd, fcx in video_pieces(a, b):
+    for st, fr in seg_frames(va, va + vd):
         t = i / FPS; i += 1
         if PREVIEW and not any(abs(t - p) < .02 for p in PREVIEW): continue
-        c = face_cx(st); c = .5 if c is None else c
+        c = fcx if fcx is not None else face_cx(st); c = .5 if c is None else c
         cx_s = c if cx_s is None or abs(c - cx_s) > .07 else cx_s + (c - cx_s) * .12   # follow gently, jump on cuts
         x0 = int(min(max(cx_s * 1920 - CW / 2, 0), 1920 - CW))
         v = Image.fromarray(fr[:, x0:x0 + CW]).resize((VW, VH), Image.LANCZOS).convert('RGBA'); v.alpha_composite(SHADE)
