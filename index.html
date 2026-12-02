@@ -290,9 +290,10 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .key .chip::after{content:"";position:absolute;inset:4px 5px;border:1px solid rgba(0,0,0,.28)}
 .key .nmrow{display:flex;align-items:center;gap:.6rem}
 .key .nmrow>.nm{flex:1;min-width:0}
-.key .kph{width:40px;height:40px;flex:0 0 auto;border-radius:50%;position:relative;overflow:hidden;
+.key .kph{width:62px;height:62px;flex:0 0 auto;border-radius:50%;position:relative;overflow:hidden;
   background:radial-gradient(120% 120% at 50% 12%,#24405C,#0C1824 72%);
-  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16)}
+  box-shadow:0 3px 10px rgba(0,0,0,.4),inset 0 0 0 2px rgba(255,255,255,.22)}
+.key.ok .kph{box-shadow:0 3px 10px rgba(0,0,0,.4),inset 0 0 0 2px rgba(95,211,180,.5)}
 .key .kph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%}
 .key .heb{font-family:var(--f-disp);font-size:1.16rem;line-height:1.2;display:block;color:var(--fg)}
 .key .lat{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.09em;color:var(--dim);
@@ -1560,8 +1561,8 @@ footer.foot p{margin:0;max-width:62ch}
       k.innerHTML =
         '<div class="brand"><span>CHALET · COURCHEVEL</span><span>14—21 JAN</span></div>' +
         '<div class="chip"></div>' +
-        '<div class="nmrow">' + (q && q[2] ? '<div class="kph"><img src="pax/' + q[2] + '.png" alt="" loading="lazy"></div>' : '') +
-          '<div class="nm"><span class="heb"></span><span class="lat"></span></div>' +
+        '<div class="nmrow"><div class="nm"><span class="heb"></span><span class="lat"></span></div>' +
+          (q && q[2] ? '<div class="kph"><img src="pax/' + q[2] + '.png" alt="" loading="lazy"></div>' : '') +
         '</div>' +
         '<div class="ft"><span class="st"></span><span class="nts">₪2,000</span></div>';
       k.querySelector(".heb").textContent = q ? q[0] : "מקום פנוי";
