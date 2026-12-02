@@ -1570,17 +1570,19 @@ footer.foot p{margin:0;max-width:62ch}
   var LIFTKIND = {gondola:"גונדולה סגורה", chair:"כיסא פתוח", bubble:"כיסא עם כיפה"};
   function liftIcon(t){ return t === "gondola" ? "i-gond" : "i-chair"; }
 
-  /* the three valleys, west to east, as the sources put them */
+  /* Laid out as the official map lays it out, not by compass. That map is a drawn
+     panorama: Courchevel on the left, Val Thorens on the right — the reverse of
+     west-to-east. It matches the sheet people will actually be holding. */
   var VAL = [
-    {he:"בלוויל", fr:"BELLEVILLE", spots:[["vt","Val Thorens",2300],["lm","Les Menuires",1850]]},
+    {he:"סן־בון",  fr:"SAINT-BON",  spots:[["cv","Courchevel",1850],["lt","La Tania",1400]]},
     {he:"לה זאלו", fr:"ALLUES",     spots:[["mot","Méribel-Mottaret",1750],["mb","Méribel",1450]]},
-    {he:"סן־בון",  fr:"SAINT-BON",  spots:[["cv","Courchevel",1850],["lt","La Tania",1400]]}
+    {he:"בלוויל", fr:"BELLEVILLE", spots:[["vt","Val Thorens",2300],["lm","Les Menuires",1850]]}
   ];
   /* crossings named as the official map names them; dx separates two on one ridge */
   var COLS = [
-    ["cdc","Col de la Chambre",2850,0,0],
-    ["sau","Saulire",2740,1,-28],
-    ["cdl","Col de la Loze",2304,1,22]
+    ["sau","Saulire",2740,0,-28],
+    ["cdl","Col de la Loze",2304,0,22],
+    ["cdc","Col de la Chambre",2850,1,0]
   ];
   var PATHS = {
     vt: ["vt","cdc","mot","mb","cdl","lt"],
@@ -1629,8 +1631,9 @@ footer.foot p{margin:0;max-width:62ch}
              (q.above ? q.y - 9 : q.y + 15) + '" text-anchor="middle">' + q.label + '</text>';
       }
     });
-    g += '<text class="compass" x="6" y="12">מערב</text>' +
-         '<text class="compass" x="' + (W-6) + '" y="12" text-anchor="end">מזרח</text>';
+    /* a drawn panorama has no compass, so name what the order follows instead */
+    g += '<text class="compass" x="' + (W/2) + '" y="12" text-anchor="middle">' +
+         'הסדר כמו במפה הרשמית</text>';
     return g + '</svg>';
   }
 
@@ -1693,7 +1696,7 @@ footer.foot p{margin:0;max-width:62ch}
                                         : (grade ? "מסלול " + GRADES[grade] : "גלישה")) + '</span>' +
               '<span class="al">' + (l[3] === -1 ? "—" : l[2].toLocaleString("en-US")) + '</span></li>';
     });
-    return html + '</ul><p class="dnote">למעלה: שלושת העמקים ממערב למזרח, והיהלומים הצהובים הם <b>נקודות החצייה ברכס</b>. מתחת: פרופיל גובה. <b>שניהם תרשימים, לא מפה</b> — המרחקים אינם לפי קנה מידה. ' +
+    return html + '</ul><p class="dnote">למעלה: שלושת העמקים <b>בסדר של המפה הרשמית</b> — קורשבל משמאל, ואל טורנס מימין. היהלומים הצהובים הם <b>נקודות החצייה ברכס</b>. מתחת: פרופיל גובה. <b>שניהם תרשימים, לא מפה</b> — המרחקים אינם לפי קנה מידה. ' +
            '<b>Saulire מוביל לקורשבל 1850, לא ללה טניה</b> — הדרך הביתה עוברת ב‑Col de la Loze. ' +
            '<b>מקווקו = רכבל, רציף = גלישה</b>, והמסלול צבוע בצבע הדרגה שלו. ' +
            'רק המסלולים הנקובים בשם יש להם דרגה מאומתת; לשאר הירידות יש כמה אפשרויות. הגבהים מהמפה הרשמית.</p>';
