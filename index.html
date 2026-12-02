@@ -251,7 +251,11 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .wd .dw{font-size:.78rem;color:var(--mut);font-weight:600}
 .wd .dt{font-family:var(--f-mono);font-size:.72rem;color:var(--dim);
   direction:ltr;unicode-bidi:isolate;margin-top:.02rem}
-.wd .ic2{width:26px;height:26px;margin:.5rem auto .35rem;color:var(--cold);display:block}
+.wd .ic3{width:46px;height:46px;margin:.45rem auto .3rem;display:block;object-fit:contain}
+/* no forecast yet: the object is there but drained, so it cannot read as data */
+.wd.pend .ic3{filter:grayscale(1);opacity:.22}
+.wnorm .wi{width:34px;height:34px;object-fit:contain;flex:0 0 auto;margin-inline-end:-.3rem}
+.wnorm{align-items:center}
 .wd .tp{font-family:var(--f-mono);font-size:1.05rem;font-weight:600;color:var(--dim);
   direction:ltr;unicode-bidi:isolate;line-height:1.1}
 .wd .st2{font-size:.68rem;color:var(--dim);margin-top:.18rem}
@@ -1023,10 +1027,11 @@ footer.foot p{margin:0;max-width:62ch}
     <div class="wnorm">
       <div><dt>עומק בבסיס · ס״מ</dt><dd>63</dd></div>
       <div><dt>עומק בפסגה · ס״מ</dt><dd>96</dd></div>
+      <img class="wi" src="obj/wx-snow-sm.png" alt="" loading="lazy">
       <div><dt>ימים עם שלג · מתוך 31</dt><dd>16—18</dd></div>
       <div><dt>טמפרטורה</dt><dd class="heb2">מתחת לאפס</dd></div>
     </div>
-    <p class="wnote">אלה <b>ממוצעים רב־שנתיים לינואר בקורשבל</b>, לא תחזית. תחזית אמינה קיימת ל־7—10 ימים קדימה בלבד, כלומר <b>מה‑4 בינואר בערך</b> — ואז הכרטיסים יתמלאו.<br>
+    <p class="wnote">אלה <b>ממוצעים רב־שנתיים לינואר בקורשבל</b>, לא תחזית. תחזית אמינה קיימת ל־7—10 ימים קדימה בלבד, כלומר <b>מה‑4 בינואר בערך</b> — ואז כל יום יקבל את האייקון והמעלות שלו. <b>אייקון דהוי פירושו שאין עדיין תחזית.</b><br>
     העונה הנוכחית התחילה <b>כ‑59% מעל הממוצע</b> במצבור שלג (נתוני 21 בנובמבר) · <a href="https://www.snow-forecast.com/resorts/Courchevel/6day/mid" target="_blank" rel="noopener">תחזית חיה לקורשבל</a></p>
   </div>
 </section>
@@ -1521,19 +1526,35 @@ footer.foot p{margin:0;max-width:62ch}
     ]]
   ];
   /* ── the eight days. Filled in once a forecast exists; until then they say so. ── */
+  /* [weekday, date, condition, temperature] — condition and temp stay null until a
+     forecast exists for these dates, which is not before early January. */
+  var WXC = {
+    snow:  ["wx-snow",  "שלג"],
+    heavy: ["wx-heavy", "שלג כבד"],
+    cloud: ["wx-cloud", "מעונן"],
+    part:  ["wx-part",  "מעונן חלקית"],
+    sun:   ["wx-sun",   "בהיר"],
+    wind:  ["wx-wind",  "רוח"]
+  };
   var WX = [
-    ["חמישי","14.01"], ["שישי","15.01"], ["שבת","16.01"], ["ראשון","17.01"],
-    ["שני","18.01"],   ["שלישי","19.01"], ["רביעי","20.01"], ["חמישי","21.01"]
+    ["חמישי","14.01",null,null], ["שישי","15.01",null,null],
+    ["שבת","16.01",null,null],   ["ראשון","17.01",null,null],
+    ["שני","18.01",null,null],   ["שלישי","19.01",null,null],
+    ["רביעי","20.01",null,null], ["חמישי","21.01",null,null]
   ];
   var wrow = document.getElementById("wrow");
   if (wrow) WX.forEach(function(d, i){
+    var cond = d[2] && WXC[d[2]] ? WXC[d[2]] : null;
     var c = document.createElement("div");
-    c.className = "wd" + (i === 2 ? " shab" : "");
+    c.className = "wd" + (i === 2 ? " shab" : "") + (cond ? "" : " pend");
     c.innerHTML = '<div class="dw"></div><div class="dt"></div>' +
-      '<svg class="ic2 ic"><use href="#i-snow"/></svg>' +
-      '<div class="tp">—</div><div class="st2">טרם</div>';
+      '<img class="ic3" alt="" loading="lazy">' +
+      '<div class="tp"></div><div class="st2"></div>';
     c.querySelector(".dw").textContent = d[0];
     c.querySelector(".dt").textContent = d[1];
+    c.querySelector(".ic3").src = "obj/" + (cond ? cond[0] : "wx-cloud") + "-sm.png";
+    c.querySelector(".tp").textContent = d[3] == null ? "—" : d[3] + "°";
+    c.querySelector(".st2").textContent = cond ? cond[1] : "טרם";
     wrow.appendChild(c);
   });
 
