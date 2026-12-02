@@ -11,9 +11,13 @@ DEEP, TEAL, LT, PALE, NIGHT = (43, 81, 85), (80, 146, 153), (105, 180, 189), (17
 def F(s): return ImageFont.truetype(HAIM, s, layout_engine=ImageFont.Layout.RAQM)
 def ease(t): t = max(0., min(1., t)); return 1 - (1 - t) ** 3
 BEAT = 60 / 115; D = 4 * BEAT
-CROWD = [(17.2, .5), (98.6, .5), (450.0, .55), (170.3, .5), (241.3, .5), (368.8, .5), (203.5, .5), (262.9, .5), (374.6, .5), (291.9, .45), (99.9, .62), (452.2, .5)]
+# client: no Ben Gvir visuals -> the broadcast's close crowd shots are out; wide broadcast shots + client's own footage/photos
+U = HERE + '/src/user/'
+CROWD = [('b', 17.2, .5), ('v', 'v2519.mov', .3), ('i', 'p2531.jpg', (1050, 0, 816), (1110, 140, 660)), ('v', 'v2567.mov', .2),
+         ('v', 'v1.mov', 21.0), ('b', 450.0, .55), ('v', 'v2520.mov', .4), ('i', 'p2510.jpg', (500, 0, 816), (560, 160, 660)),
+         ('v', 'v2519.mov', 4.6), ('v', 'v2566.mov', .3), ('i', 'p2509.jpg', (560, 0, 816), (640, 140, 660)), ('b', 99.9, .62)]
 LINE = (237.15, 241.0)                                     # 'לא יקום ולא יהיה' (Scribe: 237.38-239.04) + the crowd after it
-SHOTS = [(a, a + D, cx) for a, cx in CROWD] + [(LINE[0], LINE[1], None)]
+SHOTS = list(CROWD) + [('line',)]
 T_LINE = len(CROWD) * D; TAIL = 1.4; TOTAL = T_LINE + (LINE[1] - LINE[0]) + TAIL
 TR = {float(k): v for k, v in json.load(open(HERE + '/track_230_500.json')).items()}; KEYS = np.array(sorted(TR))
 def face_cx(t):
@@ -53,14 +57,41 @@ enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_f
                         '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-pix_fmt', 'yuv420p', HERE + '/_va.mp4'], stdin=subprocess.PIPE)
 PREV = [float(x) for x in os.environ.get('PREVIEW', '').split(',') if x]
 i = 0; last_im = None
-for a, b, cx in SHOTS:
-    for st, fr in frames(a, b):
+def vframes(fn, a, n):
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{a:.3f}', '-i', U + fn, '-vf', f'fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}',
+                          '-frames:v', str(n), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE); last = None
+    for k in range(n):
+        buf = p.stdout.read(W * H * 3)
+        if len(buf) == W * H * 3: last = Image.frombytes('RGB', (W, H), buf)
+        yield last
+    p.stdout.close(); p.wait()
+IMGS = {}
+def shot_frames(sh):
+    """full-frame RGB images for one shot"""
+    if sh[0] == 'line':
+        for st, fr in frames(*LINE):
+            c = face_cx(st); cw = 608; x0 = min(max(c * 1920 - cw / 2, 0), 1920 - cw)
+            yield Image.fromarray(fr).crop((int(x0), 0, int(x0 + cw), 1080)).resize((W, H), Image.LANCZOS)
+        return
+    n = int(round(D * FPS))
+    if sh[0] == 'b':
+        for k, (st, fr) in enumerate(frames(sh[1], sh[1] + D)):
+            z = 1.0 + .06 * k / n; cw, ch = 608 / z, 1080 / z; x0 = min(max(sh[2] * 1920 - cw / 2, 0), 1920 - cw); y0 = (1080 - ch) / 2
+            yield Image.fromarray(fr).crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W, H), Image.LANCZOS)
+    elif sh[0] == 'v':
+        for k, im in enumerate(vframes(sh[1], sh[2], n)):
+            z = 1.0 + .05 * k / n; cw, ch = W / z, H / z
+            yield im.crop((int((W - cw) / 2), int((H - ch) / 2), int((W + cw) / 2), int((H + ch) / 2))).resize((W, H), Image.LANCZOS)
+    else:
+        if sh[1] not in IMGS: IMGS[sh[1]] = Image.open(U + sh[1]).convert('RGB')
+        for k in range(n):
+            e = (k / n) ** 1 ; x, y, w = [sh[2][j] + (sh[3][j] - sh[2][j]) * e for j in range(3)]
+            yield IMGS[sh[1]].crop((int(x), int(y), int(x + w), int(y + w * 16 / 9))).resize((W, H), Image.LANCZOS)
+for sh in SHOTS:
+    for fimg in shot_frames(sh):
         t = i / FPS; i += 1
         if PREV and not any(abs(t - q) < .02 for q in PREV): continue
-        c = face_cx(st) if cx is None else cx
-        z = 1.0 + .06 * ((t % D) / D) if cx is not None else 1.0          # slow push inside each crowd shot
-        cw, ch = 608 / z, 1080 / z; x0 = min(max(c * 1920 - cw / 2, 0), 1920 - cw); y0 = (1080 - ch) / 2
-        im = Image.fromarray(fr).crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W, H), Image.LANCZOS).convert('RGBA')
+        im = fimg.convert('RGBA')
         im.alpha_composite(SHADE); base = im.copy()
         if t < 3.2:
             k = ease((t - .15) / .4) * (1 - ease((t - 2.8) / .4)); im.alpha_composite(fade(TITLE, k)); im.alpha_composite(fade(SUB, k))
