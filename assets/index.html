@@ -265,6 +265,13 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
   direction:ltr;unicode-bidi:isolate}
 /* a Hebrew value has no business in an LTR field */
 .wnorm dd.heb2{font-family:var(--f-body);direction:rtl;unicode-bidi:normal;font-size:.98rem}
+.maplink{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1rem}
+.maplink a{display:inline-flex;align-items:center;gap:.45rem;text-decoration:none;
+  font-size:.9rem;font-weight:700;padding:.6rem 1rem;border-radius:999px;
+  background:var(--ice-wash);border:1px solid rgba(124,197,240,.45);color:var(--ice)}
+.maplink a:hover{background:rgba(124,197,240,.2)}
+.maplink a.plain{background:none;border-color:var(--edge);color:var(--mut);font-weight:600}
+.maplink a .ic{width:16px;height:16px}
 .wnote{font-size:.8rem;color:var(--dim);margin:.85rem 0 0;line-height:1.65}
 .wnote a{color:var(--ice)}
 .wnote b{color:var(--mut)}
@@ -968,6 +975,12 @@ footer.foot p{margin:0;max-width:62ch}
       </div>
       <div class="detail" id="d-cv"></div>
     </div>
+    <div class="maplink">
+      <a href="map/3vallees.pdf" target="_blank" rel="noopener">
+        <svg class="ic"><use href="#i-mountain"/></svg>המפה המלאה של שלושת העמקים</a>
+      <a class="plain" href="https://www.les3vallees.com/en/live/lifts-and-trails-opening" target="_blank" rel="noopener">
+        <svg class="ic"><use href="#i-lift"/></svg>מצב רכבלים חי</a>
+    </div>
     <p class="pfoot"><i class="disc"></i>כל הדרכים הביתה הן מסלולים כחולים · השמות כאן הם <b>בדיוק מה שכתוב על השלטים בהר</b> · השעה היא <b>שעת יציאה</b>, לא שעת סגירה</p>
     <div class="warn">
       <svg class="tri" viewBox="0 0 48 44" aria-hidden="true">
@@ -1514,24 +1527,24 @@ footer.foot p{margin:0;max-width:62ch}
     vt: [["start","Val Thorens",2300,1],
          ["lift","Mont de la Chambre",2850,1],
          ["ski","Méribel-Mottaret",1750,1],
-         ["ski","Méribel Centre",1450,0],
+         ["ski","Méribel Centre",1450,1],
          ["lift","Rhodos",1850,-1],
          ["lift","Col de la Loze",2304,1,"רכבל Loze"],
-         ["ski","La Tania",1400,0,"Col de la Loze · Loze-est · Arolles · Folyères"]],
+         ["ski","La Tania",1400,1,"Col de la Loze · Loze-est · Arolles · Folyères"]],
     lm: [["start","Les Menuires",1850,1],
          ["lift","Mont de la Chambre",2850,1],
          ["ski","Méribel-Mottaret",1750,1],
-         ["ski","Méribel Centre",1450,0],
+         ["ski","Méribel Centre",1450,1],
          ["lift","Rhodos",1850,-1],
          ["lift","Col de la Loze",2304,1,"רכבל Loze"],
-         ["ski","La Tania",1400,0,"Col de la Loze · Loze-est · Arolles · Folyères"]],
-    mb: [["start","Méribel Centre",1450,0],
+         ["ski","La Tania",1400,1,"Col de la Loze · Loze-est · Arolles · Folyères"]],
+    mb: [["start","Méribel Centre",1450,1],
          ["lift","Rhodos",1850,-1],
          ["lift","Col de la Loze",2304,1,"רכבל Loze"],
-         ["ski","La Tania",1400,0,"Col de la Loze · Loze-est · Arolles · Folyères"]],
-    cv: [["start","Courchevel",1850,0],
+         ["ski","La Tania",1400,1,"Col de la Loze · Loze-est · Arolles · Folyères"]],
+    cv: [["start","Courchevel",1850,1],
          ["lift","Col de la Loze",2304,1,"דרך Dou des Lanches"],
-         ["ski","La Tania",1400,0,"Col de la Loze · Loze-est · Arolles · Folyères"]]
+         ["ski","La Tania",1400,1,"Col de la Loze · Loze-est · Arolles · Folyères"]]
   };
 
   /* the three valleys, west to east, as the sources put them */
@@ -1540,14 +1553,16 @@ footer.foot p{margin:0;max-width:62ch}
     {he:"לה זאלו", fr:"ALLUES",     spots:[["mot","Méribel-Mottaret",1750],["mb","Méribel",1450]]},
     {he:"סן־בון",  fr:"SAINT-BON",  spots:[["cv","Courchevel",1850],["lt","La Tania",1400]]}
   ];
+  /* crossings named as the official map names them; dx separates two on one ridge */
   var COLS = [
-    ["mdc","Mont de la Chambre",2850,0],   /* ridge between valley 0 and 1 */
-    ["cdl","Col de la Loze",2304,1]        /* ridge between valley 1 and 2 */
+    ["cdc","Col de la Chambre",2850,0,0],
+    ["sau","Saulire",2740,1,-28],          /* drops into Courchevel 1850, not La Tania */
+    ["cdl","Col de la Loze",2304,1,22]
   ];
   /* which nodes each way home actually touches */
   var PATHS = {
-    vt: ["vt","mdc","mot","mb","cdl","lt"],
-    lm: ["lm","mdc","mot","mb","cdl","lt"],
+    vt: ["vt","cdc","mot","mb","cdl","lt"],
+    lm: ["lm","cdc","mot","mb","cdl","lt"],
     mb: ["mb","cdl","lt"],
     cv: ["cv","cdl","lt"]
   };
@@ -1569,7 +1584,8 @@ footer.foot p{margin:0;max-width:62ch}
       });
     });
     COLS.forEach(function(c){
-      pos[c[0]] = { x: (xs[c[3]] + xs[c[3]+1])/2, y: y(c[2]), label: c[1], col: true };
+      pos[c[0]] = { x: (xs[c[3]] + xs[c[3]+1])/2 + (c[4] || 0), y: y(c[2]),
+                    label: c[1], col: true };
     });
 
     for (var i=1;i<path.length;i++){
@@ -1641,7 +1657,8 @@ footer.foot p{margin:0;max-width:62ch}
               '<span class="al">' + (l[3] === -1 ? "—" : (l[3] === 0 ? "≈" : "") + l[2].toLocaleString("en-US")) + '</span></li>';
     });
     return html + '</ul><p class="dnote">למעלה: שלושת העמקים ממערב למזרח, והיהלומים הצהובים הם <b>נקודות החצייה ברכס</b>. מתחת: פרופיל גובה. <b>שניהם תרשימים, לא מפה</b> — המרחקים אינם לפי קנה מידה. ' +
-           'הקו הרציף הוא רכבל, המקווקו גלישה. גבהים עם ≈ הם קירוב שלא הצלחתי לאמת.</p>';
+           '<b>Saulire מוביל לקורשבל 1850, לא ללה טניה</b> — הדרך הביתה עוברת ב‑Col de la Loze. ' +
+           'הקו הרציף הוא רכבל, המקווקו גלישה. הגבהים מהמפה הרשמית.</p>';
   }
 
   Array.prototype.forEach.call(document.querySelectorAll(".sign[data-r]"), function(sign){
