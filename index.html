@@ -2545,15 +2545,11 @@ footer.foot p{margin:0;max-width:62ch}
         empty = document.getElementById("albEmpty");
     if (!rings) return;
 
-    /* the "add yours" ring always comes first */
-    var add = document.createElement("a");
-    add.className = "sring add"; add.href = ALBUM_URL;
-    add.target = "_blank"; add.rel = "noopener";
-    add.innerHTML = '<span class="rr"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></span>' +
-                    '<span class="nm">להוסיף</span><span class="ct">שלך</span>';
-    rings.appendChild(add);
-
-    if (!ALBUM.length){ if (empty) empty.hidden = false; return; }
+    if (!ALBUM.length){
+      rings.hidden = true;
+      if (empty) empty.hidden = false;
+      return;
+    }
 
     var UNNAMED = "מהאלבום";
     var order = [], byWho = {};
