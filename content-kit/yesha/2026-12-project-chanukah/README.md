@@ -27,3 +27,7 @@ Materials received: (logged below as they arrive)
 
 ## 03 - חוות הל"ה (footage)
 - src/03-halah-farm/video.mov: 4.5s vertical (464x848, low-res), landscape with Israeli flag and farm sign, blue sky. B-roll for the farms event (item 02, 10.12.26).
+
+## 04 - רוג'ום א-נאקה (footage)
+- src/04-rujum-anaka/video.mov: 5.9s vertical, farm yard with shade sails, trees, Israeli flag, sunny. B-roll for the farms event (item 02, 8.12.26).
+- Name spellings so far: flyer "רוג'ום אנקה", client text "רוג'ום אנקנה", client now "רוג'ום א-נאקה" -> confirm before export.
