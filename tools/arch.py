@@ -35,7 +35,8 @@ def add(path, name, i):
     th = im.copy()
     th.thumbnail((440, 440), Image.LANCZOS)
     th.save(os.path.join(OUT, "%d-th.jpg" % i), quality=82, optimize=True)
-    return {"src": "arch/%d.jpg" % i, "poster": "arch/%d-th.jpg" % i, "t": name}
+    return {"src": "arch/%d.jpg" % i, "poster": "arch/%d-th.jpg" % i, "t": name,
+            "ar": round(im.size[0] / float(im.size[1]), 2)}
 
 
 def main():
@@ -51,8 +52,8 @@ def main():
         i += 1
     print("\n--- paste into ARCH ---")
     for r in rows:
-        print('    {src:"%s", poster:"%s", photo:1, t:"%s"},'
-              % (r["src"], r["poster"], r["t"]))
+        print('    {src:"%s", poster:"%s", photo:1, ar:%s, t:"%s"},'
+              % (r["src"], r["poster"], r["ar"], r["t"]))
 
 
 main()

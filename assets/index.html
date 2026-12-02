@@ -881,6 +881,7 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:.6rem}
 .atile{position:relative;display:block;padding:0;border:1px solid var(--edge-soft);
   border-radius:13px;overflow:hidden;background:#0B1420;cursor:pointer;aspect-ratio:4/5;
+  grid-column:span 1;
   box-shadow:0 10px 24px rgba(0,0,0,.4)}
 .atile img{width:100%;height:100%;object-fit:cover;display:block}
 .atile .cap{position:absolute;inset:auto 0 0 0;padding:1.7rem .65rem .6rem;
@@ -2733,7 +2734,8 @@ footer.foot p{margin:0;max-width:62ch}
      Each row is a photo and the name it was given. Added with
      tools/arch.py, which also writes the two sizes.                  */
   var ARCH = [
-    {src:"arch/1.jpg", poster:"arch/1-th.jpg", photo:1, t:"אני שעה מדבר איתו אבל איפה ריינר סעמקקקק"}
+    {src:"arch/1.jpg", poster:"arch/1-th.jpg", photo:1, ar:1.78, t:"אני שעה מדבר איתו אבל איפה ריינר סעמקקקק"},
+    {src:"arch/2.jpg", poster:"arch/2-th.jpg", photo:1, ar:1.33, t:"בצבעי הגאייווה זה חשוב"}
   ];
 
   (function archive(){
@@ -2745,6 +2747,11 @@ footer.foot p{margin:0;max-width:62ch}
     ARCH.forEach(function(a, i){
       var b = document.createElement("button");
       b.type = "button"; b.className = "atile";
+      if (a.ar){                      /* keep the shape the photo was taken in */
+        var r = Math.max(0.68, Math.min(1.5, a.ar));
+        b.style.aspectRatio = r.toFixed(2);
+        if (r > 1.15) b.style.gridColumn = "span 2";
+      }
       b.innerHTML = '<img alt="" loading="lazy"><span class="cap"></span>';
       b.querySelector("img").src = a.poster || a.src;
       b.querySelector(".cap").textContent = a.t || "";
