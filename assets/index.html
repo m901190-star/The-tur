@@ -352,8 +352,23 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .vmap .cname.on{fill:#F2C230}
 .vmap .compass{fill:var(--dim);font-size:7px;font-family:var(--f-mono);letter-spacing:.1em}
 .prof{display:block;width:100%;height:118px;margin-bottom:.6rem;overflow:visible}
-.prof .ln-lift{stroke:var(--ice);stroke-width:3;fill:none;stroke-linecap:round}
-.prof .ln-ski{stroke:#9FB8CC;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-dasharray:1 5}
+/* a lift is a hop, so it is dashed; a piste is continuous, so it is solid */
+.prof .ln-lift{stroke:var(--mut);stroke-width:2.2;fill:none;stroke-linecap:round;
+  stroke-dasharray:7 5}
+.prof .ln-ski{stroke:#8E9BA8;stroke-width:3.4;fill:none;stroke-linecap:round}
+.prof .ln-ski.blue{stroke:#1F6FC4}
+.prof .ln-ski.red{stroke:#C8322A}
+.prof .ln-ski.green{stroke:#2E9E5B}
+.prof .ln-ski.black{stroke:#101418}
+.prof .lift-ic{color:var(--ice)}
+.stepl .pic{width:19px;height:19px;flex:0 0 auto;color:var(--mut);
+  fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.stepl li.islift .pic{color:var(--ice)}
+.stepl .grade{display:inline-block;width:9px;height:9px;border-radius:50%;
+  border:1.4px solid rgba(0,0,0,.45);margin-inline-end:.35rem;vertical-align:-1px}
+.stepl .grade.blue{background:#1F6FC4}
+.stepl .grade.red{background:#C8322A}
+.stepl .grade.green{background:#2E9E5B}
 .prof .nd{fill:var(--night);stroke:var(--ice);stroke-width:2}
 .prof .lb{fill:var(--mut);font-size:8.5px;font-family:var(--f-mono);
   direction:ltr;unicode-bidi:isolate}
@@ -730,6 +745,8 @@ footer.foot p{margin:0;max-width:62ch}
 <symbol id="i-dash" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-snooze" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.6 15.4h6.8M8.6 15.4 15.4 9h-6.8"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6 18 18M18 6 6 18"/></symbol>
+<symbol id="i-gond" viewBox="0 0 24 24"><path d="M2 5h20"/><path d="M12 5v3.4"/><rect x="6.4" y="8.4" width="11.2" height="9" rx="2.2"/><path d="M6.4 12.6h11.2"/></symbol>
+<symbol id="i-chair" viewBox="0 0 24 24"><path d="M2 5h20"/><path d="M13 5v4"/><path d="M16.5 9v7.5"/><path d="M8 16.5h8.5"/><path d="M9.6 16.5v3"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9.5 12 15.5 18 9.5"/></symbol>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5z" fill="currentColor" stroke="none"/></symbol>
@@ -1523,29 +1540,35 @@ footer.foot p{margin:0;max-width:62ch}
   /* ── the way home, opened out: climbs, descents, height ──
      A schematic, not a map. Altitudes marked 1 are sourced; 0 is approximate;
      -1 is drawn to shape the line but never printed, because I do not know it. */
+  /* [kind, name, altitude, altMode, note, detail]
+     altMode 1 = from the official map, -1 = drawn but not labelled.
+     detail: for a lift its type, for a run its grade when the run is named. */
   var LEGS = {
     vt: [["start","Val Thorens",2300,1],
-         ["lift","Mont de la Chambre",2850,1],
+         ["lift","Col de la Chambre",2850,1,"Mont de la Chambre","bubble"],
          ["ski","Méribel-Mottaret",1750,1],
          ["ski","Méribel Centre",1450,1],
-         ["lift","Rhodos",1850,-1],
-         ["lift","Col de la Loze",2304,1,"רכבל Loze"],
-         ["ski","La Tania",1400,1,"Col de la Loze · Loze-est · Arolles · Folyères"]],
+         ["lift","Rhodos",1850,-1,"","gondola"],
+         ["lift","Col de la Loze",2304,1,"Loze","chair"],
+         ["ski","La Tania",1400,1,"Col de la Loze · Loze-est · Arolles · Folyères","blue"]],
     lm: [["start","Les Menuires",1850,1],
-         ["lift","Mont de la Chambre",2850,1],
+         ["lift","Col de la Chambre",2850,1,"Mont de la Chambre","bubble"],
          ["ski","Méribel-Mottaret",1750,1],
          ["ski","Méribel Centre",1450,1],
-         ["lift","Rhodos",1850,-1],
-         ["lift","Col de la Loze",2304,1,"רכבל Loze"],
-         ["ski","La Tania",1400,1,"Col de la Loze · Loze-est · Arolles · Folyères"]],
+         ["lift","Rhodos",1850,-1,"","gondola"],
+         ["lift","Col de la Loze",2304,1,"Loze","chair"],
+         ["ski","La Tania",1400,1,"Col de la Loze · Loze-est · Arolles · Folyères","blue"]],
     mb: [["start","Méribel Centre",1450,1],
-         ["lift","Rhodos",1850,-1],
-         ["lift","Col de la Loze",2304,1,"רכבל Loze"],
-         ["ski","La Tania",1400,1,"Col de la Loze · Loze-est · Arolles · Folyères"]],
+         ["lift","Rhodos",1850,-1,"","gondola"],
+         ["lift","Col de la Loze",2304,1,"Loze","chair"],
+         ["ski","La Tania",1400,1,"Col de la Loze · Loze-est · Arolles · Folyères","blue"]],
     cv: [["start","Courchevel",1850,1],
-         ["lift","Col de la Loze",2304,1,"דרך Dou des Lanches"],
-         ["ski","La Tania",1400,1,"Col de la Loze · Loze-est · Arolles · Folyères"]]
+         ["lift","Col de la Loze",2304,1,"Dou des Lanches","chair"],
+         ["ski","La Tania",1400,1,"Col de la Loze · Loze-est · Arolles · Folyères","blue"]]
   };
+  var GRADES = {blue:"כחול", red:"אדום", green:"ירוק", black:"שחור"};
+  var LIFTKIND = {gondola:"גונדולה סגורה", chair:"כיסא פתוח", bubble:"כיסא עם כיפה"};
+  function liftIcon(t){ return t === "gondola" ? "i-gond" : "i-chair"; }
 
   /* the three valleys, west to east, as the sources put them */
   var VAL = [
@@ -1556,10 +1579,9 @@ footer.foot p{margin:0;max-width:62ch}
   /* crossings named as the official map names them; dx separates two on one ridge */
   var COLS = [
     ["cdc","Col de la Chambre",2850,0,0],
-    ["sau","Saulire",2740,1,-28],          /* drops into Courchevel 1850, not La Tania */
+    ["sau","Saulire",2740,1,-28],
     ["cdl","Col de la Loze",2304,1,22]
   ];
-  /* which nodes each way home actually touches */
   var PATHS = {
     vt: ["vt","cdc","mot","mb","cdl","lt"],
     lm: ["lm","cdc","mot","mb","cdl","lt"],
@@ -1578,7 +1600,6 @@ footer.foot p{margin:0;max-width:62ch}
     VAL.forEach(function(v, i){
       g += '<line class="vcol" x1="' + xs[i] + '" y1="' + (top + 6) + '" x2="' + xs[i] + '" y2="' + bot + '"/>';
       g += '<text class="vname" x="' + xs[i] + '" y="' + (H - 8) + '" text-anchor="middle">' + v.fr + '</text>';
-      /* higher spot labels above, lower one below, so the two never collide */
       v.spots.forEach(function(sp, si){
         pos[sp[0]] = { x: xs[i], y: y(sp[2]), label: sp[1], above: si === 0 };
       });
@@ -1623,10 +1644,20 @@ footer.foot p{margin:0;max-width:62ch}
                kind: l[0] };
     });
     var svg = '<svg class="prof" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">';
+    var marks = "";
     for (var i=1;i<pts.length;i++){
-      svg += '<path class="ln-' + (pts[i].kind === "lift" ? "lift" : "ski") + '" d="M' +
+      var leg = legs[i], isLift = leg[0] === "lift";
+      var cls = isLift ? "ln-lift" : "ln-ski" + (leg[5] ? " " + leg[5] : "");
+      svg += '<path class="' + cls + '" d="M' +
              pts[i-1].x.toFixed(1) + ' ' + pts[i-1].y.toFixed(1) + ' L' +
              pts[i].x.toFixed(1) + ' ' + pts[i].y.toFixed(1) + '"/>';
+      if (isLift){
+        var mx = (pts[i-1].x + pts[i].x)/2, my = (pts[i-1].y + pts[i].y)/2;
+        marks += '<svg class="lift-ic" x="' + (mx-7).toFixed(1) + '" y="' + (my-7).toFixed(1) +
+                 '" width="14" height="14" viewBox="0 0 24 24" fill="none" ' +
+                 'stroke="currentColor" stroke-width="2" stroke-linecap="round" ' +
+                 'stroke-linejoin="round"><use href="#' + liftIcon(leg[5]) + '"/></svg>';
+      }
     }
     pts.forEach(function(pt, i){
       svg += '<circle class="nd" cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="3.4"/>';
@@ -1639,7 +1670,7 @@ footer.foot p{margin:0;max-width:62ch}
              '" text-anchor="middle">' + (legs[i][3] === 0 ? "≈" : "") +
              legs[i][2].toLocaleString("en-US") + '</text>';
     });
-    return svg + '</svg>';
+    return svg + marks + '</svg>';
   }
 
   function routeHTML(legs, key){
@@ -1650,15 +1681,22 @@ footer.foot p{margin:0;max-width:62ch}
                 '</span><span class="kd">נקודת פתיחה</span></li>';
         return;
       }
-      var up = l[0] === "lift";
-      html += '<li><span class="ar ' + (up ? "up" : "dn") + '">' + (up ? "↑" : "↓") + '</span>' +
-              '<span class="nmf">' + l[1] + (l[4] ? '<br><span style="font-weight:400;color:var(--dim);font-size:.78rem">' + l[4] + '</span>' : '') + '</span>' +
-              '<span class="kd">' + (up ? "רכבל" : "גלישה") + '</span>' +
-              '<span class="al">' + (l[3] === -1 ? "—" : (l[3] === 0 ? "≈" : "") + l[2].toLocaleString("en-US")) + '</span></li>';
+      var up = l[0] === "lift", grade = !up && l[5] ? l[5] : null;
+      var sub = l[4] ? (grade ? '<span class="grade ' + grade + '"></span>' : "") + l[4] : "";
+      html += '<li' + (up ? ' class="islift"' : '') + '>' +
+              (up ? '<svg class="pic"><use href="#' + liftIcon(l[5]) + '"/></svg>'
+                  : '<span class="ar dn">↓</span>') +
+              '<span class="nmf">' + l[1] +
+              (sub ? '<br><span style="font-weight:400;color:var(--dim);font-size:.78rem">' + sub + '</span>' : '') +
+              '</span>' +
+              '<span class="kd">' + (up ? (LIFTKIND[l[5]] || "רכבל")
+                                        : (grade ? "מסלול " + GRADES[grade] : "גלישה")) + '</span>' +
+              '<span class="al">' + (l[3] === -1 ? "—" : l[2].toLocaleString("en-US")) + '</span></li>';
     });
     return html + '</ul><p class="dnote">למעלה: שלושת העמקים ממערב למזרח, והיהלומים הצהובים הם <b>נקודות החצייה ברכס</b>. מתחת: פרופיל גובה. <b>שניהם תרשימים, לא מפה</b> — המרחקים אינם לפי קנה מידה. ' +
            '<b>Saulire מוביל לקורשבל 1850, לא ללה טניה</b> — הדרך הביתה עוברת ב‑Col de la Loze. ' +
-           'הקו הרציף הוא רכבל, המקווקו גלישה. הגבהים מהמפה הרשמית.</p>';
+           '<b>מקווקו = רכבל, רציף = גלישה</b>, והמסלול צבוע בצבע הדרגה שלו. ' +
+           'רק המסלולים הנקובים בשם יש להם דרגה מאומתת; לשאר הירידות יש כמה אפשרויות. הגבהים מהמפה הרשמית.</p>';
   }
 
   Array.prototype.forEach.call(document.querySelectorAll(".sign[data-r]"), function(sign){
