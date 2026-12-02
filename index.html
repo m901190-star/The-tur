@@ -203,6 +203,33 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
   font-size:.6rem;color:#8395A6;direction:ltr}
 .bp-foot i{display:block;font-style:normal;color:#0D1620;font-size:.74rem;margin-top:.05rem}
 .bp.free .bp-foot i{color:var(--dim)}
+/* the portrait punched into the pass */
+.bp-id{display:flex;align-items:flex-start;gap:.6rem}
+.bp-id>.nm{flex:1;min-width:0}
+.bp-ph{width:58px;height:58px;flex:0 0 auto;border-radius:50%;position:relative;overflow:hidden;
+  background:radial-gradient(120% 120% at 50% 12%,#2C4E70,#111E2C 72%);
+  box-shadow:0 2px 9px rgba(0,0,0,.32),inset 0 0 0 1.5px rgba(255,255,255,.55);
+  border:0;padding:0;cursor:pointer;appearance:none}
+.bp-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%}
+.bp-ph.none{background:none;border:1.5px dashed #A8BACA;box-shadow:none;cursor:default;
+  display:grid;place-items:center}
+.bp-ph.none svg{width:27px;height:27px;fill:none;stroke:#9FB2C2;stroke-width:1.7;opacity:.85}
+.bp.free .bp-ph.none{border-color:var(--edge)}
+.bp.free .bp-ph.none svg{stroke:var(--dim)}
+
+/* the passenger card the portrait opens */
+.pc-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;
+  justify-content:center;padding:1rem 1rem 4.6rem;
+  background:radial-gradient(74% 58% at 50% 48%,#2A4565,#060D16 78%)}
+.pc-stage img{max-height:100%;max-width:min(97%,470px);object-fit:contain;position:relative;z-index:1;
+  filter:drop-shadow(0 22px 40px rgba(0,0,0,.66))}
+.pc-foot{position:absolute;left:0;right:0;bottom:1.35rem;
+  display:flex;gap:.45rem;flex-wrap:wrap;justify-content:center}
+.pc-foot span{font-size:.78rem;font-weight:700;border-radius:999px;padding:.26rem .75rem;
+  border:1px solid var(--edge);color:var(--mut);background:rgba(255,255,255,.05);white-space:nowrap}
+.pc-foot span.ok{color:var(--done);background:rgba(95,211,180,.13);border-color:rgba(95,211,180,.32)}
+.pc-foot span.no{color:var(--open);background:rgba(255,138,122,.11);border-color:rgba(255,138,122,.3)}
+
 .bp-stub{width:40px;border-inline-start:1.5px dashed #A8BACA;display:flex;align-items:center;
   justify-content:center;background:#E4EBF2;padding:.4rem 0}
 .bp.free .bp-stub{background:rgba(255,255,255,.03);border-inline-start-color:var(--edge)}
@@ -224,6 +251,12 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
   background:linear-gradient(145deg,#D8BC72,#A8853C)}
 .key.no .chip{background:linear-gradient(145deg,#4C5664,#333B46)}
 .key .chip::after{content:"";position:absolute;inset:4px 5px;border:1px solid rgba(0,0,0,.28)}
+.key .nmrow{display:flex;align-items:center;gap:.6rem}
+.key .nmrow>.nm{flex:1;min-width:0}
+.key .kph{width:40px;height:40px;flex:0 0 auto;border-radius:50%;position:relative;overflow:hidden;
+  background:radial-gradient(120% 120% at 50% 12%,#24405C,#0C1824 72%);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16)}
+.key .kph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%}
 .key .heb{font-family:var(--f-disp);font-size:1.16rem;line-height:1.2;display:block;color:var(--fg)}
 .key .lat{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.09em;color:var(--dim);
   direction:ltr;unicode-bidi:isolate;display:block;margin-top:.1rem}
@@ -1020,7 +1053,7 @@ footer.foot p{margin:0;max-width:62ch}
 <section class="sect gut" data-bg="4" aria-labelledby="h-wx">
   <div class="inner">
     <div class="sect-h">
-      <img class="ob" src="obj/goggles.png" alt="" loading="lazy">
+      <img class="ob" src="obj/wx-part.png" alt="" loading="lazy">
       <div class="tx"><h2 id="h-wx">מזג האוויר</h2><p>שמונת הימים שלכם · התחזית נפתחת בתחילת ינואר</p></div>
     </div>
     <div class="wrow" id="wrow"></div>
@@ -1105,6 +1138,17 @@ footer.foot p{margin:0;max-width:62ch}
   <div class="st-stage" id="storyStage">
     <p class="st-hint" id="storyHint">גע במסך לתמונה הבאה</p>
     <div class="st-cap"><h4 id="storyName">—</h4><p id="storyNote">—</p></div>
+  </div>
+</div>
+
+<div class="ov" id="pcard" hidden role="dialog" aria-modal="true" aria-label="נוסע">
+  <div class="ov-bar">
+    <button class="ov-x" id="pcardX" type="button" aria-label="סגור"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div class="ov-ttl"><b id="pcardHeb">—</b><span id="pcardLat">—</span></div>
+  </div>
+  <div class="pc-stage">
+    <img id="pcardImg" src="" alt="">
+    <div class="pc-foot" id="pcardFoot"></div>
   </div>
 </div>
 
@@ -1395,17 +1439,51 @@ footer.foot p{margin:0;max-width:62ch}
 
   /* ── boarding passes ── */
   var PAX = [
-    ["מוישי ריינר","REINER/MOISHY"],
-    ["שלומי ביטון","BITON/SHLOMI"],
-    ["יעקב אסייג","ASSAYAG/YAAKOV"],
-    ["יצחק אנדיבו","ANDIBO/YITZHAK"],
-    ["אריה אטיאס","ATIAS/ARIE"],
-    ["שמוליק קורלנסקי","KORLANSKY/SHMULIK"],
-    ["אבי רעני","REANI/AVI"],
-    ["שלמה אסייג","ASSAYAG/SHLOMO"],
-    ["דוד משרקי זביב","MASHRAKI ZABIB/DAVID"],
-    ["ירוחם גולדברג","GOLDBERG/YERUCHAM"]
+    ["מוישי ריינר","REINER/MOISHY",""],
+    ["שלומי ביטון","BITON/SHLOMI","shlomi"],
+    ["יעקב אסייג","ASSAYAG/YAAKOV",""],
+    ["יצחק אנדיבו","ANDIBO/YITZHAK",""],
+    ["אריה אטיאס","ATIAS/ARIE",""],
+    ["שמוליק קורלנסקי","KORLANSKY/SHMULIK",""],
+    ["אבי רעני","REANI/AVI",""],
+    ["שלמה אסייג","ASSAYAG/SHLOMO",""],
+    ["דוד משרקי זביב","MASHRAKI ZABIB/DAVID",""],
+    ["ירוחם גולדברג","GOLDBERG/YERUCHAM","yerucham"]
   ];
+  /* a portrait where there is one, a dashed blank where there is not yet */
+  function phMark(p){
+    if (p && p[2]) return '<button class="bp-ph" type="button" aria-label="' + p[0] + '">' +
+      '<img src="pax/' + p[2] + '.png" alt="" loading="lazy"></button>';
+    return '<span class="bp-ph none" aria-hidden="true">' +
+      '<svg viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.6"/>' +
+      '<path d="M4.9 20.2c.5-3.9 3.5-6 7.1-6s6.6 2.1 7.1 6"/></svg></span>';
+  }
+  var pcOv   = document.getElementById("pcard"),
+      pcImg  = document.getElementById("pcardImg"),
+      pcHeb  = document.getElementById("pcardHeb"),
+      pcLat  = document.getElementById("pcardLat"),
+      pcFoot = document.getElementById("pcardFoot");
+  function closePax(){ if (pcOv){ pcOv.hidden = true; document.body.style.overflow = ""; } }
+  function openPax(p){
+    if (!pcOv) return;
+    pcImg.src = "pax/" + p[2] + "-full.png";
+    pcImg.alt = p[0];
+    pcHeb.textContent = p[0];
+    pcLat.textContent = p[1];
+    var paid = PAID.indexOf(p[0]) !== -1;
+    pcFoot.innerHTML =
+      '<span class="ok">כרטיס טיסה סגור</span>' +
+      '<span class="' + (paid ? "ok" : "no") + '">' +
+        (paid ? "שילם על הדירה" : "הדירה עוד לא שולמה") + '</span>';
+    pcOv.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+  function bindPortrait(el, p){ if (el) el.addEventListener("click", function(){ openPax(p); }); }
+  if (pcOv){
+    document.getElementById("pcardX").addEventListener("click", closePax);
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !pcOv.hidden) closePax(); });
+  }
+
   var rack = document.getElementById("rack");
   if (rack){
     for (var i=0;i<10;i++){
@@ -1418,7 +1496,9 @@ footer.foot p{margin:0;max-width:62ch}
         '<div class="bp-main">' +
           '<div class="bp-top"><span>BOARDING PASS</span><span>·</span><span>14 JAN 2027</span></div>' +
           '<div class="bp-rt"><span>TLV</span>' + svgIc('i-takeoff') + '<span>LYS</span></div>' +
-          '<span class="lat"></span><span class="heb"></span>' +
+          '<div class="bp-id">' + phMark(p) +
+            '<div class="nm"><span class="lat"></span><span class="heb"></span></div>' +
+          '</div>' +
           '<div class="bp-foot">' +
             '<span>FLIGHT<i>—</i></span><span>SEAT<i>—</i></span><span>BOARDING<i>' + (p ? "06:00" : "—") + '</i></span>' +
           '</div>' +
@@ -1426,6 +1506,7 @@ footer.foot p{margin:0;max-width:62ch}
         '<div class="bp-stub"><div class="bp-bars">' + bars + '</div></div>';
       c.querySelector(".lat").textContent = p ? p[1] : "SEAT " + p2(i+1) + " — OPEN";
       c.querySelector(".heb").textContent = p ? p[0] : "מקום פנוי";
+      if (p && p[2]) bindPortrait(c.querySelector(".bp-ph"), p);
       rack.appendChild(c);
     }
   }
@@ -1447,7 +1528,9 @@ footer.foot p{margin:0;max-width:62ch}
       k.innerHTML =
         '<div class="brand"><span>CHALET · COURCHEVEL</span><span>14—21 JAN</span></div>' +
         '<div class="chip"></div>' +
-        '<span class="heb"></span><span class="lat"></span>' +
+        '<div class="nmrow">' + (q && q[2] ? '<div class="kph"><img src="pax/' + q[2] + '.png" alt="" loading="lazy"></div>' : '') +
+          '<div class="nm"><span class="heb"></span><span class="lat"></span></div>' +
+        '</div>' +
         '<div class="ft"><span class="st"></span><span class="nts">₪2,000</span></div>';
       k.querySelector(".heb").textContent = q ? q[0] : "מקום פנוי";
       k.querySelector(".lat").textContent = q ? q[1] : "";
