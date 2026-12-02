@@ -387,6 +387,21 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .wd .dw{font-size:.78rem;color:var(--mut);font-weight:600}
 .wd .dt{font-family:var(--f-mono);font-size:.72rem;color:var(--dim);
   direction:ltr;unicode-bidi:isolate;margin-top:.02rem}
+/* what the mountain is doing right now, from the two live sources */
+.live{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:center;
+  border:1px solid var(--edge);border-radius:14px;padding:.85rem .95rem;margin-bottom:1rem;
+  background:linear-gradient(130deg,#16222F,#0C1521)}
+.live .lic{width:54px;height:54px;object-fit:contain;display:block}
+.live .lb{min-width:0}
+.live .lt{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.live .lt b{font-family:var(--f-disp);font-size:1.18rem;line-height:1.1;color:var(--fg)}
+.live .lt i{font-style:normal;font-family:var(--f-mono);font-size:.92rem;color:var(--mut);
+  direction:ltr;unicode-bidi:isolate}
+.live .lc{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:.35rem;font-size:.84rem;color:var(--mut)}
+.live .lc em{font-style:normal;font-family:var(--f-mono);font-weight:700;color:var(--fg);
+  direction:ltr;unicode-bidi:isolate}
+.live .ls{grid-column:1 / -1;font-size:.72rem;color:var(--dim);line-height:1.6;
+  border-top:1px solid var(--hair);padding-top:.55rem;margin-top:.1rem}
 .wd .ic3{width:46px;height:46px;margin:.45rem auto .3rem;display:block;object-fit:contain}
 /* no forecast yet: the object is there but drained, so it cannot read as data */
 .wd.pend .ic3{filter:grayscale(1);opacity:.22}
@@ -405,19 +420,6 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
   direction:ltr;unicode-bidi:isolate}
 /* a Hebrew value has no business in an LTR field */
 .wnorm dd.heb2{font-family:var(--f-body);direction:rtl;unicode-bidi:normal;font-size:.98rem}
-/* the flight over the real mountain */
-.fly{display:flex;align-items:stretch;gap:.85rem;width:100%;margin:1rem 0 0;cursor:pointer;
-  text-align:start;border:1px solid var(--edge);border-radius:14px;overflow:hidden;padding:0;
-  background:linear-gradient(130deg,#16222F,#0C1521)}
-.fly .fv{position:relative;flex:0 0 auto;width:104px;background:#000}
-.fly .fv video{width:100%;height:100%;object-fit:cover;display:block}
-.fly .fv .snd{position:absolute;inset:0;display:grid;place-items:center}
-.fly .fv .snd .ic{width:26px;height:26px;color:#fff;filter:drop-shadow(0 2px 6px rgba(0,0,0,.7))}
-.fly .ft2{flex:1;min-width:0;padding:.8rem .9rem .85rem 0}
-.fly .ft2 b{display:block;font-family:var(--f-disp);font-size:1.1rem;line-height:1.15;color:var(--fg)}
-.fly .ft2 span{display:block;font-size:.8rem;color:var(--mut);margin-top:.2rem}
-.fly .ft2 i{display:block;font-style:normal;font-size:.74rem;color:var(--dim);
-  margin-top:.45rem;line-height:1.5}
 .maplink{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1rem}
 .maplink a{display:inline-flex;align-items:center;gap:.45rem;text-decoration:none;
   font-size:.9rem;font-weight:700;padding:.6rem 1rem;border-radius:999px;
@@ -1204,17 +1206,6 @@ footer.foot p{margin:0;max-width:62ch}
       <a class="plain" href="https://www.les3vallees.com/en/live/lifts-and-trails-opening" target="_blank" rel="noopener">
         <svg class="ic"><use href="#i-lift"/></svg>מצב רכבלים חי</a>
     </div>
-    <button class="fly" id="flyCard" type="button">
-      <span class="fv">
-        <video src="video/3v-fly.mp4" poster="poster/3v-fly.jpg" muted loop playsinline preload="none"></video>
-        <span class="snd"><svg class="ic"><use href="#i-play"/></svg></span>
-      </span>
-      <span class="ft2">
-        <b>טיסה מעל שלושת העמקים</b>
-        <span>ואל טורנס ← מריבל ← לה טניה · 22 שניות</span>
-        <i>ההר כאן הוא ההר האמיתי — בנוי מנתוני גובה, לא ציור. המסלולים עצמם במפה שלמעלה.</i>
-      </span>
-    </button>
     <p class="pfoot"><i class="disc"></i>כל הדרכים הביתה הן מסלולים כחולים · השמות כאן הם <b>בדיוק מה שכתוב על השלטים בהר</b> · השעה היא <b>שעת יציאה</b>, לא שעת סגירה</p>
     <div class="warn">
       <svg class="tri" viewBox="0 0 48 44" aria-hidden="true">
@@ -1236,6 +1227,7 @@ footer.foot p{margin:0;max-width:62ch}
       <img class="ob" src="obj/wx-part.png" alt="" loading="lazy">
       <div class="tx"><h2 id="h-wx">מזג האוויר</h2><p>שמונת הימים שלכם · התחזית נפתחת בתחילת ינואר</p></div>
     </div>
+    <div class="live" id="live" hidden></div>
     <div class="wrow" id="wrow"></div>
     <div class="wnorm">
       <div><dt>עומק בבסיס · ס״מ</dt><dd>63</dd></div>
@@ -1822,8 +1814,36 @@ footer.foot p{margin:0;max-width:62ch}
     cloud: ["wx-cloud", "מעונן"],
     part:  ["wx-part",  "מעונן חלקית"],
     sun:   ["wx-sun",   "בהיר"],
-    wind:  ["wx-wind",  "רוח"]
+    wind:  ["wx-wind",  "רוח"],
+    rain:  ["wx-rain",  "גשם"]
   };
+
+  /* refreshed by tools/live.py — never edited by hand */
+  var LIVE = {"at": "02.12", "src": "Météo-France · Les 3 Vallées", "wx": {"icon": "cloud", "code": 3, "hi": 3.9, "lo": 0.1, "snow": 0.0, "elev": 1438.0}, "lifts": [24, 158], "slopes": [54, 361]};
+  (function liveStrip(){
+    var el = document.getElementById("live");
+    if (!el || !LIVE.at) return;
+    var w = LIVE.wx, bits = "";
+    if (w){
+      bits += '<img class="lic" src="obj/wx-' + w.icon + '.png" alt="" loading="lazy">' +
+        '<div class="lb"><div class="lt"><b>' + ((WXC[w.icon] || ["", "—"])[1]) + '</b>' +
+        '<i>' + Math.round(w.hi) + '° / ' + Math.round(w.lo) + '°</i></div><div class="lc">';
+      if (w.snow > 0) bits += '<span>שלג היום <em>' + w.snow + ' ס״מ</em></span>';
+    } else {
+      bits += '<img class="lic" src="obj/wx-cloud.png" alt="" loading="lazy"><div class="lb">' +
+              '<div class="lt"><b>אין תחזית כרגע</b></div><div class="lc">';
+    }
+    if (LIVE.lifts) bits += '<span><em>' + LIVE.lifts[0] + '</em> רכבלים פתוחים מתוך <em>' + LIVE.lifts[1] + '</em></span>';
+    if (LIVE.slopes) bits += '<span><em>' + LIVE.slopes[0] + '</em> מסלולים פתוחים מתוך <em>' + LIVE.slopes[1] + '</em></span>';
+    bits += '</div></div>';
+    bits += '<p class="ls">נכון ל‑<b>' + LIVE.at + '</b> · מזג האוויר מ‑Météo‑France לגובה ' +
+            (LIVE.wx && LIVE.wx.elev ? Math.round(LIVE.wx.elev) + ' מ׳' : 'לה טניה') +
+            ' · מצב הרכבלים מהאתר הרשמי של שלושת העמקים. ' +
+            '<b>זה לא מתעדכן מעצמו</b> — אני מרענן את זה כשמבקשים.</p>';
+    el.innerHTML = bits;
+    el.hidden = false;
+  }());
+
   var WX = [
     ["חמישי","14.01",null,null], ["שישי","15.01",null,null],
     ["שבת","16.01",null,null],   ["ראשון","17.01",null,null],
@@ -2687,14 +2707,6 @@ footer.foot p{margin:0;max-width:62ch}
                              bar:"לה מונייר · גלול למעלה ולמטה" });
     });
   });
-  var flyCard = document.getElementById("flyCard");
-  if (flyCard) flyCard.addEventListener("click", function(){
-    openFeed([{ src:"video/3v-fly.mp4", poster:"poster/3v-fly.jpg",
-                t:"טיסה מעל שלושת העמקים", sub:"ואל טורנס ← מריבל ← לה טניה",
-                dl:"video/3v-fly.mp4" }], 0,
-             { tag:"fly", title:"שלושת העמקים", bar:"טיסה מעל ההר האמיתי" });
-  });
-
   var fx = document.getElementById("feedX");
   if (fx) fx.addEventListener("click", closeFeed);
 
