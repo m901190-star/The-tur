@@ -57,3 +57,7 @@ Materials received: (logged below as they arrive)
 
 ## 08 - Facebook post (link only, not readable from here)
 - https://www.facebook.com/share/p/1bqPvk68fK/?mibextid=wwXIfr  -> need screenshot / text from client
+
+## 09 - דוברות עיריית אריאל: "פארק אתגרי 2.mp4" (Drive)
+- src/09-ariel-spokes/park-atgari-2.mp4: 16.2s, 4K 60fps drone shot slowly circling the adventure park (rope/climbing tower, paths, pine hills).
+- Fits Ariel item 05: 11.12.26 "אריאל חוגגת חנוכה בטבע ... התנסות אתגרית במתקני הפארק". Credit: דוברות עיריית אריאל.
