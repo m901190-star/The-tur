@@ -49,3 +49,8 @@ Materials received: (logged below as they arrive)
   מופע אש, ג'אם סביב המדורה ופעילויות לילדים; סדנאות יצירה, שוק הילדים, VR ופארק חבלים; קבלת שבת מוזיקלית
 - Photo credits (for when photos arrive): משק אורן, שניר לוי
 - Per-event dates/places: on the website - not received
+
+## 07 - two unlabeled videos (sent right after the Jordan Valley text)
+- src/07-unlabeled/a.mov: 14.2s vertical, cattle grazing under pines, green hills with red anemones
+- src/07-unlabeled/b.mov: 8.0s vertical, camel herd walking by desert puddles
+- Location/farm + photographer credit: ASK (Jordan Valley? credits משק אורן / שניר לוי?)
