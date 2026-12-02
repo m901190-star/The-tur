@@ -876,6 +876,18 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .feed-rail i.on{background:var(--ice)}
 
 
+/* ── the Bossier archive: a wall of photos, each with the name it was given ── */
+#arch[hidden]{display:none}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:.6rem}
+.atile{position:relative;display:block;padding:0;border:1px solid var(--edge-soft);
+  border-radius:13px;overflow:hidden;background:#0B1420;cursor:pointer;aspect-ratio:4/5;
+  box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.atile img{width:100%;height:100%;object-fit:cover;display:block}
+.atile .cap{position:absolute;inset:auto 0 0 0;padding:1.7rem .65rem .6rem;
+  font-family:var(--f-ui);font-weight:700;font-size:.86rem;line-height:1.25;color:#fff;
+  text-align:start;text-shadow:0 1px 4px rgba(0,0,0,.6);
+  background:linear-gradient(to top,rgba(4,9,16,.88),rgba(4,9,16,.55) 52%,transparent)}
+
 /* ── the 2027 album: story rings, and the clips people put in ── */
 #alb27[hidden]{display:none}
 .rings{display:flex;align-items:flex-start;gap:.75rem;overflow-x:auto;padding:.15rem .1rem .3rem;scrollbar-width:none;
@@ -1001,6 +1013,13 @@ footer.foot p{margin:0;max-width:62ch}
       <figure class="clip"><span class="snd"><svg class="ic"><use href="#i-play"/></svg></span><video src="video/piste-base.mp4" poster="poster/piste-base.jpg" muted loop playsinline preload="none"></video><figcaption>תחתית המסלול</figcaption></figure>
       <figure class="clip"><span class="snd"><svg class="ic"><use href="#i-play"/></svg></span><video src="video/village.mp4" poster="poster/village.jpg" muted loop playsinline preload="none"></video><figcaption>הכפר</figcaption></figure>
     </div>
+  </div>
+</section>
+
+<section class="sect gut" id="arch" data-bg="0" aria-labelledby="h-arch" hidden>
+  <div class="inner">
+    <div class="sh"><h3 id="h-arch">ארכיון סקי בוסייר · קורשבל</h3><span id="archSub">—</span></div>
+    <div class="agrid" id="agrid"></div>
   </div>
 </section>
 
@@ -2709,6 +2728,32 @@ footer.foot p{margin:0;max-width:62ch}
   });
   var fx = document.getElementById("feedX");
   if (fx) fx.addEventListener("click", closeFeed);
+
+  /* ── the Bossier archive ──
+     Each row is a photo and the name it was given. Added with
+     tools/arch.py, which also writes the two sizes.                  */
+  var ARCH = [
+  ];
+
+  (function archive(){
+    var sec = document.getElementById("arch"), grid = document.getElementById("agrid");
+    if (!sec || !grid || !ARCH.length) return;
+    sec.hidden = false;
+    var sub = document.getElementById("archSub");
+    if (sub) sub.textContent = ARCH.length === 1 ? "תמונה אחת" : ARCH.length + " תמונות";
+    ARCH.forEach(function(a, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "atile";
+      b.innerHTML = '<img alt="" loading="lazy"><span class="cap"></span>';
+      b.querySelector("img").src = a.poster || a.src;
+      b.querySelector(".cap").textContent = a.t || "";
+      b.addEventListener("click", function(){
+        openFeed(ARCH, i, { tag:"arch", title:"ארכיון בוסייר",
+                            bar:"קורשבל · גלול למעלה ולמטה" });
+      });
+      grid.appendChild(b);
+    });
+  }());
 
   /* ── the 2027 album ──
      ALBUM_URL is the shared Drive folder; while it is empty the whole
