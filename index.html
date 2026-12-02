@@ -812,6 +812,44 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .feed-rail i{width:3px;height:16px;border-radius:99px;background:rgba(255,255,255,.22);display:block;transition:background .25s}
 .feed-rail i.on{background:var(--ice)}
 
+
+/* ── the 2027 album: story rings, and the clips people put in ── */
+#alb27[hidden]{display:none}
+.rings{display:flex;align-items:flex-start;gap:.75rem;overflow-x:auto;padding:.15rem .1rem .3rem;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent 100%);
+  mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent 100%)}
+.rings::-webkit-scrollbar{display:none}
+.sring{flex:0 0 auto;width:74px;background:none;border:0;padding:0;cursor:pointer;color:inherit;
+  text-decoration:none;
+  display:block;text-align:center;font:inherit}
+.sring .rr{display:block;box-sizing:border-box;width:70px;height:70px;border-radius:50%;
+  padding:2.5px;margin:0 auto;
+  background:conic-gradient(from 215deg,#FFC53D,#FF8A7A,#C86BD8,#5FD3B4,#FFC53D)}
+.sring .in{display:block;box-sizing:border-box;width:100%;height:100%;border-radius:50%;
+  background:var(--night);padding:2.5px}
+.sring .in img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;
+  object-position:50% 16%;background:#16222F}
+.sring .nm{display:block;margin-top:.4rem;font-size:.73rem;color:var(--mut);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sring .ct{display:block;font-size:.65rem;color:var(--dim)}
+.sring.add .rr{background:none;padding:0;border:1.6px dashed var(--edge);display:grid;place-items:center}
+.sring.add svg{width:27px;height:27px;stroke:var(--mut);fill:none;stroke-width:1.9;stroke-linecap:round}
+.sring.add .nm{color:var(--fg);font-weight:700}
+.albempty{margin:.9rem 0 0;font-size:.86rem;color:var(--dim)}
+.albup{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:1rem;
+  padding:.88rem 1rem;border-radius:14px;text-decoration:none;
+  font-family:var(--f-ui);font-weight:700;font-size:.97rem;color:#17202B;
+  background:linear-gradient(118deg,#FFD264,#FF9E62 62%,#FF8A7A);
+  box-shadow:0 12px 26px rgba(255,160,90,.2)}
+.albup svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.albnote{margin:.7rem 0 0;font-size:.79rem;color:var(--dim);line-height:1.6}
+/* a clip you are watching can be saved at full quality */
+.slide .dl{position:absolute;z-index:4;top:.6rem;inset-inline-end:.6rem;width:40px;height:40px;
+  border-radius:50%;display:grid;place-items:center;color:var(--fg);cursor:pointer;padding:0;
+  background:rgba(8,12,18,.55);border:1px solid var(--edge);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.slide .dl svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
 /* ── organiser ── */
 footer.foot{padding-block:2rem 3rem;color:var(--dim);font-size:.85rem}
 footer.foot p{margin:0;max-width:62ch}
@@ -841,6 +879,8 @@ footer.foot p{margin:0;max-width:62ch}
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9.5 12 15.5 18 9.5"/></symbol>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3.5v11.5"/><path d="M7.2 10.6 12 15.4l4.8-4.8"/><path d="M4.5 19.5h15"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-skis" viewBox="0 0 24 24"><path d="M8.6 20.6V5.4a1.7 1.7 0 0 1 3.4 0v15.2"/><path d="M13 20.6V5.4a1.7 1.7 0 0 1 3.4 0v15.2"/><path d="M7.4 20.6h10.4"/></symbol>
 <symbol id="i-goggles" viewBox="0 0 24 24"><path d="M3.2 10.4A2.4 2.4 0 0 1 5.6 8h12.8a2.4 2.4 0 0 1 2.4 2.4v1.8a3.6 3.6 0 0 1-3.6 3.6h-1.4a2.6 2.6 0 0 1-2.1-1.1l-.4-.5a1.1 1.1 0 0 0-1.8 0l-.4.5a2.6 2.6 0 0 1-2.1 1.1H7.6A3.6 3.6 0 0 1 4 12.2z"/><path d="M3.4 9.2 1.6 7.4M20.6 9.2l1.8-1.8"/></symbol>
 <symbol id="i-tshirt" viewBox="0 0 24 24"><path d="M8.8 3.8 12 5.6l3.2-1.8 4.6 2.5v4.3h-3.1v8.6H7.3v-8.6H4.2V6.3z"/></symbol>
@@ -896,6 +936,18 @@ footer.foot p{margin:0;max-width:62ch}
       <figure class="clip"><span class="snd"><svg class="ic"><use href="#i-play"/></svg></span><video src="video/piste-base.mp4" poster="poster/piste-base.jpg" muted loop playsinline preload="none"></video><figcaption>תחתית המסלול</figcaption></figure>
       <figure class="clip"><span class="snd"><svg class="ic"><use href="#i-play"/></svg></span><video src="video/village.mp4" poster="poster/village.jpg" muted loop playsinline preload="none"></video><figcaption>הכפר</figcaption></figure>
     </div>
+  </div>
+</section>
+
+<section class="sect gut" id="alb27" data-bg="0" aria-labelledby="h-alb27" hidden>
+  <div class="inner">
+    <div class="sh"><h3 id="h-alb27">האלבום · סקי 2027</h3><span>כל אחד מעלה את הגלישה שלו</span></div>
+    <div class="rings" id="rings"></div>
+    <p class="albempty" id="albEmpty" hidden>עוד לא העלו כלום. תהיו הראשונים.</p>
+    <a class="albup" id="albUp" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 19V7.5"/><path d="M7.2 12.3 12 7.5l4.8 4.8"/><path d="M4.5 20.5h15"/></svg>
+      להעלות את הסרטונים שלך</a>
+    <p class="albnote">נפתח בגוגל דרייב — צריך להיות מחובר לחשבון גוגל. <b>העלו את המקור מהגלריה</b>, לא דרך וואטסאפ: וואטסאפ דוחס את הסרטון ואי אפשר להחזיר אותו. הצפייה כאן באתר, ההורדה באיכות מלאה — מהדרייב.</p>
   </div>
 </section>
 
@@ -1218,7 +1270,7 @@ footer.foot p{margin:0;max-width:62ch}
 <div class="ov" id="feed" hidden role="dialog" aria-modal="true" aria-label="סרטוני סקי 2026">
   <div class="ov-bar">
     <button class="ov-x" id="feedX" type="button" aria-label="סגור"><svg class="ic"><use href="#i-x"/></svg></button>
-    <div class="ov-ttl"><b>ארכיון סקי 2026</b><span>לה מונייר · גלול למעלה ולמטה</span></div>
+    <div class="ov-ttl"><b id="feedTtl">ארכיון סקי 2026</b><span id="feedSub">לה מונייר · גלול למעלה ולמטה</span></div>
   </div>
   <div class="feed-scroll" id="feedScroll"></div>
   <div class="feed-rail" id="feedRail" aria-hidden="true"></div>
@@ -2334,28 +2386,72 @@ footer.foot p{margin:0;max-width:62ch}
     refresh();
   }
 
-  /* ── clips → vertical feed ── */
-  var stripClips = Array.prototype.slice.call(document.querySelectorAll("#album .clip"));
-  var CLIPS = stripClips.map(function(f){
-    var v = f.querySelector("video");
-    return { src:v.getAttribute("src"), poster:v.getAttribute("poster"),
-             t:(f.querySelector("figcaption")||{}).textContent || "" };
-  });
+  /* ── clips → vertical feed ──
+     One player, two sources: the 2026 strip and the 2027 album. It is
+     rebuilt when the list changes, so the album can grow between visits. */
   var feed = document.getElementById("feed"), feedScroll = document.getElementById("feedScroll"),
-      feedRail = document.getElementById("feedRail"), slides = [], built = false;
+      feedRail = document.getElementById("feedRail"), feedTtl = document.getElementById("feedTtl"),
+      feedSub = document.getElementById("feedSub"),
+      slides = [], feedIO = null, feedTag = "";
 
-  function buildFeed(){
-    if (built || !feedScroll) return;
-    CLIPS.forEach(function(c, i){
+  var CLIPS26 = Array.prototype.slice.call(document.querySelectorAll("#album .clip"))
+    .map(function(f){
+      var v = f.querySelector("video");
+      return { src:v.getAttribute("src"), poster:v.getAttribute("poster"),
+               t:(f.querySelector("figcaption")||{}).textContent || "",
+               sub:"לה מונייר · סקי 2026", dl:v.getAttribute("src") };
+    });
+
+  /* hand the viewer a file the site itself serves */
+  function saveClip(url, btn){
+    if (btn.disabled) return;
+    btn.disabled = true;
+    window.claude.use("downloads").then(function(d){
+      if (!d){ btn.remove(); return null; }
+      return fetch(url).then(function(r){ return r.blob(); }).then(function(b){
+        return d.save({ filename: url.split("/").pop(), data: b });
+      });
+    }).catch(function(){}).then(function(){ btn.disabled = false; });
+  }
+
+  function buildFeed(list, sub){
+    if (feedIO){ feedIO.disconnect(); feedIO = null; }
+    slides = [];
+    feedScroll.innerHTML = "";
+    if (feedRail) feedRail.innerHTML = "";
+    list.forEach(function(c, i){
       var s = document.createElement("div"); s.className = "slide";
       var v = document.createElement("video");
-      v.src = c.src; v.poster = c.poster; v.loop = true; v.playsInline = true;
+      v.src = c.src; if (c.poster) v.poster = c.poster;
+      v.loop = true; v.playsInline = true;
       v.setAttribute("playsinline",""); v.preload = i === 0 ? "auto" : "none";
       var m = document.createElement("div"); m.className = "meta";
-      m.innerHTML = '<b></b><span>לה מונייר · סקי 2026</span>';
+      m.innerHTML = '<b></b><span></span>';
       m.querySelector("b").textContent = c.t;
+      m.querySelector("span").textContent = c.sub || sub || "";
       var pz = document.createElement("div"); pz.className = "pause"; pz.innerHTML = "<i></i>";
       s.appendChild(v); s.appendChild(pz); s.appendChild(m);
+      /* the original. In Drive it is a link; on the site the viewer has to
+         be handed the file through the downloads capability — a plain
+         download attribute does nothing inside the artifact viewer. */
+      if (c.dl && c.dl.indexOf("http") === 0){
+        var a = document.createElement("a");
+        a.className = "dl"; a.href = c.dl; a.target = "_blank"; a.rel = "noopener";
+        a.setAttribute("aria-label", "הורדה באיכות מלאה");
+        a.innerHTML = '<svg viewBox="0 0 24 24"><use href="#i-dl"/></svg>';
+        a.addEventListener("click", function(e){ e.stopPropagation(); });
+        s.appendChild(a);
+      } else if (c.dl && window.claude && window.claude.use){
+        var bt = document.createElement("button");
+        bt.type = "button"; bt.className = "dl";
+        bt.setAttribute("aria-label", "הורדה");
+        bt.innerHTML = '<svg viewBox="0 0 24 24"><use href="#i-dl"/></svg>';
+        bt.addEventListener("click", function(e){
+          e.stopPropagation();
+          saveClip(c.dl, bt);
+        });
+        s.appendChild(bt);
+      }
       s.addEventListener("click", function(){
         if (v.paused){ v.play().catch(function(){}); s.classList.remove("paused"); }
         else { v.pause(); s.classList.add("paused"); }
@@ -2364,8 +2460,8 @@ footer.foot p{margin:0;max-width:62ch}
       if (feedRail) feedRail.appendChild(document.createElement("i"));
     });
     if ("IntersectionObserver" in window){
-      var io = new IntersectionObserver(function(list){
-        list.forEach(function(e){
+      feedIO = new IntersectionObserver(function(list2){
+        list2.forEach(function(e){
           var i = slides.indexOf(e.target), v = e.target.querySelector("video");
           if (!v) return;
           if (e.isIntersecting && e.intersectionRatio > 0.6){
@@ -2378,12 +2474,16 @@ footer.foot p{margin:0;max-width:62ch}
           } else { v.pause(); v.muted = true; }
         });
       }, {root:feedScroll, threshold:[0,.6,.9]});
-      slides.forEach(function(s){ io.observe(s); });
+      slides.forEach(function(s){ feedIO.observe(s); });
     }
-    built = true;
   }
-  function openFeed(i){
-    buildFeed(); feed.hidden = false; lockBody(true);
+  function openFeed(list, i, opt){
+    if (!feed || !list.length) return;
+    opt = opt || {};
+    if (feedTag !== opt.tag){ buildFeed(list, opt.sub); feedTag = opt.tag; }
+    if (feedTtl) feedTtl.textContent = opt.title || "סרטונים";
+    if (feedSub) feedSub.textContent = opt.bar || "גלול למעלה ולמטה";
+    feed.hidden = false; lockBody(true);
     var t = slides[i];
     if (t) feedScroll.scrollTop = t.offsetTop;
     var v = t && t.querySelector("video");
@@ -2394,9 +2494,68 @@ footer.foot p{margin:0;max-width:62ch}
     slides.forEach(function(s){ var v = s.querySelector("video"); if (v){ v.pause(); v.muted = true; } });
     feed.hidden = true; lockBody(false);
   }
-  stripClips.forEach(function(f, i){ f.addEventListener("click", function(){ openFeed(i); }); });
+  Array.prototype.forEach.call(document.querySelectorAll("#album .clip"), function(f, i){
+    f.addEventListener("click", function(){
+      openFeed(CLIPS26, i, { tag:"c26", title:"ארכיון סקי 2026",
+                             bar:"לה מונייר · גלול למעלה ולמטה" });
+    });
+  });
   var fx = document.getElementById("feedX");
   if (fx) fx.addEventListener("click", closeFeed);
+
+  /* ── the 2027 album ──
+     ALBUM_URL is the shared Drive folder; while it is empty the whole
+     section stays hidden, so nothing half-built is ever live.
+     ALBUM holds the clips already copied into the site:
+       {src, poster, t, who, day, dl}  — dl is the original, in Drive.   */
+  var ALBUM_URL = "";
+  var ALBUM = [];
+
+  (function album(){
+    var sec = document.getElementById("alb27");
+    if (!sec || !ALBUM_URL) return;
+    sec.hidden = false;
+    var up = document.getElementById("albUp");
+    if (up) up.href = ALBUM_URL;
+    var rings = document.getElementById("rings"),
+        empty = document.getElementById("albEmpty");
+    if (!rings) return;
+
+    /* the "add yours" ring always comes first */
+    var add = document.createElement("a");
+    add.className = "sring add"; add.href = ALBUM_URL;
+    add.target = "_blank"; add.rel = "noopener";
+    add.innerHTML = '<span class="rr"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></span>' +
+                    '<span class="nm">להוסיף</span><span class="ct">שלך</span>';
+    rings.appendChild(add);
+
+    if (!ALBUM.length){ if (empty) empty.hidden = false; return; }
+
+    var order = [], byWho = {};
+    ALBUM.forEach(function(c){
+      if (!byWho[c.who]){ byWho[c.who] = []; order.push(c.who); }
+      byWho[c.who].push(c);
+    });
+    order.forEach(function(who){
+      var mine = byWho[who], first = mine[0];
+      var pax = null;
+      for (var i=0;i<PAX.length;i++) if (PAX[i][0] === who) pax = PAX[i];
+      var face = pax && pax[2] ? "pax/" + pax[2] + ".png" : (first.poster || "");
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "sring";
+      b.innerHTML = '<span class="rr"><span class="in"><img alt="" loading="lazy"></span></span>' +
+                    '<span class="nm"></span><span class="ct"></span>';
+      b.querySelector("img").src = face;
+      b.querySelector(".nm").textContent = who.split(" ")[0];
+      b.querySelector(".ct").textContent = mine.length === 1 ? "סרטון" : mine.length + " סרטונים";
+      b.addEventListener("click", function(){
+        openFeed(mine, 0, { tag:"a27-" + who, sub:who,
+                            title:who, bar:"סקי 2027 · גלול למעלה ולמטה" });
+      });
+      rings.appendChild(b);
+    });
+  }());
+
 
   if ("IntersectionObserver" in window){
     var sio = new IntersectionObserver(function(list){
@@ -2409,7 +2568,7 @@ footer.foot p{margin:0;max-width:62ch}
         } else v.pause();
       });
     }, {threshold:0.4});
-    stripClips.forEach(function(c){ sio.observe(c); });
+    Array.prototype.forEach.call(document.querySelectorAll("#album .clip"), function(c){ sio.observe(c); });
   }
 
   document.addEventListener("keydown", function(e){
