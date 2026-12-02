@@ -405,6 +405,19 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
   direction:ltr;unicode-bidi:isolate}
 /* a Hebrew value has no business in an LTR field */
 .wnorm dd.heb2{font-family:var(--f-body);direction:rtl;unicode-bidi:normal;font-size:.98rem}
+/* the flight over the real mountain */
+.fly{display:flex;align-items:stretch;gap:.85rem;width:100%;margin:1rem 0 0;cursor:pointer;
+  text-align:start;border:1px solid var(--edge);border-radius:14px;overflow:hidden;padding:0;
+  background:linear-gradient(130deg,#16222F,#0C1521)}
+.fly .fv{position:relative;flex:0 0 auto;width:104px;background:#000}
+.fly .fv video{width:100%;height:100%;object-fit:cover;display:block}
+.fly .fv .snd{position:absolute;inset:0;display:grid;place-items:center}
+.fly .fv .snd .ic{width:26px;height:26px;color:#fff;filter:drop-shadow(0 2px 6px rgba(0,0,0,.7))}
+.fly .ft2{flex:1;min-width:0;padding:.8rem .9rem .85rem 0}
+.fly .ft2 b{display:block;font-family:var(--f-disp);font-size:1.1rem;line-height:1.15;color:var(--fg)}
+.fly .ft2 span{display:block;font-size:.8rem;color:var(--mut);margin-top:.2rem}
+.fly .ft2 i{display:block;font-style:normal;font-size:.74rem;color:var(--dim);
+  margin-top:.45rem;line-height:1.5}
 .maplink{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1rem}
 .maplink a{display:inline-flex;align-items:center;gap:.45rem;text-decoration:none;
   font-size:.9rem;font-weight:700;padding:.6rem 1rem;border-radius:999px;
@@ -1155,7 +1168,7 @@ footer.foot p{margin:0;max-width:62ch}
       <div class="sign far" role="button" tabindex="0" aria-expanded="false" data-r="vt">
         <span class="tm2">14:30</span>
         <span class="bd2"><b><span class="fr">VAL THORENS</span><span class="he">ואל טורנס</span></b>
-          <span class="rt2"><i class="disc"></i> <em>Mont de la Chambre</em> <u>→</u> <em>Méribel-Mottaret</em> <u>→</u> <em>Méribel Centre</em> <u>→</u> <em>Rhodos</em> <u>→</u> <em>Loze</em></span>
+          <span class="rt2"><i class="disc"></i> <em>Mont de la Chambre</em> <u>→</u> <em>Méribel-Mottaret</em> <u>→</u> <em>Méribel Centre</em> <u>→</u> <em>Altiport</em> <u>→</u> <em>Loze</em></span>
           <span class="note2">3 רכבלים · כשעתיים</span></span>
         <svg class="chev2" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
       </div>
@@ -1163,7 +1176,7 @@ footer.foot p{margin:0;max-width:62ch}
       <div class="sign mid s2" role="button" tabindex="0" aria-expanded="false" data-r="lm">
         <span class="tm2">15:00</span>
         <span class="bd2"><b><span class="fr">LES MENUIRES</span><span class="he">לה מנואר</span></b>
-          <span class="rt2"><i class="disc"></i> <em>Mont de la Chambre</em> <u>→</u> <em>Méribel-Mottaret</em> <u>→</u> <em>Méribel Centre</em> <u>→</u> <em>Rhodos</em> <u>→</u> <em>Loze</em></span>
+          <span class="rt2"><i class="disc"></i> <em>Tougnète</em> <u>→</u> <em>Méribel Centre</em> <u>→</u> <em>Altiport</em> <u>→</u> <em>Loze</em></span>
           <span class="note2">3 רכבלים</span></span>
         <svg class="chev2" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
       </div>
@@ -1171,7 +1184,7 @@ footer.foot p{margin:0;max-width:62ch}
       <div class="sign mid s3" role="button" tabindex="0" aria-expanded="false" data-r="mb">
         <span class="tm2">15:30</span>
         <span class="bd2"><b><span class="fr">MÉRIBEL</span><span class="he">מריבל</span></b>
-          <span class="rt2"><i class="disc"></i> <em>Rhodos</em> <u>→</u> <em>Loze</em> <u>→</u> <em>Col de la Loze</em> <u>→</u> <em>Loze-est</em> <u>→</u> <em>Arolles</em> <u>→</u> <em>Folyères</em></span>
+          <span class="rt2"><i class="disc"></i> <em>Altiport</em> <u>→</u> <em>Loze</em> <u>→</u> <em>Dou des Lanches</em> <u>→</u> <em>Folyères</em></span>
           <span class="note2">2 רכבלים · ואז כחולים עד הבית</span></span>
         <svg class="chev2" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
       </div>
@@ -1179,8 +1192,8 @@ footer.foot p{margin:0;max-width:62ch}
       <div class="sign near s4" role="button" tabindex="0" aria-expanded="false" data-r="cv">
         <span class="tm2">16:00</span>
         <span class="bd2"><b><span class="fr">COURCHEVEL</span><span class="he">קורשבל</span></b>
-          <span class="rt2"><i class="disc"></i> <em>Col de la Loze</em> <u>→</u> <em>Dou des Lanches</em> <u>→</u> <em>La Tania</em></span>
-          <span class="note2">1—2 רכבלים</span></span>
+          <span class="rt2"><i class="disc"></i> <em>Chenus</em> <u>→</u> <em>Bouc-blanc</em> <u>→</u> <em>Folyères</em></span>
+          <span class="note2">רכבל אחד · ואז כחול עד הבית</span></span>
         <svg class="chev2" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
       </div>
       <div class="detail" id="d-cv"></div>
@@ -1191,6 +1204,17 @@ footer.foot p{margin:0;max-width:62ch}
       <a class="plain" href="https://www.les3vallees.com/en/live/lifts-and-trails-opening" target="_blank" rel="noopener">
         <svg class="ic"><use href="#i-lift"/></svg>מצב רכבלים חי</a>
     </div>
+    <button class="fly" id="flyCard" type="button">
+      <span class="fv">
+        <video src="video/3v-fly.mp4" poster="poster/3v-fly.jpg" muted loop playsinline preload="none"></video>
+        <span class="snd"><svg class="ic"><use href="#i-play"/></svg></span>
+      </span>
+      <span class="ft2">
+        <b>טיסה מעל שלושת העמקים</b>
+        <span>ואל טורנס ← מריבל ← לה טניה · 22 שניות</span>
+        <i>ההר כאן הוא ההר האמיתי — בנוי מנתוני גובה, לא ציור. המסלולים עצמם במפה שלמעלה.</i>
+      </span>
+    </button>
     <p class="pfoot"><i class="disc"></i>כל הדרכים הביתה הן מסלולים כחולים · השמות כאן הם <b>בדיוק מה שכתוב על השלטים בהר</b> · השעה היא <b>שעת יציאה</b>, לא שעת סגירה</p>
     <div class="warn">
       <svg class="tri" viewBox="0 0 48 44" aria-hidden="true">
@@ -2663,6 +2687,14 @@ footer.foot p{margin:0;max-width:62ch}
                              bar:"לה מונייר · גלול למעלה ולמטה" });
     });
   });
+  var flyCard = document.getElementById("flyCard");
+  if (flyCard) flyCard.addEventListener("click", function(){
+    openFeed([{ src:"video/3v-fly.mp4", poster:"poster/3v-fly.jpg",
+                t:"טיסה מעל שלושת העמקים", sub:"ואל טורנס ← מריבל ← לה טניה",
+                dl:"video/3v-fly.mp4" }], 0,
+             { tag:"fly", title:"שלושת העמקים", bar:"טיסה מעל ההר האמיתי" });
+  });
+
   var fx = document.getElementById("feedX");
   if (fx) fx.addEventListener("click", closeFeed);
 
