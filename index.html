@@ -266,6 +266,7 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 @media (prefers-reduced-motion:reduce){.rm-flow{animation:none}}
 .rm-dot{fill:#0B1522;stroke:#FFFFFF}
 .rm-dot.home{fill:#FFC53D;stroke:#0B1522}
+.rm-key[hidden]{display:none}
 .rm-key{display:flex;flex-wrap:wrap;gap:.3rem .85rem;justify-content:center;direction:rtl;
   padding:.5rem .7rem;background:#0A131E;border-top:1px solid var(--hair);font-size:.74rem}
 .rm-key span{display:inline-flex;align-items:center;gap:.38rem;white-space:nowrap;color:var(--mut)}
@@ -278,6 +279,8 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .rm-key .red{color:#D7352B}
 .rm-key .green{color:#2E9E46}
 .rm-key .black{color:#1A2230}
+.rm-how{display:block;width:100%;cursor:pointer;border:0;border-top:1px solid var(--hair);
+  background:#111C28;color:var(--fg);font:700 .88rem/1 var(--f-ui);padding:.8rem .6rem}
 .rm-lb{font-family:var(--f-mono);font-weight:700;fill:#fff;
   paint-order:stroke;stroke:#0A1420;stroke-linejoin:round}
 
@@ -290,6 +293,7 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
   background:#0A131E;border-top:1px solid var(--hair);scrollbar-width:none;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%);
   mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%)}
+.om-chips[hidden]{display:none}
 .om-chips::-webkit-scrollbar{display:none}
 /* each one is a little slope sign, same board as the signposts above */
 .om-chips button{flex:0 0 auto;cursor:pointer;border:0;text-align:start;
@@ -303,6 +307,33 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .om-chips button[aria-pressed="true"] .he{color:#49535E;opacity:1}
 .om-hint{position:absolute;inset-inline:0;bottom:.6rem;text-align:center;direction:rtl;
   font-size:.74rem;color:var(--mut);pointer-events:none;text-shadow:0 1px 4px #000}
+/* walk the way there, one leg at a time */
+.om-how{position:absolute;z-index:5;inset-inline-start:.7rem;bottom:.7rem;direction:rtl;
+  display:inline-flex;align-items:center;gap:.4rem;cursor:pointer;
+  font:700 .82rem/1 var(--f-ui);color:#15202C;background:#F5F1E7;border:0;
+  border-radius:999px;padding:.5rem .85rem;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.om-how[hidden]{display:none}
+.om-how svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round}
+.om-step{background:#0A131E;border-top:1px solid var(--hair);padding:.75rem .9rem .85rem;direction:rtl}
+.om-step[hidden]{display:none}
+.om-step .sh{display:flex;align-items:center;gap:.5rem;margin-bottom:.25rem}
+.om-step .sh b{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;color:var(--dim);
+  direction:ltr;unicode-bidi:isolate}
+.om-step .sh span{font-size:.76rem;font-weight:700;border-radius:999px;padding:.15rem .55rem;
+  color:#15202C;background:#FFC53D}
+.om-step .sh span.blue{background:#1C6FD4;color:#fff}
+.om-step .sh span.red{background:#D7352B;color:#fff}
+.om-step .sh span.green{background:#2E9E46;color:#fff}
+.om-step .sn{font-family:var(--f-body);font-weight:700;font-size:1.12rem;line-height:1.2;
+  direction:ltr;unicode-bidi:isolate;text-align:right}
+.om-step .sa{font-size:.8rem;color:var(--mut);margin-top:.2rem;
+  direction:ltr;unicode-bidi:isolate;text-align:right}
+.om-step .sbtns{display:flex;gap:.5rem;margin-top:.7rem}
+.om-step .sbtns button{flex:1;cursor:pointer;font:700 .88rem/1 var(--f-ui);
+  border-radius:11px;padding:.65rem .5rem;border:1px solid var(--edge);
+  background:rgba(255,255,255,.06);color:var(--fg)}
+.om-step .sbtns button.go{background:#F5F1E7;color:#15202C;border-color:#F5F1E7}
+.om-step .sbtns button:disabled{opacity:.35;cursor:default}
 
 /* ── payment keys: who has paid for the house ── */
 .tnote{font-size:.82rem;color:var(--dim);margin:1rem 0 0}
@@ -1271,7 +1302,20 @@ footer.foot p{margin:0;max-width:62ch}
     <button class="ov-x" id="omapX" type="button" aria-label="סגור"><svg class="ic"><use href="#i-x"/></svg></button>
     <div class="ov-ttl"><b>המפה הרשמית</b><span>גררו להזזה · צביטה להגדלה</span></div>
   </div>
-  <div class="om-stage" id="omStage"><p class="om-hint">כבל צהוב מנוקד = רכבל · קו צבעוני = מסלול, בצבע הדרגה שלו</p></div>
+  <div class="om-stage" id="omStage">
+    <p class="om-hint" id="omHint">כבל צהוב מנוקד = רכבל · קו צבעוני = מסלול, בצבע הדרגה שלו</p>
+    <button class="om-how" id="omHow" type="button">
+      <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>איך מגיעים</button>
+  </div>
+  <div class="om-step" id="omStep" hidden>
+    <div class="sh"><b id="omStepN">1 / 1</b><span id="omStepKind">—</span></div>
+    <div class="sn" id="omStepName">—</div>
+    <div class="sa" id="omStepAlt">—</div>
+    <div class="sbtns">
+      <button type="button" id="omPrev">הקודם</button>
+      <button type="button" id="omNext" class="go">הבא</button>
+    </div>
+  </div>
   <div class="om-chips" id="omChips"></div>
 </div>
 
@@ -1885,15 +1929,35 @@ footer.foot p{margin:0;max-width:62ch}
                  .concat(SEG_MB2LOZE).concat(SEG_HOME),
           stops: [[3470,1215,"Val Thorens"],[2870,975,"Col de la Chambre"],
                   [2290,1795,"Mottaret"],[2200,2055,"Méribel Centre"],
-                  [1485,1663,"Col de la Loze"],[1355,2290,"La Tania",1]] },
+                  [1760,1905,"Altiport"],[1485,1663,"Col de la Loze"],
+                  [1355,2290,"La Tania",1]] },
     lm: { segs: [["lift","","Tougnète 1 · 2",[[3790,1815],[3300,1690],[2820,1570]]],
                  ["ski","blue","Lièvre",
                    [[2820,1570],[2700,1662],[2580,1762],[2450,1872],[2340,1962],[2200,2055]]]]
                  .concat(SEG_MB2LOZE).concat(SEG_HOME),
           stops: [[3790,1815,"Les Menuires"],[2820,1570,"Tougnète"],
-                  [2200,2055,"Méribel Centre"],[1485,1663,"Col de la Loze"],
-                  [1355,2290,"La Tania",1]] }
+                  [2200,2055,"Méribel Centre"],[1760,1905,"Altiport"],
+                  [1485,1663,"Col de la Loze"],[1355,2290,"La Tania",1]] }
   };
+  /* every altitude here is printed on the official map; 0 = not printed */
+  var ALTS = {
+    "Val Thorens":[2300,1], "Les Menuires":[1850,1], "Col de la Chambre":[2850,1],
+    "Mottaret":[1750,1], "Méribel Centre":[1450,1], "Altiport":[1700,0],
+    "Col de la Loze":[2304,1], "La Tania":[1400,1], "Courchevel 1850":[1850,1],
+    "Chenus":[2240,1], "Tougnète":[2437,1]
+  };
+  function stopNear(key, pt){
+    var best = null, bd = 70;
+    (MR[key] ? MR[key].stops : []).forEach(function(st){
+      var d = Math.sqrt(Math.pow(st[0]-pt[0],2) + Math.pow(st[1]-pt[1],2));
+      if (d < bd){ bd = d; best = st[2]; }
+    });
+    return best;
+  }
+  function altTxt(name){
+    var a = ALTS[name];
+    return a ? name + " " + (a[1] ? "" : "≈") + a[0].toLocaleString("en-US") + " m" : name;
+  }
   function allPts(key){
     var out = [];
     (MR[key] ? MR[key].segs : []).forEach(function(sg){ out = out.concat(sg[3]); });
@@ -1932,7 +1996,7 @@ footer.foot p{margin:0;max-width:62ch}
              '" width="' + sz.toFixed(1) + '" height="' + sz.toFixed(1) + '"/>';
   }
   /* draw the route over the real map; vb = [x,y,w,h] of the view */
-  function mapSVG(key, vb, cls, pxw){
+  function mapSVG(key, vb, cls, pxw, focus){
     var r = MR[key]; if (!r) return "";
     var u = vb[2] / (pxw || 360);            /* map units per screen pixel at this zoom */
     var g = '<svg class="' + (cls || "") + '" viewBox="' + vb.map(function(v){ return v.toFixed(0); }).join(" ") +
@@ -1940,23 +2004,31 @@ footer.foot p{margin:0;max-width:62ch}
             '<image href="map/3v.jpg" x="0" y="0" width="' + MAPW + '" height="' + MAPH + '"/>' +
             '<rect x="0" y="0" width="' + MAPW + '" height="' + MAPH + '" fill="#071018" opacity=".4"/>';
     var badges = "";
-    r.segs.forEach(function(sg){
+    r.segs.forEach(function(sg, si){
       var d = smooth(sg[3]);
+      var dim = (focus != null && focus !== si) ? ' opacity=".22"' : "";
       if (sg[0] === "lift"){
-        g += '<path class="rm-case" d="' + d + '" stroke-width="' + (u*13).toFixed(1) + '"/>' +
+        g += '<g' + dim + '><path class="rm-case" d="' + d + '" stroke-width="' + (u*13).toFixed(1) + '"/>' +
              '<path class="rm-cable" d="' + d + '" stroke-width="' + (u*7).toFixed(1) + '"/>' +
              '<path class="rm-hang" d="' + d + '" stroke-width="' + (u*7).toFixed(1) +
-               '" stroke-dasharray="' + (u*2.2).toFixed(1) + ' ' + (u*9).toFixed(1) + '"/>';
-        badges += liftBadge(sg[3], u);
+               '" stroke-dasharray="' + (u*2.2).toFixed(1) + ' ' + (u*9).toFixed(1) + '"/></g>';
+        if (focus == null || focus === si) badges += liftBadge(sg[3], u);
       } else {
-        g += '<path class="rm-case" d="' + d + '" stroke-width="' + (u*14).toFixed(1) + '"/>' +
+        g += '<g' + dim + '><path class="rm-case" d="' + d + '" stroke-width="' + (u*14).toFixed(1) + '"/>' +
              '<path class="rm-run ' + sg[1] + '" d="' + d + '" stroke-width="' + (u*8.5).toFixed(1) + '"/>' +
              '<path class="rm-flow" d="' + d + '" stroke-width="' + (u*2.4).toFixed(1) +
-               '" stroke-dasharray="' + (u*8).toFixed(1) + ' ' + (u*26).toFixed(1) + '"/>';
+               '" stroke-dasharray="' + (u*8).toFixed(1) + ' ' + (u*26).toFixed(1) + '"/></g>';
       }
     });
     g += badges;
+    var only = null;
+    if (focus != null){
+      var fp = r.segs[focus][3];
+      only = [fp[0], fp[fp.length-1]];
+    }
     r.stops.forEach(function(st){
+      if (only && !only.some(function(q){
+            return Math.sqrt(Math.pow(st[0]-q[0],2) + Math.pow(st[1]-q[1],2)) < 70; })) return;
       /* keep the label inside the view even when its stop sits at the edge */
       var half = st[2].length * u * 13 * 0.3 + u * 6,
           lx = Math.min(Math.max(st[0], vb[0] + half), vb[0] + vb[2] - half),
@@ -1992,7 +2064,8 @@ footer.foot p{margin:0;max-width:62ch}
       el.innerHTML = mapSVG(key, mapBox(allPts(key), .06), "", w) +
         '<button class="rm-open" type="button"><svg viewBox="0 0 24 24">' +
         '<path d="M15 3h6v6M21 3l-8 8M9 21H3v-6M3 21l8-8"/></svg>המפה המלאה</button>' +
-        mapKey(key);
+        mapKey(key) +
+        '<button class="rm-how" type="button">איך מגיעים — שלב אחרי שלב</button>';
     });
   }
 
@@ -2000,19 +2073,23 @@ footer.foot p{margin:0;max-width:62ch}
   var omOv = document.getElementById("omap"),
       omStage = document.getElementById("omStage"),
       omChips = document.getElementById("omChips");
-  var omKey = "vt", omVB = null;
+  var omKey = "vt", omVB = null, omStepIdx = -1;
   var RNAMES = { vt:["VAL THORENS","ואל טורנס"], lm:["LES MENUIRES","לה מנואר"],
                  mb:["MÉRIBEL","מריבל"], cv:["COURCHEVEL","קורשבל 1850"] };
   function omDraw(){
     var old = omStage.querySelector("svg");
     if (old) old.remove();
     omStage.insertAdjacentHTML("afterbegin",
-      mapSVG(omKey, omVB, "", omStage.getBoundingClientRect().width));
+      mapSVG(omKey, omVB, "", omStage.getBoundingClientRect().width, omStepIdx < 0 ? null : omStepIdx));
   }
   function omOpen(key){
     if (!omOv) return;
     omKey = key || omKey;
     omOv.hidden = false;
+    omStepIdx = -1;
+    if (omStep){ omStep.hidden = true; omChips.hidden = false; }
+    if (omHint) omHint.hidden = false;
+    if (omHow) omHow.hidden = false;
     omVB = mapBox(allPts(omKey), .10);
     var k = omOv.querySelector(".rm-key");
     if (k) k.remove();
@@ -2024,6 +2101,49 @@ footer.foot p{margin:0;max-width:62ch}
     omDraw();
   }
   function omClose(){ if (omOv){ omOv.hidden = true; document.body.style.overflow = ""; } }
+
+  var omStep  = document.getElementById("omStep"),
+      omHow   = document.getElementById("omHow"),
+      omHint  = document.getElementById("omHint");
+  function omShowStep(i){
+    var segs = MR[omKey].segs;
+    omStepIdx = Math.max(0, Math.min(segs.length - 1, i));
+    var sg = segs[omStepIdx], lift = sg[0] === "lift";
+    omVB = mapBox(sg[3], .55);
+    document.getElementById("omStepN").textContent = (omStepIdx + 1) + " / " + segs.length;
+    var kind = document.getElementById("omStepKind");
+    kind.textContent = lift ? "רכבל" : (GKEY[sg[1]] || "מסלול");
+    kind.className = lift ? "" : sg[1];
+    document.getElementById("omStepName").textContent = sg[2];
+    var a = stopNear(omKey, sg[3][0]), b = stopNear(omKey, sg[3][sg[3].length-1]);
+    document.getElementById("omStepAlt").textContent =
+      (a ? altTxt(a) : "") + (a && b ? "  →  " : a ? "  →" : b ? "→  " : "") + (b ? altTxt(b) : "");
+    document.getElementById("omPrev").disabled = omStepIdx === 0;
+    var nx = document.getElementById("omNext");
+    nx.textContent = omStepIdx === segs.length - 1 ? "הגעתם · חזרה למפה" : "הבא";
+    omStep.hidden = false; omChips.hidden = true;
+    var k0 = omOv.querySelector(".rm-key"); if (k0) k0.hidden = true;
+    if (omHint) omHint.hidden = true;
+    if (omHow) omHow.hidden = true;
+    omDraw();
+  }
+  function omStepOff(){
+    omStepIdx = -1;
+    omStep.hidden = true; omChips.hidden = false;
+    var k1 = omOv.querySelector(".rm-key"); if (k1) k1.hidden = false;
+    if (omHint) omHint.hidden = false;
+    if (omHow) omHow.hidden = false;
+    omVB = mapBox(allPts(omKey), .10);
+    omDraw();
+  }
+  if (omHow){
+    omHow.addEventListener("click", function(){ omShowStep(0); });
+    document.getElementById("omPrev").addEventListener("click", function(){ omShowStep(omStepIdx - 1); });
+    document.getElementById("omNext").addEventListener("click", function(){
+      if (omStepIdx >= MR[omKey].segs.length - 1) omStepOff();
+      else omShowStep(omStepIdx + 1);
+    });
+  }
   if (omOv){
     Object.keys(RNAMES).forEach(function(k){
       var b = document.createElement("button");
@@ -2085,10 +2205,12 @@ footer.foot p{margin:0;max-width:62ch}
     }, { passive:false });
   }
   document.addEventListener("click", function(e){
-    var b = e.target.closest && e.target.closest(".rm-open");
-    if (!b) return;
-    var holder = b.closest(".rmap");
+    if (!e.target.closest) return;
+    var b = e.target.closest(".rm-open"), hw = e.target.closest(".rm-how");
+    if (!b && !hw) return;
+    var holder = (b || hw).closest(".rmap");
     omOpen(holder && holder.getAttribute("data-r"));
+    if (hw) setTimeout(function(){ omShowStep(0); }, 30);
   });
 
   function routeHTML(legs, key){
