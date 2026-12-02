@@ -24,3 +24,6 @@ Materials received: (logged below as they arrive)
   * Hal"a: text says "חמישי | כ"ט כסלו | 9.12.26" -> 9.12 is Wednesday; flyer "חמישי | ל' כסלו | 10.12.26" is correct
   * text "רוג'ום אנקנה" vs flyer "רוג'ום אנקה"
   * text show "האור שבי" vs flyer "האוצר שבי"
+
+## 03 - חוות הל"ה (footage)
+- src/03-halah-farm/video.mov: 4.5s vertical (464x848, low-res), landscape with Israeli flag and farm sign, blue sky. B-roll for the farms event (item 02, 10.12.26).
