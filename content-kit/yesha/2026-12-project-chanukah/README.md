@@ -1,7 +1,7 @@
 # פרויקט חנוכה יש"ע (internal project name - not to appear on the designs)
 Deliverables: story, summary video, slide post (carousel) summarising everything,
 plus an events list for Telegram/distribution (which city/settlement, which day, details per event).
-Status: collecting materials from the client. Do NOT export until the client says to continue.
+Status: ON HOLD (frozen 2.12.26). Client may send more, then we design. Do NOT export until the client says to continue.
 Materials received: (logged below as they arrive)
 
 ## 01 - גבעת זאב (מתנ"ס/מרכז קהילתי + עיריית גבעת זאב)
@@ -61,3 +61,12 @@ Materials received: (logged below as they arrive)
 ## 09 - דוברות עיריית אריאל: "פארק אתגרי 2.mp4" (Drive)
 - src/09-ariel-spokes/park-atgari-2.mp4: 16.2s, 4K 60fps drone shot slowly circling the adventure park (rope/climbing tower, paths, pine hills).
 - Fits Ariel item 05: 11.12.26 "אריאל חוגגת חנוכה בטבע ... התנסות אתגרית במתקני הפארק". Credit: דוברות עיריית אריאל.
+
+## Open items before design
+- Givat Zeev: event list (inside the two booklets) - not received
+- Jordan Valley: per-day/place schedule (website) + photos (credits משק אורן / שניר לוי) - not received
+- Facebook post (item 08): content not readable - need text/media
+- Unlabeled videos (item 07): location + credit
+- Name spelling: רוג'ום אנקה / אנקנה / א-נאקה
+- Text vs flyer: Hal"a farm date (flyer 10.12 Thu is correct), show name "האוצר שבי"
+- Ariel: 30.11 + 3.12 events are before Chanukah -> suggest leaving out
