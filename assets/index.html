@@ -329,6 +329,21 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .detail{display:none;margin:-.3rem 0 .75rem;padding:.9rem 1rem .95rem;border-radius:12px;
   background:rgba(255,255,255,.045);border:1px solid var(--edge-soft)}
 .sign[aria-expanded="true"] + .detail{display:block}
+/* three valleys side by side, the ridges between them, and where you cross */
+.vmap{display:block;width:100%;height:auto;margin-bottom:.55rem;overflow:visible}
+.vmap .vcol{stroke:rgba(255,255,255,.07);stroke-width:26;stroke-linecap:round}
+.vmap .vname{fill:var(--dim);font-size:7.5px;font-family:var(--f-mono);letter-spacing:.08em}
+.vmap .lnk{stroke:rgba(255,255,255,.14);stroke-width:1.6;fill:none}
+.vmap .lnk.on{stroke:var(--ice);stroke-width:2.6}
+.vmap .sp{fill:var(--night);stroke:rgba(255,255,255,.3);stroke-width:1.6}
+.vmap .sp.on{stroke:var(--ice);stroke-width:2.2}
+.vmap .sp.home{fill:var(--ice);stroke:#fff}
+.vmap .tx2{fill:var(--mut);font-size:7.5px}
+.vmap .tx2.on{fill:var(--fg);font-weight:700}
+.vmap .col2{fill:#F2C230;stroke:#15202C;stroke-width:1.4}
+.vmap .cname{fill:var(--mut);font-size:7px;font-family:var(--f-mono)}
+.vmap .cname.on{fill:#F2C230}
+.vmap .compass{fill:var(--dim);font-size:7px;font-family:var(--f-mono);letter-spacing:.1em}
 .prof{display:block;width:100%;height:118px;margin-bottom:.6rem;overflow:visible}
 .prof .ln-lift{stroke:var(--ice);stroke-width:3;fill:none;stroke-linecap:round}
 .prof .ln-ski{stroke:#9FB8CC;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-dasharray:1 5}
@@ -1519,6 +1534,69 @@ footer.foot p{margin:0;max-width:62ch}
          ["ski","La Tania",1400,0,"Col de la Loze · Loze-est · Arolles · Folyères"]]
   };
 
+  /* the three valleys, west to east, as the sources put them */
+  var VAL = [
+    {he:"בלוויל", fr:"BELLEVILLE", spots:[["vt","Val Thorens",2300],["lm","Les Menuires",1850]]},
+    {he:"לה זאלו", fr:"ALLUES",     spots:[["mot","Méribel-Mottaret",1750],["mb","Méribel",1450]]},
+    {he:"סן־בון",  fr:"SAINT-BON",  spots:[["cv","Courchevel",1850],["lt","La Tania",1400]]}
+  ];
+  var COLS = [
+    ["mdc","Mont de la Chambre",2850,0],   /* ridge between valley 0 and 1 */
+    ["cdl","Col de la Loze",2304,1]        /* ridge between valley 1 and 2 */
+  ];
+  /* which nodes each way home actually touches */
+  var PATHS = {
+    vt: ["vt","mdc","mot","mb","cdl","lt"],
+    lm: ["lm","mdc","mot","mb","cdl","lt"],
+    mb: ["mb","cdl","lt"],
+    cv: ["cv","cdl","lt"]
+  };
+
+  function valleyMap(key){
+    var W = 320, H = 200, top = 26, bot = H - 36, LO = 1330, HI = 2920;
+    var path = PATHS[key] || [], on = {};
+    path.forEach(function(id){ on[id] = true; });
+    function y(alt){ return bot - (alt - LO)/(HI - LO)*(bot - top); }
+    var xs = [54, 160, 266], pos = {};
+
+    var g = '<svg class="vmap" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">';
+    VAL.forEach(function(v, i){
+      g += '<line class="vcol" x1="' + xs[i] + '" y1="' + (top + 6) + '" x2="' + xs[i] + '" y2="' + bot + '"/>';
+      g += '<text class="vname" x="' + xs[i] + '" y="' + (H - 8) + '" text-anchor="middle">' + v.fr + '</text>';
+      /* higher spot labels above, lower one below, so the two never collide */
+      v.spots.forEach(function(sp, si){
+        pos[sp[0]] = { x: xs[i], y: y(sp[2]), label: sp[1], above: si === 0 };
+      });
+    });
+    COLS.forEach(function(c){
+      pos[c[0]] = { x: (xs[c[3]] + xs[c[3]+1])/2, y: y(c[2]), label: c[1], col: true };
+    });
+
+    for (var i=1;i<path.length;i++){
+      var a = pos[path[i-1]], b = pos[path[i]];
+      if (!a || !b) continue;
+      g += '<path class="lnk on" d="M' + a.x + ' ' + a.y + ' L' + b.x + ' ' + b.y + '"/>';
+    }
+
+    Object.keys(pos).forEach(function(id){
+      var q = pos[id], lit = !!on[id];
+      if (q.col){
+        g += '<rect class="col2" x="' + (q.x-5) + '" y="' + (q.y-5) + '" width="10" height="10" rx="2" ' +
+             'transform="rotate(45 ' + q.x + ' ' + q.y + ')" opacity="' + (lit ? 1 : .35) + '"/>' +
+             '<text class="cname' + (lit ? " on" : "") + '" x="' + q.x + '" y="' + (q.y - 10) +
+             '" text-anchor="middle">' + q.label + '</text>';
+      } else {
+        g += '<circle class="sp' + (lit ? " on" : "") + (id === "lt" ? " home" : "") +
+             '" cx="' + q.x + '" cy="' + q.y + '" r="4.2"/>' +
+             '<text class="tx2' + (lit ? " on" : "") + '" x="' + q.x + '" y="' +
+             (q.above ? q.y - 9 : q.y + 15) + '" text-anchor="middle">' + q.label + '</text>';
+      }
+    });
+    g += '<text class="compass" x="6" y="12">מערב</text>' +
+         '<text class="compass" x="' + (W-6) + '" y="12" text-anchor="end">מזרח</text>';
+    return g + '</svg>';
+  }
+
   function profile(legs){
     var W = 300, H = 104, pad = 14;
     var alts = legs.map(function(l){ return l[2]; });
@@ -1548,8 +1626,8 @@ footer.foot p{margin:0;max-width:62ch}
     return svg + '</svg>';
   }
 
-  function routeHTML(legs){
-    var html = profile(legs) + '<ul class="stepl">';
+  function routeHTML(legs, key){
+    var html = valleyMap(key) + profile(legs) + '<ul class="stepl">';
     legs.forEach(function(l, i){
       if (i === 0){
         html += '<li><span class="ar">•</span><span class="nmf">' + l[1] +
@@ -1562,7 +1640,7 @@ footer.foot p{margin:0;max-width:62ch}
               '<span class="kd">' + (up ? "רכבל" : "גלישה") + '</span>' +
               '<span class="al">' + (l[3] === -1 ? "—" : (l[3] === 0 ? "≈" : "") + l[2].toLocaleString("en-US")) + '</span></li>';
     });
-    return html + '</ul><p class="dnote">תרשים גובה, <b>לא מפה</b> — אין כאן ימין ושמאל. ' +
+    return html + '</ul><p class="dnote">למעלה: שלושת העמקים ממערב למזרח, והיהלומים הצהובים הם <b>נקודות החצייה ברכס</b>. מתחת: פרופיל גובה. <b>שניהם תרשימים, לא מפה</b> — המרחקים אינם לפי קנה מידה. ' +
            'הקו הרציף הוא רכבל, המקווקו גלישה. גבהים עם ≈ הם קירוב שלא הצלחתי לאמת.</p>';
   }
 
@@ -1572,7 +1650,7 @@ footer.foot p{margin:0;max-width:62ch}
     var filled = false;
     function toggle(){
       var open = sign.getAttribute("aria-expanded") === "true";
-      if (!open && !filled){ box.innerHTML = routeHTML(LEGS[key]); filled = true; }
+      if (!open && !filled){ box.innerHTML = routeHTML(LEGS[key], key); filled = true; }
       sign.setAttribute("aria-expanded", open ? "false" : "true");
     }
     sign.addEventListener("click", toggle);
