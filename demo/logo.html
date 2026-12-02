@@ -5,11 +5,11 @@
 <title>לוגו · סקי 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
 <style>
   :root{
     --night:#0A1119; --cream:#F5F1E7; --ink:#15202C;
-    --gold:#FFC53D; --ice:#8FC7F2; --deep:#16222F;
+    --gold:#FFC53D; --ice:#8FC7F2; --deep:#16222F; --blue:#1C6FD4;
     --f-disp:"Secular One",system-ui,sans-serif;
     --f-body:"Assistant",system-ui,sans-serif;
     --f-mono:"IBM Plex Mono",monospace;
@@ -20,142 +20,182 @@
   .slot{width:420px}
   .tag{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.2em;color:#6C8198;
     direction:ltr;text-align:center;margin:0 0 10px}
-  .stage{width:420px;height:420px;display:grid;place-items:center;border-radius:18px;
+  .stage{width:420px;height:430px;display:grid;place-items:center;border-radius:18px;
     background:radial-gradient(120% 100% at 50% 0,#16222F,#080E16 72%);
-    border:1px solid rgba(255,255,255,.07)}
+    border:1px solid rgba(255,255,255,.07);overflow:hidden}
 
-  /* ── A · חותם עגול ── */
-  .seal{width:330px;height:330px;border-radius:50%;position:relative;overflow:hidden;
-    background:var(--cream);color:var(--ink);display:grid;place-items:center;
-    box-shadow:0 24px 50px rgba(0,0,0,.6)}
-  .seal::after{content:"";position:absolute;inset:11px;border-radius:50%;
-    border:2px solid rgba(21,32,44,.28)}
-  .seal .mid{text-align:center;z-index:2;padding-top:6px}
-  .seal .yr{font-family:var(--f-mono);font-weight:600;font-size:3.1rem;line-height:.9;
-    letter-spacing:.02em;direction:ltr}
-  .seal .ski{font-family:var(--f-disp);font-size:1.5rem;line-height:1;margin-top:2px}
-  .seal .rule{width:116px;height:2px;background:var(--ink);opacity:.5;margin:9px auto}
-  .seal .pl{font-family:var(--f-body);font-weight:800;font-size:.84rem;letter-spacing:.12em;
+  /* ── A · סמן מסלול: הדיסקה שמסמנת פיסט בצרפת ── */
+  .mark{position:relative;width:260px;height:360px}
+  .mark .pole{position:absolute;left:50%;top:84px;bottom:0;width:13px;margin-left:-6.5px;
+    border-radius:7px;background:linear-gradient(90deg,#4D5863,#A9B6C2 38%,#78848F 62%,#424C56)}
+  .mark .disc{position:absolute;left:50%;top:0;width:250px;height:250px;margin-left:-125px;
+    border-radius:50%;background:var(--blue);display:grid;place-items:center;text-align:center;
+    box-shadow:0 20px 44px rgba(0,0,0,.6),inset 0 0 0 9px rgba(255,255,255,.95)}
+  .mark .disc .in{padding:0 26px}
+  .mark .n{font-family:var(--f-mono);font-weight:700;font-size:2.9rem;line-height:.9;color:#fff;
+    direction:ltr;letter-spacing:.01em}
+  .mark .nm{font-family:var(--f-body);font-weight:800;font-size:1.02rem;letter-spacing:.12em;
+    color:#fff;direction:ltr;margin-top:8px;line-height:1.1}
+  .mark .he{font-family:var(--f-disp);font-size:1.12rem;color:#DCEBFA;margin-top:7px}
+  .mark .plate{position:absolute;left:50%;top:272px;width:214px;margin-left:-107px;
+    background:var(--cream);color:var(--ink);border-radius:4px;padding:7px 10px;
+    font-family:var(--f-mono);font-weight:600;font-size:.68rem;letter-spacing:.12em;
+    direction:ltr;text-align:center;box-shadow:0 10px 22px rgba(0,0,0,.5)}
+
+  /* ── B · פורפה: כרטיס הסקי ── */
+  .pass{width:238px;height:366px;border-radius:14px;overflow:hidden;position:relative;
+    background:linear-gradient(168deg,#1F77D8,#17407B 58%,#0E2games);
+    background:linear-gradient(168deg,#2C8AE8,#164A8C 56%,#0D2546);
+    box-shadow:0 24px 50px rgba(0,0,0,.66);color:#fff;
+    display:flex;flex-direction:column}
+  .pass .top{padding:14px 15px 0;display:flex;justify-content:space-between;align-items:flex-start;
+    font-family:var(--f-mono);font-size:.58rem;letter-spacing:.17em;direction:ltr;color:#BBD9F6}
+  .pass .mt{position:absolute;left:0;right:0;top:92px;opacity:.22}
+  .pass .mid{margin-top:auto;padding:0 15px 13px}
+  .pass .he{font-family:var(--f-disp);font-size:1.52rem;line-height:1.05}
+  .pass .fr{font-family:var(--f-body);font-weight:800;font-size:.78rem;letter-spacing:.14em;
+    direction:ltr;color:#CFE6FC;margin-top:5px}
+  .pass .yr{font-family:var(--f-mono);font-weight:700;font-size:2.5rem;line-height:.9;
+    direction:ltr;margin-top:12px}
+  .pass .strip{background:rgba(0,0,0,.33);padding:9px 15px;display:flex;
+    justify-content:space-between;align-items:center}
+  .pass .strip span{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.13em;direction:ltr;
+    color:#CFE6FC}
+  .pass .bars{display:flex;gap:1.6px;height:20px;align-items:stretch}
+  .pass .bars i{display:block;background:#fff;opacity:.9;border-radius:1px}
+
+  /* ── C · הפרופיל האמיתי של הדרך הביתה ── */
+  .prof{width:360px;text-align:center}
+  .prof .kick{font-family:var(--f-mono);font-size:.63rem;letter-spacing:.32em;color:var(--gold);
+    direction:ltr;margin-bottom:13px}
+  .prof .he{font-family:var(--f-disp);font-size:2.5rem;line-height:1;color:#fff}
+  .prof .he em{font-style:normal;font-family:var(--f-mono);font-weight:700;color:var(--gold);
+    direction:ltr;unicode-bidi:isolate}
+  .prof .chart{position:relative;margin:16px 0 0}
+  .prof svg{width:100%;display:block}
+  .prof .hi,.prof .lo{position:absolute;font-family:var(--f-mono);font-size:.62rem;
+    letter-spacing:.08em;color:#9FB6CC;direction:ltr}
+  .prof .hi{top:-4px;left:4px}
+  .prof .lo{bottom:16px;right:4px}
+  .prof .base{display:flex;justify-content:space-between;align-items:center;margin-top:9px;
+    border-top:1px solid rgba(255,255,255,.14);padding-top:9px;
+    font-family:var(--f-mono);font-size:.63rem;letter-spacing:.13em;color:#BCCEE0;direction:ltr}
+  .prof .nm{font-family:var(--f-body);font-weight:800;font-size:.84rem;letter-spacing:.16em;
+    color:#fff;direction:ltr;margin-top:12px}
+
+  /* ── D · חותמת דרכון ── */
+  .stamp{width:316px;height:206px;transform:rotate(-7deg);position:relative;
+    border:4px solid #2E63A8;border-radius:7px;color:#2E63A8;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:3px;text-align:center;padding:12px 18px;
+    box-shadow:0 0 0 1px rgba(46,99,168,.3) inset}
+  .stamp::before{content:"";position:absolute;inset:7px;border:1.6px solid #2E63A8;border-radius:4px;
+    opacity:.6}
+  .stamp .arr{font-family:var(--f-mono);font-weight:700;font-size:.64rem;letter-spacing:.34em;
     direction:ltr}
-  .seal .he{font-family:var(--f-body);font-weight:600;font-size:.92rem;margin-top:3px}
-  .seal .ridge{position:absolute;left:0;right:0;bottom:0;height:62px;opacity:.13}
-  .seal .arcwrap{position:absolute;inset:0}
-  .seal text{font-family:var(--f-body);font-weight:800;font-size:13.5px;letter-spacing:.26em;
-    fill:#15202C}
-
-  /* ── B · שלט מדרון ── */
-  .sign{width:360px;background:var(--cream);color:var(--ink);padding:24px 26px 24px 54px;
-    clip-path:polygon(0 50%,34px 0,100% 0,100% 100%,34px 100%);
-    box-shadow:0 22px 46px rgba(0,0,0,.62);position:relative}
-  .sign .fr{display:block;font-family:var(--f-body);font-weight:800;font-size:1.42rem;
-    line-height:1.05;direction:ltr;text-align:right;letter-spacing:-.01em}
-  .sign .he{display:block;font-family:var(--f-disp);font-size:1.26rem;margin-top:4px;color:#1D2A38}
-  .sign .ft{display:flex;justify-content:space-between;align-items:center;margin-top:14px;
-    padding-top:11px;border-top:2px solid rgba(21,32,44,.2);
-    font-family:var(--f-mono);font-size:.72rem;letter-spacing:.16em;direction:ltr}
-  .sign .ft b{font-weight:600}
-
-  /* ── C · טלאי משולש ── */
-  .patch{width:300px;height:330px;position:relative;filter:drop-shadow(0 20px 42px rgba(0,0,0,.6))}
-  .patch .body{position:absolute;inset:0;background:var(--deep);
-    clip-path:polygon(50% 0,100% 15%,100% 74%,50% 100%,0 74%,0 15%);
-    border:0}
-  .patch .edge{position:absolute;inset:8px;clip-path:polygon(50% 0,100% 15%,100% 74%,50% 100%,0 74%,0 15%);
-    background:var(--gold)}
-  .patch .inner{position:absolute;inset:11px;clip-path:polygon(50% 0,100% 15%,100% 74%,50% 100%,0 74%,0 15%);
-    background:var(--deep);display:flex;flex-direction:column;align-items:center;
-    justify-content:center;gap:2px;padding:26px 18px 30px;text-align:center}
-  .patch .top{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.3em;color:var(--gold);direction:ltr}
-  .patch svg{width:132px;margin:8px 0 4px}
-  .patch .yr{font-family:var(--f-mono);font-weight:600;font-size:2.5rem;line-height:.9;
-    color:#fff;direction:ltr;letter-spacing:.02em}
-  .patch .he{font-family:var(--f-disp);font-size:1.12rem;color:#fff;margin-top:4px}
-  .patch .sub{font-family:var(--f-body);font-weight:700;font-size:.74rem;color:var(--ice);
-    letter-spacing:.04em;margin-top:5px}
-
-  /* ── D · לוקאפ שטוח ── */
-  .lock{width:376px;text-align:center}
-  .lock .kick{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.34em;color:var(--gold);
-    direction:ltr;margin-bottom:14px}
-  .lock .big{font-family:var(--f-disp);font-size:3.05rem;line-height:.98;color:#fff}
-  .lock .big em{font-style:normal;font-family:var(--f-mono);font-weight:600;
-    direction:ltr;unicode-bidi:isolate;color:var(--gold)}
-  .lock svg{width:232px;margin:15px auto 13px;display:block}
-  .lock .pl{font-family:var(--f-body);font-weight:800;font-size:1.02rem;letter-spacing:.2em;
-    direction:ltr;color:#CFE0F0}
-  .lock .he{font-family:var(--f-body);font-weight:600;font-size:.94rem;color:#8FA7BE;margin-top:7px}
+  .stamp .city{font-family:var(--f-body);font-weight:800;font-size:1.46rem;letter-spacing:.03em;
+    direction:ltr;line-height:1.05;margin-top:2px}
+  .stamp .he{font-family:var(--f-disp);font-size:1.18rem;margin-top:2px;color:#27558F}
+  .stamp .dt{font-family:var(--f-mono);font-weight:700;font-size:.9rem;letter-spacing:.2em;
+    direction:ltr;margin-top:7px;padding-top:6px;border-top:2px solid #2E63A8}
+  .stamp .sm{font-family:var(--f-mono);font-size:.56rem;letter-spacing:.24em;direction:ltr;
+    margin-top:5px;opacity:.85}
+  .stampwrap{background:var(--cream);width:380px;height:300px;border-radius:7px;
+    display:grid;place-items:center;box-shadow:0 22px 46px rgba(0,0,0,.6);
+    background-image:radial-gradient(circle at 20% 30%,rgba(0,0,0,.035) 0 2px,transparent 2px),
+      radial-gradient(circle at 70% 60%,rgba(0,0,0,.03) 0 2px,transparent 2px);
+    background-size:17px 17px,23px 23px}
 </style>
 </head>
 <body>
 
 <div class="slot">
-  <p class="tag">A · SEAL</p>
+  <p class="tag">A · PISTE MARKER</p>
   <div class="stage">
-    <div class="seal">
-      <svg class="arcwrap" viewBox="0 0 330 330" aria-hidden="true">
-        <path id="arcTop" d="M46 165a119 119 0 0 1 238 0" fill="none"/>
-        <path id="arcBot" d="M62 165a103 103 0 0 0 206 0" fill="none"/>
-        <text><textPath href="#arcTop" startOffset="50%" text-anchor="middle">COURCHEVEL · LA TANIA</textPath></text>
-        <text><textPath href="#arcBot" startOffset="50%" text-anchor="middle">BUSSIÈRES</textPath></text>
-      </svg>
-      <svg class="ridge" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 60 L0 40 L44 12 L82 36 L124 4 L172 32 L214 10 L258 34 L300 16 L300 60 Z" fill="#15202C"/>
+    <div class="mark">
+      <div class="pole"></div>
+      <div class="disc"><div class="in">
+        <div class="n">2027</div>
+        <div class="nm">BUSSIÈRES</div>
+        <div class="he">בוגרי בוסייר</div>
+      </div></div>
+      <div class="plate">COURCHEVEL · LA TANIA</div>
+    </div>
+  </div>
+</div>
+
+<div class="slot">
+  <p class="tag">B · FORFAIT</p>
+  <div class="stage">
+    <div class="pass">
+      <div class="top"><span>LES 3 VALLÉES</span><span>6 JOURS</span></div>
+      <svg class="mt" viewBox="0 0 240 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 90 L0 58 L34 24 L66 48 L104 10 L146 42 L186 16 L216 40 L240 22 L240 90 Z" fill="#fff" opacity=".5"/>
+        <path d="M0 90 L0 74 L30 48 L64 68 L100 36 L140 62 L182 40 L214 62 L240 46 L240 90 Z" fill="#fff" opacity=".7"/>
       </svg>
       <div class="mid">
-        <div class="ski">סקי</div>
+        <div class="he">סקי<br>בוגרי בוסייר</div>
+        <div class="fr">COURCHEVEL · LA TANIA</div>
         <div class="yr">2027</div>
-        <div class="rule"></div>
-        <div class="he">בוגרי בוסייר</div>
+      </div>
+      <div class="strip">
+        <span>14—21 JAN</span>
+        <span class="bars" id="bars"></span>
       </div>
     </div>
   </div>
 </div>
 
 <div class="slot">
-  <p class="tag">B · SLOPE SIGN</p>
+  <p class="tag">C · REAL PROFILE</p>
   <div class="stage">
-    <div class="sign">
-      <span class="fr">COURCHEVEL · LA TANIA</span>
-      <span class="he">סקי 2027 · בוגרי בוסייר</span>
-      <span class="ft"><b>14—21 JAN 2027</b><b>LES 3 VALLÉES</b></span>
-    </div>
-  </div>
-</div>
-
-<div class="slot">
-  <p class="tag">C · PATCH</p>
-  <div class="stage">
-    <div class="patch">
-      <div class="body"></div><div class="edge"></div>
-      <div class="inner">
-        <div class="top">LES 3 VALLÉES</div>
-        <svg viewBox="0 0 300 70" aria-hidden="true">
-          <path d="M0 70 L0 50 L40 16 L78 42 L120 6 L168 38 L212 12 L256 40 L300 20 L300 70 Z"
-                fill="none" stroke="#8FC7F2" stroke-width="4" stroke-linejoin="round"/>
+    <div class="prof">
+      <div class="kick">VAL THORENS → LA TANIA · 15.5 KM</div>
+      <div class="he">סקי <em>2027</em></div>
+      <div class="chart">
+        <span class="hi">2 762 m</span><span class="lo">1 436 m</span>
+        <svg viewBox="0 0 300 58" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFC53D" stop-opacity=".38"/>
+            <stop offset="1" stop-color="#FFC53D" stop-opacity="0"/>
+          </linearGradient></defs>
+          <path id="pfill" fill="url(#g)" d=""/>
+          <path id="pline" fill="none" stroke="#FFC53D" stroke-width="1.6"
+                stroke-linejoin="round" vector-effect="non-scaling-stroke" d=""/>
         </svg>
-        <div class="yr">2027</div>
-        <div class="he">סקי · בוגרי בוסייר</div>
-        <div class="sub">COURCHEVEL — LA TANIA</div>
       </div>
+      <div class="base"><span>COURCHEVEL · LA TANIA</span><span>14—21 JAN</span></div>
+      <div class="nm" style="font-family:var(--f-disp);letter-spacing:0;font-size:1.04rem">בוגרי בוסייר</div>
     </div>
   </div>
 </div>
 
 <div class="slot">
-  <p class="tag">D · LOCKUP</p>
+  <p class="tag">D · ENTRY STAMP</p>
   <div class="stage">
-    <div class="lock">
-      <div class="kick">14 — 21 JANVIER</div>
-      <div class="big">סקי <em>2027</em></div>
-      <svg viewBox="0 0 300 54" aria-hidden="true">
-        <path d="M0 54 L0 38 L42 10 L80 32 L122 2 L170 28 L214 8 L258 30 L300 14 L300 54 Z"
-              fill="#16222F" stroke="#FFC53D" stroke-width="2.5" stroke-linejoin="round"/>
-      </svg>
-      <div class="pl">COURCHEVEL · LA TANIA</div>
-      <div class="he">בוגרי בוסייר</div>
+    <div class="stampwrap">
+      <div class="stamp">
+        <div class="arr">ARRIVÉE</div>
+        <div class="city">COURCHEVEL<br>LA TANIA</div>
+        <div class="he">בוגרי בוסייר</div>
+        <div class="dt">14 JAN 2027</div>
+        <div class="sm">LES 3 VALLÉES · SAVOIE</div>
+      </div>
     </div>
   </div>
 </div>
 
+<script>
+  var bars = document.getElementById("bars");
+  for (var i = 0; i < 17; i++){
+    var b = document.createElement("i");
+    b.style.width = (i % 3 === 0 ? 3 : 1.6) + "px";
+    bars.appendChild(b);
+  }
+  /* the real ground from Val Thorens home, read off the elevation data */
+  var D = "M0 58.0 L0.0 20.0 L2.7 20.0 L5.4 19.5 L8.0 17.8 L10.7 16.2 L13.4 14.0 L16.1 11.9 L18.8 10.5 L21.4 9.8 L24.1 9.1 L26.8 7.4 L29.5 5.5 L32.2 4.2 L34.8 4.2 L37.5 5.3 L40.2 6.6 L42.9 7.3 L45.6 7.3 L48.3 7.2 L50.9 8.0 L53.6 9.5 L56.3 11.5 L59.0 13.3 L61.7 15.1 L64.3 16.8 L67.0 19.0 L69.7 20.8 L72.4 22.5 L75.1 23.7 L77.7 25.1 L80.4 26.1 L83.3 26.2 L86.2 25.4 L89.0 24.4 L91.9 23.5 L94.8 22.3 L97.7 21.1 L100.6 20.6 L103.4 21.1 L106.3 22.5 L109.2 23.8 L112.1 25.3 L114.9 26.9 L117.8 28.2 L120.7 28.9 L123.6 28.9 L126.4 28.6 L129.3 28.7 L132.2 29.4 L135.1 30.2 L137.9 31.3 L140.8 32.1 L143.7 33.0 L146.6 33.8 L149.4 34.8 L152.3 35.9 L155.2 37.3 L158.1 38.9 L160.9 40.6 L163.8 41.6 L166.7 42.6 L168.4 43.6 L170.2 44.8 L171.9 45.7 L173.7 46.2 L175.4 46.4 L177.2 46.9 L178.9 47.6 L180.7 48.2 L182.4 48.6 L184.2 49.2 L185.9 50.3 L187.7 51.4 L189.4 52.3 L191.2 52.8 L192.9 53.4 L194.7 54.0 L196.4 54.6 L198.2 55.0 L199.9 55.4 L201.7 55.7 L203.4 55.9 L205.2 56.0 L206.9 56.0 L208.7 55.9 L210.4 55.8 L212.2 55.6 L213.9 55.4 L215.7 55.3 L217.4 55.3 L219.2 55.0 L221.9 54.3 L224.6 53.3 L227.3 52.5 L230.0 51.8 L232.7 50.4 L235.4 48.6 L238.1 47.0 L240.7 46.2 L243.4 46.0 L246.1 45.9 L248.8 46.2 L251.5 46.5 L254.2 46.5 L256.9 46.0 L259.6 45.1 L262.3 43.5 L265.0 41.5 L267.7 39.7 L270.4 39.3 L273.1 40.0 L275.8 41.5 L278.5 43.1 L281.1 44.8 L283.8 46.4 L286.5 48.1 L289.2 49.7 L291.9 51.3 L294.6 52.7 L297.3 53.2 L300.0 53.2 L300.0 58.0 Z";
+  document.getElementById("pfill").setAttribute("d", D);
+  document.getElementById("pline").setAttribute("d", D.replace(/^M0 58\.0 /, "M").replace(/ L300\.0 58\.0 Z$/, ""));
+</script>
 </body>
 </html>
