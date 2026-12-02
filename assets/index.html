@@ -856,11 +856,13 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .albup svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
 .albnote{margin:.7rem 0 0;font-size:.79rem;color:var(--dim);line-height:1.6}
 /* a clip you are watching can be saved at full quality */
-.slide .dl{position:absolute;z-index:4;top:.6rem;inset-inline-end:.6rem;width:40px;height:40px;
-  border-radius:50%;display:grid;place-items:center;color:var(--fg);cursor:pointer;padding:0;
+.slide .dl{position:absolute;z-index:4;top:.6rem;inset-inline-end:.6rem;height:40px;
+  border-radius:999px;display:flex;align-items:center;gap:.35rem;color:var(--fg);cursor:pointer;
+  padding:0 .8rem 0 .7rem;font:700 .8rem/1 var(--f-ui);text-decoration:none;
   background:rgba(8,12,18,.55);border:1px solid var(--edge);
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.slide .dl svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.slide .dl b{font-weight:700}
+.slide .dl svg{width:19px;height:19px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 
 /* ── organiser ── */
 footer.foot{padding-block:2rem 3rem;color:var(--dim);font-size:.85rem}
@@ -2470,14 +2472,14 @@ footer.foot p{margin:0;max-width:62ch}
         var a = document.createElement("a");
         a.className = "dl"; a.href = c.dl; a.target = "_blank"; a.rel = "noopener";
         a.setAttribute("aria-label", "הורדה באיכות מלאה");
-        a.innerHTML = '<svg viewBox="0 0 24 24"><use href="#i-dl"/></svg>';
+        a.innerHTML = '<svg viewBox="0 0 24 24"><use href="#i-dl"/></svg><b>הורדה</b>';
         a.addEventListener("click", function(e){ e.stopPropagation(); });
         s.appendChild(a);
       } else if (c.dl && window.claude && window.claude.use){
         var bt = document.createElement("button");
         bt.type = "button"; bt.className = "dl";
         bt.setAttribute("aria-label", "הורדה");
-        bt.innerHTML = '<svg viewBox="0 0 24 24"><use href="#i-dl"/></svg>';
+        bt.innerHTML = '<svg viewBox="0 0 24 24"><use href="#i-dl"/></svg><b>הורדה</b>';
         bt.addEventListener("click", function(e){
           e.stopPropagation();
           saveClip(c.dl, bt);
