@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>לוגו · סקי 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap">
+<style>
+  :root{--navy:#102A47;--blue:#1C6FD4;--ice:#8FC7F2;--cream:#F5F1E7;--gold:#FFC53D}
+  *{box-sizing:border-box}
+  body{margin:0;background:#070C13;color:#E8EEF5;font-family:"Assistant",sans-serif;
+    padding:34px;display:flex;flex-wrap:wrap;gap:34px;justify-content:center}
+  .col{width:430px}
+  .tag{font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.22em;color:#6C8198;
+    direction:ltr;margin:0 0 12px;text-align:center}
+  .stage{background:#0E1825;border:1px solid rgba(255,255,255,.07);border-radius:16px;
+    padding:26px;display:grid;place-items:center}
+  .stage.light{background:var(--cream)}
+  .stage svg{width:300px;height:auto;display:block}
+  .row{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:14px}
+  .row .mini{background:#0E1825;border:1px solid rgba(255,255,255,.07);border-radius:10px;
+    padding:10px;display:grid;place-items:center}
+  .row .mini svg{width:40px;height:auto;display:block}
+  .row .mini.big svg{width:72px}
+  .row .mini.one svg{width:40px}
+  .cap{font-size:.78rem;color:#7F93A8;text-align:center;margin-top:10px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<!-- ───────────────── the mark ─────────────────
+     Three peaks: the three valleys. One path, flat, no gradients,
+     one stroke weight. Everything else is built from it.          -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+
+    <!-- the bare mark -->
+    <g id="peaks">
+      <path d="M12 150 L62 72 L88 110 L124 44 L160 114 L186 78 L236 150 Z"/>
+    </g>
+    <g id="caps">
+      <path d="M124 44 L146 86 L135 80 L124 92 L113 80 L102 86 Z"/>
+      <path d="M62 72 L76 96 L69 92 L62 99 L55 92 L48 96 Z"/>
+      <path d="M186 78 L200 102 L193 98 L186 105 L179 98 L172 102 Z"/>
+    </g>
+
+    <!-- shield -->
+    <path id="shield" d="M16 14 h216 a8 8 0 0 1 8 8 v104 c0 52 -40 82 -116 110 C48 208 8 178 8 126 V22 a8 8 0 0 1 8 -8 z"/>
+  </defs>
+</svg>
+
+<!-- ───────── A · shield ───────── -->
+<div class="col">
+  <p class="tag">A · SHIELD</p>
+  <div class="stage">
+    <svg viewBox="0 0 248 300">
+      <use href="#shield" fill="var(--navy)" stroke="#FFFFFF" stroke-width="9"/>
+      <g transform="translate(0 -6) scale(0.86) translate(20 24)">
+        <use href="#peaks" fill="var(--blue)"/>
+        <use href="#caps" fill="#FFFFFF"/>
+      </g>
+      <rect x="40" y="150" width="168" height="4" fill="#FFFFFF" opacity=".5"/>
+      <text x="124" y="196" text-anchor="middle" fill="#FFFFFF"
+            style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:46px;letter-spacing:1px">2027</text>
+      <text x="124" y="268" text-anchor="middle" fill="#FFFFFF"
+            style="font-family:'Secular One',sans-serif;font-size:27px">סקי · בוגרי בוסייר</text>
+      <text x="124" y="293" text-anchor="middle" fill="#8FC7F2"
+            style="font-family:'Assistant',sans-serif;font-weight:800;font-size:13px;letter-spacing:3px">COURCHEVEL · LA TANIA</text>
+    </svg>
+  </div>
+  <div class="row">
+    <div class="mini"><svg viewBox="0 0 248 220">
+      <use href="#shield" fill="var(--navy)" stroke="#FFFFFF" stroke-width="9"/>
+      <g transform="translate(0 -6) scale(0.86) translate(20 24)">
+        <use href="#peaks" fill="var(--blue)"/><use href="#caps" fill="#FFFFFF"/></g>
+      <text x="124" y="196" text-anchor="middle" fill="#FFFFFF"
+            style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:46px">2027</text></svg></div>
+    <div class="mini big"><svg viewBox="0 0 248 220">
+      <use href="#shield" fill="var(--navy)" stroke="#FFFFFF" stroke-width="9"/>
+      <g transform="translate(0 -6) scale(0.86) translate(20 24)">
+        <use href="#peaks" fill="var(--blue)"/><use href="#caps" fill="#FFFFFF"/></g>
+      <text x="124" y="196" text-anchor="middle" fill="#FFFFFF"
+            style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:46px">2027</text></svg></div>
+    <div class="mini one" style="background:#F5F1E7"><svg viewBox="0 0 248 220">
+      <use href="#shield" fill="#102A47"/>
+      <g transform="translate(0 -6) scale(0.86) translate(20 24)">
+        <use href="#peaks" fill="#F5F1E7"/></g>
+      <text x="124" y="196" text-anchor="middle" fill="#F5F1E7"
+            style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:46px">2027</text></svg></div>
+  </div>
+  <p class="cap">40px · 72px · צבע אחד</p>
+</div>
+
+<!-- ───────── B · seal ───────── -->
+<div class="col">
+  <p class="tag">B · SEAL</p>
+  <div class="stage">
+    <svg viewBox="0 0 260 260">
+      <circle cx="130" cy="130" r="122" fill="var(--navy)" stroke="#FFFFFF" stroke-width="9"/>
+      <circle cx="130" cy="130" r="104" fill="none" stroke="#FFFFFF" stroke-width="3" opacity=".45"/>
+      <g transform="translate(6 36) scale(0.84)">
+        <use href="#peaks" fill="var(--blue)"/>
+        <use href="#caps" fill="#FFFFFF"/>
+      </g>
+      <rect x="62" y="166" width="136" height="3.6" fill="#FFFFFF" opacity=".5"/>
+      <text x="130" y="206" text-anchor="middle" fill="#FFFFFF"
+            style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:40px">2027</text>
+      <path id="arcB" d="M44 130 a86 86 0 0 1 172 0" fill="none"/>
+      <text style="font-family:'Assistant',sans-serif;font-weight:800;font-size:13px;letter-spacing:2.6px;fill:#8FC7F2">
+        <textPath href="#arcB" startOffset="50%" text-anchor="middle">COURCHEVEL · LA TANIA</textPath>
+      </text>
+      <text x="130" y="236" text-anchor="middle" fill="#8FC7F2"
+            style="font-family:'Secular One',sans-serif;font-size:19px">בוגרי בוסייר</text>
+    </svg>
+  </div>
+  <div class="row">
+    <div class="mini"><svg viewBox="0 0 260 260">
+      <circle cx="130" cy="130" r="122" fill="var(--navy)" stroke="#FFFFFF" stroke-width="9"/>
+      <g transform="translate(6 36) scale(0.84)"><use href="#peaks" fill="var(--blue)"/><use href="#caps" fill="#FFFFFF"/></g>
+      <text x="130" y="206" text-anchor="middle" fill="#FFFFFF"
+            style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:40px">2027</text></svg></div>
+    <div class="mini big"><svg viewBox="0 0 260 260">
+      <circle cx="130" cy="130" r="122" fill="var(--navy)" stroke="#FFFFFF" stroke-width="9"/>
+      <g transform="translate(6 36) scale(0.84)"><use href="#peaks" fill="var(--blue)"/><use href="#caps" fill="#FFFFFF"/></g>
+      <text x="130" y="206" text-anchor="middle" fill="#FFFFFF"
+            style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:40px">2027</text></svg></div>
+    <div class="mini one" style="background:#F5F1E7"><svg viewBox="0 0 260 260">
+      <circle cx="130" cy="130" r="122" fill="#102A47"/>
+      <g transform="translate(6 36) scale(0.84)"><use href="#peaks" fill="#F5F1E7"/></g>
+      <text x="130" y="206" text-anchor="middle" fill="#F5F1E7"
+            style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:40px">2027</text></svg></div>
+  </div>
+  <p class="cap">40px · 72px · צבע אחד</p>
+</div>
+
+<!-- ───────── C · horizontal lockup ───────── -->
+<div class="col">
+  <p class="tag">C · LOCKUP</p>
+  <div class="stage" style="padding:40px 26px">
+    <svg viewBox="0 0 430 160">
+      <g transform="translate(262 22) scale(0.60)">
+        <use href="#peaks" fill="var(--blue)"/>
+        <use href="#caps" fill="#FFFFFF"/>
+        <rect x="12" y="150" width="224" height="7" fill="#FFFFFF" rx="3.5"/>
+      </g>
+      <text x="228" y="56" text-anchor="end" fill="#FFFFFF"
+            style="font-family:'Secular One',sans-serif;font-size:42px">סקי <tspan
+            style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:40px;fill:#FFC53D">2027</tspan></text>
+      <text x="228" y="90" text-anchor="end" fill="#CFE3F6"
+            style="font-family:'Secular One',sans-serif;font-size:24px">קורשבל · לה טניה</text>
+      <text x="228" y="118" text-anchor="end" fill="#8FC7F2"
+            style="font-family:'Assistant',sans-serif;font-weight:800;font-size:13px;letter-spacing:3.4px">BOUGREI BUSSIÈRES</text>
+    </svg>
+  </div>
+  <div class="row">
+    <div class="mini"><svg viewBox="0 0 248 170">
+      <g transform="translate(6 6)"><use href="#peaks" fill="var(--blue)"/><use href="#caps" fill="#FFFFFF"/>
+      <rect x="12" y="150" width="224" height="8" fill="#FFFFFF" rx="4"/></g></svg></div>
+    <div class="mini big"><svg viewBox="0 0 248 170">
+      <g transform="translate(6 6)"><use href="#peaks" fill="var(--blue)"/><use href="#caps" fill="#FFFFFF"/>
+      <rect x="12" y="150" width="224" height="8" fill="#FFFFFF" rx="4"/></g></svg></div>
+    <div class="mini one" style="background:#F5F1E7"><svg viewBox="0 0 248 170">
+      <g transform="translate(6 6)"><use href="#peaks" fill="#102A47"/>
+      <rect x="12" y="150" width="224" height="8" fill="#102A47" rx="4"/></g></svg></div>
+  </div>
+  <p class="cap">הסמל לבדו · 40px · 72px · צבע אחד</p>
+</div>
+
+</body>
+</html>
