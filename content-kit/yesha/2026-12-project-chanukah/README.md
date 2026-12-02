@@ -31,3 +31,13 @@ Materials received: (logged below as they arrive)
 ## 04 - רוג'ום א-נאקה (footage)
 - src/04-rujum-anaka/video.mov: 5.9s vertical, farm yard with shade sails, trees, Israeli flag, sunny. B-roll for the farms event (item 02, 8.12.26).
 - Name spellings so far: flyer "רוג'ום אנקה", client text "רוג'ום אנקנה", client now "רוג'ום א-נאקה" -> confirm before export.
+
+## 05 - חנוכה באריאל (גוונים – המרכז הקהילתי, עיריית אריאל)
+- Flyer: src/05-ariel/flyer.jpg. All events: https://tinyurl.com/HANUKA-ARIEL-2026 . WhatsApp updates 'גוונים PUSH': https://tinyurl.com/Gvanim-Push
+- פסטיבל האורות והגבורה | 10.12.26 (חמישי, ל' כסלו) 17:00-21:00 | פארק הנחל | הכניסה חופשית
+- הצגת ילדים "אגדות שלמה המלך" (תיאטרון שומרון) | 10.12.26 10:00, 12:00 | היכל התרבות
+- "מבצע נס חנוכה" מחזמר עם אביה | 03.12.26 (חמישי) 17:30 | היכל התרבות  [before Chanukah]
+- הצגת ילדים "חנות סופגניות קטנה ומצחיקה" | 30.11.26 (שני) 17:30 | היכל התרבות  [already past]
+- מתחברים בקפה: סדנת עיצוב דונאטס לילדים ובית קפה קהילתי | 08.12.26 (שלישי) 17:00-19:30 | מרכז צעירים
+- שבוע המורשת: "אריאל חוגגת חנוכה בטבע" – מסלול טיול לכל המשפחה, תחנות פעילות, יצירה וחוויה, התנסות אתגרית | 11.12.26 (שישי) 9:00-13:00 | המרכז הארצי לפיתוח מנהיגות
+- Details & tickets: היכל התרבות site + גוונים אריאל site
