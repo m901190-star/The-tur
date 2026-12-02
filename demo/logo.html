@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>לוגו · סקי 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --night:#0A1119; --cream:#F5F1E7; --ink:#15202C;
+    --gold:#FFC53D; --ice:#8FC7F2; --deep:#16222F;
+    --f-disp:"Secular One",system-ui,sans-serif;
+    --f-body:"Assistant",system-ui,sans-serif;
+    --f-mono:"IBM Plex Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#070C13;color:#E8EEF5;font-family:var(--f-body);
+    display:flex;flex-wrap:wrap;gap:26px;padding:26px;justify-content:center}
+  .slot{width:420px}
+  .tag{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.2em;color:#6C8198;
+    direction:ltr;text-align:center;margin:0 0 10px}
+  .stage{width:420px;height:420px;display:grid;place-items:center;border-radius:18px;
+    background:radial-gradient(120% 100% at 50% 0,#16222F,#080E16 72%);
+    border:1px solid rgba(255,255,255,.07)}
+
+  /* ── A · חותם עגול ── */
+  .seal{width:330px;height:330px;border-radius:50%;position:relative;overflow:hidden;
+    background:var(--cream);color:var(--ink);display:grid;place-items:center;
+    box-shadow:0 24px 50px rgba(0,0,0,.6)}
+  .seal::after{content:"";position:absolute;inset:11px;border-radius:50%;
+    border:2px solid rgba(21,32,44,.28)}
+  .seal .mid{text-align:center;z-index:2;padding-top:6px}
+  .seal .yr{font-family:var(--f-mono);font-weight:600;font-size:3.1rem;line-height:.9;
+    letter-spacing:.02em;direction:ltr}
+  .seal .ski{font-family:var(--f-disp);font-size:1.5rem;line-height:1;margin-top:2px}
+  .seal .rule{width:116px;height:2px;background:var(--ink);opacity:.5;margin:9px auto}
+  .seal .pl{font-family:var(--f-body);font-weight:800;font-size:.84rem;letter-spacing:.12em;
+    direction:ltr}
+  .seal .he{font-family:var(--f-body);font-weight:600;font-size:.92rem;margin-top:3px}
+  .seal .ridge{position:absolute;left:0;right:0;bottom:0;height:62px;opacity:.13}
+  .seal .arcwrap{position:absolute;inset:0}
+  .seal text{font-family:var(--f-body);font-weight:800;font-size:13.5px;letter-spacing:.26em;
+    fill:#15202C}
+
+  /* ── B · שלט מדרון ── */
+  .sign{width:360px;background:var(--cream);color:var(--ink);padding:24px 26px 24px 54px;
+    clip-path:polygon(0 50%,34px 0,100% 0,100% 100%,34px 100%);
+    box-shadow:0 22px 46px rgba(0,0,0,.62);position:relative}
+  .sign .fr{display:block;font-family:var(--f-body);font-weight:800;font-size:1.42rem;
+    line-height:1.05;direction:ltr;text-align:right;letter-spacing:-.01em}
+  .sign .he{display:block;font-family:var(--f-disp);font-size:1.26rem;margin-top:4px;color:#1D2A38}
+  .sign .ft{display:flex;justify-content:space-between;align-items:center;margin-top:14px;
+    padding-top:11px;border-top:2px solid rgba(21,32,44,.2);
+    font-family:var(--f-mono);font-size:.72rem;letter-spacing:.16em;direction:ltr}
+  .sign .ft b{font-weight:600}
+
+  /* ── C · טלאי משולש ── */
+  .patch{width:300px;height:330px;position:relative;filter:drop-shadow(0 20px 42px rgba(0,0,0,.6))}
+  .patch .body{position:absolute;inset:0;background:var(--deep);
+    clip-path:polygon(50% 0,100% 15%,100% 74%,50% 100%,0 74%,0 15%);
+    border:0}
+  .patch .edge{position:absolute;inset:8px;clip-path:polygon(50% 0,100% 15%,100% 74%,50% 100%,0 74%,0 15%);
+    background:var(--gold)}
+  .patch .inner{position:absolute;inset:11px;clip-path:polygon(50% 0,100% 15%,100% 74%,50% 100%,0 74%,0 15%);
+    background:var(--deep);display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:2px;padding:26px 18px 30px;text-align:center}
+  .patch .top{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.3em;color:var(--gold);direction:ltr}
+  .patch svg{width:132px;margin:8px 0 4px}
+  .patch .yr{font-family:var(--f-mono);font-weight:600;font-size:2.5rem;line-height:.9;
+    color:#fff;direction:ltr;letter-spacing:.02em}
+  .patch .he{font-family:var(--f-disp);font-size:1.12rem;color:#fff;margin-top:4px}
+  .patch .sub{font-family:var(--f-body);font-weight:700;font-size:.74rem;color:var(--ice);
+    letter-spacing:.04em;margin-top:5px}
+
+  /* ── D · לוקאפ שטוח ── */
+  .lock{width:376px;text-align:center}
+  .lock .kick{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.34em;color:var(--gold);
+    direction:ltr;margin-bottom:14px}
+  .lock .big{font-family:var(--f-disp);font-size:3.05rem;line-height:.98;color:#fff}
+  .lock .big em{font-style:normal;font-family:var(--f-mono);font-weight:600;
+    direction:ltr;unicode-bidi:isolate;color:var(--gold)}
+  .lock svg{width:232px;margin:15px auto 13px;display:block}
+  .lock .pl{font-family:var(--f-body);font-weight:800;font-size:1.02rem;letter-spacing:.2em;
+    direction:ltr;color:#CFE0F0}
+  .lock .he{font-family:var(--f-body);font-weight:600;font-size:.94rem;color:#8FA7BE;margin-top:7px}
+</style>
+</head>
+<body>
+
+<div class="slot">
+  <p class="tag">A · SEAL</p>
+  <div class="stage">
+    <div class="seal">
+      <svg class="arcwrap" viewBox="0 0 330 330" aria-hidden="true">
+        <path id="arcTop" d="M46 165a119 119 0 0 1 238 0" fill="none"/>
+        <path id="arcBot" d="M62 165a103 103 0 0 0 206 0" fill="none"/>
+        <text><textPath href="#arcTop" startOffset="50%" text-anchor="middle">COURCHEVEL · LA TANIA</textPath></text>
+        <text><textPath href="#arcBot" startOffset="50%" text-anchor="middle">BUSSIÈRES</textPath></text>
+      </svg>
+      <svg class="ridge" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 60 L0 40 L44 12 L82 36 L124 4 L172 32 L214 10 L258 34 L300 16 L300 60 Z" fill="#15202C"/>
+      </svg>
+      <div class="mid">
+        <div class="ski">סקי</div>
+        <div class="yr">2027</div>
+        <div class="rule"></div>
+        <div class="he">בוגרי בוסייר</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slot">
+  <p class="tag">B · SLOPE SIGN</p>
+  <div class="stage">
+    <div class="sign">
+      <span class="fr">COURCHEVEL · LA TANIA</span>
+      <span class="he">סקי 2027 · בוגרי בוסייר</span>
+      <span class="ft"><b>14—21 JAN 2027</b><b>LES 3 VALLÉES</b></span>
+    </div>
+  </div>
+</div>
+
+<div class="slot">
+  <p class="tag">C · PATCH</p>
+  <div class="stage">
+    <div class="patch">
+      <div class="body"></div><div class="edge"></div>
+      <div class="inner">
+        <div class="top">LES 3 VALLÉES</div>
+        <svg viewBox="0 0 300 70" aria-hidden="true">
+          <path d="M0 70 L0 50 L40 16 L78 42 L120 6 L168 38 L212 12 L256 40 L300 20 L300 70 Z"
+                fill="none" stroke="#8FC7F2" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+        <div class="yr">2027</div>
+        <div class="he">סקי · בוגרי בוסייר</div>
+        <div class="sub">COURCHEVEL — LA TANIA</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slot">
+  <p class="tag">D · LOCKUP</p>
+  <div class="stage">
+    <div class="lock">
+      <div class="kick">14 — 21 JANVIER</div>
+      <div class="big">סקי <em>2027</em></div>
+      <svg viewBox="0 0 300 54" aria-hidden="true">
+        <path d="M0 54 L0 38 L42 10 L80 32 L122 2 L170 28 L214 8 L258 30 L300 14 L300 54 Z"
+              fill="#16222F" stroke="#FFC53D" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+      <div class="pl">COURCHEVEL · LA TANIA</div>
+      <div class="he">בוגרי בוסייר</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
