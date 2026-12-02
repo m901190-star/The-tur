@@ -1,0 +1,173 @@
+<title>שלוש מפות לבחירה</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* layout: dark page, one specimen per approach, each scrolls sideways on a phone */
+:root{
+  --night:#05080F; --fg:#EEF4F9; --mut:#9FB0C0; --dim:#74869A;
+  --edge:rgba(160,205,240,.17); --edge-soft:rgba(160,205,240,.1);
+  --hair:rgba(160,205,240,.11);
+  --ice:#7CC5F0; --ice-deep:#3E86D8; --ice-wash:rgba(124,197,240,.13);
+  --done:#5FD3B4; --gold:#F2C230;
+  --f-disp:"Secular One",system-ui,sans-serif;
+  --f-body:"Assistant",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--fg);font-family:var(--f-body);
+  font-size:16px;line-height:1.6;direction:rtl;
+  background-image:radial-gradient(1000px 560px at 74% -8%,rgba(62,134,216,.14),transparent 62%)}
+.wrap{max-width:760px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:2.2rem 4rem}
+h1{font-family:var(--f-disp);font-size:clamp(1.6rem,6vw,2.1rem);margin:0 0 .4rem}
+.lead{color:var(--mut);margin:0 0 .5rem;max-width:56ch}
+.warnline{font-family:var(--f-mono);font-size:.74rem;color:#FFD9A0;
+  background:rgba(255,170,70,.1);border:1px solid rgba(255,170,70,.3);
+  border-radius:8px;padding:.45rem .7rem;display:inline-block;margin-bottom:2.2rem}
+section{margin-bottom:3rem}
+.hd{display:flex;align-items:baseline;gap:.6rem;margin-bottom:.1rem}
+.hd span{font-family:var(--f-disp);font-size:.88rem;color:var(--ice);
+  width:1.85rem;height:1.85rem;flex:0 0 auto;display:grid;place-items:center;
+  border:1px solid rgba(124,197,240,.4);border-radius:50%}
+.hd h2{font-family:var(--f-disp);font-weight:400;font-size:1.26rem;margin:0}
+.note{color:var(--mut);font-size:.92rem;margin:.1rem 0 .9rem;max-width:58ch}
+.verdict{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.8rem}
+.verdict b{font-weight:600;font-size:.8rem;border-radius:999px;padding:.26rem .62rem;
+  border:1px solid var(--hair);color:var(--mut)}
+.verdict b.y{color:var(--done);border-color:rgba(95,211,180,.35)}
+.verdict b.n{color:#FF8A7A;border-color:rgba(255,138,122,.33)}
+
+/* the real sheet, scrolled sideways */
+.scroll{overflow-x:auto;border-radius:14px;border:1px solid var(--edge-soft);
+  background:#0A1018;-webkit-overflow-scrolling:touch}
+.scroll::-webkit-scrollbar{height:6px}
+.scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:3px}
+.sheet{position:relative;height:400px;width:max-content}
+.sheet img{display:block;height:400px;width:auto}
+.pin{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.3rem;
+  pointer-events:none}
+.pin i{width:22px;height:22px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--f-mono);font-size:.68rem;font-weight:600;font-style:normal;
+  background:var(--ice-deep);color:#fff;border:2px solid #fff;
+  box-shadow:0 2px 8px rgba(0,0,0,.6)}
+.pin.gold i{background:var(--gold);color:#15202C;border-color:#15202C}
+.pin.home i{background:var(--done);color:#07241C}
+.pin b{font-size:.68rem;font-weight:700;background:rgba(5,8,15,.82);color:#fff;
+  padding:.1rem .34rem;border-radius:4px;white-space:nowrap;
+  direction:ltr;unicode-bidi:isolate}
+.legs{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.7rem;font-size:.8rem;color:var(--mut)}
+.legs em{font-style:normal;font-family:var(--f-mono);color:var(--ice);font-weight:600}
+.hint{font-family:var(--f-mono);font-size:.68rem;color:var(--dim);margin:.45rem 0 0;
+  text-align:center}
+
+/* the schematic, for comparison */
+.sch{border-radius:14px;border:1px solid var(--edge-soft);background:rgba(255,255,255,.028);
+  padding:.6rem .4rem .2rem}
+.sch svg{display:block;width:100%;height:auto}
+.vcol{stroke:rgba(255,255,255,.07);stroke-width:26;stroke-linecap:round}
+.vname{fill:var(--dim);font-size:7.5px;font-family:var(--f-mono);letter-spacing:.08em}
+.lnk{stroke:var(--ice);stroke-width:2.6;fill:none}
+.sp{fill:var(--night);stroke:rgba(255,255,255,.3);stroke-width:1.6}
+.sp.on{stroke:var(--ice);stroke-width:2.2}
+.sp.home{fill:var(--ice);stroke:#fff}
+.tx2{fill:var(--mut);font-size:7.5px}
+.tx2.on{fill:var(--fg);font-weight:700}
+.col2{fill:var(--gold);stroke:#15202C;stroke-width:1.4}
+.cname{fill:var(--mut);font-size:7px;font-family:var(--f-mono)}
+.cname.on{fill:var(--gold)}
+.compass{fill:var(--dim);font-size:7px;font-family:var(--f-mono)}
+</style>
+
+<div class="wrap">
+  <h1>שלוש מפות לבחירה</h1>
+  <p class="lead">אותו מסלול — ואל טורנס הביתה ללה טניה — בשלוש דרכים. תגיד איזו, או מה לשנות בה.</p>
+  <p class="warnline">⚠ דוגמה · לא עלה לאתר</p>
+
+  <section>
+    <div class="hd"><span>א</span><h2>המפה האמיתית, מסומנת</h2></div>
+    <p class="note">המפה הרשמית שלך, עם מספרים על נקודות הדרך. גוללים הצידה. הסימון הוא על <b>שמות המקומות</b> — לא על המסלול עצמו, כי את קו הגלישה המדויק אני לא יכול לשרטט עליה.</p>
+    <div class="scroll"><div class="sheet" id="s1">
+      <img src="piste.jpg" alt="מפת המסלולים של שלושת העמקים">
+    </div></div>
+    <p class="hint">← גלול →</p>
+    <div class="legs"><span><em>1</em> Val Thorens · <em>2</em> Col de la Chambre · <em>3</em> Mottaret · <em>4</em> Méribel · <em>5</em> Col de la Loze · <em>6</em> La Tania</span></div>
+    <div class="verdict"><b class="y">זו המפה שתחזיקו ביד</b><b class="y">כל הפרטים קיימים</b><b class="n">צפופה בנייד</b></div>
+  </section>
+
+  <section>
+    <div class="hd"><span>ב</span><h2>אותה מפה, השאר מעומעם</h2></div>
+    <p class="note">זהה לא׳, אבל כל מה שאינו על הדרך דהוי. העין הולכת ישר לרצף.</p>
+    <div class="scroll"><div class="sheet" id="s2">
+      <img src="piste-dim.jpg" alt="מפת המסלולים, מעומעמת">
+    </div></div>
+    <p class="hint">← גלול →</p>
+    <div class="verdict"><b class="y">הרצף קופץ לעין</b><b class="n">מאבדים את הצבעים של המסלולים</b></div>
+  </section>
+
+  <section>
+    <div class="hd"><span>ג</span><h2>התרשים שכבר באתר</h2></div>
+    <p class="note">לא מפה — דיאגרמה. שלוש עמודות, הרכסים ביניהן, והיהלומים הם נקודות החצייה. קריא בנייד, אבל בלי קנה מידה ובלי צורת ההר.</p>
+    <div class="sch" id="s3"></div>
+    <div class="verdict"><b class="y">הכי קריא בנייד</b><b class="y">מראה מי ליד מי</b><b class="n">לא דומה למפה</b></div>
+  </section>
+</div>
+
+<script>
+/* waypoints as a share of the sheet, read off the rendered map */
+var PINS = [
+  {x:67.5, y:47.7, n:"1", t:"Val Thorens"},
+  {x:53.9, y:33.4, n:"2", t:"Col de la Chambre", gold:true},
+  {x:40.4, y:63.4, n:"3", t:"Mottaret"},
+  {x:38.9, y:76.0, n:"4", t:"Méribel"},
+  {x:27.0, y:56.5, n:"5", t:"Col de la Loze", gold:true},
+  {x:24.9, y:83.1, n:"6", t:"La Tania", home:true}
+];
+["s1","s2"].forEach(function(id){
+  var host = document.getElementById(id);
+  PINS.forEach(function(p){
+    var el = document.createElement("div");
+    el.className = "pin" + (p.gold ? " gold" : "") + (p.home ? " home" : "");
+    el.style.left = p.x + "%";
+    el.style.top = p.y + "%";
+    el.innerHTML = '<i>' + p.n + '</i><b></b>';
+    el.querySelector("b").textContent = p.t;
+    host.appendChild(el);
+  });
+});
+
+/* the schematic, in the order the official map uses */
+var VAL = [
+  {fr:"SAINT-BON",  spots:[["cv","Courchevel",1850],["lt","La Tania",1400]]},
+  {fr:"ALLUES",     spots:[["mot","Méribel-Mottaret",1750],["mb","Méribel",1450]]},
+  {fr:"BELLEVILLE", spots:[["vt","Val Thorens",2300],["lm","Les Menuires",1850]]}
+];
+var COLS = [["sau","Saulire",2740,0,-28],["cdl","Col de la Loze",2304,0,22],
+            ["cdc","Col de la Chambre",2850,1,0]];
+var PATH = ["vt","cdc","mot","mb","cdl","lt"];
+(function(){
+  var W=320,H=200,top=26,bot=H-36,LO=1330,HI=2920,on={},pos={},xs=[54,160,266];
+  PATH.forEach(function(id){ on[id]=true; });
+  function y(a){ return bot-(a-LO)/(HI-LO)*(bot-top); }
+  var g='<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true">';
+  VAL.forEach(function(v,i){
+    g+='<line class="vcol" x1="'+xs[i]+'" y1="'+(top+6)+'" x2="'+xs[i]+'" y2="'+bot+'"/>'
+      +'<text class="vname" x="'+xs[i]+'" y="'+(H-8)+'" text-anchor="middle">'+v.fr+'</text>';
+    v.spots.forEach(function(sp,si){ pos[sp[0]]={x:xs[i],y:y(sp[2]),label:sp[1],above:si===0}; });
+  });
+  COLS.forEach(function(c){ pos[c[0]]={x:(xs[c[3]]+xs[c[3]+1])/2+(c[4]||0),y:y(c[2]),label:c[1],col:true}; });
+  for(var i=1;i<PATH.length;i++){ var a=pos[PATH[i-1]],b=pos[PATH[i]];
+    g+='<path class="lnk" d="M'+a.x+' '+a.y+' L'+b.x+' '+b.y+'"/>'; }
+  Object.keys(pos).forEach(function(id){
+    var q=pos[id],lit=!!on[id];
+    if(q.col){ g+='<rect class="col2" x="'+(q.x-5)+'" y="'+(q.y-5)+'" width="10" height="10" rx="2" transform="rotate(45 '+q.x+' '+q.y+')" opacity="'+(lit?1:.35)+'"/>'
+      +'<text class="cname'+(lit?" on":"")+'" x="'+q.x+'" y="'+(q.y-10)+'" text-anchor="middle">'+q.label+'</text>'; }
+    else { g+='<circle class="sp'+(lit?" on":"")+(id==="lt"?" home":"")+'" cx="'+q.x+'" cy="'+q.y+'" r="4.2"/>'
+      +'<text class="tx2'+(lit?" on":"")+'" x="'+q.x+'" y="'+(q.above?q.y-9:q.y+15)+'" text-anchor="middle">'+q.label+'</text>'; }
+  });
+  g+='<text class="compass" x="'+(W/2)+'" y="12" text-anchor="middle">הסדר כמו במפה הרשמית</text>';
+  document.getElementById("s3").innerHTML=g+'</svg>';
+})();
+</script>
