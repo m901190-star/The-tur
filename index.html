@@ -320,6 +320,10 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .key .chip::after{content:"";position:absolute;inset:4px 5px;border:1px solid rgba(0,0,0,.28)}
 .key .nmrow{display:flex;align-items:center;gap:.6rem}
 .key .nmrow>.nm{flex:1;min-width:0}
+.key .kph.none{background:none;overflow:visible;box-shadow:none;
+  border:1.5px dashed var(--edge);display:grid;place-items:center}
+.key .kph.none svg{width:28px;height:28px;fill:none;stroke:var(--cold);stroke-width:1.7;opacity:.7}
+.key.free .kph.none{border-color:rgba(255,255,255,.1)}
 .key .kph{width:62px;height:62px;flex:0 0 auto;border-radius:50%;position:relative;overflow:hidden;
   background:radial-gradient(120% 120% at 50% 12%,#24405C,#0C1824 72%);
   box-shadow:0 3px 10px rgba(0,0,0,.4),inset 0 0 0 2px rgba(255,255,255,.22)}
@@ -327,7 +331,7 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .key .kph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%}
 .key .heb{font-family:var(--f-disp);font-size:1.16rem;line-height:1.2;display:block;color:var(--fg)}
 .key .lat{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.09em;color:var(--dim);
-  direction:ltr;unicode-bidi:isolate;display:block;margin-top:.1rem}
+  direction:ltr;unicode-bidi:isolate;display:block;margin-top:.1rem;text-align:right}
 .key .ft{display:flex;justify-content:space-between;align-items:center;gap:.6rem;
   margin-top:.8rem;padding-top:.65rem;border-top:1px solid var(--hair)}
 .key .nts{font-family:var(--f-mono);font-size:.62rem;color:var(--dim);
@@ -1644,7 +1648,10 @@ footer.foot p{margin:0;max-width:62ch}
         '<div class="brand"><span>CHALET · COURCHEVEL</span><span>14—21 JAN</span></div>' +
         '<div class="chip"></div>' +
         '<div class="nmrow"><div class="nm"><span class="heb"></span><span class="lat"></span></div>' +
-          (q && q[2] ? '<div class="kph"><img src="pax/' + q[2] + '.png" alt="" loading="lazy"></div>' : '') +
+          (q ? (q[2] ? '<div class="kph"><img src="pax/' + q[2] + '.png" alt="" loading="lazy"></div>'
+                      : '<div class="kph none" aria-hidden="true"><svg viewBox="0 0 24 24">' +
+                        '<circle cx="12" cy="8.4" r="3.6"/>' +
+                        '<path d="M4.9 20.2c.5-3.9 3.5-6 7.1-6s6.6 2.1 7.1 6"/></svg></div>') : '') +
         '</div>' +
         '<div class="ft"><span class="st"></span><span class="nts">₪2,000</span></div>';
       k.querySelector(".heb").textContent = q ? q[0] : "מקום פנוי";
