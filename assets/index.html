@@ -258,9 +258,8 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 /* a lift: a dark cable with beads on it, and a car badge at its middle */
 .rm-cable{fill:none;stroke:#131C28;stroke-linecap:round;stroke-linejoin:round}
 .rm-hang{fill:none;stroke:#FFC53D;stroke-linecap:butt}
-.rm-bg{fill:#131C28;stroke:#FFC53D}
-.rm-car{fill:none;stroke:#FFC53D;stroke-linecap:round}
-.rm-carb{fill:#FFC53D}
+.rm-bg{fill:#FFC53D;stroke:#131C28}
+.rm-ico{fill:none;stroke:#131C28;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .rm-flow{fill:none;stroke:#FFFFFF;stroke-opacity:.92;stroke-linecap:round;stroke-linejoin:round;
   animation:rmflow 2.8s linear infinite}
 @keyframes rmflow{to{stroke-dashoffset:-1000}}
@@ -273,8 +272,8 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
 .rm-key i{display:block;width:24px;height:5px;border-radius:3px;background:currentColor;
   box-shadow:0 0 0 1.5px rgba(246,250,255,.75)}
 .rm-key .lift{color:#FFC53D}
-.rm-key .lift i{background:repeating-linear-gradient(90deg,#FFC53D 0 3px,#131C28 3px 9px);
-  box-shadow:0 0 0 1.5px rgba(246,250,255,.5)}
+.rm-key .lift svg{width:19px;height:19px;flex:0 0 auto;fill:none;
+  stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .rm-key .blue{color:#1C6FD4}
 .rm-key .red{color:#D7352B}
 .rm-key .green{color:#2E9E46}
@@ -287,13 +286,21 @@ h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1;letter
   direction:ltr;touch-action:none;cursor:grab}
 .om-stage.drag{cursor:grabbing}
 .om-stage svg{position:absolute;inset:0;width:100%;height:100%}
-.om-chips{display:flex;gap:.4rem;overflow-x:auto;padding:.6rem .9rem;
-  background:#0A131E;border-top:1px solid var(--hair);scrollbar-width:none}
+.om-chips{display:flex;gap:.5rem;overflow-x:auto;padding:.7rem .9rem .8rem;
+  background:#0A131E;border-top:1px solid var(--hair);scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%)}
 .om-chips::-webkit-scrollbar{display:none}
-.om-chips button{flex:0 0 auto;font:600 .82rem/1 var(--f-ui);color:var(--mut);
-  background:rgba(255,255,255,.05);border:1px solid var(--edge);border-radius:999px;
-  padding:.42rem .8rem;cursor:pointer}
-.om-chips button[aria-pressed="true"]{color:#0B1522;background:#FFC53D;border-color:#FFC53D}
+/* each one is a little slope sign, same board as the signposts above */
+.om-chips button{flex:0 0 auto;cursor:pointer;border:0;text-align:start;
+  padding:.4rem .7rem .44rem 1.5rem;
+  clip-path:polygon(0 50%,15px 0,100% 0,100% 100%,15px 100%);
+  background:#1C2836;color:#8C9DAE;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.om-chips button .fr{display:block;font:700 .76rem/1.1 var(--f-body);letter-spacing:.01em;
+  direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.om-chips button .he{display:block;font:400 .74rem/1.25 var(--f-disp);opacity:.85;white-space:nowrap}
+.om-chips button[aria-pressed="true"]{background:#F5F1E7;color:#15202C}
+.om-chips button[aria-pressed="true"] .he{color:#49535E;opacity:1}
 .om-hint{position:absolute;inset-inline:0;bottom:.6rem;text-align:center;direction:rtl;
   font-size:.74rem;color:var(--mut);pointer-events:none;text-shadow:0 1px 4px #000}
 
@@ -1844,14 +1851,11 @@ footer.foot p{margin:0;max-width:62ch}
   function liftBadge(pts, u){
     var m = pts[Math.floor((pts.length-1)/2)], n = pts[Math.floor((pts.length-1)/2)+1] || m;
     var x = (m[0]+n[0])/2, y = (m[1]+n[1])/2;
+    var sz = u*13;
     return '<circle class="rm-bg" cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) +
-             '" r="' + (u*9).toFixed(1) + '" stroke-width="' + (u*2.2).toFixed(1) + '"/>' +
-           '<path class="rm-car" d="M' + (x-u*5).toFixed(1) + ' ' + (y-u*4.2).toFixed(1) +
-             ' h' + (u*10).toFixed(1) + ' M' + x.toFixed(1) + ' ' + (y-u*4.2).toFixed(1) +
-             ' v' + (u*2.4).toFixed(1) + '" stroke-width="' + (u*1.5).toFixed(1) + '"/>' +
-           '<rect class="rm-carb" x="' + (x-u*3.4).toFixed(1) + '" y="' + (y-u*1.8).toFixed(1) +
-             '" width="' + (u*6.8).toFixed(1) + '" height="' + (u*5.6).toFixed(1) +
-             '" rx="' + (u*1.6).toFixed(1) + '"/>';
+             '" r="' + (u*9.5).toFixed(1) + '" stroke-width="' + (u*2).toFixed(1) + '"/>' +
+           '<use class="rm-ico" href="#i-gond" x="' + (x-sz/2).toFixed(1) + '" y="' + (y-sz/2).toFixed(1) +
+             '" width="' + sz.toFixed(1) + '" height="' + sz.toFixed(1) + '"/>';
   }
   /* draw the route over the real map; vb = [x,y,w,h] of the view */
   function mapSVG(key, vb, cls, pxw){
@@ -1897,7 +1901,7 @@ footer.foot p{margin:0;max-width:62ch}
     var r = MR[key]; if (!r) return "";
     var seen = {}, out = "";
     if (r.segs.some(function(sg){ return sg[0] === "lift"; }))
-      out += '<span class="lift"><i></i>רכבל</span>';
+      out += '<span class="lift"><svg viewBox="0 0 24 24"><use href="#i-gond"/></svg>רכבל</span>';
     r.segs.forEach(function(sg){
       if (sg[0] === "lift" || seen[sg[1]]) return;
       seen[sg[1]] = 1;
@@ -1923,7 +1927,8 @@ footer.foot p{margin:0;max-width:62ch}
       omStage = document.getElementById("omStage"),
       omChips = document.getElementById("omChips");
   var omKey = "vt", omVB = null;
-  var RNAMES = { vt:"ואל טורנס", lm:"לה מנואר", mb:"מריבל", cv:"קורשבל 1850" };
+  var RNAMES = { vt:["VAL THORENS","ואל טורנס"], lm:["LES MENUIRES","לה מנואר"],
+                 mb:["MÉRIBEL","מריבל"], cv:["COURCHEVEL","קורשבל 1850"] };
   function omDraw(){
     var old = omStage.querySelector("svg");
     if (old) old.remove();
@@ -1949,7 +1954,9 @@ footer.foot p{margin:0;max-width:62ch}
     Object.keys(RNAMES).forEach(function(k){
       var b = document.createElement("button");
       b.type = "button"; b.setAttribute("data-r", k); b.setAttribute("aria-pressed", "false");
-      b.textContent = RNAMES[k];
+      b.innerHTML = '<span class="fr"></span><span class="he"></span>';
+      b.querySelector(".fr").textContent = RNAMES[k][0];
+      b.querySelector(".he").textContent = RNAMES[k][1];
       b.addEventListener("click", function(){ omOpen(k); });
       omChips.appendChild(b);
     });
