@@ -54,3 +54,6 @@ Materials received: (logged below as they arrive)
 - src/07-unlabeled/a.mov: 14.2s vertical, cattle grazing under pines, green hills with red anemones
 - src/07-unlabeled/b.mov: 8.0s vertical, camel herd walking by desert puddles
 - Location/farm + photographer credit: ASK (Jordan Valley? credits משק אורן / שניר לוי?)
+
+## 08 - Facebook post (link only, not readable from here)
+- https://www.facebook.com/share/p/1bqPvk68fK/?mibextid=wwXIfr  -> need screenshot / text from client
