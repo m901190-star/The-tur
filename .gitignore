@@ -6,3 +6,6 @@
 assets/arch/2.jpg
 assets/arch/2-th.jpg
 photos/arch-002.jpg
+
+# python bytecode cache, created when tools/ modules are imported
+__pycache__/
