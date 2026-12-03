@@ -46,7 +46,7 @@ R.putalpha(Image.fromarray(np.minimum(np.asarray(R.getchannel('A')), np.asarray(
 im.alpha_composite(R, (HALF, 0))
 # black gradient from the bottom up to transparent (hides the cut-out edges), both panels
 gr = Image.new('RGBA', (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(gr)
-for y in range(520, 1120): gd.line((0, y, W, y), fill=(0, 0, 0, int(255 * min(1, (y - 520) / 480) ** 1.25)))
+for y in range(780, 1120): gd.line((0, y, W, y), fill=(0, 0, 0, int(255 * min(1, (y - 780) / 300) ** 1.3)))
 im.alpha_composite(gr)
 d = ImageDraw.Draw(im); d.rectangle((HALF - 3, 0, HALF + 3, 1120), fill=(255, 255, 255))
 
