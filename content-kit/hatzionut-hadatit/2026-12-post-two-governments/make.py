@@ -34,17 +34,21 @@ L.alpha_composite(abbas, (-90, 440)); L.alpha_composite(jab, (HALF - jab.width +
 sh = Image.new('RGBA', (HALF, H), (0, 0, 0, 0)); sh.paste((0, 0, 0, 255), (HALF // 2 - tibi.width // 2 + 14, 650), tibi.getchannel('A').point(lambda v: int(v * .6)))
 L.alpha_composite(sh.filter(ImageFilter.GaussianBlur(18))); L.alpha_composite(tibi, (HALF // 2 - tibi.width // 2, 630))
 fade = Image.new('L', (HALF, H), 0); fd = ImageDraw.Draw(fade)
-for y in range(H): fd.line((0, y, HALF, y), fill=int(255 * min(1, max(0, (1150 - y) / 120))))
+for y in range(H): fd.line((0, y, HALF, y), fill=255 if y < 1120 else 0)
 L.putalpha(Image.fromarray(np.minimum(np.asarray(L.getchannel('A')), np.asarray(fade))))
 im.alpha_composite(L)
 
 # ---- right: Smotrich in colour on teal ----
 sm = Image.open(KIT + '/hatzionut-hadatit/2026-11-reel-e1-explainer/src/smotrich-cut.png').convert('RGBA'); sm = sm.crop(sm.getbbox())
 sm = sm.resize((int(sm.width * 720 / sm.height), 720), Image.LANCZOS)
-R = Image.new('RGBA', (HALF, H), (0, 0, 0, 0)); R.alpha_composite(sm, ((HALF - sm.width) // 2 + 20, 1180 - sm.height))
+R = Image.new('RGBA', (HALF, H), (0, 0, 0, 0)); R.alpha_composite(sm, ((HALF - sm.width) // 2 + 20, 1120 - sm.height + 40))
 R.putalpha(Image.fromarray(np.minimum(np.asarray(R.getchannel('A')), np.asarray(fade))))
 im.alpha_composite(R, (HALF, 0))
-d = ImageDraw.Draw(im); d.rectangle((HALF - 3, 0, HALF + 3, 1180), fill=(255, 255, 255))
+# black gradient from the bottom up to transparent (hides the cut-out edges), both panels
+gr = Image.new('RGBA', (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(gr)
+for y in range(520, 1120): gd.line((0, y, W, y), fill=(0, 0, 0, int(255 * min(1, (y - 520) / 480) ** 1.25)))
+im.alpha_composite(gr)
+d = ImageDraw.Draw(im); d.rectangle((HALF - 3, 0, HALF + 3, 1120), fill=(255, 255, 255))
 
 # ---- headlines ----
 def head(cx, small, box_lines, box_fill, box_text):
@@ -61,10 +65,13 @@ head(HALF + HALF // 2, 'ממשלה', ['יהודית ציונית'], (255, 255, 2
 head(HALF // 2, 'ממשלת מיעוט', ['בתמיכת', 'אויבי ישראל'], (255, 255, 255), RED)
 
 # ---- bottom band: party logo ----
-d.rectangle((0, 1180, W, H), fill=DEEP); d.rectangle((0, 1180, W, 1188), fill=LT)
+d.rectangle((0, 1120, W, H), fill=DEEP); d.rectangle((0, 1120, W, 1128), fill=LT)
+fb = F(62); tb = 'בצלאל, סליחה שנפלנו לקמפיין השמאל'
+while d.textlength(tb, font=fb, direction='rtl') > W - 100: fb = F(fb.size - 2)
+d.text((W // 2 + 3, 1154 + 4), tb, font=fb, fill=(0, 0, 0, 150), anchor='ma', direction='rtl'); d.text((W // 2, 1150), tb, font=fb, fill='white', anchor='ma', direction='rtl')
 logo = Image.open(KIT + '/clients/hatzionut-hadatit/logo.png').convert('RGBA'); logo = logo.crop(logo.getbbox())
-logo = logo.resize((int(logo.width * 120 / logo.height), 120), Image.LANCZOS); im.alpha_composite(logo, ((W - logo.width) // 2, 1206))
+logo = logo.resize((int(logo.width * 96 / logo.height), 96), Image.LANCZOS); im.alpha_composite(logo, ((W - logo.width) // 2, 1242))
 cr = 'Photo Tibi: 102fm, CC BY-SA 4.0, Wikimedia Commons'
 c = Image.new('RGBA', (560, 30), (0, 0, 0, 0)); ImageDraw.Draw(c).text((0, 15), cr, font=ImageFont.truetype(KIT + '/fonts/Heebo-Black.ttf', 16), fill=(255, 255, 255, 150), anchor='lm')
-im.alpha_composite(c.rotate(90, expand=True), (8, 600))
+im.alpha_composite(c.rotate(90, expand=True), (8, 540))
 im.convert('RGB').save(HERE + '/post.jpg', quality=95); print('ok')
