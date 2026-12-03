@@ -66,14 +66,14 @@ head(HALF // 2, 'ממשלת מיעוט', ['בתמיכת', 'אויבי ישראל
 
 # ---- bottom band: party logo ----
 d.rectangle((0, 1120, W, H), fill=DEEP); d.rectangle((0, 1120, W, 1128), fill=LT)
-fb = F(62); tb = 'בצלאל, סליחה שנפלנו לקמפיין השמאל'
-while d.textlength(tb, font=fb, direction='rtl') > W - 100: fb = F(fb.size - 2)
+fb = F(56); tb = 'בצלאל, סליחה שנפלנו לקמפיין השמאל'
+while d.textlength(tb, font=fb, direction='rtl') > W - 180: fb = F(fb.size - 2)
 a_, b_ = 'בצלאל, סליחה', ' שנפלנו לקמפיין השמאל'                     # red marker behind 'בצלאל, סליחה'
-wa, wb = d.textlength(a_, font=fb, direction='rtl'), d.textlength(b_, font=fb, direction='rtl'); xr = (W + wa + wb) / 2; yb = 1150
+wa, wb = d.textlength(a_, font=fb, direction='rtl'), d.textlength(b_, font=fb, direction='rtl'); xr = (W + wa + wb) / 2 + 10; yb = 1150
 bb = d.textbbox((xr, yb), a_, font=fb, anchor='ra', direction='rtl')
-d.polygon([(bb[0] - 16, bb[1] - 10), (bb[2] + 14, bb[1] - 16), (bb[2] + 18, bb[3] + 12), (bb[0] - 12, bb[3] + 16)], fill=RED)
+d.polygon([(bb[0] - 10, bb[1] - 10), (bb[2] + 14, bb[1] - 16), (bb[2] + 18, bb[3] + 12), (bb[0] - 6, bb[3] + 16)], fill=RED)
 d.text((xr, yb), a_, font=fb, fill='white', anchor='ra', direction='rtl')
-d.text((xr - wa + 3, yb + 4), b_, font=fb, fill=(0, 0, 0, 150), anchor='ra', direction='rtl'); d.text((xr - wa, yb), b_, font=fb, fill='white', anchor='ra', direction='rtl')
+d.text((xr - wa - 14 + 3, yb + 4), b_, font=fb, fill=(0, 0, 0, 150), anchor='ra', direction='rtl'); d.text((xr - wa - 14, yb), b_, font=fb, fill='white', anchor='ra', direction='rtl')
 logo = Image.open(KIT + '/clients/hatzionut-hadatit/logo.png').convert('RGBA'); logo = logo.crop(logo.getbbox())
 logo = logo.resize((int(logo.width * 96 / logo.height), 96), Image.LANCZOS); im.alpha_composite(logo, ((W - logo.width) // 2, 1242))
 cr = 'Photo Tibi: 102fm, CC BY-SA 4.0, Wikimedia Commons'
