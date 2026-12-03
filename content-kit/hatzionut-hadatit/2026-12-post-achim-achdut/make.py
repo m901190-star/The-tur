@@ -26,15 +26,15 @@ def word(t, y, size, fill, right=None):
     ld.text((x + 5, y + 7), t, font=f, fill=(0, 0, 0, 170), anchor='ra', direction='rtl')
     ld.text((x, y), t, font=f, fill=fill, anchor='ra', direction='rtl'); return f
 R = 600
-word('גם הבוקר,', 200, 64, PALE, R)
-word('אחים.', 300, 190, (255, 255, 255, 255), R)
-word('יהודים.', 500, 190, (255, 255, 255, 255), R)
+word('גם הבוקר,', 250, 64, PALE, R)
+word('אחים.', 315, 190, (255, 255, 255, 255), R)
+word('יהודים.', 480, 190, (255, 255, 255, 255), R)
 # 'זמן אחדות!' on a teal band - the point of the post
 f = F(150); t = 'זמן אחדות!'; tw = ld.textlength(t, font=f, direction='rtl')
 while tw > R - 40: f = F(f.size - 4); tw = ld.textlength(t, font=f, direction='rtl')
-y = 760; bb = ld.textbbox((R, y), t, font=f, anchor='ra', direction='rtl')
+y = 700; bb = ld.textbbox((R, y), t, font=f, anchor='ra', direction='rtl')
 ld.polygon([(bb[0] - 26, bb[1] - 18), (bb[2] + 22, bb[1] - 26), (bb[2] + 28, bb[3] + 18), (bb[0] - 20, bb[3] + 26)], fill=LT + (255,))
 ld.text((R, y), t, font=f, fill=NIGHT, anchor='ra', direction='rtl')
-ld.rectangle((R - 150, 1010, R, 1018), fill=PALE + (255,))
+ld.rectangle((R - 150, 860, R, 868), fill=PALE + (255,))
 im.alpha_composite(lay)
 im.convert('RGB').save(HERE + '/post.jpg', quality=95); print('ok')
