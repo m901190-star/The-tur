@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cut a passenger out of their photo.
 
-  python3 tools/paxcut.py <photo> <slug> [--cx N] [--cy N] [--side N] [--no-matte]
+  python3 tools/paxcut.py <photo> <slug> [--cx N] [--cy N] [--side N] [--precut]
 
 Writes assets/pax/<slug>.png      — head & shoulders, square, 320px, transparent
         assets/pax/<slug>-full.png — the whole figure, 560px tall, transparent
@@ -41,17 +41,23 @@ def main():
     ap.add_argument("--side", type=int)
     ap.add_argument("--model", default="isnet-general-use",
                     help="u2net_human_seg keeps light clothing that isnet drops")
+    ap.add_argument("--precut", action="store_true",
+                    help="<photo> is already a cut-out RGBA; skip rembg and the "
+                         "speck pass, and just do the crops")
     a = ap.parse_args()
 
     os.makedirs(OUT, exist_ok=True)
     src = Image.open(a.photo).convert("RGBA")
-    cut = remove(src, session=new_session(a.model),
-                 alpha_matting=True, alpha_matting_foreground_threshold=250,
-                 alpha_matting_background_threshold=15, alpha_matting_erode_size=8)
-    try:
-        cut = largest_blob(cut)
-    except Exception as e:
-        print("  (speck removal skipped: %s)" % e)
+    if a.precut:
+        cut = src
+    else:
+        cut = remove(src, session=new_session(a.model),
+                     alpha_matting=True, alpha_matting_foreground_threshold=250,
+                     alpha_matting_background_threshold=15, alpha_matting_erode_size=8)
+        try:
+            cut = largest_blob(cut)
+        except Exception as e:
+            print("  (speck removal skipped: %s)" % e)
     cut = cut.crop(cut.getbbox())
     W, H = cut.size
 
