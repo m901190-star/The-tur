@@ -36,11 +36,12 @@ for y in range(H):
     gd.line((0, y, W, y), fill=INK + (int(min(235, a)),))
 im.alpha_composite(g); d = ImageDraw.Draw(im)
 # night label
+d.text((W // 2, 148), 'פרק לכל נר', font=F(42), fill=YEL, anchor='ms', direction='rtl')
 t = f'נר {NIGHTS[n - 1]} של חנוכה'; f = F(66); tw = d.textlength(t, font=f, direction='rtl')
-d.rectangle((W // 2 - tw / 2 - 30, 120, W // 2 + tw / 2 + 30, 212), fill=YEL)
-d.text((W // 2, 166), t, font=f, fill=INK, anchor='mm', direction='rtl')
+d.rectangle((W // 2 - tw / 2 - 30, 172, W // 2 + tw / 2 + 30, 264), fill=YEL)
+d.text((W // 2, 218), t, font=f, fill=INK, anchor='mm', direction='rtl')
 # small menorah: 8 candles, rightmost n lit, shamash = play triangle
-cx, base, step = W // 2, 400, 46
+cx, base, step = W // 2, 440, 46
 xs = sorted([cx + (k - 3.5) * step + (26 if k >= 4 else -26) for k in range(8)], reverse=True)
 d.rounded_rectangle((xs[-1] - 14, base, xs[0] + 14, base + 12), 6, fill=YEL)
 for k, x in enumerate(xs): d.rounded_rectangle((x - 8, base - 70, x + 8, base), 5, fill=(YEL if k < n else (90, 96, 104)))
@@ -51,10 +52,11 @@ for x, y in fl: gl.ellipse((x - 26, y - 40, x + 26, y + 20), fill=(255, 200, 60,
 im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(12))); d = ImageDraw.Draw(im)
 for x, y in fl: d.ellipse((x - 9, y - 16, x + 9, y + 12), fill=(255, 214, 90)); d.ellipse((x - 4, y - 8, x + 4, y + 6), fill=(255, 250, 225))
 # quote + guest (above the episode logo, which sits at ~y 1440-1530 in the frame)
-y = 1590
+y = 1575
 if quote:
     for l in quote.split('|'):
-        d.text((W // 2 + 3, y + 4), l, font=F(56), fill=(0, 0, 0, 180), anchor='ma', direction='rtl'); d.text((W // 2, y), l, font=F(56), fill='white', anchor='ma', direction='rtl'); y += 70
+        d.text((W // 2 + 3, y + 4), l, font=F(52), fill=(0, 0, 0, 180), anchor='ma', direction='rtl'); d.text((W // 2, y), l, font=F(52), fill='white', anchor='ma', direction='rtl'); y += 64
+    y += 14
 fg = F(54); tw = d.textlength(guest, font=fg, direction='rtl')
 d.rectangle((W // 2 - tw / 2 - 26, y, W // 2 + tw / 2 + 26, y + 80), fill=YEL); d.text((W // 2, y + 40), guest, font=fg, fill=INK, anchor='mm', direction='rtl')
 im.alpha_composite(frame)
