@@ -64,7 +64,7 @@ R = W - 80
 
 def art(i, top_dark=760, bottom_dark=(1000, 230)):
     im = Image.open(HERE + f'/ai/{i}.png').convert('RGB').resize((W, H), Image.LANCZOS)
-    if i == 4:   # tone down the blood on the sword/arm (keep it suitable for a holiday post)
+    if False:   # (v2 painterly art only) tone down the blood on the sword/arm (keep it suitable for a holiday post)
         a = np.asarray(im).astype(np.float32); r, g, b = a[..., 0], a[..., 1], a[..., 2]
         box = np.zeros(r.shape, bool); box[780:1300, 420:760] = True
         m = box & (r > 1.55 * g) & (r > 1.4 * b) & (r > 90)
@@ -90,6 +90,38 @@ def mapcard(im, hi=None, all_=False):
         p = SITES[hi]; sc = 6.5; dx, dy = (p[1] - JER[1]) * 94.6 * sc, -(p[0] - JER[0]) * 111 * sc
         minimap(cd, 200 - dx / 2, CHd / 2 - dy / 2, sc, hi=hi, fs=.85)
     im.alpha_composite(card, (50, H - 110 - CHd))
+def rich(d, y, text, f, maxw, lh, fill='white'):
+    """wrap text; words inside [[...]] get a solid Yesha-blue marker behind them"""
+    toks = []; hl = False
+    for w in text.replace('[[', ' [[ ').replace(']]', ' ]] ').split():
+        if w == '[[': hl = True; continue
+        if w == ']]': hl = False; continue
+        if hl and toks and toks[-1][1] and not toks[-1][0].endswith(('.', ',')): toks[-1] = (toks[-1][0] + ' ' + w, True)   # keep a highlighted phrase on one line
+        else: toks.append((w, hl))
+    sp = d.textlength(' ', font=f, direction='rtl'); lines, cur, cw = [], [], 0
+    for w, h in toks:
+        ww = d.textlength(w, font=f, direction='rtl')
+        if cur and cw + sp + ww > maxw: lines.append(cur); cur, cw = [], 0
+        cur.append((w, h, ww)); cw += (sp if len(cur) > 1 else 0) + ww
+    if cur: lines.append(cur)
+    asc = f.getbbox('אב')[1]; desc = f.getbbox('אב')[3]
+    for ln in lines:
+        x = R; runs = []
+        for i, (w, h, ww) in enumerate(ln):
+            if h:
+                nxt_h = i + 1 < len(ln) and ln[i + 1][1]
+                runs.append((x - ww - (sp if nxt_h else 0), x))
+            x -= ww + sp
+        for a, b in runs: d.rectangle((a - 10, y + asc - 8, b + 10, y + desc + 10), fill=BLUE)
+        x = R
+        for w, h, ww in ln:
+            if not h: d.text((x + 3, y + 4), w, font=f, fill=(0, 0, 0, 170), anchor='ra', direction='rtl')
+            d.text((x, y), w, font=f, fill=fill, anchor='ra', direction='rtl'); x -= ww + sp
+        y += lh
+    return y
+def pill(d, txt):   # year: sharp gold label instead of a round pill
+    f = F(38); tw = d.textlength(txt, font=f, direction='rtl')
+    d.rectangle((R - tw - 36, 84, R, 142), fill=GOLD); d.text((R - 18, 94), txt, font=f, fill=NIGHT, anchor='ra', direction='rtl')
 def foot(im, k, src=None):
     d = ImageDraw.Draw(im); im.alpha_composite(YE, (W - 60 - YE.width, H - 50 - YE.height))
     for i in range(6):
@@ -97,42 +129,39 @@ def foot(im, k, src=None):
     d.text((60, H - 40), 'איור: בינה מלאכותית' + (' · ' + src if src else ''), font=F(24), fill=(200, 210, 225), anchor='ls', direction='rtl')
 R = W - 80
 S = [('בית חורון', '166 לפנה״ס', 'הקרב הראשון',
-      'במעלה בית חורון יצא יהודה המכבי עם לוחמים מעטים מול צבאו של סרון, שר הצבא היווני, וניצח.',
+      'במעלה בית חורון יצא יהודה המכבי [[עם לוחמים מעטים]] מול צבאו של סרון, שר הצבא היווני, [[וניצח.]]',
       'היום: היישוב בית חורון, לצד כביש 443', 'מקבים א׳, ג׳'),
      ('בית צור', '164 לפנה״ס', 'הדרך לירושלים נפתחת',
-      'בדרך מחברון לירושלים ניצח יהודה המכבי את צבאו של ליסיאס. מכאן עלו המכבים לירושלים.',
+      'בדרך מחברון לירושלים ניצח יהודה המכבי את צבאו של ליסיאס. [[מכאן עלו המכבים לירושלים.]]',
       'היום: ליד כרמי צור', 'מקבים א׳, ד׳'),
      ('בית זכריה', '162 לפנה״ס', 'הגבורה של אלעזר',
-      'כאן נפל אלעזר החשמונאי, אחיו של יהודה, כשהסתער על פיל המלחמה של צבא היוונים.',
+      'כאן נפל [[אלעזר החשמונאי,]] אחיו של יהודה, [[כשהסתער על פיל המלחמה]] של צבא היוונים.',
       'היום: גוש עציון, ליד אלון שבות', 'מקבים א׳, ו׳'),
      ('אדסה', '161 לפנה״ס', 'יום ניקנור',
-      'מצפון לירושלים, באזור בית חורון, ניצח יהודה את ניקנור. היום ההוא, י״ג באדר, נקבע כיום חג.',
+      'מצפון לירושלים, באזור בית חורון, ניצח יהודה את ניקנור. היום ההוא, [[י״ג באדר, נקבע כיום חג.]]',
       'מיקומה המדויק של אדסה שנוי במחלוקת בין החוקרים', 'מקבים א׳, ז׳')]
 
 # ---- slide 1 ----
 im = art(1, 820); d = ImageDraw.Draw(im)
 stxt(d, (R, 90), 'חנוכה תשפ״ז', F(46), GOLD)
 for i, l in enumerate(['החנוכה', 'קרה כאן']): stxt(d, (R, 160 + i * 165), l, F(170))
-for i, l in enumerate(['המקומות שבהם נלחמו המכבים', 'בגבעות יהודה ושומרון']): stxt(d, (R, 515 + i * 60), l, F(46), (225, 235, 245))
+rich(d, 515, 'המקומות שבהם נלחמו המכבים [[בגבעות יהודה ושומרון]]', F(46), W - 200, 70)
 stxt(d, (70, 100), '← החליקו', F(40), GOLD, 'la')
 mapcard(im, all_=True); foot(im, 0); im.convert('RGB').save(HERE + '/s1.jpg', quality=93)
 for k, (name, year, kick, body_, today, src) in enumerate(S, start=1):
     im = art(k + 1, 800); d = ImageDraw.Draw(im)
-    d.rounded_rectangle((R - d.textlength(year, font=F(40), direction='rtl') - 50, 80, R, 148), 34, fill=GOLD)
-    d.text((R - 25, 92), year, font=F(40), fill=NIGHT, anchor='ra', direction='rtl')
+    pill(d, year)
     stxt(d, (R, 170), name, F(180))
     stxt(d, (R, 380), kick, F(54), LB)
-    y = 460
-    for l in wrap(d, body_, F(44), W - 160): stxt(d, (R, y), l, F(44)); y += 60
+    y = rich(d, 465, body_, F(44), W - 160, 66)
     p = SITES[name]; km = round(math.hypot((p[1] - JER[1]) * 94.6, (p[0] - JER[0]) * 111))
     y += 6; stxt(d, (R, y), today, F(34), GOLD); y += 48
     stxt(d, (R, y), f'כ־{km} ק״מ מירושלים', F(30), (215, 225, 235))
     foot(im, k, src); im.convert('RGB').save(HERE + f'/s{k + 1}.jpg', quality=93)
 im = art(6, 700, (980, 230)); d = ImageDraw.Draw(im)
-d.rounded_rectangle((R - d.textlength('כ״ה בכסלו', font=F(40), direction='rtl') - 50, 80, R, 148), 34, fill=GOLD)
-d.text((R - 25, 92), 'כ״ה בכסלו', font=F(40), fill=NIGHT, anchor='ra', direction='rtl')
+pill(d, 'כ״ה בכסלו')
 stxt(d, (R, 170), 'ירושלים', F(180)); y = 390
-for l in ['אחרי הקרבות בגבעות האלה טוהר המקדש', 'והודלקה המנורה. מאז, בכל שנה, מדליקים.']: stxt(d, (R, y), l, F(44)); y += 60
+y = rich(d, y, 'אחרי הקרבות בגבעות האלה טוהר המקדש והודלקה המנורה. [[מאז, בכל שנה, מדליקים.]]', F(44), W - 160, 66)
 stxt(d, (W // 2, 1080), 'הנר דולק כאן שוב', F(96), GOLD, 'ma'); stxt(d, (W // 2, 1185), 'חנוכה שמח מיהודה ושומרון', F(50), 'white', 'ma')
 foot(im, 5, 'מקבים א׳, ד׳'); im.convert('RGB').save(HERE + '/s6.jpg', quality=93)
 sheet = Image.new('RGB', (6 * 360 + 70, 450 + 20), (20, 20, 20))
