@@ -78,18 +78,44 @@ def art(i, top_dark=760, bottom_dark=(1000, 230)):
         b = 220 * max(0, (y - bottom_dark[0]) / (H - bottom_dark[0])) ** 1.3 if y > bottom_dark[0] else 0
         gd.line((0, y, W, y), fill=NIGHT + (int(min(250, a + b)),))
     im.alpha_composite(g); return im
-from PIL import ImageEnhance
+from PIL import ImageEnhance, ImageOps
 def stxt(d, xy, t, f, fill='white', anchor='ra'):
     d.text((xy[0] + 3, xy[1] + 5), t, font=f, fill=(0, 0, 0, 190), anchor=anchor, direction='rtl'); d.text(xy, t, font=f, fill=fill, anchor=anchor, direction='rtl')
 def mapcard(im, hi=None, all_=False):
-    CWd, CHd = (480, 430) if all_ else (480, 300)
-    card = Image.new('RGBA', (CWd, CHd), (0, 0, 0, 0)); cd = ImageDraw.Draw(card)
-    cd.rounded_rectangle((0, 0, CWd - 1, CHd - 1), 28, fill=NIGHT + (220,), outline=LB + (200,), width=3)
-    if all_: minimap(cd, 230, 185, 10.5, all_=True, label_all=True, fs=.9)
-    else:
-        p = SITES[hi]; sc = 6.5; dx, dy = (p[1] - JER[1]) * 94.6 * sc, -(p[0] - JER[0]) * 111 * sc
-        minimap(cd, 200 - dx / 2, CHd / 2 - dy / 2, sc, hi=hi, fs=.85)
-    im.alpha_composite(card, (50, H - 110 - CHd))
+    """realistic terrain texture (ai/map.png) + accurate relative positions of the sites (schematic, no borders)"""
+    CWd, CHd = 500, 470
+    tex = Image.open(HERE + '/ai/map.png').convert('RGB'); tex = ImageOps.fit(tex, (CWd, CHd), Image.LANCZOS)
+    tex = ImageEnhance.Brightness(ImageEnhance.Color(tex).enhance(.85)).enhance(.72).convert('RGBA')
+    v = Image.new('RGBA', (CWd, CHd), (0, 0, 0, 0)); vd = ImageDraw.Draw(v)
+    for r in range(0, 140, 4): vd.rounded_rectangle((r // 2, r // 2, CWd - r // 2, CHd - r // 2), 30, outline=(0, 0, 0, max(0, 60 - r // 3)), width=4)
+    tex.alpha_composite(v); cd = ImageDraw.Draw(tex)
+    sc = 10.0; cx, cy = 320, 195
+    jx, jy = proj(JER, cx, cy, sc)
+    def label(x, y, t, f, fill, side='l'):
+        tw = cd.textlength(t, font=f, direction='rtl'); x0 = x + 22 if side == 'l' else x - 22 - tw
+        cd.rounded_rectangle((x0 - 10, y - f.size * .62, x0 + tw + 10, y + f.size * .62), 10, fill=(10, 24, 42, 200))
+        cd.text((x0 + tw, y), t, font=f, fill=fill, anchor='rm', direction='rtl')
+    pts = {n: proj(p, cx, cy, sc) for n, p in SITES.items()}
+    for n, (x, y) in pts.items():
+        for k in range(0, 100, 6):   # dashed route line to Jerusalem
+            t0, t1 = k / 100, min(1, (k + 3) / 100)
+            cd.line((jx + (x - jx) * t0, jy + (y - jy) * t0, jx + (x - jx) * t1, jy + (y - jy) * t1), fill=(255, 255, 255, 170), width=3)
+    glow = Image.new('RGBA', (CWd, CHd), (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
+    gd.ellipse((jx - 30, jy - 30, jx + 30, jy + 30), fill=GOLD + (200,))
+    for n, (x, y) in pts.items(): gd.ellipse((x - 22, y - 22, x + 22, y + 22), fill=(255, 255, 255, 120))
+    tex.alpha_composite(glow.filter(ImageFilter.GaussianBlur(10))); cd = ImageDraw.Draw(tex)
+    cd.ellipse((jx - 13, jy - 13, jx + 13, jy + 13), fill=GOLD, outline=(255, 255, 255), width=3)
+    for n, (x, y) in pts.items(): cd.ellipse((x - 11, y - 11, x + 11, y + 11), fill='white', outline=BLUE, width=4)
+    side = {'בית חורון': 'r', 'אדסה': 'l', 'בית זכריה': 'l', 'בית צור': 'l'}
+    for n, (x, y) in pts.items(): label(x, y, n, F(30), 'white', side[n])
+    label(jx, jy, 'ירושלים', F(32), GOLD, 'l')
+    cd.text((CWd - 26, CHd - 22), 'צפון', font=F(22), fill=(220, 225, 235), anchor='rs', direction='rtl')
+    ax = CWd - 26 - cd.textlength('צפון', font=F(22), direction='rtl') - 18; cd.polygon([(ax, CHd - 46), (ax - 9, CHd - 26), (ax + 9, CHd - 26)], fill=(220, 225, 235))
+    m = Image.new('L', (CWd, CHd), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, CWd - 1, CHd - 1), 30, fill=255); tex.putalpha(m)
+    sh = Image.new('RGBA', (CWd + 60, CHd + 60), (0, 0, 0, 0)); sh.paste((0, 0, 0, 255), (30, 36), m); sh = sh.filter(ImageFilter.GaussianBlur(16))
+    sh.putalpha(sh.getchannel('A').point(lambda q: int(q * .6)))
+    X, Y = 50, H - 100 - CHd; im.alpha_composite(sh, (X - 30, Y - 30)); im.alpha_composite(tex, (X, Y))
+    ImageDraw.Draw(im).rounded_rectangle((X, Y, X + CWd - 1, Y + CHd - 1), 30, outline=(255, 255, 255, 200), width=3)
 def rich(d, y, text, f, maxw, lh, fill='white'):
     """wrap text; words inside [[...]] get a solid Yesha-blue marker behind them"""
     toks = []; hl = False
