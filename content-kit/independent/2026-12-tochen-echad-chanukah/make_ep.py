@@ -14,14 +14,25 @@ W, H = 1080, 1920
 frame = Image.open(HERE + f'/covers/{ep}.png').convert('RGBA').resize((W, H), Image.LANCZOS)
 ph = HERE + f'/frames/{ep}.jpg'
 if os.path.exists(ph):
-    im = ImageOps.fit(Image.open(ph).convert('RGB'), (W, H), Image.LANCZOS, centering=(.5, .35)).convert('RGBA')
+    src = Image.open(ph).convert('RGB')
+    if src.width / src.height > .8:   # landscape studio frame: blurred fill + sharp 4:5-ish panel (keeps hands & mug)
+        im = ImageOps.fit(src, (W // 4, H // 4), Image.LANCZOS).filter(ImageFilter.GaussianBlur(6)).resize((W, H), Image.BICUBIC).convert('RGBA')
+        ch = src.height; cw = int(ch * .98); fx = float(os.environ.get('FX', .48))
+        x0 = int(min(max(fx * src.width - cw / 2, 0), src.width - cw)); p = src.crop((x0, 0, x0 + cw, ch))
+        pw = W - 120; p = p.resize((pw, int(p.height * pw / p.width)), Image.LANCZOS).convert('RGBA')
+        m = np.ones((p.height, p.width), np.float32); r = 90
+        m[:r] *= np.linspace(0, 1, r)[:, None]; m[-r:] *= np.linspace(1, 0, r)[:, None]
+        p.putalpha(Image.fromarray((m * 255).astype(np.uint8)))
+        im.alpha_composite(p, (60, int(os.environ.get('PY', 470))))
+    else:
+        im = ImageOps.fit(src, (W, H), Image.LANCZOS, centering=(.5, .35)).convert('RGBA')
 else:   # placeholder
     im = Image.new('RGBA', (W, H), (70, 74, 80, 255)); d = ImageDraw.Draw(im)
     for k in range(-H, W, 60): d.line((k, H, k + H, 0), fill=(80, 84, 90), width=18)
     d.text((W // 2, 760), f'[פריים של {guest} מתוך הפרק]', font=F(52), fill=(200, 200, 205), anchor='mm', direction='rtl')
 g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
 for y in range(H):
-    a = 200 * max(0, 1 - y / 560) ** 1.4 + 210 * max(0, (y - 1150) / 770) ** 1.3
+    a = 200 * max(0, 1 - y / 560) ** 1.4 + 245 * min(1, max(0, (y - 1250) / 330)) ** 1.1
     gd.line((0, y, W, y), fill=INK + (int(min(235, a)),))
 im.alpha_composite(g); d = ImageDraw.Draw(im)
 # night label
@@ -40,10 +51,11 @@ for x, y in fl: gl.ellipse((x - 26, y - 40, x + 26, y + 20), fill=(255, 200, 60,
 im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(12))); d = ImageDraw.Draw(im)
 for x, y in fl: d.ellipse((x - 9, y - 16, x + 9, y + 12), fill=(255, 214, 90)); d.ellipse((x - 4, y - 8, x + 4, y + 6), fill=(255, 250, 225))
 # quote + guest (above the episode logo, which sits at ~y 1440-1530 in the frame)
-y = 1120
+y = 1590
 if quote:
     for l in quote.split('|'):
         d.text((W // 2 + 3, y + 4), l, font=F(56), fill=(0, 0, 0, 180), anchor='ma', direction='rtl'); d.text((W // 2, y), l, font=F(56), fill='white', anchor='ma', direction='rtl'); y += 70
-d.text((W // 2, y + 10), guest, font=F(48), fill=YEL, anchor='ma', direction='rtl')
+fg = F(54); tw = d.textlength(guest, font=fg, direction='rtl')
+d.rectangle((W // 2 - tw / 2 - 26, y, W // 2 + tw / 2 + 26, y + 80), fill=YEL); d.text((W // 2, y + 40), guest, font=fg, fill=INK, anchor='mm', direction='rtl')
 im.alpha_composite(frame)
 im.convert('RGB').save(HERE + f'/story-{n}-{ep}.jpg', quality=93); print('ok')
