@@ -1,4 +1,4 @@
-"""Yesha carousel (4:5 x6): 'החנוכה קרה כאן' - Maccabean battle sites in Judea & Samaria.
+"""Yesha carousel v2 (4:5 x6): full-bleed AI illustrations (ai/1-6.png, Higgsfield GPT Image, marked 'איור AI') +: 'החנוכה קרה כאן' - Maccabean battle sites in Judea & Samaria.
 Facts per 1 Maccabees (3:13-24 Beth Horon; 4:28-35 Beth Zur; 6:32-47 Beth Zechariah; 7:39-50 Adasa; 4:52 25 Kislev),
 locations per Hebrew Wikipedia / Hamichlol / Wikipedia. Mini-maps show positions relative to Jerusalem only (no borders drawn).
 No '!' (Yesha). White Yesha logo."""
@@ -30,10 +30,10 @@ YE = Image.open(KIT + '/clients/yesha/logo_white.png').convert('RGBA'); YE = YE.
 
 def proj(p, cx, cy, sc):   # lat/lon -> px, km-ish equirectangular
     return cx + (p[1] - JER[1]) * 94.6 * sc, cy - (p[0] - JER[0]) * 111 * sc
-def minimap(d, cx, cy, sc, hi=None, all_=False, label_all=False):
+def minimap(d, cx, cy, sc, hi=None, all_=False, label_all=False, fs=1.0):
     jx, jy = proj(JER, cx, cy, sc)
     d.ellipse((jx - 13, jy - 13, jx + 13, jy + 13), fill=GOLD)
-    d.text((jx - 22, jy), 'ירושלים', font=F(30), fill=GOLD, anchor='rm', direction='rtl')
+    d.text((jx - 22, jy), 'ירושלים', font=F(int(30 * fs)), fill=GOLD, anchor='rm', direction='rtl')
     for name, p in SITES.items():
         if not all_ and name != hi: continue
         x, y = proj(p, cx, cy, sc)
@@ -41,11 +41,10 @@ def minimap(d, cx, cy, sc, hi=None, all_=False, label_all=False):
         r = 15 if name == hi or all_ else 10
         d.ellipse((x - r - 8, y - r - 8, x + r + 8, y + r + 8), outline=LB, width=3); d.ellipse((x - r, y - r, x + r, y + r), fill='white')
         if label_all or name == hi:
-            d.text((x + 28, y), name, font=F(34 if all_ else 36), fill='white', anchor='lm', direction='rtl')
+            d.text((x + 28, y), name, font=F(int((34 if all_ else 36) * fs)), fill='white', anchor='lm', direction='rtl')
         if not label_all and name == hi:
             km = round(math.hypot((p[1] - JER[1]) * 94.6, (p[0] - JER[0]) * 111))
-            d.text((x + 28, y + 42), f'כ־{km} ק״מ מירושלים', font=F(26), fill=(190, 205, 220), anchor='lm', direction='rtl')
-    d.text((W - 80, 1150), 'צפון ↑', font=F(24), fill=(150, 170, 190), anchor='rm', direction='rtl')
+            d.text((x + 28, y + 42), f'כ־{km} ק״מ מירושלים', font=F(int(26 * fs)), fill=(190, 205, 220), anchor='lm', direction='rtl')
 
 def footer(im, k, n=6, src=None):
     d = ImageDraw.Draw(im)
@@ -62,19 +61,41 @@ def wrap(d, text, f, maxw):
     return out + [line]
 R = W - 80
 
-# ---- slide 1: cover ----
-im = BG.copy(); d = ImageDraw.Draw(im)
-d.text((R, 110), 'חנוכה תשפ״ז', font=F(46), fill=GOLD, anchor='ra', direction='rtl')
-for i, l in enumerate(['החנוכה', 'קרה כאן']):
-    d.text((R + 5, 180 + i * 165 + 7), l, font=F(170), fill=(0, 0, 0, 160), anchor='ra', direction='rtl')
-    d.text((R, 180 + i * 165), l, font=F(170), fill='white', anchor='ra', direction='rtl')
-for i, l in enumerate(['המקומות שבהם נלחמו המכבים', 'בגבעות יהודה ושומרון']):
-    d.text((R, 540 + i * 62), l, font=F(48), fill=(200, 220, 235), anchor='ra', direction='rtl')
-minimap(d, 600, 880, 15.0, all_=True, label_all=True)
-d.text((70, 160), '← החליקו', font=F(40), fill=GOLD, anchor='la', direction='rtl')
-footer(im, 0); im.convert('RGB').save(HERE + '/s1.jpg', quality=93)
 
-# ---- site slides ----
+def art(i, top_dark=760, bottom_dark=(1000, 230)):
+    im = Image.open(HERE + f'/ai/{i}.png').convert('RGB').resize((W, H), Image.LANCZOS)
+    if i == 4:   # tone down the blood on the sword/arm (keep it suitable for a holiday post)
+        a = np.asarray(im).astype(np.float32); r, g, b = a[..., 0], a[..., 1], a[..., 2]
+        box = np.zeros(r.shape, bool); box[780:1300, 420:760] = True
+        m = box & (r > 1.55 * g) & (r > 1.4 * b) & (r > 90)
+        gray = (r * .3 + g * .59 + b * .11)
+        a[m] = np.stack([gray * 1.05, gray * .95, gray * .9], -1)[m]
+        im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+    im = ImageEnhance.Color(im).enhance(1.08).convert('RGBA')
+    g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
+    for y in range(H):
+        a = 235 * max(0, 1 - y / top_dark) ** 1.15
+        b = 220 * max(0, (y - bottom_dark[0]) / (H - bottom_dark[0])) ** 1.3 if y > bottom_dark[0] else 0
+        gd.line((0, y, W, y), fill=NIGHT + (int(min(250, a + b)),))
+    im.alpha_composite(g); return im
+from PIL import ImageEnhance
+def stxt(d, xy, t, f, fill='white', anchor='ra'):
+    d.text((xy[0] + 3, xy[1] + 5), t, font=f, fill=(0, 0, 0, 190), anchor=anchor, direction='rtl'); d.text(xy, t, font=f, fill=fill, anchor=anchor, direction='rtl')
+def mapcard(im, hi=None, all_=False):
+    CWd, CHd = (480, 430) if all_ else (480, 300)
+    card = Image.new('RGBA', (CWd, CHd), (0, 0, 0, 0)); cd = ImageDraw.Draw(card)
+    cd.rounded_rectangle((0, 0, CWd - 1, CHd - 1), 28, fill=NIGHT + (220,), outline=LB + (200,), width=3)
+    if all_: minimap(cd, 230, 185, 10.5, all_=True, label_all=True, fs=.9)
+    else:
+        p = SITES[hi]; sc = 6.5; dx, dy = (p[1] - JER[1]) * 94.6 * sc, -(p[0] - JER[0]) * 111 * sc
+        minimap(cd, 200 - dx / 2, CHd / 2 - dy / 2, sc, hi=hi, fs=.85)
+    im.alpha_composite(card, (50, H - 110 - CHd))
+def foot(im, k, src=None):
+    d = ImageDraw.Draw(im); im.alpha_composite(YE, (W - 60 - YE.width, H - 50 - YE.height))
+    for i in range(6):
+        x = W // 2 - 85 + i * 34; d.ellipse((x - 8, H - 60 - 8, x + 8, H - 60 + 8), fill=(GOLD if i == k else (160, 170, 190)))
+    d.text((60, H - 40), 'איור: בינה מלאכותית' + (' · ' + src if src else ''), font=F(24), fill=(200, 210, 225), anchor='ls', direction='rtl')
+R = W - 80
 S = [('בית חורון', '166 לפנה״ס', 'הקרב הראשון',
       'במעלה בית חורון יצא יהודה המכבי עם לוחמים מעטים מול צבאו של סרון, שר הצבא היווני, וניצח.',
       'היום: היישוב בית חורון, לצד כביש 443', 'מקבים א׳, ג׳'),
@@ -87,48 +108,33 @@ S = [('בית חורון', '166 לפנה״ס', 'הקרב הראשון',
      ('אדסה', '161 לפנה״ס', 'יום ניקנור',
       'מצפון לירושלים, באזור בית חורון, ניצח יהודה את ניקנור. היום ההוא, י״ג באדר, נקבע כיום חג.',
       'מיקומה המדויק של אדסה שנוי במחלוקת בין החוקרים', 'מקבים א׳, ז׳')]
-for k, (name, year, kick, body, today, src) in enumerate(S, start=1):
-    im = BG.copy(); d = ImageDraw.Draw(im)
-    d.rounded_rectangle((R - d.textlength(year, font=F(40), direction='rtl') - 50, 100, R, 168), 34, fill=GOLD)
-    d.text((R - 25, 112), year, font=F(40), fill=NIGHT, anchor='ra', direction='rtl')
-    d.text((R + 5, 200 + 7), name, font=F(190), fill=(0, 0, 0, 160), anchor='ra', direction='rtl')
-    d.text((R, 200), name, font=F(190), fill='white', anchor='ra', direction='rtl')
-    d.text((R, 420), kick, font=F(56), fill=LB, anchor='ra', direction='rtl')
-    y = 510
-    for l in wrap(d, body, F(46), W - 160): d.text((R, y), l, font=F(46), fill='white', anchor='ra', direction='rtl'); y += 64
-    y += 14; d.rectangle((R - 120, y, R, y + 6), fill=GOLD); y += 30
-    for l in wrap(d, today, F(36), W - 160): d.text((R, y), l, font=F(36), fill=(190, 210, 228), anchor='ra', direction='rtl'); y += 50
-    p = SITES[name]; sc = 15.0; dx, dy = (p[1] - JER[1]) * 94.6 * sc, -(p[0] - JER[0]) * 111 * sc
-    my = max(y + 120, 820) + (1150 - max(y + 120, 820)) / 2                    # centre the Jerusalem-site pair in the free area
-    minimap(d, 560 - dx / 2, my - dy / 2, sc, hi=name)
-    footer(im, k, src=src); im.convert('RGB').save(HERE + f'/s{k + 1}.jpg', quality=93)
 
-# ---- slide 6: Jerusalem, 25 Kislev ----
-im = BG.copy(); d = ImageDraw.Draw(im)
-d.rounded_rectangle((R - d.textlength('כ״ה בכסלו', font=F(40), direction='rtl') - 50, 100, R, 168), 34, fill=GOLD)
-d.text((R - 25, 112), 'כ״ה בכסלו', font=F(40), fill=NIGHT, anchor='ra', direction='rtl')
-d.text((R, 200), 'ירושלים', font=F(190), fill='white', anchor='ra', direction='rtl')
-y = 430
-for l in ['אחרי הקרבות בגבעות האלה טוהר המקדש', 'והודלקה המנורה. מאז, בכל שנה, מדליקים.']:
-    d.text((R, y), l, font=F(46), fill='white', anchor='ra', direction='rtl'); y += 64
-# menorah (8 + shamash), lit
-cx, base = W // 2, 1175
-d.rectangle((cx - 230, base, cx + 230, base + 14), fill=GOLD); d.rectangle((cx - 7, base - 150, cx + 7, base), fill=GOLD)
-d.rectangle((cx - 80, base + 14, cx + 80, base + 30), fill=GOLD)
-xs = [cx - 220 + i * 55 for i in range(4)] + [cx + 55 + i * 55 for i in range(4)]
-glow = Image.new('RGBA', (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
-for x in xs + [cx]:
-    top = base - (230 if x == cx else 160)
-    d.rectangle((x - 5, top, x + 5, base), fill=GOLD); d.rectangle((x - 10, top - 50, x + 10, top), fill=(235, 235, 240))
-    gd.ellipse((x - 28, top - 120, x + 28, top - 30), fill=(255, 190, 80, 200))
-im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(14))); d = ImageDraw.Draw(im)
-for x in xs + [cx]:
-    top = base - (230 if x == cx else 160)
-    d.ellipse((x - 11, top - 92, x + 11, top - 52), fill=(255, 214, 120)); d.ellipse((x - 5, top - 76, x + 5, top - 56), fill=(255, 250, 225))
-d.text((W // 2, 610), 'הנר דולק כאן שוב', font=F(96), fill=GOLD, anchor='ma', direction='rtl')
-d.text((W // 2, 725), 'חנוכה שמח מיהודה ושומרון', font=F(54), fill='white', anchor='ma', direction='rtl')
-footer(im, 5, src='מקבים א׳, ד׳'); im.convert('RGB').save(HERE + '/s6.jpg', quality=93)
-
+# ---- slide 1 ----
+im = art(1, 820); d = ImageDraw.Draw(im)
+stxt(d, (R, 90), 'חנוכה תשפ״ז', F(46), GOLD)
+for i, l in enumerate(['החנוכה', 'קרה כאן']): stxt(d, (R, 160 + i * 165), l, F(170))
+for i, l in enumerate(['המקומות שבהם נלחמו המכבים', 'בגבעות יהודה ושומרון']): stxt(d, (R, 515 + i * 60), l, F(46), (225, 235, 245))
+stxt(d, (70, 100), '← החליקו', F(40), GOLD, 'la')
+mapcard(im, all_=True); foot(im, 0); im.convert('RGB').save(HERE + '/s1.jpg', quality=93)
+for k, (name, year, kick, body_, today, src) in enumerate(S, start=1):
+    im = art(k + 1, 800); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((R - d.textlength(year, font=F(40), direction='rtl') - 50, 80, R, 148), 34, fill=GOLD)
+    d.text((R - 25, 92), year, font=F(40), fill=NIGHT, anchor='ra', direction='rtl')
+    stxt(d, (R, 170), name, F(180))
+    stxt(d, (R, 380), kick, F(54), LB)
+    y = 460
+    for l in wrap(d, body_, F(44), W - 160): stxt(d, (R, y), l, F(44)); y += 60
+    p = SITES[name]; km = round(math.hypot((p[1] - JER[1]) * 94.6, (p[0] - JER[0]) * 111))
+    y += 6; stxt(d, (R, y), today, F(34), GOLD); y += 48
+    stxt(d, (R, y), f'כ־{km} ק״מ מירושלים', F(30), (215, 225, 235))
+    foot(im, k, src); im.convert('RGB').save(HERE + f'/s{k + 1}.jpg', quality=93)
+im = art(6, 700, (980, 230)); d = ImageDraw.Draw(im)
+d.rounded_rectangle((R - d.textlength('כ״ה בכסלו', font=F(40), direction='rtl') - 50, 80, R, 148), 34, fill=GOLD)
+d.text((R - 25, 92), 'כ״ה בכסלו', font=F(40), fill=NIGHT, anchor='ra', direction='rtl')
+stxt(d, (R, 170), 'ירושלים', F(180)); y = 390
+for l in ['אחרי הקרבות בגבעות האלה טוהר המקדש', 'והודלקה המנורה. מאז, בכל שנה, מדליקים.']: stxt(d, (R, y), l, F(44)); y += 60
+stxt(d, (W // 2, 1080), 'הנר דולק כאן שוב', F(96), GOLD, 'ma'); stxt(d, (W // 2, 1185), 'חנוכה שמח מיהודה ושומרון', F(50), 'white', 'ma')
+foot(im, 5, 'מקבים א׳, ד׳'); im.convert('RGB').save(HERE + '/s6.jpg', quality=93)
 sheet = Image.new('RGB', (6 * 360 + 70, 450 + 20), (20, 20, 20))
 for k in range(6): sheet.paste(Image.open(HERE + f'/s{k + 1}.jpg').resize((360, 450)), (10 + k * 370, 10))
 sheet.save('/tmp/claude-0/-home-user-The-tur/1a5819ee-0cc0-5045-b086-4a8a80216453/scratchpad/chsheet.jpg'); print('ok')
