@@ -44,6 +44,10 @@ def main():
     ap.add_argument("--precut", action="store_true",
                     help="<photo> is already a cut-out RGBA; skip rembg and the "
                          "speck pass, and just do the crops")
+    ap.add_argument("--harden", type=int, default=0, metavar="N",
+                    help="drop every pixel under alpha N. Kills the soft halo and "
+                         "the translucent smears rembg leaves around a busy "
+                         "background. 150 works; 0 is off")
     a = ap.parse_args()
 
     os.makedirs(OUT, exist_ok=True)
@@ -54,6 +58,13 @@ def main():
         cut = remove(src, session=new_session(a.model),
                      alpha_matting=True, alpha_matting_foreground_threshold=250,
                      alpha_matting_background_threshold=15, alpha_matting_erode_size=8)
+        if a.harden:
+            import numpy as np
+            arr = np.array(cut)
+            soft = (arr[:, :, 3] > 0) & (arr[:, :, 3] < a.harden)
+            arr[soft] = 0
+            cut = Image.fromarray(arr)
+            print("  hardened %d semi-transparent px" % soft.sum())
         try:
             cut = largest_blob(cut)
         except Exception as e:
