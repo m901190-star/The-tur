@@ -119,6 +119,15 @@ def rich(d, y, text, f, maxw, lh, fill='white'):
             d.text((x, y), w, font=f, fill=fill, anchor='ra', direction='rtl'); x -= ww + sp
         y += lh
     return y
+def bars(d, y, text, f, maxw, lh):
+    """whole paragraph on Yesha-blue bars, one bar per line (client)"""
+    text = text.replace('[[', '').replace(']]', '')
+    asc, desc = f.getbbox('אב')[1], f.getbbox('אב')[3]
+    for l in wrap(d, text, f, maxw):
+        tw = d.textlength(l, font=f, direction='rtl')
+        d.rectangle((R - tw - 14, y + asc - 9, R + 14, y + desc + 11), fill=BLUE)
+        d.text((R, y), l, font=f, fill='white', anchor='ra', direction='rtl'); y += lh
+    return y
 def pill(d, txt):   # year: sharp gold label instead of a round pill
     f = F(38); tw = d.textlength(txt, font=f, direction='rtl')
     d.rectangle((R - tw - 36, 84, R, 142), fill=GOLD); d.text((R - 18, 94), txt, font=f, fill=NIGHT, anchor='ra', direction='rtl')
@@ -126,7 +135,6 @@ def foot(im, k, src=None):
     d = ImageDraw.Draw(im); im.alpha_composite(YE, (W - 60 - YE.width, H - 50 - YE.height))
     for i in range(6):
         x = W // 2 - 85 + i * 34; d.ellipse((x - 8, H - 60 - 8, x + 8, H - 60 + 8), fill=(GOLD if i == k else (160, 170, 190)))
-    d.text((60, H - 40), 'איור: בינה מלאכותית' + (' · ' + src if src else ''), font=F(24), fill=(200, 210, 225), anchor='ls', direction='rtl')
 R = W - 80
 S = [('בית חורון', '166 לפנה״ס', 'הקרב הראשון',
       'במעלה בית חורון יצא יהודה המכבי [[עם לוחמים מעטים]] מול צבאו של סרון, שר הצבא היווני, [[וניצח.]]',
@@ -145,7 +153,7 @@ S = [('בית חורון', '166 לפנה״ס', 'הקרב הראשון',
 im = art(1, 820); d = ImageDraw.Draw(im)
 stxt(d, (R, 90), 'חנוכה תשפ״ז', F(46), GOLD)
 for i, l in enumerate(['החנוכה', 'קרה כאן']): stxt(d, (R, 160 + i * 165), l, F(170))
-rich(d, 515, 'המקומות שבהם נלחמו המכבים [[בגבעות יהודה ושומרון]]', F(46), W - 200, 70)
+bars(d, 515, 'המקומות שבהם נלחמו המכבים [[בגבעות יהודה ושומרון]]', F(46), W - 200, 70)
 stxt(d, (70, 100), '← החליקו', F(40), GOLD, 'la')
 mapcard(im, all_=True); foot(im, 0); im.convert('RGB').save(HERE + '/s1.jpg', quality=93)
 for k, (name, year, kick, body_, today, src) in enumerate(S, start=1):
@@ -153,7 +161,7 @@ for k, (name, year, kick, body_, today, src) in enumerate(S, start=1):
     pill(d, year)
     stxt(d, (R, 170), name, F(180))
     stxt(d, (R, 380), kick, F(54), LB)
-    y = rich(d, 465, body_, F(44), W - 160, 66)
+    y = bars(d, 465, body_, F(44), W - 170, 66)
     p = SITES[name]; km = round(math.hypot((p[1] - JER[1]) * 94.6, (p[0] - JER[0]) * 111))
     y += 6; stxt(d, (R, y), today, F(34), GOLD); y += 48
     stxt(d, (R, y), f'כ־{km} ק״מ מירושלים', F(30), (215, 225, 235))
@@ -161,7 +169,7 @@ for k, (name, year, kick, body_, today, src) in enumerate(S, start=1):
 im = art(6, 700, (980, 230)); d = ImageDraw.Draw(im)
 pill(d, 'כ״ה בכסלו')
 stxt(d, (R, 170), 'ירושלים', F(180)); y = 390
-y = rich(d, y, 'אחרי הקרבות בגבעות האלה טוהר המקדש והודלקה המנורה. [[מאז, בכל שנה, מדליקים.]]', F(44), W - 160, 66)
+y = bars(d, y, 'אחרי הקרבות בגבעות האלה טוהר המקדש והודלקה המנורה. [[מאז, בכל שנה, מדליקים.]]', F(44), W - 160, 66)
 stxt(d, (W // 2, 1080), 'הנר דולק כאן שוב', F(96), GOLD, 'ma'); stxt(d, (W // 2, 1185), 'חנוכה שמח מיהודה ושומרון', F(50), 'white', 'ma')
 foot(im, 5, 'מקבים א׳, ד׳'); im.convert('RGB').save(HERE + '/s6.jpg', quality=93)
 sheet = Image.new('RGB', (6 * 360 + 70, 450 + 20), (20, 20, 20))
