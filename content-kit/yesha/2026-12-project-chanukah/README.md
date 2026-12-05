@@ -70,6 +70,14 @@ Materials received: (logged below as they arrive)
 - חמישי | ל' כסלו | 10.12 | 19:00 | סיור עששיות – לאורה של העלייה השמימית לשומרון, כולל הדלקת נרות חגיגית בתחנת הרכבת בסבסטיה
 - Dates verified against the Hebrew calendar.
 
+## 11 - בחנוכה מאירים את יריחו (jewishjericho.org.il)
+- Photo: src/11-jericho/menorah.jpg (lit menorah at night)
+- Mon 7.12 כ"ז כסלו 08:45-12:00: מעברות הירדן, גלגל, מרכז המבקרים בבית חגלה. Meet: שער בית חגלה
+- Tue 8.12 כ"ח כסלו 08:45-13:00: ארמונות החורף של החשמונאים והורדוס, השכונה היהודית החדשה, אלישע. Meet: כניסה למצפה יריחו
+- Wed 9.12 כ"ט כסלו 08:45-12:00: בית הכנסת העתיק נערן (+מעיין), חווה חלוצית. Meet: שער מבואות יריחו
+- 40 ILS per person, half price kids. Registration WhatsApp/SMS Yoni 052-3527313; payment Bit/PayBox to Arna Kobos 052-8699300
+- NOTE: their candle numbering counts the previous night (Mon 7.12 = 'נר שלישי'); the project uses the candle lit that evening (Mon = נר רביעי, as in the Gush Etzion flyer).
+
 ## Open items before design
 - Givat Zeev: event list (inside the two booklets) - not received
 - Jordan Valley: per-day/place schedule (website) + photos (credits משק אורן / שניר לוי) - not received
