@@ -11,6 +11,8 @@ MUSIC = KIT + '/hatzionut-hadatit/2026-11-reel-hadassah-wounded/music/guitar_nep
 YEL, INK = (255, 228, 25), (14, 17, 21)
 W, H, FPS, DUR = 1080, 1920, 30, 9.0
 def F(s): return ImageFont.truetype(HAIM, s, layout_engine=ImageFont.Layout.RAQM)
+HEEBO = KIT + '/fonts/Heebo-Black.ttf'   # Latin glyphs (Haim has none), e.g. 'VS'
+def FL(s): return ImageFont.truetype(HEEBO, s)
 def cl(t): return max(0., min(1., t))
 def eo(t): t = cl(t); return 1 - (1 - t) ** 3
 def eio(t): t = cl(t); return t * t * (3 - 2 * t)
@@ -57,7 +59,25 @@ SHEL = text_img('של חנוכה', F(56), (230, 232, 236))
 GUEST = text_img(guest, F(54), (255, 255, 255))
 TWORDS = []   # (line, [(img, w)])
 for line in teaser:
-    TWORDS.append([text_img(w, F(60), YEL if w.strip('?,.') in yel_words else (255, 255, 255)) for w in line.split()])
+    TWORDS.append([text_img(w, FL(64) if w.isascii() else F(60), YEL if w.strip('?,.') in yel_words else (255, 255, 255)) for w in line.split()])
+
+# ---- versus mode (VERSUS="right side|left side"): two slanted blocks in the episode's colours collide around a VS badge ----
+VS = os.environ.get('VERSUS')
+if VS:
+    R_TXT, L_TXT = VS.split('|')
+    def vblock(txt, col):
+        f = F(46); d0 = ImageDraw.Draw(Image.new('L', (1, 1))); tw = int(d0.textlength(txt, font=f, direction='rtl'))
+        w, h, sl = tw + 84, 96, 20
+        b = Image.new('RGBA', (w + 30, h + 30), (0, 0, 0, 0)); bd = ImageDraw.Draw(b)
+        sh = Image.new('L', b.size, 0); ImageDraw.Draw(sh).polygon([(sl + 10, 18), (w + 10, 18), (w - sl + 10, h + 18), (10, h + 18)], fill=170)
+        b.paste((0, 0, 0, 255), (0, 0), sh.filter(ImageFilter.GaussianBlur(8)))
+        bd.polygon([(sl, 0), (w, 0), (w - sl, h), (0, h)], fill=col + (255,))
+        bd.polygon([(sl, 0), (w, 0), (w - 3, 8), (sl - 3, 8)], fill=tuple(min(255, c + 60) for c in col) + (255,))   # top highlight
+        bd.text((w / 2, h / 2 + 3), txt, font=f, fill='white', anchor='mm', direction='rtl'); return b
+    VR, VL = vblock(R_TXT, (24, 62, 214)), vblock(L_TXT, (214, 28, 38))
+    VSB = Image.new('RGBA', (150, 150), (0, 0, 0, 0)); vd = ImageDraw.Draw(VSB)
+    vd.ellipse((6, 6, 144, 144), fill=INK + (255,)); vd.ellipse((14, 14, 136, 136), fill=YEL + (255,))
+    vd.text((75, 78), 'VS', font=FL(58), fill=INK, anchor='mm')
 
 # menorah geometry (gold), candles rightmost n lit
 MCX, MBASE, STEP = W // 2, 575, 58
@@ -155,8 +175,22 @@ def frame(t):
         fr.paste((255, 255, 255, 255), (x0, y0), sw)
     im.alpha_composite(fr)
     # teaser words + guest (after the frame so they sit above the dark bottom)
-    d = ImageDraw.Draw(im); y = 1585; k = 0
-    for line in TWORDS:
+    d = ImageDraw.Draw(im); y = int(os.environ.get('TY', 1585)); k = 0
+    if VS:
+        cy = 1600; ti = T_TEASE + .35
+        shake = 7 * math.sin((t - ti) * 70) * max(0, 1 - (t - ti) / .35) if t > ti else 0
+        er, el = back((t - T_TEASE) / .38), back((t - T_TEASE - .05) / .38)
+        if er > 0: im.alpha_composite(VR, (int(W / 2 + 44 + (1 - er) * 650 + shake), cy - VR.height // 2))
+        if el > 0: im.alpha_composite(VL, (int(W / 2 - 44 - VL.width + 30 - (1 - el) * 650 - shake), cy - VL.height // 2))
+        if t > ti:
+            p = cl((t - ti) / .45)
+            ring = Image.new('RGBA', (W, 400), (0, 0, 0, 0)); rd = ImageDraw.Draw(ring); rr = 60 + 260 * eo(p)
+            rd.ellipse((W / 2 - rr, 200 - rr, W / 2 + rr, 200 + rr), outline=(255, 255, 255, int(230 * (1 - p))), width=int(10 * (1 - p)) + 1)
+            im.alpha_composite(ring.filter(ImageFilter.GaussianBlur(1.5)), (0, cy - 200))
+            sc = 1 + 1.2 * (1 - eo((t - ti) / .22)); vb = VSB.resize((int(150 * sc), int(150 * sc)), Image.BICUBIC)
+            im.alpha_composite(vb, (W // 2 - vb.width // 2, cy - vb.height // 2 + 4))
+        y = cy + 82
+    for line in ([] if VS else TWORDS):
         tot = sum(w.width - 22 for w in line); x = (W + tot) // 2
         for wimg in line:
             e = eo((t - T_TEASE - k * .16) / .3); k += 1
@@ -164,7 +198,7 @@ def frame(t):
                 g = wimg.copy(); g.putalpha(g.getchannel('A').point(lambda v: int(v * e)))
                 im.alpha_composite(g, (x - wimg.width + 10, y + int((1 - e) * 22)))
             x -= wimg.width - 22
-        y += 74
+        y += int(os.environ.get('LH', 74))
     e = back((t - T_GUEST) / .4)
     if e > 0:
         gw = GUEST.width + 50; gimg = Image.new('RGBA', (gw, 84), (0, 0, 0, 0)); gg = ImageDraw.Draw(gimg)
