@@ -190,11 +190,58 @@ def a_sceau_pur():
     return {"g": g, "w": w, "scale": 0.86}
 
 
+
+
+# ---------------------------------------------------------------------------
+# The reduction pass. Every variant above adds something. This one removes.
+#
+# The dendrites are three branch pairs per arm plus a hexagonal plate at each
+# tip: 36 extra elements carrying no meaning. They are what dies at 24px, and
+# they are why the 3+3 colour split could not be read -- not the idea, the
+# noise around it. Strip them and the count comes back for free.
+#
+# What is left is the crystal's actual skeleton: a hexagonal core, six arms
+# off its six vertices, one branch pair each at 60 degrees, one stroke weight
+# throughout. The core is the signature -- it is how a real crystal grows, and
+# it is the part no generic snowflake glyph has.
+# ---------------------------------------------------------------------------
+
+CORE_R = 21
+ARM_R = 104
+BR_AT, BR_LEN = 62, 30
+ALL6 = (90, 150, 210, 270, 330, 30)
+GOLD3 = (90, 210, 330)
+
+
+def _skeleton(a):
+    return arm(a, CORE_R, ARM_R, [(BR_AT, BR_LEN)])
+
+
+def reduced_mono():
+    """One colour. If a mark needs two to work, it is not a mark yet."""
+    return {"g": [hexagon((0, 0), CORE_R)] + [_skeleton(a) for a in ALL6],
+            "w": [], "sw": 3.4}
+
+
+def reduced_three():
+    """The same skeleton, three arms gold. Now there is nothing to count past."""
+    return {"g": [hexagon((0, 0), CORE_R)] + [_skeleton(a) for a in GOLD3],
+            "w": [_skeleton(a) for a in ALL6 if a not in GOLD3], "sw": 3.4}
+
+
+def reduced_white():
+    """Proof it holds with no colour at all."""
+    return {"g": [], "w": [hexagon((0, 0), CORE_R)] + [_skeleton(a) for a in ALL6],
+            "sw": 3.4}
+
 if __name__ == "__main__":
     out = {"confluence": confluence(), "vallees": vallees(), "dix": dix(),
            "trillium": trillium(), "trois_pointes": trois_pointes(),
            "a_cimes": a_cimes(), "a_cellules": a_cellules(),
-           "a_sceau": a_sceau(), "a_sceau_pur": a_sceau_pur()}
+           "a_sceau": a_sceau(), "a_sceau_pur": a_sceau_pur(),
+           "reduced_mono": reduced_mono(),
+           "reduced_three": reduced_three(),
+           "reduced_white": reduced_white()}
     with open("demo/crest/mark.json", "w") as fh:
         json.dump(out, fh)
     for k, v in out.items():
