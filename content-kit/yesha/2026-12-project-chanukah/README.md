@@ -75,6 +75,6 @@ Materials received: (logged below as they arrive)
 - Jordan Valley: per-day/place schedule (website) + photos (credits משק אורן / שניר לוי) - not received
 - Facebook post (item 08): content not readable - need text/media
 - Unlabeled videos (item 07): location + credit
-- Name spelling: רוג'ום אנקה / אנקנה / א-נאקה
+- Name spelling: DECIDED by client -> רוג'ום א-נאקה
 - Text vs flyer: Hal"a farm date (flyer 10.12 Thu is correct), show name "האוצר שבי"
 - Ariel: 30.11 + 3.12 events are before Chanukah -> suggest leaving out
