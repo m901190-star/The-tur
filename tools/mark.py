@@ -8,7 +8,7 @@ way, and each gives something up to do it -- see the notes.
   python3 tools/mark.py  ->  demo/crest/mark.json
 """
 import json, math
-from flake import pol, f, hexagon, arm, HEX_R
+from flake import pol, f, hexagon, arm, chevron, HEX_R
 
 UP   = (150, 90, 30)    # the three arms in the upper half
 DOWN = (210, 270, 330)  # the three arms in the lower half -- they converge
@@ -106,10 +106,96 @@ def trois_pointes():
     return {"g": g, "w": w}
 
 
+
+
+# ---------------------------------------------------------------------------
+# Refinements of A. He picked A for its looks and said the one thing it is
+# missing is the three. So: keep the six-arm flake and the gold lower half
+# exactly as they are, and add a three the eye can count.
+# ---------------------------------------------------------------------------
+
+def _base():
+    g, w = [hexagon((0, 0), HEX_R)], []
+    for a in DOWN:
+        g += _arm(a)
+    for a in UP:
+        w += _arm(a)
+    return g, w
+
+
+def a_cimes():
+    """A1 -- the three gold arms end in a peak instead of a hexagonal plate.
+
+    The three gold terminals stop being generic crystal tips and become
+    mountains, so the gold is counted as three summits, not seen as a half.
+    """
+    g, w = [hexagon((0, 0), HEX_R)], []
+    for a in DOWN:
+        g.append(arm(a, HEX_R, 98, BRANCH))
+        g.append(chevron(a, 118, 99, 16))
+    for a in UP:
+        w += _arm(a)
+    return {"g": g, "w": w}
+
+
+def a_cellules():
+    """A2 -- three gold cells in the empty wedges, at 0/120/240.
+
+    They touch no arm, so they are read as three separate objects floating
+    in the crystal's negative space. Countable at a glance.
+    """
+    g, w = _base()
+    for a in (0, 120, 240):
+        g.append(hexagon(pol(62, a), 11, phase=a + 30))
+    return {"g": g, "w": w}
+
+
+def arc(R, a1, a2):
+    """gold arc from a1 to a2, counter-clockwise in map degrees"""
+    p1, p2 = pol(R, a1), pol(R, a2)
+    large = 1 if (a2 - a1) % 360 > 180 else 0
+    return "M %s A %.2f %.2f 0 %d 0 %s" % (f(p1), R, R, large, f(p2))
+
+
+def a_sceau():
+    """A3 -- the crystal inside a ring broken into three equal gold arcs.
+
+    Three arcs enclosing one centre: three valleys around one mountain, and
+    a seal, which is the most luxurious object a crest can be. The gaps sit
+    in the empty wedges so no arm is cut. Also the only variant that fills a
+    circular crop properly, which is what WhatsApp gives us.
+    """
+    g, w = _base()
+    for c in (60, 180, 300):
+        g.append(arc(116, c - 50, c + 50))
+    return {"g": g, "w": w, "scale": 0.86}
+
+def a_sceau_pur():
+    """A4 -- the seal, made coherent.
+
+    A3 puts a three-fold ring around a flake whose gold is a lower half, so
+    the two symmetries disagree. Here the gold moves to 90/210/330 -- three
+    arms exactly 120 degrees apart -- and the three gaps sit on them, so the
+    gold arms are what break through the ring. Three gold arms, three gaps,
+    three arcs: the whole mark is three-fold, and nothing has to be counted
+    twice to see it.
+    """
+    g, w = [hexagon((0, 0), HEX_R)], []
+    for a in (90, 210, 330):
+        g += _arm(a)
+    for a in (30, 150, 270):
+        w += _arm(a)
+    for c in (30, 150, 270):
+        g.append(arc(116, c - 47, c + 47))
+    return {"g": g, "w": w, "scale": 0.86}
+
+
 if __name__ == "__main__":
     out = {"confluence": confluence(), "vallees": vallees(), "dix": dix(),
-           "trillium": trillium(), "trois_pointes": trois_pointes()}
+           "trillium": trillium(), "trois_pointes": trois_pointes(),
+           "a_cimes": a_cimes(), "a_cellules": a_cellules(),
+           "a_sceau": a_sceau(), "a_sceau_pur": a_sceau_pur()}
     with open("demo/crest/mark.json", "w") as fh:
         json.dump(out, fh)
     for k, v in out.items():
-        print("%-11s gold %2d  white %2d" % (k, len(v["g"]), len(v["w"])))
+        print("%-14s gold %2d  white %2d" % (k, len(v["g"]), len(v["w"])))
