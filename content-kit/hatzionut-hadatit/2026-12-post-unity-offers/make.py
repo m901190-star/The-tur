@@ -39,13 +39,13 @@ def paper(title, sub, stamp, col, rot, seed):
     sh = sh.filter(ImageFilter.GaussianBlur(16)); sh.putalpha(sh.getchannel('A').point(lambda q: int(q * .6))); sh.alpha_composite(p, (30, 30)); return sh
 A = paper('ממשלת אחדות', '', 'התקבל', GREEN, 4, 3)
 B = paper('ממשלת אחדות', '', 'נדחה', RED, -5, 4)
-im.alpha_composite(B, (40, 360)); im.alpha_composite(A, (W - A.width - 30, 340))
+im.alpha_composite(A, (40, 340)); im.alpha_composite(B, (W - B.width - 30, 360))
 d = ImageDraw.Draw(im)
 def cap(x_r, y, lines, col):
     for l in lines:
         d.text((x_r, y), l, font=F(36), fill=col, anchor='ra', direction='rtl'); y += 46
-cap(W - 70, 980, ['ראש הממשלה נתניהו', 'והצד שלנו קיבלו אותן'], (150, 220, 180))
-cap(490, 990, ['איזנקוט ואנשיו מעדיפים', 'במודע ממשלת מיעוט', 'שנשענת על אויבי ישראל'], (240, 150, 150))
+cap(490, 980, ['ראש הממשלה נתניהו', 'והצד שלנו קיבלו אותן'], (150, 220, 180))
+cap(W - 70, 990, ['איזנקוט ואנשיו מעדיפים', 'במודע ממשלת מיעוט', 'שנשענת על אויבי ישראל'], (240, 150, 150))
 # bottom band
 d.rectangle((0, 1130, W, H), fill=NIGHT); d.rectangle((0, 1130, W, 1137), fill=RED)
 for i, l in enumerate(['מי שיהיה שותף לזה בתמיכה או בהתפטרות', 'יזכר בדפיה השחורים של ההיסטוריה']):
