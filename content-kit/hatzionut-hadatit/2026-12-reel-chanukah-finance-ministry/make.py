@@ -6,11 +6,10 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); KIT = os.path.abspath(HERE + '/../..')
 W, H, FPS, SR = 1080, 1920, 30, 48000
 # v2: cuts fall in pauses between sentences (Scribe word timings) - nobody is cut mid-word.
-# BLESSING: not found in the 4 clips (menorah unlit throughout) - waiting for the client's clip/timestamp.
-CUTS = [('v1', .9, 6.8),      # 'אין דיאטה, לחם איטלקי' ... 'תודה רבה. אני גם שמח.'
+CUTS = [('v3', 11.8, 42.4),   # lighting: 'ברוך אתה... להדליק נר של חנוכה' + 'אמן' + 'שעשה ניסים...' then the crowd singing, to the pause at 54.2
+        ('v1', .9, 6.8),      # 'אין דיאטה, לחם איטלקי' ... 'תודה רבה. אני גם שמח.'
         ('v2', 12.7, 8.9),    # compliment: 'רוצה להגיד לך תודה רבה על המפגש... יצאת כוכב ובאמת היה לב ארי. תודה רבה.'
-        ('v2', 35.9, 2.7),    # 'חנוכה שמח'
-        ('v3', 18.5, 3.2)]    # the gathering, wide
+        ('v2', 35.9, 2.7)]    # 'חנוכה שמח'
 XF = .2
 TITLE = os.environ.get('TITLE') == '1'
 OUT = HERE + ('/smotrich-chanukah-finance-ministry-title.mp4' if TITLE else '/smotrich-chanukah-finance-ministry.mp4')
