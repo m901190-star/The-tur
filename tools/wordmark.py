@@ -63,6 +63,22 @@ def f_split(stem, arms):
                                           stem, stem_d))
 
 
+def f_ghost(stem, outline, w=3.4):
+    """stem solid (the 1), the two arms as outline only -- the hardest push:
+    the digits are the only filled things in the word."""
+    x0, x1 = 0, STEM
+    stem_d = "M %d %d L %d %d L %d %d L %d %d Z" % (
+        x0, TOP, x1, TOP, x1, BASE, x0, BASE)
+    top_d = "M %d %d L %d %d L %d %d L %d %d Z" % (
+        x1, TOP, x0 + 100, TOP, x0 + 100, TOP + 36, x1, TOP + 36)
+    mid_d = "M %d %d L %d %d L %d %d L %d %d Z" % (
+        x1, TOP + 62, x0 + 82, TOP + 62, x0 + 82, TOP + 92, x1, TOP + 92)
+    o = ('<path fill="none" stroke="%s" stroke-width="%s" d="%s"/>'
+         '<path fill="none" stroke="%s" stroke-width="%s" d="%s"/>'
+         % (outline, w, top_d, outline, w, mid_d))
+    return o + '<path fill="%s" d="%s"/>' % (stem, stem_d)
+
+
 def f_plain(colour):
     """the control: an ordinary F, no flag"""
     x0, x1 = 0, STEM
@@ -96,12 +112,18 @@ def word(num=GOLD, rest=SNOW, flake=SNOW, mode="split", gap=26):
     x_r = fw + gap + ow + gap
     f = {"flag": lambda: f_one(num),
          "plain": lambda: f_plain(rest),
-         "split": lambda: f_split(num, rest)}[mode]()
+         "split": lambda: f_split(num, rest),
+         "ghost": lambda: f_ghost(num, rest)}[mode]()
     o = ('<g transform="translate(%.1f,0)">%s</g>'
          % (x_o, o_hex(rest if mode == "plain" else num, flake)))
-    rce = ('<text class="rce" direction="ltr" unicode-bidi="bidi-override"'
-           ' fill="%s" x="%.1f" y="%d">RCE</text>'
-           % (rest, x_r, BASE))
+    if mode == "ghost":
+        rce = ('<text class="rce" direction="ltr" unicode-bidi="bidi-override"'
+               ' fill="none" stroke="%s" stroke-width="3.4" x="%.1f" y="%d">RCE</text>'
+               % (rest, x_r, BASE))
+    else:
+        rce = ('<text class="rce" direction="ltr" unicode-bidi="bidi-override"'
+               ' fill="%s" x="%.1f" y="%d">RCE</text>'
+               % (rest, x_r, BASE))
     return ('<svg viewBox="-6 %d %d %d" direction="ltr">%s%s%s</svg>'
             % (TOP - 14, x_r + 396, CAP + 34, f, o, rce))
 
@@ -114,26 +136,29 @@ SUP = """
 
 
 def build():
-    panels = [
-        ("\u05d4\u05e8\u05e2\u05d9\u05d5\u05df \u05e9\u05dc\u05da \u00b7 \u05d4-F \u05e2\u05dd \u05d3\u05d2\u05dc \u05e9\u05dc 1",
-         word(mode="flag"), "",
-         "\u05d4\u05d3\u05d2\u05dc \u05e9\u05d5\u05d1\u05e8 \u05d0\u05ea \u05d4-F \u05d5\u05dc\u05d0 \u05de\u05d1\u05d9\u05d0 \u05d0\u05ea \u05d4-1.<br>"
-         "\u05e8\u05d5\u05d0\u05d9\u05dd \u05d0\u05d5\u05ea \u05e4\u05d2\u05d5\u05de\u05d4, \u05dc\u05d0 \u05de\u05e1\u05e4\u05e8"),
-        ("\u05d0\u05d5\u05ea\u05d5 \u05e8\u05e2\u05d9\u05d5\u05df \u00b7 \u05d1\u05e6\u05d1\u05e2 \u05d1\u05de\u05e7\u05d5\u05dd \u05d1\u05e6\u05d5\u05e8\u05d4",
-         word(mode="split"), "",
-         "<b>\u05d4\u05d2\u05d6\u05e2 \u05d5\u05d4\u05de\u05e9\u05d5\u05e9\u05d4 \u05d1\u05d6\u05d4\u05d1 = 10.</b><br>"
-         "\u05e9\u05ea\u05d9 \u05d4\u05d6\u05e8\u05d5\u05e2\u05d5\u05ea \u05d1\u05dc\u05d1\u05df \u05de\u05d7\u05d6\u05d9\u05e8\u05d5\u05ea \u05d0\u05ea \u05d4-F"),
-        ("\u05dc\u05d5\u05e7\u05d0\u05e3 \u05de\u05dc\u05d0", word(mode="split"), SUP, ""),
-        ("\u05d1\u05d9\u05e7\u05d5\u05e8\u05ea \u00b7 F \u05e8\u05d2\u05d9\u05dc, \u05e6\u05d1\u05e2 \u05d0\u05d7\u05d3",
-         word(mode="plain"), "",
-         "\u05d4-O \u05d4\u05d5\u05d0 \u05d4\u05d2\u05d1\u05d9\u05e9, \u05d0\u05d1\u05dc \u05d4\u05e2\u05e9\u05e8 \u05dc\u05d0 \u05e0\u05de\u05e6\u05d0 \u05e9\u05dd"),
+    LV = [
+        ("1 \u00b7 \u05dc\u05d1\u05df \u05de\u05dc\u05d0", "split", SNOW,
+         "\u05de\u05d4 \u05e9\u05d4\u05e8\u05d0\u05d9\u05ea\u05d9 \u05e7\u05d5\u05d3\u05dd. "
+         "\u05d4\u05dc\u05d1\u05df \u05d7\u05d6\u05e7 \u05db\u05de\u05d5 \u05d4\u05d6\u05d4\u05d1, "
+         "\u05d0\u05d6 \u05d4-10 \u05dc\u05d0 \u05e7\u05d5\u05e4\u05e5"),
+        ("2 \u00b7 \u05d0\u05e4\u05d5\u05e8 \u05d1\u05d4\u05d9\u05e8", "split", "#8B97A3",
+         "\u05d4\u05e9\u05d0\u05e8 \u05e0\u05e1\u05d5\u05d2 \u05e6\u05e2\u05d3 \u05d0\u05d7\u05d3. "
+         "\u05d4-10 \u05de\u05ea\u05d7\u05d9\u05dc \u05dc\u05d4\u05d5\u05d1\u05d9\u05dc"),
+        ("3 \u00b7 \u05d0\u05e4\u05d5\u05e8 \u05db\u05d4\u05d4", "split", "#44505E",
+         "<b>\u05e2\u05db\u05e9\u05d9\u05d5 \u05e8\u05d5\u05d0\u05d9\u05dd 10 \u05dc\u05e4\u05e0\u05d9 "
+         "\u05e9\u05e8\u05d5\u05d0\u05d9\u05dd FORCE</b>"),
+        ("4 \u00b7 \u05e7\u05d5\u05d5\u05d9 \u05de\u05ea\u05d0\u05e8 \u05d1\u05dc\u05d1\u05d3", "ghost", "#C9A75C",
+         "\u05d4\u05d3\u05d7\u05d9\u05e4\u05d4 \u05d4\u05db\u05d9 \u05d7\u05d6\u05e7\u05d4 \u2014 "
+         "\u05d4\u05e1\u05e4\u05e8\u05d5\u05ea \u05d4\u05df \u05d4\u05d3\u05d1\u05e8 "
+         "\u05d4\u05d9\u05d7\u05d9\u05d3 \u05e9\u05de\u05dc\u05d0 \u05d1\u05de\u05d9\u05dc\u05d4"),
     ]
+    panels = [(lab, word(mode=m, rest=c), "", n) for lab, m, c, n in LV]
     cards = "".join(
         '<div class="panel"><div class="lab">%s</div><div class="wm">%s</div>%s'
         '%s</div>' % (lab, svg, sup,
                       ('<div class="note">%s</div>' % n) if n else "")
         for lab, svg, sup, n in panels)
-    sizes = "".join('<div style="width:%dpx">%s</div>' % (px, word())
+    sizes = "".join('<div style="width:%dpx">%s</div>' % (px, word(rest="#44505E"))
                     for px in (460, 300, 190, 120, 76))
     html = TPL.replace("@CARDS@", cards).replace("@SIZES@", sizes)
     io.open("demo/crest/wordmark.html", "w", encoding="utf-8").write(html)
