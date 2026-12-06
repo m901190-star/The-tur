@@ -10,17 +10,36 @@ INK, PAPER, RED, GREEN = (30, 34, 38), (244, 240, 230), (196, 32, 40), (28, 128,
 def F(s): return ImageFont.truetype(HAIM, s, layout_engine=ImageFont.Layout.RAQM)
 rng = np.random.default_rng(12)
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-n = np.asarray(Image.fromarray((rng.random((H // 3, W // 3)) * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC), np.float32) / 255
-grain = np.sin(xx / 7 + n * 9) * .5 + .5                          # faint wood-like streaks
-v = 1 - .55 * (((xx - W / 2) / W) ** 2 + ((yy - H * .62) / H) ** 2) * 2
-bg = (np.array(DEEP, np.float32) * .55 + np.array(NIGHT, np.float32) * .45) * (v * (.92 + .08 * grain))[..., None]
+n = np.asarray(Image.fromarray((rng.random((H // 40 + 2, W // 4 + 2)) * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC), np.float32) / 255
+rings = np.sin((xx * .9 + n * 120 + np.sin(yy / 90) * 30) / 6.5) * .5 + .5          # wood grain along x
+fine = np.asarray(Image.fromarray((rng.random((H // 2, W // 2)) * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC), np.float32) / 255
+wood = np.array((122, 72, 40), np.float32) * (.78 + .22 * rings[..., None]) * (.94 + .06 * fine[..., None])
+v = 1 - .5 * (((xx - W / 2) / W) ** 2 + ((yy - H * .6) / H) ** 2) * 2.2
+lamp = np.exp(-(((xx - W * .55) / (W * .6)) ** 2 + ((yy - H * .55) / (H * .45)) ** 2))[..., None] * np.array((60, 40, 10), np.float32)
+bg = wood * v[..., None] + lamp
 im = Image.fromarray(np.clip(bg, 0, 255).astype(np.uint8)).convert('RGBA'); d = ImageDraw.Draw(im); R = W - 70
+top = Image.new('RGBA', (W, 330), (0, 0, 0, 0)); td = ImageDraw.Draw(top)
+for y in range(330): td.line((0, y, W, y), fill=DEEP + (int(250 * min(1, (330 - y) / 70)),))
+im.alpha_composite(top); d = ImageDraw.Draw(im)
+# props: coffee cup (top view) and a pen
+cup = Image.new('RGBA', (260, 260), (0, 0, 0, 0)); cd = ImageDraw.Draw(cup)
+cd.ellipse((20, 30, 240, 250), fill=(0, 0, 0, 90)); cd.ellipse((10, 10, 230, 230), fill=(248, 248, 244, 255)); cd.ellipse((40, 40, 200, 200), fill=(92, 52, 26, 255))
+cd.ellipse((70, 60, 120, 90), fill=(140, 90, 50, 160)); cd.rounded_rectangle((215, 95, 262, 145), 20, outline=(248, 248, 244, 255), width=14)
+im.alpha_composite(cup.filter(ImageFilter.GaussianBlur(.6)), (-70, 1000))
+pen = Image.new('RGBA', (520, 60), (0, 0, 0, 0)); pd_ = ImageDraw.Draw(pen)
+pd_.rounded_rectangle((0, 16, 470, 44), 14, fill=(20, 24, 30, 255)); pd_.polygon([(470, 18), (520, 30), (470, 42)], fill=(200, 170, 90, 255)); pd_.rectangle((60, 16, 80, 44), fill=(200, 170, 90, 255))
+pen = pen.rotate(-28, expand=True, resample=Image.BICUBIC); psh = Image.new('RGBA', pen.size, (0, 0, 0, 0)); psh.paste((0, 0, 0, 120), (0, 0), pen.getchannel('A'))
+im.alpha_composite(psh.filter(ImageFilter.GaussianBlur(6)), (650, 905)); im.alpha_composite(pen, (640, 890)); d = ImageDraw.Draw(im)
 d.text((R, 70), 'אני אומר מידיעה אישית:', font=F(44), fill=PALE, anchor='ra', direction='rtl')
 fh = F(86)
 while d.textlength('יש על השולחן יותר מהצעה', font=fh, direction='rtl') > W - 140: fh = F(fh.size - 2)
 for i, l in enumerate(['יש על השולחן יותר מהצעה', 'אחת לממשלת אחדות']):
     d.text((R + 4, 140 + i * 96 + 6), l, font=fh, fill=(0, 0, 0, 160), anchor='ra', direction='rtl')
-    d.text((R, 140 + i * 96), l, font=fh, fill='white', anchor='ra', direction='rtl')
+    if i == 1:
+        bb = d.textbbox((R, 140 + i * 96), l, font=fh, anchor='ra', direction='rtl')
+        d.polygon([(bb[0] - 18, bb[1] - 4), (bb[2] + 14, bb[1] - 10), (bb[2] + 18, bb[3] + 12), (bb[0] - 12, bb[3] + 16)], fill=LT)
+        d.text((R, 140 + i * 96), l, font=fh, fill=NIGHT, anchor='ra', direction='rtl')
+    else: d.text((R, 140 + i * 96), l, font=fh, fill='white', anchor='ra', direction='rtl')
 
 def paper(title, sub, stamp, col, rot, seed):
     pw, ph = 420, 540; p = Image.new('RGBA', (pw, ph), PAPER + (255,)); pd = ImageDraw.Draw(p)
@@ -39,15 +58,17 @@ def paper(title, sub, stamp, col, rot, seed):
     sh = sh.filter(ImageFilter.GaussianBlur(16)); sh.putalpha(sh.getchannel('A').point(lambda q: int(q * .6))); sh.alpha_composite(p, (30, 30)); return sh
 A = paper('ממשלת אחדות', '', 'התקבל', GREEN, 4, 3)
 B = paper('ממשלת אחדות', '', 'נדחה', RED, -5, 4)
-im.alpha_composite(A, (40, 340)); im.alpha_composite(B, (W - B.width - 30, 360))
+im.alpha_composite(A, (40, 335)); im.alpha_composite(B, (W - B.width - 30, 345))
 d = ImageDraw.Draw(im)
 def cap(x_r, y, lines, col):
+    f = F(36); w = max(d.textlength(l, font=f, direction='rtl') for l in lines)
+    d.rounded_rectangle((x_r - w - 26, y - 14, x_r + 22, y + len(lines) * 46 + 4), 16, fill=col)
     for l in lines:
-        d.text((x_r, y), l, font=F(36), fill=col, anchor='ra', direction='rtl'); y += 46
-cap(490, 980, ['ראש הממשלה נתניהו', 'והצד שלנו קיבלו אותן'], (150, 220, 180))
-cap(W - 70, 990, ['איזנקוט ואנשיו מעדיפים', 'במודע ממשלת מיעוט', 'שנשענת על אויבי ישראל'], (240, 150, 150))
+        d.text((x_r, y), l, font=f, fill='white', anchor='ra', direction='rtl'); y += 46
+cap(490, 965, ['ראש הממשלה נתניהו', 'והצד שלנו קיבלו אותן'], GREEN)
+cap(W - 70, 960, ['איזנקוט ואנשיו מעדיפים', 'במודע ממשלת מיעוט', 'שנשענת על אויבי ישראל'], RED)
 # bottom band
-d.rectangle((0, 1130, W, H), fill=NIGHT); d.rectangle((0, 1130, W, 1137), fill=RED)
+d.rectangle((0, 1130, W, H), fill=DEEP); d.rectangle((0, 1130, W, 1137), fill=RED)
 for i, l in enumerate(['מי שיהיה שותף לזה בתמיכה או בהתפטרות', 'יזכר בדפיה השחורים של ההיסטוריה']):
     d.text((W // 2, 1170 + i * 62), l, font=F(46), fill='white', anchor='ma', direction='rtl')
 d.text((W // 2, 1294), 'של מדינת ישראל והעם היהודי', font=F(36), fill=PALE, anchor='ma', direction='rtl')
