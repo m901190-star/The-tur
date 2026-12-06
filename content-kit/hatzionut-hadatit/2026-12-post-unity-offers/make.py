@@ -1,5 +1,5 @@
 """Smotrich IG post (4:5): 'יש על השולחן יותר מהצעה אחת לממשלת אחדות'. Two proposal papers on a dark table:
-one stamped 'התקבל' (our side), one 'נדחה' (Eisenkot's side). All sentences are his exact words; stamps are design labels."""
+unity stamped 'נדחה', minority stamped 'התקבל'. All sentences are his exact words; stamps are design labels."""
 import os, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -56,7 +56,7 @@ def paper(title, sub, stamp, col, rot, seed):
     p = p.rotate(rot, expand=True, resample=Image.BICUBIC)
     sh = Image.new('RGBA', (p.width + 60, p.height + 60), (0, 0, 0, 0)); sh.paste((0, 0, 0, 255), (30, 44), p.getchannel('A'))
     sh = sh.filter(ImageFilter.GaussianBlur(16)); sh.putalpha(sh.getchannel('A').point(lambda q: int(q * .6))); sh.alpha_composite(p, (30, 30)); return sh
-A = paper('ממשלת אחדות', '', 'התקבל', GREEN, 4, 3)
+A = paper('ממשלת מיעוט', '', 'התקבל', GREEN, 4, 3)
 B = paper('ממשלת אחדות', '', 'נדחה', RED, -5, 4)
 im.alpha_composite(A, (40, 335)); im.alpha_composite(B, (W - B.width - 30, 345))
 d = ImageDraw.Draw(im)
@@ -65,8 +65,8 @@ def cap(x_r, y, lines, col):
     d.rounded_rectangle((x_r - w - 26, y - 14, x_r + 22, y + len(lines) * 46 + 4), 16, fill=col)
     for l in lines:
         d.text((x_r, y), l, font=f, fill='white', anchor='ra', direction='rtl'); y += 46
-cap(490, 965, ['ראש הממשלה נתניהו', 'והצד שלנו קיבלו אותן'], GREEN)
-cap(W - 70, 960, ['איזנקוט ואנשיו מעדיפים', 'במודע ממשלת מיעוט', 'שנשענת על אויבי ישראל'], RED)
+cap(W - 70, 960, ['ראש הממשלה נתניהו', 'והצד שלנו קיבלו אותן'], GREEN)
+cap(510, 960, ['איזנקוט ואנשיו מעדיפים', 'במודע ממשלת מיעוט', 'שנשענת על אויבי ישראל'], RED)
 # bottom band
 d.rectangle((0, 1130, W, H), fill=DEEP); d.rectangle((0, 1130, W, 1137), fill=RED)
 for i, l in enumerate(['מי שיהיה שותף לזה בתמיכה או בהתפטרות', 'יזכר בדפיה השחורים של ההיסטוריה']):
