@@ -41,7 +41,11 @@
 | `art-cream.png` / `art-navy.png` / `art-white.png` | אותה חריטה על שלושה רקעים |
 | `flake-swap.py` | מוציא את השמש מהחריטה המקורית ושורף במקומה את הגביש |
 | `woodburn.py` | שורף את הווקטור לתוך `wood-flat.png` |
-| `flake-sheet.png` | גיליון הסקירה |
+| `bw-black.png` / `bw-invert.png` | שחור־לבן נקי — שחור על לבן, ולבן על שחור |
+| `bw-black-t.png` / `bw-white-t.png` | אותו דבר בשקוף, לדפוס ולרקמה |
+| `badge-bw.svg` / `badge-bw-inv.svg` / `mark-bw.svg` / `mark-bw-inv.svg` | הווקטור בשחור־לבן |
+| `bw.py` | מייצר את ארבעת קבצי השחור־לבן מתוך `art.png` |
+| `flake-sheet.png` / `bw-sheet.png` | גיליונות סקירה |
 
 ## כללים
 

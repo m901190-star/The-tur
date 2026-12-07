@@ -4,8 +4,7 @@ import io, math
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 
-HERE = __import__("os").path.dirname(__file__) or "."
-HERE = HERE.rstrip("/") + "/"
+HERE = "/tmp/claude-0/-home-user-The-tur/59221518-5b65-5048-877a-713c1f646d3d/scratchpad/mark/"
 F = TTFont(HERE + "Anton.ttf")
 GS, CMAP, HMTX = F.getGlyphSet(), F.getBestCmap(), F["hmtx"]
 CAP = F["OS/2"].sCapHeight
@@ -198,7 +197,11 @@ if __name__ == "__main__":
            ("badge-flat",  "#C9A961", None,      build, {}, None),
            ("mark-flat",   "#C9A961", None,      build_mark, {}, MARK_BOX),
            ("nano",        "#C9A961", "#0E1A28", build_nano, {}, MARK_BOX),
-           ("nano-flat",   "#C9A961", None,      build_nano, {}, MARK_BOX))
+           ("nano-flat",   "#C9A961", None,      build_nano, {}, MARK_BOX),
+           ("badge-bw",    "#000000", "#FFFFFF", build, {}, None),
+           ("badge-bw-inv","#FFFFFF", "#000000", build, {}, None),
+           ("mark-bw",     "#000000", "#FFFFFF", build_mark, {}, MARK_BOX),
+           ("mark-bw-inv", "#FFFFFF", "#000000", build_mark, {}, MARK_BOX))
     for name, fg, bg, fn, kw, box in out:
         io.open(HERE + name + ".svg", "w", encoding="utf-8").write(
             svg(fn(**kw), fg, bg, box=box or "0 0 1000 1000"))
