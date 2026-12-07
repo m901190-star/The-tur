@@ -4,7 +4,8 @@ import io, math
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 
-HERE = "/tmp/claude-0/-home-user-The-tur/59221518-5b65-5048-877a-713c1f646d3d/scratchpad/mark/"
+HERE = __import__("os").path.dirname(__file__) or "."
+HERE = HERE.rstrip("/") + "/"
 F = TTFont(HERE + "Anton.ttf")
 GS, CMAP, HMTX = F.getGlyphSet(), F.getBestCmap(), F["hmtx"]
 CAP = F["OS/2"].sCapHeight
@@ -99,6 +100,47 @@ def rays(c, r_in, r_out, n, a0, a1, w):
             (c[0] + ca * r_in - nx * hi, c[1] + sa * r_in - ny * hi)]))
     return " ".join(out)
 
+
+# ---- the crystal: Courchevel's snowflake, drawn on our own hexagon ----
+CRY_C, CRY_R = (505.0, 398.0), 172.0
+
+def _cap(p0, p1, w):
+    """a bar with round ends, as rect + two discs (nonzero fill unions them)"""
+    r = w / 2.0
+    dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+    L = math.hypot(dx, dy) or 1.0
+    ux, uy = dx / L, dy / L
+    nx, ny = -uy, ux
+    q = [(p0[0] + nx * r, p0[1] + ny * r), (p1[0] + nx * r, p1[1] + ny * r),
+         (p1[0] - nx * r, p1[1] - ny * r), (p0[0] - nx * r, p0[1] - ny * r)]
+    out = [poly(q)]
+    for c in (p0, p1):
+        out.append("M%.2f %.2f a%.2f %.2f 0 1 0 %.2f 0 a%.2f %.2f 0 1 0 %.2f 0 Z"
+                   % (c[0] - r, c[1], r, r, 2 * r, r, r, -2 * r))
+    return " ".join(out)
+
+def crystal(c=None, R=None, heavy=False, spurs=3):
+    c = c or CRY_C
+    R = R or CRY_R
+    k = 1.55 if heavy else 1.0
+    P = lambda rr, a: (c[0] + rr * math.cos(math.radians(a)), c[1] - rr * math.sin(math.radians(a)))
+    d = []
+    hr = R * 0.165
+    hx = [P(hr, 90 + 60 * i) for i in range(6)]
+    for i in range(6):
+        d.append(_cap(hx[i], hx[(i + 1) % 6], 14.0 * k))
+    plan = [(0.40, 0.30, 13.5, 60), (0.68, 0.235, 12.5, 60), (0.955, 0.175, 12.0, 52)][:spurs]
+    for j in range(6):
+        a = 90 + 60 * j
+        d.append(_cap(P(hr * 0.8, a), P(R, a), 17.0 * k))
+        for at, ln, w, ang in plan:
+            base = P(at * R, a)
+            for side in (+1, -1):
+                t = math.radians(a + side * ang)
+                d.append(_cap(base, (base[0] + ln * R * math.cos(t),
+                                     base[1] - ln * R * math.sin(t)), w * k))
+    return " ".join(d)
+
 def build(with_ring=True, bottom="COURCHEVEL · LA TANIA", year="2027"):
     p = []
     if with_ring:
@@ -106,8 +148,7 @@ def build(with_ring=True, bottom="COURCHEVEL · LA TANIA", year="2027"):
         p.append('<circle cx="500" cy="500" r="444" fill="none" stroke-width="3.5" stroke="currentColor"/>')
     p.append(arched("FORCE 10", CX, CY, 344, 92, track=5))
     p.append('<g clip-path="url(#above)">')
-    p.append('<path d="%s"/>' % arc_band(SUN, SUN_R, 13, 181, 359))
-    p.append('<path d="%s"/>' % rays(SUN, SUN_R + 26, SUN_R + 94, 11, 189, 351, 15))
+    p.append('<path d="%s"/>' % crystal())
     p.append('</g>')
     p.append('<path fill-rule="evenodd" d="%s %s"/>' % (MOUNTAIN, SNOW))
     p.append(straight(bottom, CX, 790, 46, track=4))
@@ -116,21 +157,27 @@ def build(with_ring=True, bottom="COURCHEVEL · LA TANIA", year="2027"):
     return "\n".join(p)
 
 def build_mark(micro=False):
-    """The symbol alone - sun and range - for small sizes and square crops."""
+    """The symbol alone - crystal and range - for small sizes and square crops."""
     p = []
     p.append('<g clip-path="url(#above)">')
     if micro:
-        p.append('<path d="%s"/>' % arc_band(SUN, SUN_R, 26, 184, 356))
-        p.append('<path d="%s"/>' % rays(SUN, SUN_R + 38, SUN_R + 92, 7, 198, 342, 30))
+        p.append('<path d="%s"/>' % crystal(R=152.0, heavy=True, spurs=0))
     else:
-        p.append('<path d="%s"/>' % arc_band(SUN, SUN_R, 13, 181, 359))
-        p.append('<path d="%s"/>' % rays(SUN, SUN_R + 26, SUN_R + 94, 11, 189, 351, 15))
+        p.append('<path d="%s"/>' % crystal())
     p.append('</g>')
     p.append('<path%s d="%s"/>' % ("" if micro else ' fill-rule="evenodd"',
                                    MOUNTAIN if micro else MOUNTAIN + " " + SNOW))
     return "\n".join(p)
 
-MARK_BOX = "93 46 824 824"
+def build_nano():
+    """16-24px: the range and a six-spoke star. Anything finer fills in."""
+    c, R = (505.0, 398.0), 150.0
+    P = lambda a: (c[0] + R * math.cos(math.radians(a)), c[1] - R * math.sin(math.radians(a)))
+    d = [_cap(P(a), P(a + 180), 42.0) for a in (90, 30, 150)]
+    return ('<g clip-path="url(#above)"><path d="%s"/></g>\n<path d="%s"/>'
+            % (" ".join(d), MOUNTAIN))
+
+MARK_BOX = "110 49 790 790"
 
 def svg(body, fg="#C9A961", bg=None, size=1000, box="0 0 1000 1000"):
     rect = ('<rect x="-500" y="-500" width="2000" height="2000" fill="%s"/>' % bg) if bg else ""
@@ -149,7 +196,9 @@ if __name__ == "__main__":
            ("mark-ink",    "#14263C", "#EFE7D8", build_mark, {}, MARK_BOX),
            ("micro",       "#C9A961", "#0E1A28", build_mark, {"micro": True}, MARK_BOX),
            ("badge-flat",  "#C9A961", None,      build, {}, None),
-           ("mark-flat",   "#C9A961", None,      build_mark, {}, MARK_BOX))
+           ("mark-flat",   "#C9A961", None,      build_mark, {}, MARK_BOX),
+           ("nano",        "#C9A961", "#0E1A28", build_nano, {}, MARK_BOX),
+           ("nano-flat",   "#C9A961", None,      build_nano, {}, MARK_BOX))
     for name, fg, bg, fn, kw, box in out:
         io.open(HERE + name + ".svg", "w", encoding="utf-8").write(
             svg(fn(**kw), fg, bg, box=box or "0 0 1000 1000"))
