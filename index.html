@@ -947,7 +947,7 @@ footer.foot p{margin:0;max-width:62ch}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 /* --- the kitty: shared shopping, split ten ways ------------------------ */
 .pot{margin-top:1rem}
-.pot-add{display:grid;grid-template-columns:1fr 1.5fr .8fr auto;gap:.55rem;align-items:end;
+.pot-add{display:grid;grid-template-columns:1fr 1.3fr 1.05fr auto;gap:.55rem;align-items:end;
   background:var(--glass);border:1px solid var(--edge-soft);border-radius:14px;padding:.85rem}
 .pf{display:flex;flex-direction:column;gap:.3rem;min-width:0}
 .pf label{font-size:.72rem;color:var(--dim);letter-spacing:.02em}
@@ -956,6 +956,13 @@ footer.foot p{margin:0;max-width:62ch}
 .pf select:focus,.pf input:focus{outline:none;border-color:var(--ice);
   box-shadow:0 0 0 3px var(--ice-wash)}
 .pf-n input{font-family:var(--f-mono);direction:ltr;text-align:right}
+.amtw{display:flex;gap:.35rem;align-items:stretch;min-width:0}
+.amtw input{flex:1 1 auto}
+.curs{display:flex;flex:0 0 auto;border:1px solid var(--edge-soft);border-radius:9px;overflow:hidden}
+.curs .cur{font:inherit;font-size:.92rem;line-height:1;color:var(--dim);background:rgba(5,9,16,.72);
+  border:0;padding:0 .62rem;cursor:pointer;min-width:2.1rem}
+.curs .cur + .cur{border-inline-start:1px solid var(--edge-soft)}
+.curs .cur.on{color:#06121C;background:var(--ice);font-weight:700}
 .pot-go{font:inherit;font-weight:600;font-size:.92rem;color:#06121C;background:var(--ice);
   border:0;border-radius:9px;padding:.58rem 1.15rem;cursor:pointer;white-space:nowrap}
 .pot-go:hover{background:var(--ice-pale)}
@@ -967,6 +974,7 @@ footer.foot p{margin:0;max-width:62ch}
   border-radius:12px;padding:.7rem .85rem;display:flex;flex-direction:column;gap:.2rem}
 .pot-sum .k{font-size:.72rem;color:var(--dim)}
 .pot-sum .v{font-family:var(--f-mono);font-size:1.26rem;color:var(--fg);direction:ltr;text-align:right}
+.pot-sum .v2{font-family:var(--f-mono);font-size:.78rem;color:var(--dim);direction:ltr;text-align:right}
 .pot-list{margin-top:.9rem;display:flex;flex-direction:column;gap:.5rem}
 .pot-row{display:grid;grid-template-columns:1fr auto auto;
   grid-template-areas:"w am del" "w ea del";align-items:center;column-gap:.7rem;
@@ -992,6 +1000,7 @@ footer.foot p{margin:0;max-width:62ch}
 .pot-mv .to{color:var(--fg);font-weight:600}
 .pot-mv .to{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pot-mv .s{font-family:var(--f-mono);color:var(--done);direction:ltr;text-align:left}
+.pot-mv .s i{display:block;font-style:normal;font-size:.72rem;color:var(--dim)}
 .pot-hint{font-size:.76rem;color:var(--dim);margin:-.35rem 0 .6rem}
 .pot-even{font-size:.86rem;color:var(--done);padding:.4rem 0}
 @media(max-width:640px){
@@ -999,6 +1008,26 @@ footer.foot p{margin:0;max-width:62ch}
   .pot-add .pf:nth-child(1),.pot-add .pf:nth-child(2){grid-column:1 / -1}
   .pot-go{padding:.62rem 1.1rem}
 }
+.nw{margin-top:1rem;display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(282px,1fr))}
+.nw-c{display:flex;flex-direction:column;background:var(--glass);border:1px solid var(--edge-soft);
+  border-radius:14px;overflow:hidden}
+.nw-im{aspect-ratio:16/10;overflow:hidden;background:rgba(5,9,16,.45)}
+.nw-im img{width:100%;height:100%;object-fit:cover;display:block}
+.nw-im img.hi{object-position:50% 16%}
+.nw-b{padding:.85rem .95rem .9rem;display:flex;flex-direction:column;gap:.42rem;flex:1 1 auto}
+.nw-k{font-size:.71rem;color:var(--ice-pale);letter-spacing:.03em}
+.nw-c h3{font-family:var(--f-disp);font-size:1.04rem;line-height:1.32;margin:0;color:var(--fg)}
+.nw-c p{margin:0;font-size:.875rem;line-height:1.68;color:var(--mut)}
+.nw-s{margin-top:auto;padding-top:.6rem;border-top:1px solid var(--hair);
+  font-size:.73rem;color:var(--dim);text-decoration:none}
+.nw-s::before{content:"מקור · "}
+.nw-s:hover{color:var(--ice)}
+.nw-note{font-size:.78rem;color:var(--dim);margin:.75rem 0 0;line-height:1.6}
+.nw-more{display:block;width:100%;margin-top:.85rem;font:inherit;font-size:.9rem;font-weight:600;
+  color:var(--ice-pale);background:var(--glass);border:1px solid var(--edge-soft);
+  border-radius:11px;padding:.68rem;cursor:pointer}
+.nw-more:hover{border-color:var(--ice);color:var(--ice)}
+.nw-more[hidden]{display:none}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-car" viewBox="0 0 24 24"><path d="M3 17v-3.2l2-5A2 2 0 0 1 6.9 7.5h10.2A2 2 0 0 1 19 8.8l2 5V17"/><path d="M3 13.8h18"/><circle cx="7" cy="17" r="1.9"/><circle cx="17" cy="17" r="1.9"/><path d="M3 19.2h1.3M19.7 19.2H21"/></symbol>
@@ -1310,6 +1339,126 @@ footer.foot p{margin:0;max-width:62ch}
   </div>
 </section>
 
+<section class="sect gut" data-bg="4" aria-labelledby="h-news">
+  <div class="inner">
+    <div class="sect-h">
+      <img class="ob" src="obj/mountain.png" alt="" loading="lazy">
+      <div class="tx"><h2 id="h-news">מה חדש שם</h2><p>קורשבל · לה טניה · שלושת העמקים — נכון ל־7 בדצמבר 2026</p></div>
+    </div>
+
+    <div class="nw" id="nwList">
+    <article class="nw-c">
+      <div class="nw-im"><img class="hi" src="news/skialpi.jpg" alt="" loading="lazy"></div>
+      <div class="nw-b">
+        <span class="nw-k">לה פראז · 14–16 בינואר 2027</span>
+        <h3>גביע העולם בסקי אלפיניזם — אצלנו, בדיוק בשבוע שלנו</h3>
+        <p>קורשבל מארחת את התחנה השנייה של גביע העולם בסקי אלפיניזם: שלושה ימי תחרות בלה פראז, רבע שעה מהבית. השגרירה היא אמילי הארופ, אלופת אולימפיאדה מקומית. לפי התוכנית (זמנית) — חמישי 14.1, יום ההגעה שלנו: מרוץ פתוח לכולם ב־18:20, נשים 19:20, גברים 20:20. שבת 16.1: מרוץ פתוח 09:00, נשים 11:00, גברים 13:00, טקס סיום 17:00.</p>
+        <a class="nw-s" href="https://www.les3vallees.com/en/news/alpine-ski-mountaineering-world-cup-courchevel" target="_blank" rel="noopener">Courchevel Tourisme · Les 3 Vallées</a>
+      </div>
+    </article>
+    <article class="nw-c">
+      <div class="nw-im"><img src="news/gondola.jpg" alt="" loading="lazy"></div>
+      <div class="nw-b">
+        <span class="nw-k">לה טניה · הקיץ האחרון</span>
+        <h3>הרכבל של לה טניה — חדש לגמרי</h3>
+        <p>אחרי יותר משלושה עשורים הוחלפו כל 52 התאים של הרכבל שלנו. תאי Sigma Diamond חדשים, שמונה מושבים בכל אחד, דלתות רחבות יותר, והמגלשיים נכנסים פנימה איתך; על השלט כתוב עד 10 אנשים או 800 ק״ג. מאחורי זה 5 מיליון יורו של S3V ועבודה של POMA — חידוש מכני וחשמלי ושינויים בתחנות, במטרה להאריך את חיי המתקן ב־25 שנה.</p>
+        <a class="nw-s" href="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-la-tania/" target="_blank" rel="noopener">La Tania Ski Blog</a>
+      </div>
+    </article>
+    <article class="nw-c">
+      <div class="nw-im"><img src="news/barma.jpg" alt="" loading="lazy"></div>
+      <div class="nw-b">
+        <span class="nw-k">לה טניה · דצמבר 2026</span>
+        <h3>מלון Bârma נפתח למרגלות המסלול</h3>
+        <p>הפרויקט הגדול שעל החניה הישנה של הרכבל קיבל שם ותאריך: Bârma Hôtel, Résidence &amp; Spa. 51 חדרים ו־24 סוויטות במלון ועוד 70 דירות — ארבעה כוכבים, ski-in/ski-out למרגלות מסלול מורטה, ספא Susanne Kaufmann ובריכה מקורה. איתו מגיעים מסעדה (La Table de Bârma), בר על מרפסת דרומית שמשקיפה על המסלול, ובר לאונג׳ עם קוקטיילים ליד האח.</p>
+        <a class="nw-s" href="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-la-tania/" target="_blank" rel="noopener">La Tania Ski Blog</a>
+      </div>
+    </article>
+    <article class="nw-c">
+      <div class="nw-im"><img src="news/folyeres.jpg" alt="" loading="lazy"></div>
+      <div class="nw-b">
+        <span class="nw-k">לה טניה · לפני העונה</span>
+        <h3>פולייר, המסלול הביתי, עבר יישור</h3>
+        <p>המסלול הכחול שמוביל ישר לכפר קיבל צנרת חדשה לתותחי השלג, וכמה קטעים עוצבו מחדש — ניקוז טוב יותר, פחות שחיקה, וגם המהמורה הגדולה אחרי הקטע השטוח, זו שכולם מכירים, הוסרה. המטרה היא ירידה נוחה יותר למי שעוד בונה ביטחון. במקביל, בתחתית האדום Moretta Blanche פורקה דרך העפר הזמנית, והחיבור בסקי חזרה אל הרכבל עובד שוב.</p>
+        <a class="nw-s" href="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-la-tania/" target="_blank" rel="noopener">La Tania Ski Blog</a>
+      </div>
+    </article>
+    <article class="nw-c" hidden>
+      <div class="nw-b">
+        <span class="nw-k">שלושת העמקים · מפת המסלולים 2027</span>
+        <h3>בכל המפה החדשה יש שתי תוויות NEW — ושתיהן אצלנו</h3>
+        <p>על מפת המסלולים של שלושת העמקים סומנו השנה רק שני חידושים, ושניהם בצד של לה טניה: תאי הרכבל החדשים, ומרפסת מנוחה ופיקניק חדשה בראש רכבל שנו — 300 מ״ר של דק עץ מול הסולייר, לצד חדר הפיקניק המקורה, עם ישיבה ופינת מנוחה לסקייארים ולהולכי רגל.</p>
+        <a class="nw-s" href="https://www.latania.co.uk/blog/2026/10/16/courchevel-piste-map-what-has-changed-for-winter-2026-27/" target="_blank" rel="noopener">La Tania Ski Blog</a>
+      </div>
+    </article>
+    <article class="nw-c" hidden>
+      <div class="nw-im"><img src="news/fera.jpg" alt="" loading="lazy"></div>
+      <div class="nw-b">
+        <span class="nw-k">קורשבל 1850 ← 1550 · העונה</span>
+        <h3>פרה לומיה: מגלשה מוארת ביער</h3>
+        <p>מסלול המגלשות שעובר ביער בין 1850 ל־1550 קיבל זהות חדשה — Fera Lumia. לאורך הירידה הותקנו מבנים מוארים ואפקטי תאורה, כך שהיא נראית אחרת לגמרי אחרי רדת החשכה. הירידה עצמה חינם: משלמים רק על השכרת המגלשה, ועל כרטיס הרכבל אם צריך.</p>
+        <a class="nw-s" href="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-courchevel/" target="_blank" rel="noopener">La Tania Ski Blog</a>
+      </div>
+    </article>
+    <article class="nw-c" hidden>
+      <div class="nw-im"><img src="news/flake.jpg" alt="" loading="lazy"></div>
+      <div class="nw-b">
+        <span class="nw-k">קורשבל · העונה</span>
+        <h3>עוד שני פתיתי ענק על ההר</h3>
+        <p>פתית השלג הענק שבסולייר מקבל חברה: שניים נוספים מוצבים בראש סיגנל ובקול דה לה לוז. עוד שתי נקודות צילום, בשביל להוכיח שהגעתם רחוק יותר ממרפסת הצהריים.</p>
+        <a class="nw-s" href="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-courchevel/" target="_blank" rel="noopener">La Tania Ski Blog</a>
+      </div>
+    </article>
+    <article class="nw-c" hidden>
+      <div class="nw-im"><img src="news/sherpa.jpg" alt="" loading="lazy"></div>
+      <div class="nw-b">
+        <span class="nw-k">לה פראז · העונה</span>
+        <h3>סופרמרקט חדש בלה פראז</h3>
+        <p>בלה פראז נפתח סניף Sherpa חדש, בדיוק במקום שבו היה הבר La Descente (ולפניו The Drop Inn), ברחוב Rue de la Madelon 201. מנהלים אותו אותו זוג שמנהל את השרפה של לה טניה — מכולת, מוצרים מקומיים, יין, ולחם ומאפים שנאפים במקום.</p>
+        <a class="nw-s" href="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-courchevel/" target="_blank" rel="noopener">La Tania Ski Blog</a>
+      </div>
+    </article>
+    <article class="nw-c" hidden>
+      <div class="nw-im"><img src="news/cabin.jpg" alt="" loading="lazy"></div>
+      <div class="nw-b">
+        <span class="nw-k">לה טניה · ספטמבר 2026</span>
+        <h3>רוצים תא רכבל ישן לגינה? בערך 3,000 יורו</h3>
+        <p>התאים הישנים לא הלכו לגרוטאות. הם נמכרו ל־Taninges Télécabines, עסק ליד לה ז׳ה שמשפץ תאי רכבל ישנים לגינות, לברים ולמסעדות. המחיר שנקבו בספטמבר היה כ־3,000 יורו לפני מע״מ, בלי הובלה; כל תא הוא בערך 2×2×2.7 מטר ו־450 ק״ג. אחד מהם כבר חזר ללה טניה.</p>
+        <a class="nw-s" href="https://www.latania.co.uk/blog/2026/09/13/an-old-la-tania-gondola-cabin-comes-home-where-to-buy-them/" target="_blank" rel="noopener">La Tania Ski Blog</a>
+      </div>
+    </article>
+    <article class="nw-c" hidden>
+      <div class="nw-b">
+        <span class="nw-k">לה טניה · ספטמבר 2026</span>
+        <h3>לה טאיגה נסגרה</h3>
+        <p>אחרי יותר מעשרים שנה, המסעדה־בר La Taïga של לה טניה נמכרה ולא תיפתח העונה; לפי המקומיים הבניין ישמש מגורי עובדים. זה היה מקום המוזיקה החיה של הכפר. בצד השני של הכפר ה־Ski Lodge דווקא בנה במה מקורה חדשה על המרפסת ומטבח חדש מאחורי הקלעים.</p>
+        <a class="nw-s" href="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-la-tania/" target="_blank" rel="noopener">La Tania Ski Blog</a>
+      </div>
+    </article>
+    <article class="nw-c" hidden>
+      <div class="nw-im"><img src="news/courchneige.jpg" alt="" loading="lazy"></div>
+      <div class="nw-b">
+        <span class="nw-k">קורשבל 1850 · 2026</span>
+        <h3>הקורשנז׳ נהרס, ו־1850 היא אתר בנייה</h3>
+        <p>המלון המוכר שלצד מסלול בלקוט נהרס סופית — החורף של 2025/26 היה האחרון שלו. במקומו מתוכנן One&amp;Only Courchevel, מלון ודירות פרטיות, עם יעד 2030. בינתיים 1850 כולה אתר עבודה: הבלוג המקומי ספר שם 18 עגורנים ומדווח על 520 היתרי בנייה.</p>
+        <a class="nw-s" href="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-courchevel/" target="_blank" rel="noopener">La Tania Ski Blog</a>
+      </div>
+    </article>
+    <article class="nw-c" hidden>
+      <div class="nw-im"><img src="news/c80.jpg" alt="" loading="lazy"></div>
+      <div class="nw-b">
+        <span class="nw-k">קורשבל · כל העונה</span>
+        <h3>קורשבל חוגגת 80</h3>
+        <p>זו שנת השמונים של קורשבל, והאתר פרס עליה לוח אירועים שלם: פתיחת העונה ב־4 בדצמבר, גביע העולם בסללום לילה לנשים ב־22 בדצמבר, גביע העולם בסקי אלפיניזם בינואר, ועד ה־Winter Legacy של אלכסיס פינטורו באפריל. העונה נמשכת עד 18 באפריל 2027.</p>
+        <a class="nw-s" href="https://courchevel.com/en/les-evenements-de-l-hiver-a-courchevel/" target="_blank" rel="noopener">Courchevel Tourisme</a>
+      </div>
+    </article>
+    </div>
+    <button class="nw-more" id="nwMore" type="button">עוד חדשות</button>
+    <p class="nw-note">הידיעות מתורגמות ומקוצרות מהאתרים המקומיים, והתמונות שלהם. לחיצה על שם המקור פותחת את הכתבה המלאה.</p>
+  </div>
+</section>
+
 <section class="sect gut" data-bg="4" aria-labelledby="h-wx">
   <div class="inner">
     <div class="sect-h">
@@ -1382,16 +1531,22 @@ footer.foot p{margin:0;max-width:62ch}
           <input id="potWhat" type="text" maxlength="60" placeholder="שתייה בלידל" required>
         </div>
         <div class="pf pf-n">
-          <label for="potAmt">כמה €</label>
-          <input id="potAmt" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="200" required>
+          <label for="potAmt">כמה</label>
+          <div class="amtw">
+            <input id="potAmt" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="200" required>
+            <div class="curs" id="potCur" role="group" aria-label="מטבע">
+              <button type="button" class="cur on" data-c="EUR" aria-pressed="true">€</button>
+              <button type="button" class="cur" data-c="ILS" aria-pressed="false">₪</button>
+            </div>
+          </div>
         </div>
         <button class="pot-go" id="potGo" type="submit">הוסף</button>
       </form>
       <p class="pot-note" id="potNote" hidden></p>
 
       <div class="pot-sum" id="potTotals" hidden>
-        <div class="ps"><span class="k">סך הקניות</span><span class="v" id="potTot">—</span></div>
-        <div class="ps"><span class="k">חלק לאחד · עשרה</span><span class="v" id="potEach">—</span></div>
+        <div class="ps"><span class="k">סך הקניות</span><span class="v" id="potTot">—</span><span class="v2" id="potTotB"></span></div>
+        <div class="ps"><span class="k">חלק לאחד · עשרה</span><span class="v" id="potEach">—</span><span class="v2" id="potEachB"></span></div>
       </div>
 
       <div class="pot-list" id="potList"></div>
@@ -2983,21 +3138,24 @@ footer.foot p{margin:0;max-width:62ch}
     var HEAD = 10;                       /* the split is always ten */
     var form = document.getElementById("potAdd");
     if (!form) return;
-    var selWho = document.getElementById("potWho"),
-        inWhat = document.getElementById("potWhat"),
-        inAmt  = document.getElementById("potAmt"),
-        btn    = document.getElementById("potGo"),
-        note   = document.getElementById("potNote"),
-        list   = document.getElementById("potList"),
-        totals = document.getElementById("potTotals"),
-        elTot  = document.getElementById("potTot"),
-        elEach = document.getElementById("potEach"),
-        settle = document.getElementById("potSettle"),
-        moves  = document.getElementById("potMoves");
+    var selWho  = document.getElementById("potWho"),
+        inWhat  = document.getElementById("potWhat"),
+        inAmt   = document.getElementById("potAmt"),
+        curBox  = document.getElementById("potCur"),
+        btn     = document.getElementById("potGo"),
+        note    = document.getElementById("potNote"),
+        list    = document.getElementById("potList"),
+        totals  = document.getElementById("potTotals"),
+        elTot   = document.getElementById("potTot"),
+        elTotB  = document.getElementById("potTotB"),
+        elEach  = document.getElementById("potEach"),
+        elEachB = document.getElementById("potEachB"),
+        settle  = document.getElementById("potSettle"),
+        moves   = document.getElementById("potMoves");
 
     var ph = document.createElement("option");
     ph.value = ""; ph.disabled = true; ph.selected = true;
-    ph.textContent = "\u05d1\u05d7\u05e8 \u05e9\u05dd\u2026";   /* בחר שם… */
+    ph.textContent = "בחר שם…";
     selWho.appendChild(ph);
     PAX.forEach(function(p){
       var o = document.createElement("option");
@@ -3005,26 +3163,64 @@ footer.foot p{margin:0;max-width:62ch}
       selWho.appendChild(o);
     });
 
-    var eur = function(n){
-      return "\u20ac" + (Math.round(n * 100) / 100).toLocaleString("en-US",
-        {minimumFractionDigits: (n % 1 ? 2 : 0), maximumFractionDigits: 2});
-    };
-    var say = function(t){ note.hidden = !t; note.innerHTML = t || ""; };
+    /* Money. A purchase is kept in the currency it was made in -- the
+     * Lidl run is in euros, the ski socks someone bought at home are in
+     * shekels -- and each row is shown that way. Only the pot and the
+     * transfers are converted, because you cannot net a shekel against a
+     * euro without choosing one of them; the rate is the one the rest of
+     * the page already uses. */
+    var SIGN = { EUR: "€", ILS: "₪" };
+    var cur = "EUR";
 
+    function fmt(n, c){
+      var r = Math.round(n * 100) / 100;
+      return (SIGN[c] || SIGN.EUR) + r.toLocaleString("en-US", {
+        minimumFractionDigits: (Math.round(n * 100) % 100 ? 2 : 0),
+        maximumFractionDigits: 2
+      });
+    }
+    function toEur(r){ return r.cur === "ILS" ? r.amount * ILS_EUR : r.amount; }
+    function shek(e){ return "₪" + Math.round(e / ILS_EUR).toLocaleString("en-US"); }
+
+    if (curBox) curBox.addEventListener("click", function(e){
+      var b = e.target;
+      while (b && b !== curBox && !b.getAttribute("data-c")) b = b.parentNode;
+      if (!b || b === curBox) return;
+      cur = b.getAttribute("data-c");
+      [].forEach.call(curBox.querySelectorAll("button[data-c]"), function(x){
+        var on = (x === b);
+        x.className = "cur" + (on ? " on" : "");
+        x.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    });
+    function resetCur(){
+      cur = "EUR";
+      if (!curBox) return;
+      [].forEach.call(curBox.querySelectorAll("button[data-c]"), function(x){
+        var on = x.getAttribute("data-c") === "EUR";
+        x.className = "cur" + (on ? " on" : "");
+        x.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+
+    var say = function(t){ note.hidden = !t; note.innerHTML = t || ""; };
     var db = null, canWrite = null, rows = [], loaded = false;
 
     function render(){
       list.innerHTML = "";
       if (!rows.length){
         list.innerHTML = '<p class="pot-empty">' +
-          (loaded ? "\u05e2\u05d5\u05d3 \u05dc\u05d0 \u05e7\u05e0\u05d9\u05e0\u05d5 \u05db\u05dc\u05d5\u05dd"
-                  : "\u05d8\u05d5\u05e2\u05df\u2026") + "</p>";
+          (loaded ? "עוד לא קנינו כלום"
+                  : "טוען…") + "</p>";
         totals.hidden = settle.hidden = true;
         return;
       }
-      var total = 0, paid = {};
-      rows.forEach(function(r){ total += r.amount; paid[r.who] = (paid[r.who] || 0) + r.amount; });
-      var share = total / HEAD;
+      var totalE = 0, paid = {};
+      rows.forEach(function(r){
+        var e = toEur(r);
+        totalE += e; paid[r.who] = (paid[r.who] || 0) + e;
+      });
+      var shareE = totalE / HEAD;
 
       rows.forEach(function(r){
         var row = document.createElement("div");
@@ -3033,17 +3229,18 @@ footer.foot p{margin:0;max-width:62ch}
         var nm = document.createElement("div"); nm.className = "nm"; nm.textContent = r.who;
         var wh = document.createElement("div"); wh.className = "wh"; wh.textContent = r.what;
         w.appendChild(nm); w.appendChild(wh);
-        var am = document.createElement("div"); am.className = "am"; am.textContent = eur(r.amount);
+        var am = document.createElement("div"); am.className = "am";
+        am.textContent = fmt(r.amount, r.cur);
         var ea = document.createElement("div"); ea.className = "ea";
-        ea.textContent = eur(r.amount / HEAD) + " \u05dc\u05d0\u05d7\u05d3";
+        ea.textContent = fmt(r.amount / HEAD, r.cur) + " לאחד";
         row.appendChild(w); row.appendChild(ea); row.appendChild(am);
         if (canWrite && r.id){
           var del = document.createElement("button");
-          del.type = "button"; del.className = "del"; del.textContent = "\u00d7";
-          del.setAttribute("aria-label", "\u05de\u05d7\u05e7");
+          del.type = "button"; del.className = "del"; del.textContent = "×";
+          del.setAttribute("aria-label", "מחק");
           del.addEventListener("click", function(){
             db.collection("spend").doc(r.id).delete().catch(function(){
-              say("\u05dc\u05d0 \u05d4\u05e6\u05dc\u05d7\u05ea\u05d9 \u05dc\u05de\u05d7\u05d5\u05e7.");
+              say("לא הצלחתי למחוק.");
             });
           });
           row.appendChild(del);
@@ -3051,13 +3248,15 @@ footer.foot p{margin:0;max-width:62ch}
         list.appendChild(row);
       });
 
-      elTot.textContent = eur(total);
-      elEach.textContent = eur(share);
+      elTot.textContent  = fmt(totalE, "EUR");
+      elTotB.textContent = shek(totalE);
+      elEach.textContent  = fmt(shareE, "EUR");
+      elEachB.textContent = shek(shareE);
       totals.hidden = false;
 
       /* net = what you put in, minus your tenth of everything */
       var net = PAX.map(function(p){
-        return { who: p[0], n: (paid[p[0]] || 0) - share };
+        return { who: p[0], n: (paid[p[0]] || 0) - shareE };
       });
       var owe = net.filter(function(x){ return x.n < -0.005; })
                    .sort(function(a, b){ return a.n - b.n; }),
@@ -3065,7 +3264,7 @@ footer.foot p{margin:0;max-width:62ch}
                    .sort(function(a, b){ return b.n - a.n; });
       moves.innerHTML = "";
       if (!owe.length || !get.length){
-        moves.innerHTML = '<p class="pot-even">\u05d4\u05db\u05d5\u05dc \u05de\u05d0\u05d5\u05d6\u05df \u2014 \u05d0\u05d9\u05df \u05de\u05d4 \u05dc\u05d4\u05e2\u05d1\u05d9\u05e8</p>';
+        moves.innerHTML = '<p class="pot-even">הכול מאוזן — אין מה להעביר</p>';
       } else {
         var i = 0, j = 0, a = owe.map(function(x){ return -x.n; }),
             b = get.map(function(x){ return x.n; });
@@ -3074,9 +3273,12 @@ footer.foot p{margin:0;max-width:62ch}
           if (m > 0.005){
             var mv = document.createElement("div"); mv.className = "pot-mv";
             var f = document.createElement("span"); f.className = "from"; f.textContent = owe[i].who;
-            var ar = document.createElement("span"); ar.className = "ar"; ar.textContent = "\u2190";
+            var ar = document.createElement("span"); ar.className = "ar"; ar.textContent = "←";
             var t = document.createElement("span"); t.className = "to"; t.textContent = get[j].who;
-            var s = document.createElement("span"); s.className = "s"; s.textContent = eur(m);
+            var s = document.createElement("span"); s.className = "s";
+            s.textContent = fmt(m, "EUR");
+            var sm = document.createElement("i"); sm.textContent = shek(m);
+            s.appendChild(sm);
             mv.appendChild(f); mv.appendChild(ar); mv.appendChild(t); mv.appendChild(s);
             moves.appendChild(mv);
           }
@@ -3091,7 +3293,7 @@ footer.foot p{margin:0;max-width:62ch}
     function readForm(){
       var who = selWho.value, what = inWhat.value.trim(), amt = parseFloat(inAmt.value);
       if (!who || !what || !(amt > 0)) return null;
-      return { who: who, what: what, amount: Math.round(amt * 100) / 100 };
+      return { who: who, what: what, amount: Math.round(amt * 100) / 100, cur: cur };
     }
 
     form.addEventListener("submit", function(e){
@@ -3102,19 +3304,20 @@ footer.foot p{margin:0;max-width:62ch}
         btn.disabled = true;
         v.at = new Date().toISOString();
         db.collection("spend").add(v).then(function(){
-          form.reset(); selWho.selectedIndex = 0; say("");
+          form.reset(); selWho.selectedIndex = 0; resetCur(); say("");
         }).catch(function(err){
           if (err && err.code === "invalid_argument"){
             canWrite = false; toWhatsApp(); render();
           } else {
-            say("\u05dc\u05d0 \u05e0\u05e9\u05de\u05e8. \u05e0\u05e1\u05d4 \u05e9\u05d5\u05d1.");
+            say("לא נשמר. נסה שוב.");
           }
         }).then(function(){ btn.disabled = false; });
       } else {
-        var line = v.who + " \u05e9\u05d9\u05dc\u05dd " + eur(v.amount) + " \u05e2\u05dc " + v.what +
-                   " \u00b7 " + eur(v.amount / HEAD) + " \u05dc\u05d0\u05d7\u05d3";
+        var line = v.who + " שילם " + fmt(v.amount, v.cur) +
+                   " על " + v.what + " · " +
+                   fmt(v.amount / HEAD, v.cur) + " לאחד";
         var done = function(){
-          say("\u05d4\u05e9\u05d5\u05e8\u05d4 \u05d4\u05d5\u05e2\u05ea\u05e7\u05d4 \u2014 \u05ea\u05e9\u05dc\u05d7 \u05d0\u05d5\u05ea\u05d4 \u05d1\u05e7\u05d1\u05d5\u05e6\u05d4.");
+          say("השורה הועתקה — תשלח אותה בקבוצה.");
         };
         if (navigator.clipboard && navigator.clipboard.writeText){
           navigator.clipboard.writeText(line).then(done, function(){ say(line); });
@@ -3123,9 +3326,9 @@ footer.foot p{margin:0;max-width:62ch}
     });
 
     function toWhatsApp(){
-      btn.textContent = "\u05d4\u05e2\u05ea\u05e7 \u05dc\u05d5\u05d5\u05d0\u05d8\u05e1\u05d0\u05e4";
-      say("\u05d0\u05ea\u05d4 \u05e6\u05d5\u05e4\u05d4 \u05d1\u05dc\u05d1\u05d3, \u05d0\u05d6 \u05d0\u05d9 \u05d0\u05e4\u05e9\u05e8 \u05dc\u05d4\u05d5\u05e1\u05d9\u05e3 \u05de\u05db\u05d0\u05df. " +
-          "<b>\u05ea\u05de\u05dc\u05d0 \u05d5\u05ea\u05e2\u05ea\u05d9\u05e7</b> \u2014 \u05ea\u05e9\u05dc\u05d7 \u05d1\u05e7\u05d1\u05d5\u05e6\u05d4 \u05d5\u05d6\u05d4 \u05d9\u05d9\u05db\u05e0\u05e1 \u05dc\u05e8\u05e9\u05d9\u05de\u05d4.");
+      btn.textContent = "העתק לוואטסאפ";
+      say("אתה צופה בלבד, אז אי אפשר להוסיף מכאן. " +
+          "<b>תמלא ותעתיק</b> — תשלח בקבוצה וזה ייכנס לרשימה.");
     }
 
     render();
@@ -3143,7 +3346,7 @@ footer.foot p{margin:0;max-width:62ch}
       if (canWrite === false) toWhatsApp();
 
       var slow = setTimeout(function(){
-        if (!loaded) say("\u05d4\u05e8\u05e9\u05d9\u05de\u05d4 \u05dc\u05d0 \u05e0\u05d8\u05e2\u05e0\u05ea \u05db\u05e8\u05d2\u05e2. \u05de\u05d4 \u05e9\u05de\u05d5\u05e6\u05d2 \u05e2\u05dc\u05d5\u05dc \u05dc\u05d4\u05d9\u05d5\u05ea \u05dc\u05d0 \u05de\u05e2\u05d5\u05d3\u05db\u05df.");
+        if (!loaded) say("הרשימה לא נטענת כרגע. מה שמוצג עלול להיות לא מעודכן.");
       }, 10000);
 
       db.collection("spend").onSnapshot(function(snap){
@@ -3151,15 +3354,34 @@ footer.foot p{margin:0;max-width:62ch}
         rows = snap.docs.map(function(d){
           var v = d.data() || {};
           return { id: d.id, who: String(v.who || ""), what: String(v.what || ""),
-                   amount: Number(v.amount) || 0, at: String(v.at || "") };
+                   amount: Number(v.amount) || 0,
+                   cur: (String(v.cur || "EUR") === "ILS" ? "ILS" : "EUR"),
+                   at: String(v.at || "") };
         }).filter(function(r){ return r.who && r.amount > 0; })
           .sort(function(x, y){ return (x.at < y.at) ? 1 : (x.at > y.at ? -1 : 0); });
         render();
       }, function(){
         clearTimeout(slow);
-        say("\u05d4\u05e8\u05e9\u05d9\u05de\u05d4 \u05d4\u05de\u05e9\u05d5\u05ea\u05e4\u05ea \u05dc\u05d0 \u05d6\u05de\u05d9\u05e0\u05d4 \u05db\u05e8\u05d2\u05e2.");
+        say("הרשימה המשותפת לא זמינה כרגע.");
       });
     }).catch(function(){ toWhatsApp(); });
   })();
+  /* ------------------------------------------------------------------
+   * The news strip. Four items are open; the rest wait behind a button,
+   * because a dozen cards between the mountain and the weather is a wall.
+   * ------------------------------------------------------------------ */
+  (function(){
+    var more = document.getElementById("nwMore"),
+        list = document.getElementById("nwList");
+    if (!more || !list) return;
+    var rest = Array.prototype.slice.call(list.querySelectorAll(".nw-c[hidden]"));
+    if (!rest.length){ more.hidden = true; return; }
+    more.textContent = "\u05e2\u05d5\u05d3 " + rest.length + " \u05d9\u05d3\u05d9\u05e2\u05d5\u05ea";
+    more.addEventListener("click", function(){
+      rest.forEach(function(c){ c.hidden = false; });
+      more.hidden = true;
+    });
+  })();
+
 })();
 </script>
