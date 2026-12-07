@@ -1,6 +1,7 @@
 """Yesha x Farms Union reel (1080x1920): 'הדלקת נרות בפאתי יריחו - נר שלישי תשפ"ז'.
 Client footage only (src/v*.mov + src/photo.jpg). Fire dreidel / star / letters, menorah lighting at the farm.
-Co-brand Farms Union | Yesha (white) at the top. Music bed + natural sound underneath."""
+Co-brand Farms Union | Yesha (white) at the top. Farm tags per client: v4-v7 = חוות לכתחילה (מזרח בנימין),
+v2 = חוות נווה אורי (גוש עציון), v1 + photo = חוות שער המלך (בקעת הירדן). Music bed + natural sound underneath."""
 import os, subprocess, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps, ImageEnhance
 HERE = os.path.dirname(os.path.abspath(__file__)); KIT = os.path.abspath(HERE + '/../..')
@@ -36,6 +37,14 @@ def pill(t, s, bg, fg='white'):
     d.text((i.width // 2, i.height // 2 + 3), t, font=f, fill=fg, anchor='mm', direction='rtl'); return i
 T1 = txt('הדלקת נרות', F(118), (255, 255, 255)); T2 = txt('בפאתי יריחו', F(118), GOLD)
 P1 = pill('נר שלישי · תשפ״ז', 54, BLUE)
+def tag(name, region):
+    f1, f2 = F(62), F(40); d0 = ImageDraw.Draw(Image.new('L', (1, 1)))
+    w = int(max(d0.textlength(name, font=f1, direction='rtl') + 90, d0.textlength(region, font=f2, direction='rtl') + 60))
+    i = Image.new('RGBA', (w, 168), (0, 0, 0, 0)); d = ImageDraw.Draw(i)
+    d.rectangle((0, 0, w, 100), fill=BLUE + (255,)); d.rectangle((w - 12, 0, w, 100), fill=LB + (255,))
+    d.text((w - 40, 52), name, font=f1, fill='white', anchor='rm', direction='rtl')
+    d.rectangle((w - 12 - int(d0.textlength(region, font=f2, direction='rtl') + 40), 100, w, 160), fill=(255, 255, 255, 235))
+    d.text((w - 32, 131), region, font=f2, fill=BLUE, anchor='rm', direction='rtl'); return i
 def fade(i, e): g = i.copy(); g.putalpha(g.getchannel('A').point(lambda v: int(v * e))); return g
 def frames(name, ss, dur):
     n = int(round(dur * FPS))
@@ -59,6 +68,9 @@ enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_f
                         '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-pix_fmt', 'yuv420p', HERE + '/v-silent.mp4'], stdin=subprocess.PIPE)
 PREV = [float(x) for x in os.environ.get('PREVIEW', '').split(',') if x]; gt0 = 0; prev = None
 END0 = TOTAL - CUTS[-1][2]
+TG = {k: tag(*k) for k in [('חוות לכתחילה', 'מזרח בנימין'), ('חוות נווה אורי', 'גוש עציון'), ('חוות שער המלך', 'בקעת הירדן')]}
+TAGS = [(6.3, 24.0, ('חוות לכתחילה', 'מזרח בנימין'), 1500), (24.0, 28.0, ('חוות נווה אורי', 'גוש עציון'), 1500),
+        (28.0, END0, ('חוות שער המלך', 'בקעת הירדן'), 1500), (END0 + .9, TOTAL + 1, ('חוות שער המלך', 'בקעת הירדן'), 1080)]
 for ci, (name, ss, dur) in enumerate(CUTS):
     fr_ = frames(name, ss, dur) if not PREV or any(gt0 <= q < gt0 + dur for q in PREV) else [None] * int(round(dur * FPS))
     for i, fr in enumerate(fr_):
@@ -71,6 +83,10 @@ for ci, (name, ss, dur) in enumerate(CUTS):
             for k, (img, y) in enumerate([(T1, 1290), (T2, 1420)]):
                 e = eo((gt - base - .2 * k) / .5) * out_e; im.alpha_composite(fade(img, e), ((W - img.width) // 2, y + int((1 - e) * 30)))
             e = eo((gt - base - .5) / .5) * out_e; im.alpha_composite(fade(P1, e), ((W - P1.width) // 2, 1600))
+        for a, b, k, y in TAGS:
+            if a <= gt < b:
+                e = eo((gt - a) / .45) * (1 - eo((gt - (b - .3)) / .3) if b < TOTAL else 1); T = TG[k]
+                im.alpha_composite(fade(T, e), (W - 70 - T.width + int((1 - e) * 90), y))
         im.alpha_composite(COB, ((W - COB.width) // 2, 110))
         if t < XF and prev is not None: im = Image.blend(prev, im, t / XF)
         if gt < .3: im = Image.blend(Image.new('RGBA', (W, H), (0, 0, 0, 255)), im, gt / .3)
