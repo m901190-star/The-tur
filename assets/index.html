@@ -1019,21 +1019,29 @@ footer.foot p{margin:0;max-width:62ch}
 .nws-wrap{position:relative}
 .nws{gap:.7rem;scroll-snap-type:x mandatory;scroll-behavior:smooth}
 .nwc{flex:0 0 clamp(244px,76vw,286px);scroll-snap-align:start;display:flex;flex-direction:column;
-  background:var(--glass);border:1px solid var(--edge-soft);border-radius:14px;overflow:hidden;
-  cursor:pointer;text-align:start;transition:border-color .18s,transform .18s}
-.nwc:hover,.nwc:focus-visible{border-color:var(--ice);transform:translateY(-2px);outline:none}
+  background:var(--nw-c,var(--glass));border:1px solid transparent;border-radius:14px;overflow:hidden;
+  cursor:pointer;text-align:start;transition:transform .18s,box-shadow .18s}
+.nwc:hover,.nwc:focus-visible{transform:translateY(-3px);outline:none;
+  box-shadow:0 10px 28px rgba(0,0,0,.42)}
+.nwc:focus-visible{border-color:var(--ice)}
+.c-red{--nw-c:#C4392B}
+.c-indigo{--nw-c:#1E2D8E}
+.c-navy{--nw-c:#1B3558}
+.c-teal{--nw-c:#15485A}
 .nwc-im{position:relative;aspect-ratio:16/10;background:rgba(5,9,16,.45);overflow:hidden}
 .nwc-im img{width:100%;height:100%;object-fit:cover;display:block}
 .nwc-im img.hi{object-position:50% 6%}
 .nwc-tag{position:absolute;inset-block-start:.5rem;inset-inline-start:.5rem;font-size:.65rem;
-  font-weight:700;letter-spacing:.03em;color:#06121C;background:var(--ice);border-radius:4px;padding:.17rem .42rem}
-.nwc-b{padding:.7rem .8rem .78rem;display:flex;flex-direction:column;gap:.28rem;flex:1 1 auto}
-.nwc-k{display:block;font-size:.68rem;color:var(--ice-pale);letter-spacing:.02em}
-.nwc h4{font-family:var(--f-disp);font-size:.97rem;line-height:1.34;margin:0;color:var(--fg);
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.nwc p{margin:0;font-size:.79rem;line-height:1.6;color:var(--mut);
+  font-weight:700;letter-spacing:.03em;color:#fff;background:var(--nw-c,var(--ice));
+  border-radius:4px;padding:.19rem .44rem}
+.nwa-tag{color:#06121C;background:var(--ice)}
+.nwc-b{padding:.78rem .85rem .8rem;display:flex;flex-direction:column;gap:.3rem;flex:1 1 auto}
+.nwc-k{display:block;font-size:.68rem;color:rgba(255,255,255,.62);letter-spacing:.02em}
+.nwc h4{font-family:var(--f-disp);font-size:1.02rem;line-height:1.32;margin:0;color:#fff;
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.nwc-s{margin-top:auto;padding-top:.5rem;font-size:.67rem;color:var(--dim)}
+.nwc p{margin:0;font-size:.78rem;line-height:1.6;color:rgba(255,255,255,.72);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nwc-s{margin-top:auto;padding-top:.55rem;font-size:.67rem;color:rgba(255,255,255,.5)}
 .nws-nav{display:none}
 #nwsPrev{inset-inline-start:.6rem}
 #nwsPrev .ic{transform:scaleX(-1)}
@@ -1162,7 +1170,7 @@ footer.foot p{margin:0;max-width:62ch}
       <button class="sl-nav nws-nav" id="nwsPrev" type="button" aria-label="הקודם"><svg class="ic"><use href="#i-arrow"/></svg></button>
       <button class="sl-nav nws-nav" id="nwsNext" type="button" aria-label="הבא"><svg class="ic"><use href="#i-arrow"/></svg></button>
       <div class="strip nws" id="nwsStrip">
-      <article class="nwc" tabindex="0" role="button" aria-label="גביע העולם בסקי אלפיניזם — אצלנו, בדיוק בשבוע שלנו"
+      <article class="nwc c-red" tabindex="0" role="button" aria-label="גביע העולם בסקי אלפיניזם — אצלנו, בדיוק בשבוע שלנו"
         data-src="Courchevel Tourisme · Les 3 Vallées" data-url="https://www.les3vallees.com/en/news/alpine-ski-mountaineering-world-cup-courchevel">
         <div class="nwc-im"><img class="hi" src="news/skialpi.jpg" alt="" loading="lazy"><span class="nwc-tag">אירועים</span></div>
         <div class="nwc-b">
@@ -1172,7 +1180,7 @@ footer.foot p{margin:0;max-width:62ch}
           <span class="nwc-s">Courchevel Tourisme · Les 3 Vallées</span>
         </div>
       </article>
-      <article class="nwc" tabindex="0" role="button" aria-label="הרכבל של לה טניה — חדש לגמרי"
+      <article class="nwc c-indigo" tabindex="0" role="button" aria-label="הרכבל של לה טניה — חדש לגמרי"
         data-src="La Tania Ski Blog" data-url="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-la-tania/">
         <div class="nwc-im"><img src="news/gondola.jpg" alt="" loading="lazy"><span class="nwc-tag">הרכבל</span></div>
         <div class="nwc-b">
@@ -1182,7 +1190,7 @@ footer.foot p{margin:0;max-width:62ch}
           <span class="nwc-s">La Tania Ski Blog</span>
         </div>
       </article>
-      <article class="nwc" tabindex="0" role="button" aria-label="מלון Bârma נפתח למרגלות המסלול"
+      <article class="nwc c-navy" tabindex="0" role="button" aria-label="מלון Bârma נפתח למרגלות המסלול"
         data-src="La Tania Ski Blog" data-url="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-la-tania/">
         <div class="nwc-im"><img src="news/barma.jpg" alt="" loading="lazy"><span class="nwc-tag">הכפר</span></div>
         <div class="nwc-b">
@@ -1192,7 +1200,7 @@ footer.foot p{margin:0;max-width:62ch}
           <span class="nwc-s">La Tania Ski Blog</span>
         </div>
       </article>
-      <article class="nwc" tabindex="0" role="button" aria-label="פולייר, המסלול הביתי, עבר יישור"
+      <article class="nwc c-teal" tabindex="0" role="button" aria-label="פולייר, המסלול הביתי, עבר יישור"
         data-src="La Tania Ski Blog" data-url="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-la-tania/">
         <div class="nwc-im"><img src="news/folyeres.jpg" alt="" loading="lazy"><span class="nwc-tag">המסלולים</span></div>
         <div class="nwc-b">
@@ -1202,7 +1210,7 @@ footer.foot p{margin:0;max-width:62ch}
           <span class="nwc-s">La Tania Ski Blog</span>
         </div>
       </article>
-      <article class="nwc" tabindex="0" role="button" aria-label="בכל המפה החדשה יש שתי תוויות NEW — ושתיהן אצלנו"
+      <article class="nwc c-indigo" tabindex="0" role="button" aria-label="בכל המפה החדשה יש שתי תוויות NEW — ושתיהן אצלנו"
         data-src="La Tania Ski Blog" data-url="https://www.latania.co.uk/blog/2026/10/16/courchevel-piste-map-what-has-changed-for-winter-2026-27/">
         <div class="nwc-im"><img src="news/map.jpg" alt="" loading="lazy"><span class="nwc-tag">המסלולים</span></div>
         <div class="nwc-b">
@@ -1212,7 +1220,7 @@ footer.foot p{margin:0;max-width:62ch}
           <span class="nwc-s">La Tania Ski Blog</span>
         </div>
       </article>
-      <article class="nwc" tabindex="0" role="button" aria-label="פרה לומיה: מגלשה מוארת ביער"
+      <article class="nwc c-navy" tabindex="0" role="button" aria-label="פרה לומיה: מגלשה מוארת ביער"
         data-src="La Tania Ski Blog" data-url="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-courchevel/">
         <div class="nwc-im"><img src="news/fera.jpg" alt="" loading="lazy"><span class="nwc-tag">אטרקציות</span></div>
         <div class="nwc-b">
@@ -1222,7 +1230,7 @@ footer.foot p{margin:0;max-width:62ch}
           <span class="nwc-s">La Tania Ski Blog</span>
         </div>
       </article>
-      <article class="nwc" tabindex="0" role="button" aria-label="עוד שני פתיתי ענק על ההר"
+      <article class="nwc c-teal" tabindex="0" role="button" aria-label="עוד שני פתיתי ענק על ההר"
         data-src="La Tania Ski Blog" data-url="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-courchevel/">
         <div class="nwc-im"><img src="news/flake.jpg" alt="" loading="lazy"><span class="nwc-tag">ההר</span></div>
         <div class="nwc-b">
@@ -1232,7 +1240,7 @@ footer.foot p{margin:0;max-width:62ch}
           <span class="nwc-s">La Tania Ski Blog</span>
         </div>
       </article>
-      <article class="nwc" tabindex="0" role="button" aria-label="סופרמרקט חדש בלה פראז"
+      <article class="nwc c-red" tabindex="0" role="button" aria-label="סופרמרקט חדש בלה פראז"
         data-src="La Tania Ski Blog" data-url="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-courchevel/">
         <div class="nwc-im"><img src="news/sherpa.jpg" alt="" loading="lazy"><span class="nwc-tag">קניות</span></div>
         <div class="nwc-b">
@@ -1242,7 +1250,7 @@ footer.foot p{margin:0;max-width:62ch}
           <span class="nwc-s">La Tania Ski Blog</span>
         </div>
       </article>
-      <article class="nwc" tabindex="0" role="button" aria-label="לה טאיגה נסגרה"
+      <article class="nwc c-navy" tabindex="0" role="button" aria-label="לה טאיגה נסגרה"
         data-src="La Tania Ski Blog" data-url="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-la-tania/">
         <div class="nwc-im"><img src="photos/street.jpg" alt="" loading="lazy"><span class="nwc-tag">הכפר</span></div>
         <div class="nwc-b">
@@ -1252,7 +1260,7 @@ footer.foot p{margin:0;max-width:62ch}
           <span class="nwc-s">La Tania Ski Blog</span>
         </div>
       </article>
-      <article class="nwc" tabindex="0" role="button" aria-label="רוצים תא רכבל ישן לגינה? בערך 3,000 יורו"
+      <article class="nwc c-teal" tabindex="0" role="button" aria-label="רוצים תא רכבל ישן לגינה? בערך 3,000 יורו"
         data-src="La Tania Ski Blog" data-url="https://www.latania.co.uk/blog/2026/09/13/an-old-la-tania-gondola-cabin-comes-home-where-to-buy-them/">
         <div class="nwc-im"><img src="news/cabin.jpg" alt="" loading="lazy"><span class="nwc-tag">הכפר</span></div>
         <div class="nwc-b">
@@ -1262,7 +1270,7 @@ footer.foot p{margin:0;max-width:62ch}
           <span class="nwc-s">La Tania Ski Blog</span>
         </div>
       </article>
-      <article class="nwc" tabindex="0" role="button" aria-label="הקורשנז׳ נהרס, ו־1850 היא אתר בנייה"
+      <article class="nwc c-indigo" tabindex="0" role="button" aria-label="הקורשנז׳ נהרס, ו־1850 היא אתר בנייה"
         data-src="La Tania Ski Blog" data-url="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-courchevel/">
         <div class="nwc-im"><img src="news/courchneige.jpg" alt="" loading="lazy"><span class="nwc-tag">קורשבל</span></div>
         <div class="nwc-b">
@@ -1272,7 +1280,7 @@ footer.foot p{margin:0;max-width:62ch}
           <span class="nwc-s">La Tania Ski Blog</span>
         </div>
       </article>
-      <article class="nwc" tabindex="0" role="button" aria-label="קורשבל חוגגת 80"
+      <article class="nwc c-red" tabindex="0" role="button" aria-label="קורשבל חוגגת 80"
         data-src="Courchevel Tourisme" data-url="https://courchevel.com/en/les-evenements-de-l-hiver-a-courchevel/">
         <div class="nwc-im"><img src="news/c80.jpg" alt="" loading="lazy"><span class="nwc-tag">אירועים</span></div>
         <div class="nwc-b">
