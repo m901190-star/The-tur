@@ -1008,26 +1008,55 @@ footer.foot p{margin:0;max-width:62ch}
   .pot-add .pf:nth-child(1),.pot-add .pf:nth-child(2){grid-column:1 / -1}
   .pot-go{padding:.62rem 1.1rem}
 }
-.nw{margin-top:1rem;display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(282px,1fr))}
-.nw-c{display:flex;flex-direction:column;background:var(--glass);border:1px solid var(--edge-soft);
-  border-radius:14px;overflow:hidden}
-.nw-im{aspect-ratio:16/10;overflow:hidden;background:rgba(5,9,16,.45)}
-.nw-im img{width:100%;height:100%;object-fit:cover;display:block}
-.nw-im img.hi{object-position:50% 16%}
-.nw-b{padding:.85rem .95rem .9rem;display:flex;flex-direction:column;gap:.42rem;flex:1 1 auto}
-.nw-k{font-size:.71rem;color:var(--ice-pale);letter-spacing:.03em}
-.nw-c h3{font-family:var(--f-disp);font-size:1.04rem;line-height:1.32;margin:0;color:var(--fg)}
-.nw-c p{margin:0;font-size:.875rem;line-height:1.68;color:var(--mut)}
-.nw-s{margin-top:auto;padding-top:.6rem;border-top:1px solid var(--hair);
-  font-size:.73rem;color:var(--dim);text-decoration:none}
-.nw-s::before{content:"מקור · "}
-.nw-s:hover{color:var(--ice)}
-.nw-note{font-size:.78rem;color:var(--dim);margin:.75rem 0 0;line-height:1.6}
-.nw-more{display:block;width:100%;margin-top:.85rem;font:inherit;font-size:.9rem;font-weight:600;
-  color:var(--ice-pale);background:var(--glass);border:1px solid var(--edge-soft);
-  border-radius:11px;padding:.68rem;cursor:pointer}
-.nw-more:hover{border-color:var(--ice);color:var(--ice)}
-.nw-more[hidden]{display:none}
+.nws-sect{padding-block:.2rem 1.8rem}
+.nws-h{align-items:center}
+.nws-h h3{display:inline-flex;align-items:center;gap:.5rem}
+.nws-live{font-size:.66rem;font-weight:700;letter-spacing:.08em;color:#fff;background:#D8463C;
+  border-radius:4px;padding:.22rem .44rem;display:inline-flex;align-items:center;gap:.34rem}
+.nws-live::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:nwsBeat 1.9s infinite}
+@keyframes nwsBeat{0%,100%{opacity:1}50%{opacity:.2}}
+.nws-up{margin-inline-start:auto;font-family:var(--f-mono);font-size:.73rem;color:var(--dim)}
+.nws-wrap{position:relative}
+.nws{gap:.7rem;scroll-snap-type:x mandatory;scroll-behavior:smooth}
+.nwc{flex:0 0 clamp(244px,76vw,286px);scroll-snap-align:start;display:flex;flex-direction:column;
+  background:var(--glass);border:1px solid var(--edge-soft);border-radius:14px;overflow:hidden;
+  cursor:pointer;text-align:start;transition:border-color .18s,transform .18s}
+.nwc:hover,.nwc:focus-visible{border-color:var(--ice);transform:translateY(-2px);outline:none}
+.nwc-im{position:relative;aspect-ratio:16/10;background:rgba(5,9,16,.45);overflow:hidden}
+.nwc-im img{width:100%;height:100%;object-fit:cover;display:block}
+.nwc-im img.hi{object-position:50% 6%}
+.nwc-tag{position:absolute;inset-block-start:.5rem;inset-inline-start:.5rem;font-size:.65rem;
+  font-weight:700;letter-spacing:.03em;color:#06121C;background:var(--ice);border-radius:4px;padding:.17rem .42rem}
+.nwc-b{padding:.7rem .8rem .78rem;display:flex;flex-direction:column;gap:.28rem;flex:1 1 auto}
+.nwc-k{display:block;font-size:.68rem;color:var(--ice-pale);letter-spacing:.02em}
+.nwc h4{font-family:var(--f-disp);font-size:.97rem;line-height:1.34;margin:0;color:var(--fg);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nwc p{margin:0;font-size:.79rem;line-height:1.6;color:var(--mut);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nwc-s{margin-top:auto;padding-top:.5rem;font-size:.67rem;color:var(--dim)}
+.nws-nav{display:none}
+#nwsPrev{inset-inline-start:.6rem}
+#nwsPrev .ic{transform:scaleX(-1)}
+#nwsNext{inset-inline-end:.6rem}
+@media(min-width:900px){.nws-nav{display:grid}.nws-wrap:hover .nws-nav{opacity:1}}
+.nws-nav[disabled]{opacity:.25;cursor:default}
+.nwa{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:0 max(16px,env(safe-area-inset-right,0px)) 2.6rem max(16px,env(safe-area-inset-left,0px))}
+.nwa-im{max-width:760px;margin:0 auto;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#0A0F17}
+.nwa-im img{width:100%;height:100%;object-fit:cover;display:block}
+.nwa-im img.hi{object-fit:contain;object-position:center;background:#0A0F17}
+.nwa-t{max-width:680px;margin:1.05rem auto 0}
+.nwa-tag{position:static;display:inline-block;margin-bottom:.5rem}
+.nwa-t h3{font-family:var(--f-disp);font-size:1.5rem;line-height:1.3;margin:.45rem 0 .7rem;color:#fff}
+.nwa-t p{margin:0;font-size:1rem;line-height:1.88;color:var(--mut)}
+.nwa-src{display:inline-block;margin-top:1.2rem;font-size:.88rem;color:var(--ice);
+  text-decoration:none;border-bottom:1px solid rgba(125,200,255,.35);padding-bottom:.12rem}
+.nwa-src b{font-weight:600}
+.nwa-pager{max-width:680px;margin:1.8rem auto 0;display:flex;gap:.6rem}
+.nwa-pager button{flex:1 1 0;font:inherit;font-size:.9rem;font-weight:600;color:var(--ice-pale);
+  background:var(--glass);border:1px solid var(--edge-soft);border-radius:11px;padding:.68rem;cursor:pointer}
+.nwa-pager button:hover:not([disabled]){border-color:var(--ice);color:var(--ice)}
+.nwa-pager button[disabled]{opacity:.35;cursor:default}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-car" viewBox="0 0 24 24"><path d="M3 17v-3.2l2-5A2 2 0 0 1 6.9 7.5h10.2A2 2 0 0 1 19 8.8l2 5V17"/><path d="M3 13.8h18"/><circle cx="7" cy="17" r="1.9"/><circle cx="17" cy="17" r="1.9"/><path d="M3 19.2h1.3M19.7 19.2H21"/></symbol>
@@ -1119,6 +1148,142 @@ footer.foot p{margin:0;max-width:62ch}
   <div class="inner">
     <div class="sh"><h3 id="h-arch">ארכיון סקי בוסייר · קורשבל</h3><span id="archSub">—</span></div>
     <div class="agrid" id="agrid"></div>
+  </div>
+</section>
+
+<section class="sect gut nws-sect" data-bg="0" aria-labelledby="h-news">
+  <div class="inner">
+    <div class="sh nws-h">
+      <h3 id="h-news"><span class="nws-live">חדשות</span>מה חדש שם</h3>
+      <span>קורשבל · לה טניה · שלושת העמקים</span>
+      <span class="nws-up">עודכן 7.12.26</span>
+    </div>
+    <div class="nws-wrap">
+      <button class="sl-nav nws-nav" id="nwsPrev" type="button" aria-label="הקודם"><svg class="ic"><use href="#i-arrow"/></svg></button>
+      <button class="sl-nav nws-nav" id="nwsNext" type="button" aria-label="הבא"><svg class="ic"><use href="#i-arrow"/></svg></button>
+      <div class="strip nws" id="nwsStrip">
+      <article class="nwc" tabindex="0" role="button" aria-label="גביע העולם בסקי אלפיניזם — אצלנו, בדיוק בשבוע שלנו"
+        data-src="Courchevel Tourisme · Les 3 Vallées" data-url="https://www.les3vallees.com/en/news/alpine-ski-mountaineering-world-cup-courchevel">
+        <div class="nwc-im"><img class="hi" src="news/skialpi.jpg" alt="" loading="lazy"><span class="nwc-tag">אירועים</span></div>
+        <div class="nwc-b">
+          <span class="nwc-k">לה פראז · 14–16 בינואר 2027</span>
+          <h4>גביע העולם בסקי אלפיניזם — אצלנו, בדיוק בשבוע שלנו</h4>
+          <p>קורשבל מארחת את התחנה השנייה של גביע העולם בסקי אלפיניזם: שלושה ימי תחרות בלה פראז, רבע שעה מהבית. השגרירה היא אמילי הארופ, אלופת אולימפיאדה מקומית. לפי התוכנית (זמנית) — חמישי 14.1, יום ההגעה שלנו: מרוץ פתוח לכולם ב־18:20, נשים 19:20, גברים 20:20. שבת 16.1: מרוץ פתוח 09:00, נשים 11:00, גברים 13:00, טקס סיום 17:00.</p>
+          <span class="nwc-s">Courchevel Tourisme · Les 3 Vallées</span>
+        </div>
+      </article>
+      <article class="nwc" tabindex="0" role="button" aria-label="הרכבל של לה טניה — חדש לגמרי"
+        data-src="La Tania Ski Blog" data-url="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-la-tania/">
+        <div class="nwc-im"><img src="news/gondola.jpg" alt="" loading="lazy"><span class="nwc-tag">הרכבל</span></div>
+        <div class="nwc-b">
+          <span class="nwc-k">לה טניה · הקיץ האחרון</span>
+          <h4>הרכבל של לה טניה — חדש לגמרי</h4>
+          <p>אחרי יותר משלושה עשורים הוחלפו כל 52 התאים של הרכבל שלנו. תאי Sigma Diamond חדשים, שמונה מושבים בכל אחד, דלתות רחבות יותר, והמגלשיים נכנסים פנימה איתך; על השלט כתוב עד 10 אנשים או 800 ק״ג. מאחורי זה 5 מיליון יורו של S3V ועבודה של POMA — חידוש מכני וחשמלי ושינויים בתחנות, במטרה להאריך את חיי המתקן ב־25 שנה.</p>
+          <span class="nwc-s">La Tania Ski Blog</span>
+        </div>
+      </article>
+      <article class="nwc" tabindex="0" role="button" aria-label="מלון Bârma נפתח למרגלות המסלול"
+        data-src="La Tania Ski Blog" data-url="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-la-tania/">
+        <div class="nwc-im"><img src="news/barma.jpg" alt="" loading="lazy"><span class="nwc-tag">הכפר</span></div>
+        <div class="nwc-b">
+          <span class="nwc-k">לה טניה · דצמבר 2026</span>
+          <h4>מלון Bârma נפתח למרגלות המסלול</h4>
+          <p>הפרויקט הגדול שעל החניה הישנה של הרכבל קיבל שם ותאריך: Bârma Hôtel, Résidence &amp; Spa. 51 חדרים ו־24 סוויטות במלון ועוד 70 דירות — ארבעה כוכבים, ski-in/ski-out למרגלות מסלול מורטה, ספא Susanne Kaufmann ובריכה מקורה. איתו מגיעים מסעדה (La Table de Bârma), בר על מרפסת דרומית שמשקיפה על המסלול, ובר לאונג׳ עם קוקטיילים ליד האח.</p>
+          <span class="nwc-s">La Tania Ski Blog</span>
+        </div>
+      </article>
+      <article class="nwc" tabindex="0" role="button" aria-label="פולייר, המסלול הביתי, עבר יישור"
+        data-src="La Tania Ski Blog" data-url="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-la-tania/">
+        <div class="nwc-im"><img src="news/folyeres.jpg" alt="" loading="lazy"><span class="nwc-tag">המסלולים</span></div>
+        <div class="nwc-b">
+          <span class="nwc-k">לה טניה · לפני העונה</span>
+          <h4>פולייר, המסלול הביתי, עבר יישור</h4>
+          <p>המסלול הכחול שמוביל ישר לכפר קיבל צנרת חדשה לתותחי השלג, וכמה קטעים עוצבו מחדש — ניקוז טוב יותר, פחות שחיקה, וגם המהמורה הגדולה אחרי הקטע השטוח, זו שכולם מכירים, הוסרה. המטרה היא ירידה נוחה יותר למי שעוד בונה ביטחון. במקביל, בתחתית האדום Moretta Blanche פורקה דרך העפר הזמנית, והחיבור בסקי חזרה אל הרכבל עובד שוב.</p>
+          <span class="nwc-s">La Tania Ski Blog</span>
+        </div>
+      </article>
+      <article class="nwc" tabindex="0" role="button" aria-label="בכל המפה החדשה יש שתי תוויות NEW — ושתיהן אצלנו"
+        data-src="La Tania Ski Blog" data-url="https://www.latania.co.uk/blog/2026/10/16/courchevel-piste-map-what-has-changed-for-winter-2026-27/">
+        <div class="nwc-im"><img src="news/map.jpg" alt="" loading="lazy"><span class="nwc-tag">המסלולים</span></div>
+        <div class="nwc-b">
+          <span class="nwc-k">שלושת העמקים · מפת המסלולים 2027</span>
+          <h4>בכל המפה החדשה יש שתי תוויות NEW — ושתיהן אצלנו</h4>
+          <p>על מפת המסלולים של שלושת העמקים סומנו השנה רק שני חידושים, ושניהם בצד של לה טניה: תאי הרכבל החדשים, ומרפסת מנוחה ופיקניק חדשה בראש רכבל שנו — 300 מ״ר של דק עץ מול הסולייר, לצד חדר הפיקניק המקורה, עם ישיבה ופינת מנוחה לסקייארים ולהולכי רגל.</p>
+          <span class="nwc-s">La Tania Ski Blog</span>
+        </div>
+      </article>
+      <article class="nwc" tabindex="0" role="button" aria-label="פרה לומיה: מגלשה מוארת ביער"
+        data-src="La Tania Ski Blog" data-url="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-courchevel/">
+        <div class="nwc-im"><img src="news/fera.jpg" alt="" loading="lazy"><span class="nwc-tag">אטרקציות</span></div>
+        <div class="nwc-b">
+          <span class="nwc-k">קורשבל 1850 ← 1550 · העונה</span>
+          <h4>פרה לומיה: מגלשה מוארת ביער</h4>
+          <p>מסלול המגלשות שעובר ביער בין 1850 ל־1550 קיבל זהות חדשה — Fera Lumia. לאורך הירידה הותקנו מבנים מוארים ואפקטי תאורה, כך שהיא נראית אחרת לגמרי אחרי רדת החשכה. הירידה עצמה חינם: משלמים רק על השכרת המגלשה, ועל כרטיס הרכבל אם צריך.</p>
+          <span class="nwc-s">La Tania Ski Blog</span>
+        </div>
+      </article>
+      <article class="nwc" tabindex="0" role="button" aria-label="עוד שני פתיתי ענק על ההר"
+        data-src="La Tania Ski Blog" data-url="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-courchevel/">
+        <div class="nwc-im"><img src="news/flake.jpg" alt="" loading="lazy"><span class="nwc-tag">ההר</span></div>
+        <div class="nwc-b">
+          <span class="nwc-k">קורשבל · העונה</span>
+          <h4>עוד שני פתיתי ענק על ההר</h4>
+          <p>פתית השלג הענק שבסולייר מקבל חברה: שניים נוספים מוצבים בראש סיגנל ובקול דה לה לוז. עוד שתי נקודות צילום, בשביל להוכיח שהגעתם רחוק יותר ממרפסת הצהריים.</p>
+          <span class="nwc-s">La Tania Ski Blog</span>
+        </div>
+      </article>
+      <article class="nwc" tabindex="0" role="button" aria-label="סופרמרקט חדש בלה פראז"
+        data-src="La Tania Ski Blog" data-url="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-courchevel/">
+        <div class="nwc-im"><img src="news/sherpa.jpg" alt="" loading="lazy"><span class="nwc-tag">קניות</span></div>
+        <div class="nwc-b">
+          <span class="nwc-k">לה פראז · העונה</span>
+          <h4>סופרמרקט חדש בלה פראז</h4>
+          <p>בלה פראז נפתח סניף Sherpa חדש, בדיוק במקום שבו היה הבר La Descente (ולפניו The Drop Inn), ברחוב Rue de la Madelon 201. מנהלים אותו אותו זוג שמנהל את השרפה של לה טניה — מכולת, מוצרים מקומיים, יין, ולחם ומאפים שנאפים במקום.</p>
+          <span class="nwc-s">La Tania Ski Blog</span>
+        </div>
+      </article>
+      <article class="nwc" tabindex="0" role="button" aria-label="לה טאיגה נסגרה"
+        data-src="La Tania Ski Blog" data-url="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-la-tania/">
+        <div class="nwc-im"><img src="photos/street.jpg" alt="" loading="lazy"><span class="nwc-tag">הכפר</span></div>
+        <div class="nwc-b">
+          <span class="nwc-k">לה טניה · ספטמבר 2026</span>
+          <h4>לה טאיגה נסגרה</h4>
+          <p>אחרי יותר מעשרים שנה, המסעדה־בר La Taïga של לה טניה נמכרה ולא תיפתח העונה; לפי המקומיים הבניין ישמש מגורי עובדים. זה היה מקום המוזיקה החיה של הכפר. בצד השני של הכפר ה־Ski Lodge דווקא בנה במה מקורה חדשה על המרפסת ומטבח חדש מאחורי הקלעים.</p>
+          <span class="nwc-s">La Tania Ski Blog</span>
+        </div>
+      </article>
+      <article class="nwc" tabindex="0" role="button" aria-label="רוצים תא רכבל ישן לגינה? בערך 3,000 יורו"
+        data-src="La Tania Ski Blog" data-url="https://www.latania.co.uk/blog/2026/09/13/an-old-la-tania-gondola-cabin-comes-home-where-to-buy-them/">
+        <div class="nwc-im"><img src="news/cabin.jpg" alt="" loading="lazy"><span class="nwc-tag">הכפר</span></div>
+        <div class="nwc-b">
+          <span class="nwc-k">לה טניה · ספטמבר 2026</span>
+          <h4>רוצים תא רכבל ישן לגינה? בערך 3,000 יורו</h4>
+          <p>התאים הישנים לא הלכו לגרוטאות. הם נמכרו ל־Taninges Télécabines, עסק ליד לה ז׳ה שמשפץ תאי רכבל ישנים לגינות, לברים ולמסעדות. המחיר שנקבו בספטמבר היה כ־3,000 יורו לפני מע״מ, בלי הובלה; כל תא הוא בערך 2×2×2.7 מטר ו־450 ק״ג. אחד מהם כבר חזר ללה טניה.</p>
+          <span class="nwc-s">La Tania Ski Blog</span>
+        </div>
+      </article>
+      <article class="nwc" tabindex="0" role="button" aria-label="הקורשנז׳ נהרס, ו־1850 היא אתר בנייה"
+        data-src="La Tania Ski Blog" data-url="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-courchevel/">
+        <div class="nwc-im"><img src="news/courchneige.jpg" alt="" loading="lazy"><span class="nwc-tag">קורשבל</span></div>
+        <div class="nwc-b">
+          <span class="nwc-k">קורשבל 1850 · 2026</span>
+          <h4>הקורשנז׳ נהרס, ו־1850 היא אתר בנייה</h4>
+          <p>המלון המוכר שלצד מסלול בלקוט נהרס סופית — החורף של 2025/26 היה האחרון שלו. במקומו מתוכנן One&amp;Only Courchevel, מלון ודירות פרטיות, עם יעד 2030. בינתיים 1850 כולה אתר עבודה: הבלוג המקומי ספר שם 18 עגורנים ומדווח על 520 היתרי בנייה.</p>
+          <span class="nwc-s">La Tania Ski Blog</span>
+        </div>
+      </article>
+      <article class="nwc" tabindex="0" role="button" aria-label="קורשבל חוגגת 80"
+        data-src="Courchevel Tourisme" data-url="https://courchevel.com/en/les-evenements-de-l-hiver-a-courchevel/">
+        <div class="nwc-im"><img src="news/c80.jpg" alt="" loading="lazy"><span class="nwc-tag">אירועים</span></div>
+        <div class="nwc-b">
+          <span class="nwc-k">קורשבל · כל העונה</span>
+          <h4>קורשבל חוגגת 80</h4>
+          <p>זו שנת השמונים של קורשבל, והאתר פרס עליה לוח אירועים שלם: פתיחת העונה ב־4 בדצמבר, גביע העולם בסללום לילה לנשים ב־22 בדצמבר, גביע העולם בסקי אלפיניזם בינואר, ועד ה־Winter Legacy של אלכסיס פינטורו באפריל. העונה נמשכת עד 18 באפריל 2027.</p>
+          <span class="nwc-s">Courchevel Tourisme</span>
+        </div>
+      </article>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1339,126 +1504,6 @@ footer.foot p{margin:0;max-width:62ch}
   </div>
 </section>
 
-<section class="sect gut" data-bg="4" aria-labelledby="h-news">
-  <div class="inner">
-    <div class="sect-h">
-      <img class="ob" src="obj/mountain.png" alt="" loading="lazy">
-      <div class="tx"><h2 id="h-news">מה חדש שם</h2><p>קורשבל · לה טניה · שלושת העמקים — נכון ל־7 בדצמבר 2026</p></div>
-    </div>
-
-    <div class="nw" id="nwList">
-    <article class="nw-c">
-      <div class="nw-im"><img class="hi" src="news/skialpi.jpg" alt="" loading="lazy"></div>
-      <div class="nw-b">
-        <span class="nw-k">לה פראז · 14–16 בינואר 2027</span>
-        <h3>גביע העולם בסקי אלפיניזם — אצלנו, בדיוק בשבוע שלנו</h3>
-        <p>קורשבל מארחת את התחנה השנייה של גביע העולם בסקי אלפיניזם: שלושה ימי תחרות בלה פראז, רבע שעה מהבית. השגרירה היא אמילי הארופ, אלופת אולימפיאדה מקומית. לפי התוכנית (זמנית) — חמישי 14.1, יום ההגעה שלנו: מרוץ פתוח לכולם ב־18:20, נשים 19:20, גברים 20:20. שבת 16.1: מרוץ פתוח 09:00, נשים 11:00, גברים 13:00, טקס סיום 17:00.</p>
-        <a class="nw-s" href="https://www.les3vallees.com/en/news/alpine-ski-mountaineering-world-cup-courchevel" target="_blank" rel="noopener">Courchevel Tourisme · Les 3 Vallées</a>
-      </div>
-    </article>
-    <article class="nw-c">
-      <div class="nw-im"><img src="news/gondola.jpg" alt="" loading="lazy"></div>
-      <div class="nw-b">
-        <span class="nw-k">לה טניה · הקיץ האחרון</span>
-        <h3>הרכבל של לה טניה — חדש לגמרי</h3>
-        <p>אחרי יותר משלושה עשורים הוחלפו כל 52 התאים של הרכבל שלנו. תאי Sigma Diamond חדשים, שמונה מושבים בכל אחד, דלתות רחבות יותר, והמגלשיים נכנסים פנימה איתך; על השלט כתוב עד 10 אנשים או 800 ק״ג. מאחורי זה 5 מיליון יורו של S3V ועבודה של POMA — חידוש מכני וחשמלי ושינויים בתחנות, במטרה להאריך את חיי המתקן ב־25 שנה.</p>
-        <a class="nw-s" href="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-la-tania/" target="_blank" rel="noopener">La Tania Ski Blog</a>
-      </div>
-    </article>
-    <article class="nw-c">
-      <div class="nw-im"><img src="news/barma.jpg" alt="" loading="lazy"></div>
-      <div class="nw-b">
-        <span class="nw-k">לה טניה · דצמבר 2026</span>
-        <h3>מלון Bârma נפתח למרגלות המסלול</h3>
-        <p>הפרויקט הגדול שעל החניה הישנה של הרכבל קיבל שם ותאריך: Bârma Hôtel, Résidence &amp; Spa. 51 חדרים ו־24 סוויטות במלון ועוד 70 דירות — ארבעה כוכבים, ski-in/ski-out למרגלות מסלול מורטה, ספא Susanne Kaufmann ובריכה מקורה. איתו מגיעים מסעדה (La Table de Bârma), בר על מרפסת דרומית שמשקיפה על המסלול, ובר לאונג׳ עם קוקטיילים ליד האח.</p>
-        <a class="nw-s" href="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-la-tania/" target="_blank" rel="noopener">La Tania Ski Blog</a>
-      </div>
-    </article>
-    <article class="nw-c">
-      <div class="nw-im"><img src="news/folyeres.jpg" alt="" loading="lazy"></div>
-      <div class="nw-b">
-        <span class="nw-k">לה טניה · לפני העונה</span>
-        <h3>פולייר, המסלול הביתי, עבר יישור</h3>
-        <p>המסלול הכחול שמוביל ישר לכפר קיבל צנרת חדשה לתותחי השלג, וכמה קטעים עוצבו מחדש — ניקוז טוב יותר, פחות שחיקה, וגם המהמורה הגדולה אחרי הקטע השטוח, זו שכולם מכירים, הוסרה. המטרה היא ירידה נוחה יותר למי שעוד בונה ביטחון. במקביל, בתחתית האדום Moretta Blanche פורקה דרך העפר הזמנית, והחיבור בסקי חזרה אל הרכבל עובד שוב.</p>
-        <a class="nw-s" href="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-la-tania/" target="_blank" rel="noopener">La Tania Ski Blog</a>
-      </div>
-    </article>
-    <article class="nw-c" hidden>
-      <div class="nw-b">
-        <span class="nw-k">שלושת העמקים · מפת המסלולים 2027</span>
-        <h3>בכל המפה החדשה יש שתי תוויות NEW — ושתיהן אצלנו</h3>
-        <p>על מפת המסלולים של שלושת העמקים סומנו השנה רק שני חידושים, ושניהם בצד של לה טניה: תאי הרכבל החדשים, ומרפסת מנוחה ופיקניק חדשה בראש רכבל שנו — 300 מ״ר של דק עץ מול הסולייר, לצד חדר הפיקניק המקורה, עם ישיבה ופינת מנוחה לסקייארים ולהולכי רגל.</p>
-        <a class="nw-s" href="https://www.latania.co.uk/blog/2026/10/16/courchevel-piste-map-what-has-changed-for-winter-2026-27/" target="_blank" rel="noopener">La Tania Ski Blog</a>
-      </div>
-    </article>
-    <article class="nw-c" hidden>
-      <div class="nw-im"><img src="news/fera.jpg" alt="" loading="lazy"></div>
-      <div class="nw-b">
-        <span class="nw-k">קורשבל 1850 ← 1550 · העונה</span>
-        <h3>פרה לומיה: מגלשה מוארת ביער</h3>
-        <p>מסלול המגלשות שעובר ביער בין 1850 ל־1550 קיבל זהות חדשה — Fera Lumia. לאורך הירידה הותקנו מבנים מוארים ואפקטי תאורה, כך שהיא נראית אחרת לגמרי אחרי רדת החשכה. הירידה עצמה חינם: משלמים רק על השכרת המגלשה, ועל כרטיס הרכבל אם צריך.</p>
-        <a class="nw-s" href="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-courchevel/" target="_blank" rel="noopener">La Tania Ski Blog</a>
-      </div>
-    </article>
-    <article class="nw-c" hidden>
-      <div class="nw-im"><img src="news/flake.jpg" alt="" loading="lazy"></div>
-      <div class="nw-b">
-        <span class="nw-k">קורשבל · העונה</span>
-        <h3>עוד שני פתיתי ענק על ההר</h3>
-        <p>פתית השלג הענק שבסולייר מקבל חברה: שניים נוספים מוצבים בראש סיגנל ובקול דה לה לוז. עוד שתי נקודות צילום, בשביל להוכיח שהגעתם רחוק יותר ממרפסת הצהריים.</p>
-        <a class="nw-s" href="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-courchevel/" target="_blank" rel="noopener">La Tania Ski Blog</a>
-      </div>
-    </article>
-    <article class="nw-c" hidden>
-      <div class="nw-im"><img src="news/sherpa.jpg" alt="" loading="lazy"></div>
-      <div class="nw-b">
-        <span class="nw-k">לה פראז · העונה</span>
-        <h3>סופרמרקט חדש בלה פראז</h3>
-        <p>בלה פראז נפתח סניף Sherpa חדש, בדיוק במקום שבו היה הבר La Descente (ולפניו The Drop Inn), ברחוב Rue de la Madelon 201. מנהלים אותו אותו זוג שמנהל את השרפה של לה טניה — מכולת, מוצרים מקומיים, יין, ולחם ומאפים שנאפים במקום.</p>
-        <a class="nw-s" href="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-courchevel/" target="_blank" rel="noopener">La Tania Ski Blog</a>
-      </div>
-    </article>
-    <article class="nw-c" hidden>
-      <div class="nw-im"><img src="news/cabin.jpg" alt="" loading="lazy"></div>
-      <div class="nw-b">
-        <span class="nw-k">לה טניה · ספטמבר 2026</span>
-        <h3>רוצים תא רכבל ישן לגינה? בערך 3,000 יורו</h3>
-        <p>התאים הישנים לא הלכו לגרוטאות. הם נמכרו ל־Taninges Télécabines, עסק ליד לה ז׳ה שמשפץ תאי רכבל ישנים לגינות, לברים ולמסעדות. המחיר שנקבו בספטמבר היה כ־3,000 יורו לפני מע״מ, בלי הובלה; כל תא הוא בערך 2×2×2.7 מטר ו־450 ק״ג. אחד מהם כבר חזר ללה טניה.</p>
-        <a class="nw-s" href="https://www.latania.co.uk/blog/2026/09/13/an-old-la-tania-gondola-cabin-comes-home-where-to-buy-them/" target="_blank" rel="noopener">La Tania Ski Blog</a>
-      </div>
-    </article>
-    <article class="nw-c" hidden>
-      <div class="nw-b">
-        <span class="nw-k">לה טניה · ספטמבר 2026</span>
-        <h3>לה טאיגה נסגרה</h3>
-        <p>אחרי יותר מעשרים שנה, המסעדה־בר La Taïga של לה טניה נמכרה ולא תיפתח העונה; לפי המקומיים הבניין ישמש מגורי עובדים. זה היה מקום המוזיקה החיה של הכפר. בצד השני של הכפר ה־Ski Lodge דווקא בנה במה מקורה חדשה על המרפסת ומטבח חדש מאחורי הקלעים.</p>
-        <a class="nw-s" href="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-la-tania/" target="_blank" rel="noopener">La Tania Ski Blog</a>
-      </div>
-    </article>
-    <article class="nw-c" hidden>
-      <div class="nw-im"><img src="news/courchneige.jpg" alt="" loading="lazy"></div>
-      <div class="nw-b">
-        <span class="nw-k">קורשבל 1850 · 2026</span>
-        <h3>הקורשנז׳ נהרס, ו־1850 היא אתר בנייה</h3>
-        <p>המלון המוכר שלצד מסלול בלקוט נהרס סופית — החורף של 2025/26 היה האחרון שלו. במקומו מתוכנן One&amp;Only Courchevel, מלון ודירות פרטיות, עם יעד 2030. בינתיים 1850 כולה אתר עבודה: הבלוג המקומי ספר שם 18 עגורנים ומדווח על 520 היתרי בנייה.</p>
-        <a class="nw-s" href="https://www.latania.co.uk/blog/2026/10/31/whats-new-for-winter-2027-in-courchevel/" target="_blank" rel="noopener">La Tania Ski Blog</a>
-      </div>
-    </article>
-    <article class="nw-c" hidden>
-      <div class="nw-im"><img src="news/c80.jpg" alt="" loading="lazy"></div>
-      <div class="nw-b">
-        <span class="nw-k">קורשבל · כל העונה</span>
-        <h3>קורשבל חוגגת 80</h3>
-        <p>זו שנת השמונים של קורשבל, והאתר פרס עליה לוח אירועים שלם: פתיחת העונה ב־4 בדצמבר, גביע העולם בסללום לילה לנשים ב־22 בדצמבר, גביע העולם בסקי אלפיניזם בינואר, ועד ה־Winter Legacy של אלכסיס פינטורו באפריל. העונה נמשכת עד 18 באפריל 2027.</p>
-        <a class="nw-s" href="https://courchevel.com/en/les-evenements-de-l-hiver-a-courchevel/" target="_blank" rel="noopener">Courchevel Tourisme</a>
-      </div>
-    </article>
-    </div>
-    <button class="nw-more" id="nwMore" type="button">עוד חדשות</button>
-    <p class="nw-note">הידיעות מתורגמות ומקוצרות מהאתרים המקומיים, והתמונות שלהם. לחיצה על שם המקור פותחת את הכתבה המלאה.</p>
-  </div>
-</section>
-
 <section class="sect gut" data-bg="4" aria-labelledby="h-wx">
   <div class="inner">
     <div class="sect-h">
@@ -1585,6 +1630,27 @@ footer.foot p{margin:0;max-width:62ch}
 </section>
 
 </main>
+
+<div class="ov" id="nwsOv" hidden role="dialog" aria-modal="true" aria-label="ידיעה">
+  <div class="ov-bar">
+    <button class="ov-x" id="nwsX" type="button" aria-label="סגור"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div class="ov-ttl"><b>מה חדש שם</b><span id="nwsPos">—</span></div>
+  </div>
+  <div class="nwa" id="nwsScroll">
+    <div class="nwa-im"><img id="nwsImg" alt=""></div>
+    <div class="nwa-t">
+      <span class="nwc-tag nwa-tag" id="nwsTag"></span>
+      <span class="nwc-k" id="nwsKick"></span>
+      <h3 id="nwsTtl"></h3>
+      <p id="nwsTxt"></p>
+      <a class="nwa-src" id="nwsSrc" target="_blank" rel="noopener">לכתבה המלאה · <b id="nwsSrcName"></b></a>
+    </div>
+    <div class="nwa-pager">
+      <button type="button" id="nwsBack">הקודמת</button>
+      <button type="button" id="nwsFwd">הבאה</button>
+    </div>
+  </div>
+</div>
 
 <div class="ov" id="story" hidden role="dialog" aria-modal="true" aria-label="סיור בבית">
   <div class="ov-bar">
@@ -3367,19 +3433,98 @@ footer.foot p{margin:0;max-width:62ch}
     }).catch(function(){ toWhatsApp(); });
   })();
   /* ------------------------------------------------------------------
-   * The news strip. Four items are open; the rest wait behind a button,
-   * because a dozen cards between the mountain and the weather is a wall.
+   * The news strip. A sideways run of cards, the way you skim a news
+   * site: headline, three lines, tap for the whole thing. It is pinned
+   * near the top and costs the page one card's height, not twelve.
+   * The cards are the data -- the overlay reads them -- so there is one
+   * copy of every story, in the HTML, where it can be read without JS.
    * ------------------------------------------------------------------ */
   (function(){
-    var more = document.getElementById("nwMore"),
-        list = document.getElementById("nwList");
-    if (!more || !list) return;
-    var rest = Array.prototype.slice.call(list.querySelectorAll(".nw-c[hidden]"));
-    if (!rest.length){ more.hidden = true; return; }
-    more.textContent = "\u05e2\u05d5\u05d3 " + rest.length + " \u05d9\u05d3\u05d9\u05e2\u05d5\u05ea";
-    more.addEventListener("click", function(){
-      rest.forEach(function(c){ c.hidden = false; });
-      more.hidden = true;
+    var strip = document.getElementById("nwsStrip");
+    if (!strip) return;
+    var cards = [].slice.call(strip.querySelectorAll(".nwc"));
+    if (!cards.length) return;
+
+    var ov   = document.getElementById("nwsOv"),
+        oImg = document.getElementById("nwsImg"),
+        oTag = document.getElementById("nwsTag"),
+        oKik = document.getElementById("nwsKick"),
+        oTtl = document.getElementById("nwsTtl"),
+        oTxt = document.getElementById("nwsTxt"),
+        oSrc = document.getElementById("nwsSrc"),
+        oSnm = document.getElementById("nwsSrcName"),
+        oPos = document.getElementById("nwsPos"),
+        oScr = document.getElementById("nwsScroll"),
+        back = document.getElementById("nwsBack"),
+        fwd  = document.getElementById("nwsFwd"),
+        prev = document.getElementById("nwsPrev"),
+        next = document.getElementById("nwsNext");
+    var at = 0;
+
+    /* which card is sitting at the strip's leading (right) edge */
+    function nearest(){
+      var r = strip.getBoundingClientRect(), best = 0, bd = 1e9;
+      cards.forEach(function(c, i){
+        var d = Math.abs(c.getBoundingClientRect().right - r.right);
+        if (d < bd){ bd = d; best = i; }
+      });
+      return best;
+    }
+    function page(step){
+      var i = Math.max(0, Math.min(cards.length - 1, nearest() + step));
+      cards[i].scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+    }
+    function edges(){
+      var i = nearest();
+      if (prev) prev.disabled = (i <= 0);
+      if (next) next.disabled = (i >= cards.length - 1);
+    }
+    if (prev) prev.addEventListener("click", function(){ page(-1); });
+    if (next) next.addEventListener("click", function(){ page(1); });
+    strip.addEventListener("scroll", edges, { passive: true });
+    edges();
+
+    function fill(i){
+      at = i;
+      var c = cards[i], im = c.querySelector("img");
+      oImg.src = im.getAttribute("src");
+      oImg.className = im.className;
+      oTag.textContent = c.querySelector(".nwc-tag").textContent;
+      oKik.textContent = c.querySelector(".nwc-k").textContent;
+      oTtl.textContent = c.querySelector("h4").textContent;
+      oTxt.textContent = c.querySelector("p").textContent;
+      oSrc.href = c.getAttribute("data-url");
+      oSnm.textContent = c.getAttribute("data-src");
+      oPos.textContent = (i + 1) + " מתוך " + cards.length;
+      back.disabled = (i === 0);
+      fwd.disabled  = (i === cards.length - 1);
+      if (oScr) oScr.scrollTop = 0;
+    }
+    function open(i){
+      if (!ov) return;
+      fill(i); ov.hidden = false; lockBody(true);
+      document.getElementById("nwsX").focus();
+    }
+    function close(){
+      if (!ov || ov.hidden) return;
+      ov.hidden = true; lockBody(false);
+      cards[at].focus();
+    }
+    cards.forEach(function(c, i){
+      c.addEventListener("click", function(){ open(i); });
+      c.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " "){ e.preventDefault(); open(i); }
+      });
+    });
+    if (back) back.addEventListener("click", function(){ if (at > 0) fill(at - 1); });
+    if (fwd)  fwd.addEventListener("click", function(){ if (at < cards.length - 1) fill(at + 1); });
+    var x = document.getElementById("nwsX");
+    if (x) x.addEventListener("click", close);
+    document.addEventListener("keydown", function(e){
+      if (!ov || ov.hidden) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowLeft" && at < cards.length - 1) fill(at + 1);
+      else if (e.key === "ArrowRight" && at > 0) fill(at - 1);
     });
   })();
 
