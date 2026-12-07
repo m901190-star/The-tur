@@ -20,8 +20,8 @@ lines = ['אי אפשר לפרט -', 'אבל אם איראן תהפוך בקרו
 for i, l in enumerate(lines):
     tw = d.textlength(l, font=f, direction='rtl')
     if i >= len(lines) - 2:
-        d.rectangle((R - tw - 22, y + 2, R + 18, y + 86), fill=LT)
-        d.text((R, y + 12), l, font=f, fill=NIGHT, anchor='ra', direction='rtl')
+        d.rectangle((R - tw - 22, y + 2, R + 18, y + 86), fill=(200, 30, 40))
+        d.text((R, y + 12), l, font=f, fill='white', anchor='ra', direction='rtl')
     else:
         d.text((R + 4, y + 16), l, font=f, fill=DEEP, anchor='ra', direction='rtl')
         d.text((R, y + 12), l, font=f, fill='white', anchor='ra', direction='rtl')
