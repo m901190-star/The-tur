@@ -71,7 +71,7 @@ def card(y0, y1):
 # card 1: ~10% revenue growth
 Y1, Y2 = 430, 740
 card(Y1, Y2); d = ImageDraw.Draw(im)
-d.text((CX1 - 34, Y1 + 30), 'הכנסות המדינה', font=F(44), fill=DEEP, anchor='ra', direction='rtl')
+d.text((CX1 - 34, Y1 + 30), 'הכנסות המדינה בנובמבר', font=F(37), fill=DEEP, anchor='ra', direction='rtl')
 big = F(136); num = '10%'; kf = F(72)
 kw = d.textlength('כ-', font=kf, direction='rtl')
 d.text((CX1 - 34, Y1 + 150), 'כ-', font=kf, fill=TEAL, anchor='ra', direction='rtl')
