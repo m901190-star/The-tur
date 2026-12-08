@@ -44,7 +44,7 @@ for s, size, marker in [('מתן כהנא מצליח', 70, False), ('בתוך ש
 # ---- 2x2 cards ----
 CARDS = [('יו״ר הכנסת', ['ממונה ליו״ר כנסת', 'בידיהם של', 'תומכי טרור,', 'בניגוד להבטחותיו']),
          ('סגן היו״ר', ['ממנה לסגנו', 'את יועצו של', 'רב המרצחים', 'ערפאת ימ״ש']),
-         ('הממשלה', ['תומך אקטיבית, שוב,', 'בממשלה שנשענת', 'על אויבי ישראל']),
+         ('הממשלה', ['תומך אקטיבית, שוב, בממשלה', 'שנשענת על אויבי ישראל']),
          ('ההתפטרות של טרופר', ['מסתיר מעיני הציבור', 'באופן חסר תקדים', 'את ההתפטרות', 'של חילי טרופר'])]
 IMGS = {0: (KIT + '/hatzionut-hadatit/2026-11-post-dirayon/kahana2.jpg', (262, 30, 470, 357)),
         1: (KIT + '/hatzionut-hadatit/2026-12-post-two-governments/src/tibi1.jpg', (170, 130, 1090, 1576)),
@@ -78,6 +78,11 @@ for i, (tag, body) in enumerate(CARDS):
     f = F(36); lines = body
     while max(d.textlength(l, font=f, direction='rtl') for l in lines) > tw: f = F(f.size - 1)
     lh = int(f.size * 1.3); ty = cy0 + 70 + (CH - 70 - lh * len(lines)) // 2 + 4
+    if i == 2:
+        lg = Image.open(HERE + '/src/joint-list-logo.webp').convert('RGBA'); lg = lg.crop(lg.getbbox())
+        lg = lg.resize((int(lg.width * 78 / lg.height), 78), Image.LANCZOS)
+        ly = cy0 + 70 + 22; im.alpha_composite(lg, ((cx0 + cx1 - lg.width) // 2, ly)); d = ImageDraw.Draw(im)
+        ty = ly + lg.height + 22
     for l in lines: d.text((cx1 - 28, ty), l, font=f, fill=INK, anchor='ra', direction='rtl'); ty += lh
 
 # ---- closer ----
