@@ -1011,6 +1011,24 @@ footer.foot p{margin:0;max-width:62ch}
 .nws-sect{padding-block:.2rem 1.8rem}
 .nws-h{align-items:center}
 .nws-h h3{display:inline-flex;align-items:center;gap:.5rem}
+/* the masthead: a news bug with the three valleys in it, then the name */
+.nwsl{gap:.62rem!important}
+.nwsl-b{position:relative;flex:none;width:50px;height:50px;border-radius:12px;background:#C4392B;
+  display:grid;place-items:center;overflow:hidden;box-shadow:0 5px 16px rgba(196,57,43,.34)}
+.nwsl-3{font-family:var(--f-disp);font-size:2.4rem;line-height:1;color:#fff;
+  transform:translateY(-6px);text-shadow:0 2px 6px rgba(120,22,14,.5)}
+.nwsl-r{position:absolute;inset:auto -1px -1px -1px;width:calc(100% + 2px);height:16px;display:block;
+  fill:#fff;opacity:.92}
+.nwsl-t{display:flex;flex-direction:column;gap:.14rem;line-height:1}
+.nwsl-t b{font-family:var(--f-disp);font-weight:400;font-size:1.34rem;letter-spacing:-.018em}
+.nwsl-t i{font-family:var(--f-mono);font-style:normal;font-size:.55rem;letter-spacing:.19em;
+  color:var(--ice);direction:ltr}
+.nws-sub{align-self:center}
+@media(max-width:560px){
+  .nwsl-b{width:44px;height:44px;border-radius:10px}
+  .nwsl-3{font-size:2.1rem;transform:translateY(-5px)}.nwsl-r{height:14px}
+  .nwsl-t b{font-size:1.16rem}.nwsl-t i{font-size:.5rem;letter-spacing:.16em}
+}
 .nws-live{font-size:.66rem;font-weight:700;letter-spacing:.08em;color:#fff;background:#D8463C;
   border-radius:4px;padding:.22rem .44rem;display:inline-flex;align-items:center;gap:.34rem}
 .nws-live::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:nwsBeat 1.9s infinite}
@@ -1163,8 +1181,12 @@ footer.foot p{margin:0;max-width:62ch}
 <section class="sect gut nws-sect" data-bg="0" aria-labelledby="h-news">
   <div class="inner">
     <div class="sh nws-h">
-      <h3 id="h-news"><span class="nws-live">עכשיו</span>חדשות 3 העמקים</h3>
-      <span>קורשבל · לה טניה · מריבל · ואל טורנס</span>
+      <h3 id="h-news" class="nwsl" aria-label="חדשות 3 העמקים">
+        <span class="nwsl-b" aria-hidden="true"><span class="nwsl-3">3</span><svg class="nwsl-r" viewBox="0 0 46 15" preserveAspectRatio="none"><path d="M0 15 L10 5.5 L15.5 10 L23 0.5 L31 10 L36.5 6 L46 15 Z"/></svg></span>
+        <span class="nwsl-t" aria-hidden="true"><b>חדשות העמקים</b><i>LES 3 VALLÉES · SAVOIE</i></span>
+        <span class="nws-live">עכשיו</span>
+      </h3>
+      <span class="nws-sub">קורשבל · לה טניה · מריבל · ואל טורנס</span>
       <span class="nws-up">עודכן 7.12.26</span>
     </div>
     <div class="nws-wrap">
