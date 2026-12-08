@@ -10,7 +10,7 @@ DEEP, TEAL, LT, PALE, NIGHT = (43, 81, 85), (80, 146, 153), (105, 180, 189), (17
 GREEN, GOLD = (72, 214, 140), (246, 196, 92)
 def F(s): return ImageFont.truetype(HAIM, s, layout_engine=ImageFont.Layout.RAQM)
 rng = np.random.default_rng(7)
-BAND = 1190
+BAND = H
 
 # ---- background: radial teal glow + faint grid + rising chart line ----
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -33,7 +33,7 @@ glow = ln.filter(ImageFilter.GaussianBlur(10)); im.alpha_composite(glow); im.alp
 
 # ---- Smotrich cut-out, left ----
 sm = Image.open(KIT + '/hatzionut-hadatit/2026-11-reel-e1-explainer/src/smotrich-cut.png').convert('RGBA'); sm = sm.crop(sm.getbbox())
-SH = 780; sm = sm.resize((int(sm.width * SH / sm.height), SH), Image.LANCZOS)
+SH = 900; sm = sm.resize((int(sm.width * SH / sm.height), SH), Image.LANCZOS)
 sx, sy = -150, BAND - SH
 sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sh.paste((0, 0, 0, 255), (sx + 18, sy + 10), sm.getchannel('A').point(lambda v: int(v * .55)))
 im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(22))); im.alpha_composite(sm, (sx, sy))
@@ -48,7 +48,7 @@ def fit(s, size, maxw):
     f = F(size)
     while d.textlength(s, font=f, direction='rtl') > maxw: f = F(f.size - 2)
     return f
-y = 62
+y = 80
 f1 = fit('הגירעון השנתי יהיה', 84, W - 120)
 d.text((R + 3, y + 4), 'הגירעון השנתי יהיה', font=f1, fill=(0, 0, 0, 120), anchor='ra', direction='rtl')
 d.text((R, y), 'הגירעון השנתי יהיה', font=f1, fill='white', anchor='ra', direction='rtl'); y += 104
@@ -69,7 +69,7 @@ def card(y0, y1):
     cd.rounded_rectangle((CX0, y0, CX1, y1), 30, fill=(255, 255, 255, 240))
     im.alpha_composite(c)
 # card 1: ~10% revenue growth
-Y1, Y2 = 400, 700
+Y1, Y2 = 430, 740
 card(Y1, Y2); d = ImageDraw.Draw(im)
 d.text((CX1 - 34, Y1 + 30), 'הכנסות המדינה', font=F(44), fill=DEEP, anchor='ra', direction='rtl')
 big = F(136); num = '10%'; kf = F(72)
@@ -81,7 +81,7 @@ ax, ay = CX0 + 62, Y1 + 150
 d.polygon([(ax, ay - 62), (ax + 44, ay - 10), (ax + 17, ay - 10), (ax + 17, ay + 50), (ax - 17, ay + 50), (ax - 17, ay - 10), (ax - 44, ay - 10)], fill=GREEN)
 d.text((CX1 - 34, Y2 - 34), 'גידול ביחס לאשתקד', font=F(42), fill=NIGHT, anchor='rd', direction='rtl')
 # card 2: deficit vs target bars
-Y3, Y4 = 730, 1100
+Y3, Y4 = 775, 1165
 card(Y3, Y4); d = ImageDraw.Draw(im)
 d.text((CX1 - 34, Y3 + 28), 'הגירעון מהתוצר', font=F(44), fill=DEEP, anchor='ra', direction='rtl')
 BR, BLmax = CX1 - 34, CX0 + 34; span = BR - BLmax - 150
@@ -94,10 +94,5 @@ bar(Y3 + 100, 4.9, 'היעד', PALE, (90, 110, 112))
 bar(Y3 + 228, 3.3, 'בפועל, נובמבר', TEAL, NIGHT)
 
 # ---- bottom band ----
-d.rectangle((0, BAND, W, H), fill=DEEP); d.rectangle((0, BAND, W, BAND + 7), fill=LT)
-LOGO = Image.open(KIT + '/clients/hatzionut-hadatit/logo.png').convert('RGBA'); LOGO = LOGO.crop(LOGO.getbbox())
-LOGO = LOGO.resize((int(LOGO.width * 112 / LOGO.height), 112), Image.LANCZOS)
-im.alpha_composite(LOGO, (52, BAND + (H - BAND - LOGO.height) // 2 + 3))
-d.text((R, BAND + 34), 'בצלאל סמוטריץ׳', font=F(58), fill='white', anchor='ra', direction='rtl')
-d.text((R, BAND + 108), 'לפי הדו״ח החודשי של משרד האוצר', font=F(30), fill=PALE, anchor='ra', direction='rtl')
+d.text((R, H - 62), 'לפי הדו״ח החודשי של משרד האוצר', font=F(30), fill=PALE, anchor='ra', direction='rtl')
 im.convert('RGB').save(HERE + '/post.jpg', quality=95); print('ok')
