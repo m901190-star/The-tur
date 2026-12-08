@@ -42,10 +42,13 @@ for s, size, marker in [('מתן כהנא מצליח', 70, False), ('בתוך ש
         d.text((R, y), s, font=f, fill='white', anchor='ra', direction='rtl'); y += int(size * 1.2)
 
 # ---- 2x2 cards ----
-CARDS = [('יו״ר הכנסת', ['ממונה ליו״ר כנסת', 'בידיהם של תומכי טרור,', 'בניגוד להבטחותיו']),
-         ('סגן היו״ר', ['ממנה לסגנו את יועצו', 'של רב המרצחים', 'ערפאת ימ״ש']),
+CARDS = [('יו״ר הכנסת', ['ממונה ליו״ר כנסת', 'בידיהם של', 'תומכי טרור,', 'בניגוד להבטחותיו']),
+         ('סגן היו״ר', ['ממנה לסגנו', 'את יועצו של', 'רב המרצחים', 'ערפאת ימ״ש']),
          ('הממשלה', ['תומך אקטיבית, שוב,', 'בממשלה שנשענת', 'על אויבי ישראל']),
          ('ההתפטרות של טרופר', ['מסתיר מעיני הציבור', 'באופן חסר תקדים', 'את ההתפטרות', 'של חילי טרופר'])]
+IMGS = {0: (KIT + '/hatzionut-hadatit/2026-11-post-dirayon/kahana2.jpg', (262, 30, 470, 357)),
+        1: (KIT + '/hatzionut-hadatit/2026-12-post-two-governments/src/tibi1.jpg', (170, 130, 1090, 1576))}
+PW = 140
 M, GAP = 48, 22; CW = (W - 2 * M - GAP) // 2; CY0, CH = TOP + 36, 290
 def wrap(text, f, maxw):
     out, cur = [], ''
@@ -64,8 +67,15 @@ for i, (tag, body) in enumerate(CARDS):
     d.rectangle((cx1 - 78, cy0, cx1, cy0 + 70), fill=RED)
     d.text((cx1 - 39, cy0 + 37), str(i + 1), font=F(48), fill='white', anchor='mm')
     d.text((cx1 - 100, cy0 + 36), tag, font=F(36), fill='white', anchor='rm', direction='rtl')
+    tw = CW - 56
+    if i in IMGS:
+        p, box = IMGS[i]; bh = CH - 70
+        pim = Image.open(p).convert('RGB').crop(box).resize((PW, bh), Image.LANCZOS)
+        im.paste(pim, (cx0, cy0 + 70)); d = ImageDraw.Draw(im)
+        d.rectangle((cx0 + PW, cy0 + 70, cx0 + PW + 5, cy1), fill=RED)
+        tw = CW - PW - 50
     f = F(36); lines = body
-    while max(d.textlength(l, font=f, direction='rtl') for l in lines) > CW - 56: f = F(f.size - 1)
+    while max(d.textlength(l, font=f, direction='rtl') for l in lines) > tw: f = F(f.size - 1)
     lh = int(f.size * 1.3); ty = cy0 + 70 + (CH - 70 - lh * len(lines)) // 2 + 4
     for l in lines: d.text((cx1 - 28, ty), l, font=f, fill=INK, anchor='ra', direction='rtl'); ty += lh
 
@@ -76,4 +86,7 @@ s = 'הצלחה קצרת מועד שתיזכר כאפיזודה חולפת מו�
 f = F(40)
 while d.textlength(s, font=f, direction='rtl') > W - 100: f = F(f.size - 2)
 d.text((W // 2, (FY + 6 + H) // 2), s, font=f, fill='white', anchor='mm', direction='rtl')
+cr = 'Photo Tibi: 102fm, CC BY-SA 4.0, Wikimedia Commons'
+c = Image.new('RGBA', (520, 24), (0, 0, 0, 0)); ImageDraw.Draw(c).text((0, 12), cr, font=ImageFont.truetype(KIT + '/fonts/Heebo-Black.ttf', 14), fill=(0, 0, 0, 120), anchor='lm')
+im.alpha_composite(c.rotate(90, expand=True), (16, 700))
 im.convert('RGB').save(HERE + '/post.jpg', quality=95); print('ok', FY)
