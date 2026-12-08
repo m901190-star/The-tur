@@ -1080,15 +1080,15 @@ footer.foot p{margin:0;max-width:62ch}
   color:rgba(255,255,255,.74);min-height:4.86em;
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 /* ---- the lead slide: double the width, and the type to match ---- */
-.nwc:first-child{flex:0 0 clamp(300px,82vw,686px)}
-@media(min-width:720px){.nwc:first-child .nwc-im img{aspect-ratio:2.2/1}}
-.nwc:first-child .nwc-tag{font-size:.74rem;padding:.27rem .62rem;margin:.95rem 1.15rem 0}
-.nwc:first-child .nwc-b{padding:.6rem 1.15rem 1.05rem;row-gap:.5rem}
-.nwc:first-child h4{font-size:clamp(1.4rem,5.9vw,2.22rem);line-height:1.16;letter-spacing:-.02em;
+.nwc-lead{flex:0 0 clamp(300px,82vw,686px)}
+@media(min-width:720px){.nwc-lead .nwc-im img{aspect-ratio:2.2/1}}
+.nwc-lead .nwc-tag{font-size:.74rem;padding:.27rem .62rem;margin:.95rem 1.15rem 0}
+.nwc-lead .nwc-b{padding:.6rem 1.15rem 1.05rem;row-gap:.5rem}
+.nwc-lead h4{font-size:clamp(1.4rem,5.9vw,2.22rem);line-height:1.16;letter-spacing:-.02em;
   min-height:0;-webkit-line-clamp:3}
-.nwc:first-child p{font-size:.95rem;line-height:1.7;min-height:0;-webkit-line-clamp:4}
-.nwc:first-child .nwc-s,.nwc:first-child .nwc-k{font-size:.76rem}
-.nwc:first-child .nwc-b::after{width:4px}
+.nwc-lead p{font-size:.95rem;line-height:1.7;min-height:0;-webkit-line-clamp:4}
+.nwc-lead .nwc-s,.nwc-lead .nwc-k{font-size:.76rem}
+.nwc-lead .nwc-b::after{width:4px}
 .nwc-s{grid-area:src;display:block;font-size:.7rem;color:rgba(255,255,255,.58);
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nwc-k{grid-area:kick;justify-self:end;font-size:.7rem;color:rgba(255,255,255,.44);
@@ -1228,7 +1228,7 @@ footer.foot p{margin:0;max-width:62ch}
       <button class="sl-nav nws-nav" id="nwsPrev" type="button" aria-label="הקודם"><svg class="ic"><use href="#i-arrow"/></svg></button>
       <button class="sl-nav nws-nav" id="nwsNext" type="button" aria-label="הבא"><svg class="ic"><use href="#i-arrow"/></svg></button>
       <div class="strip nws" id="nwsStrip">
-      <article class="nwc c-red" tabindex="0" role="button" aria-label="גביע העולם בסקי אלפיניזם — אצלנו, בדיוק בשבוע שלנו"
+      <article class="nwc nwc-lead c-red" tabindex="0" role="button" aria-label="גביע העולם בסקי אלפיניזם — אצלנו, בדיוק בשבוע שלנו"
         data-src="Courchevel Tourisme · Les 3 Vallées" data-url="https://www.les3vallees.com/en/news/alpine-ski-mountaineering-world-cup-courchevel">
         <div class="nwc-im"><img class="hi" src="news/skialpi.jpg" alt="" loading="lazy"><span class="nwc-tag">אירועים</span></div>
         <div class="nwc-b">
