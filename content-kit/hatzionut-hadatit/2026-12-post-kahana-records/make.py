@@ -47,7 +47,8 @@ CARDS = [('יו״ר הכנסת', ['ממונה ליו״ר כנסת', 'בידיה�
          ('הממשלה', ['תומך אקטיבית, שוב,', 'בממשלה שנשענת', 'על אויבי ישראל']),
          ('ההתפטרות של טרופר', ['מסתיר מעיני הציבור', 'באופן חסר תקדים', 'את ההתפטרות', 'של חילי טרופר'])]
 IMGS = {0: (KIT + '/hatzionut-hadatit/2026-11-post-dirayon/kahana2.jpg', (262, 30, 470, 357)),
-        1: (KIT + '/hatzionut-hadatit/2026-12-post-two-governments/src/tibi1.jpg', (170, 130, 1090, 1576))}
+        1: (KIT + '/hatzionut-hadatit/2026-12-post-two-governments/src/tibi1.jpg', (170, 130, 1090, 1576)),
+        3: (HERE + '/src/tropper.jpg', (40, 20, 260, 366))}
 PW = 140
 M, GAP = 48, 22; CW = (W - 2 * M - GAP) // 2; CY0, CH = TOP + 36, 290
 def wrap(text, f, maxw):
