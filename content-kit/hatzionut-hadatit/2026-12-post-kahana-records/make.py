@@ -87,7 +87,7 @@ s = 'הצלחה קצרת מועד שתיזכר כאפיזודה חולפת מו�
 f = F(40)
 while d.textlength(s, font=f, direction='rtl') > W - 100: f = F(f.size - 2)
 d.text((W // 2, (FY + 6 + H) // 2), s, font=f, fill='white', anchor='mm', direction='rtl')
-cr = 'Photo Tibi: 102fm, CC BY-SA 4.0, Wikimedia Commons'
-c = Image.new('RGBA', (520, 24), (0, 0, 0, 0)); ImageDraw.Draw(c).text((0, 12), cr, font=ImageFont.truetype(KIT + '/fonts/Heebo-Black.ttf', 14), fill=(0, 0, 0, 120), anchor='lm')
-im.alpha_composite(c.rotate(90, expand=True), (16, 700))
+cr = 'Photos: Tibi - 102fm, CC BY-SA 4.0; Tropper - Haim Zach, CC BY-SA 3.0; Wikimedia Commons'
+c = Image.new('RGBA', (600, 24), (0, 0, 0, 0)); ImageDraw.Draw(c).text((0, 12), cr, font=ImageFont.truetype(KIT + '/fonts/Heebo-Black.ttf', 14), fill=(0, 0, 0, 120), anchor='lm')
+im.alpha_composite(c.rotate(90, expand=True), (16, 640))
 im.convert('RGB').save(HERE + '/post.jpg', quality=95); print('ok', FY)
