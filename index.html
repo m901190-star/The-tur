@@ -1043,8 +1043,8 @@ footer.foot p{margin:0;max-width:62ch}
 }
 /* ---- the slides ---- */
 .nws-wrap{position:relative}
-.nws{gap:.85rem;scroll-snap-type:x mandatory;scroll-behavior:smooth}
-.nwc{position:relative;flex:0 0 clamp(290px,87vw,540px);scroll-snap-align:start;
+.nws{gap:.85rem;align-items:flex-start;scroll-snap-type:x mandatory;scroll-behavior:smooth}
+.nwc{position:relative;flex:0 0 clamp(252px,74vw,340px);scroll-snap-align:start;
   display:flex;flex-direction:column;
   background:var(--nw-c,var(--glass));border:1px solid transparent;border-radius:12px;overflow:hidden;
   cursor:pointer;text-align:start;transition:transform .18s,box-shadow .18s}
@@ -1073,11 +1073,22 @@ footer.foot p{margin:0;max-width:62ch}
   background:#E24A3C}
 .c-red .nwc-b::after{background:#fff;opacity:.85}
 .nwc h4{grid-area:hd;font-family:var(--f-disp);font-weight:400;
-  font-size:clamp(1.2rem,4.6vw,1.58rem);line-height:1.21;letter-spacing:-.014em;margin:0;color:#fff;
+  font-size:clamp(1.08rem,4.3vw,1.3rem);line-height:1.24;letter-spacing:-.012em;margin:0;color:#fff;
+  min-height:2.48em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nwc p{grid-area:dk;align-self:start;margin:0;font-size:.82rem;line-height:1.62;
+  color:rgba(255,255,255,.74);min-height:4.86em;
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.nwc p{grid-area:dk;align-self:start;margin:0;font-size:.86rem;line-height:1.62;
-  color:rgba(255,255,255,.74);
-  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* ---- the lead slide: double the width, and the type to match ---- */
+.nwc:first-child{flex:0 0 clamp(300px,82vw,686px)}
+@media(min-width:720px){.nwc:first-child .nwc-im img{aspect-ratio:2.2/1}}
+.nwc:first-child .nwc-tag{font-size:.74rem;padding:.27rem .62rem;margin:.95rem 1.15rem 0}
+.nwc:first-child .nwc-b{padding:.6rem 1.15rem 1.05rem;row-gap:.5rem}
+.nwc:first-child h4{font-size:clamp(1.4rem,5.9vw,2.22rem);line-height:1.16;letter-spacing:-.02em;
+  min-height:0;-webkit-line-clamp:3}
+.nwc:first-child p{font-size:.95rem;line-height:1.7;min-height:0;-webkit-line-clamp:4}
+.nwc:first-child .nwc-s,.nwc:first-child .nwc-k{font-size:.76rem}
+.nwc:first-child .nwc-b::after{width:4px}
 .nwc-s{grid-area:src;display:block;font-size:.7rem;color:rgba(255,255,255,.58);
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nwc-k{grid-area:kick;justify-self:end;font-size:.7rem;color:rgba(255,255,255,.44);
