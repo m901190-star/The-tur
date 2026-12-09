@@ -27,7 +27,7 @@ for _ in range(1400):
 # grade: top + bottom darkening
 ov = np.zeros((H, W, 4), np.uint8); ov[..., :3] = NIGHT
 yy = np.arange(H)[:, None]
-a = np.maximum(np.clip((420 - yy) / 420, 0, 1) * 190, np.clip((yy - 600) / 380, 0, 1) ** 1.2 * 255)
+a = np.maximum(np.clip((420 - yy) / 420, 0, 1) * 190, np.clip((yy - 590) / 340, 0, 1) ** 1.2 * 255)
 ov[..., 3] = np.repeat(a, W, 1).astype(np.uint8)
 im.alpha_composite(Image.fromarray(ov))
 d = ImageDraw.Draw(im); R = W - 60
