@@ -23,7 +23,7 @@ for _ in range(1400):
     x, y = rng.uniform(-200, W + 100), rng.uniform(-100, H)
     L = rng.uniform(30, 90); a = int(rng.uniform(60, 160)); w = 1 if rng.random() < .8 else 2
     rd.line((x, y, x + L * .22, y + L), fill=(210, 225, 240, a), width=w)
-im.alpha_composite(rain.filter(ImageFilter.GaussianBlur(.6)))
+# rain removed (client)
 # grade: top + bottom darkening
 ov = np.zeros((H, W, 4), np.uint8); ov[..., :3] = NIGHT
 yy = np.arange(H)[:, None]
