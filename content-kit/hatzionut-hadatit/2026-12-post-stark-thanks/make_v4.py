@@ -28,13 +28,13 @@ im.alpha_composite(gl); im.alpha_composite(layer)
 # Stark in front
 st = Image.open(HERE + '/src/stark-cut.png').convert('RGBA'); st = st.crop(st.getbbox())
 SH = 1110; st = st.resize((int(st.width * SH / st.height), SH), Image.LANCZOS)
-sx, sy = (W - st.width) // 2 + 10, 250
+sx, sy = (W - st.width) // 2 + 10, 345
 shadow = Image.new('RGBA', (W, H), (0, 0, 0, 0)); shadow.paste((0, 0, 0, 200), (sx + 14, sy + 10), st.getchannel('A'))
 im.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(22)))
 im.alpha_composite(st, (sx, sy))
 
 # bottom fade + blessing
-fade = np.clip((yy - 820) / 230, 0, 1) ** 1.3
+fade = np.clip((yy - 860) / 200, 0, 1) ** 1.3
 f_rgba = np.dstack([np.full((H, W, 3), NIGHT, np.float32), fade * 245]).astype(np.uint8)
 im.alpha_composite(Image.fromarray(f_rgba, 'RGBA'))
 d = ImageDraw.Draw(im)
