@@ -12,9 +12,10 @@ def F(s): return ImageFont.truetype(HAIM, s, layout_engine=ImageFont.Layout.RAQM
 rng = np.random.default_rng(11)
 
 ph = Image.open(KIT + '/hatzionut-hadatit/2026-12-yt-cover-rally/photo.jpg').convert('RGB')
-PHH = 960; cw = int(1450 * W / PHH); x0 = 1420 - cw // 2
+PHH = 1160; cw = int(1450 * W / PHH); x0 = 1420 - cw // 2
 ph = ph.crop((x0, 0, x0 + cw, 1450)).resize((W, PHH), Image.LANCZOS)
-base = Image.new('RGB', (W, H), NIGHT); base.paste(ph, (0, 0)); ph = base
+m = Image.linear_gradient('L').resize((W, PHH)); m = m.point(lambda v: min(255, v * 9))  # feather top ~110px
+base = Image.new('RGB', (W, H), NIGHT); base.paste(ph, (0, 170), m); ph = base
 ph = ImageEnhance.Brightness(ImageEnhance.Color(ph).enhance(.8)).enhance(.78)
 im = ph.convert('RGBA')
 # rain
@@ -27,7 +28,7 @@ for _ in range(1400):
 # grade: top + bottom darkening
 ov = np.zeros((H, W, 4), np.uint8); ov[..., :3] = NIGHT
 yy = np.arange(H)[:, None]
-a = np.maximum(np.clip((420 - yy) / 420, 0, 1) * 190, np.clip((yy - 590) / 340, 0, 1) ** 1.2 * 255)
+a = np.maximum(np.clip((420 - yy) / 250, 0, 1) * 230, np.clip((yy - 660) / 320, 0, 1) ** 1.2 * 255)
 ov[..., 3] = np.repeat(a, W, 1).astype(np.uint8)
 im.alpha_composite(Image.fromarray(ov))
 d = ImageDraw.Draw(im); R = W - 60
