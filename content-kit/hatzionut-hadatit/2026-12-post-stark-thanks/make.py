@@ -17,31 +17,31 @@ t = np.clip(np.sqrt(((xx - 300) / W) ** 2 + ((yy - 420) / H) ** 2) / .9, 0, 1)[.
 bg = np.array(TEAL, np.float32) * (1 - t) + np.array(NIGHT, np.float32) * t + rng.normal(0, 3, (H, W, 3))
 im = Image.fromarray(np.clip(bg, 0, 255).astype(np.uint8)).convert('RGBA')
 
-TOP = 700
+TOP = 990; PWD = 500
 if os.path.exists(PHOTO):
     ph = Image.open(PHOTO).convert('RGB')
     if CROP: ph = ph.crop(tuple(int(v) for v in CROP.split(',')))
-    ph = ImageOps.fit(ph, (620, TOP), Image.LANCZOS, centering=(.5, .3)).convert('RGBA')
+    ph = ImageOps.fit(ph, (PWD, TOP), Image.LANCZOS, centering=(.5, .2)).convert('RGBA')
     m = Image.new('L', ph.size, 255); md = ImageDraw.Draw(m)
-    for x in range(420, 620): md.line((x, 0, x, TOP), fill=int(255 * (1 - (x - 420) / 200) ** 1.2))
-    for y in range(TOP - 220, TOP): md.line((0, y, 420, y), fill=int(255 * (1 - (y - TOP + 220) / 220) ** 1.2))
-    a = np.minimum(np.asarray(m), np.asarray(ph.getchannel('A'))); ph.putalpha(Image.fromarray(a))
+    xs = np.clip((PWD - np.arange(PWD)) / 130, 0, 1) ** 1.2
+    ys = np.clip((TOP - np.arange(TOP)) / 200, 0, 1) ** 1.2
+    ph.putalpha(Image.fromarray((np.minimum(xs[None, :], ys[:, None]) * 255).astype(np.uint8)))
     im.alpha_composite(ph, (0, 0))
 d = ImageDraw.Draw(im); R = W - 60
 
 # ---- text ----
-y = 90
-d.text((R, y), 'אני מבקש לברך', font=F(64), fill=PALE, anchor='ra', direction='rtl'); y += 92
+y = 110
+d.text((R, y), 'אני מבקש לברך', font=F(60), fill=PALE, anchor='ra', direction='rtl'); y += 92
 for s in ['את שליחו הנאמן', 'של האדמו״ר מבעלזא', 'שליט״א,']:
-    d.text((R, y), s, font=F(58), fill='white', anchor='ra', direction='rtl'); y += 76
+    d.text((R, y), s, font=F(54), fill='white', anchor='ra', direction='rtl'); y += 72
 y += 24
 f = F(92); s = 'ח״כ אליקים שטארק'
-while d.textlength(s, font=f, direction='rtl') > 600: f = F(f.size - 2)
+while d.textlength(s, font=f, direction='rtl') > 520: f = F(f.size - 2)
 bb = d.textbbox((R - 16, y), s, font=f, anchor='ra', direction='rtl')
 d.rectangle((bb[0] - 22, bb[1] - 16, bb[2] + 16, bb[3] + 18), fill=GOLD)
 d.text((R - 16, y), s, font=f, fill=NIGHT, anchor='ra', direction='rtl'); y = bb[3] + 60
-d.text((R, y), 'על ההכרעה האמיצה', font=F(58), fill='white', anchor='ra', direction='rtl'); y += 76
-d.text((R, y), 'להתנגד לממשלת חילול השם.', font=F(58), fill='white', anchor='ra', direction='rtl')
+for s in ['על ההכרעה האמיצה', 'להתנגד לממשלת', 'חילול השם.']:
+    d.text((R, y), s, font=F(54), fill='white', anchor='ra', direction='rtl'); y += 72
 
 # ---- closer ----
 BY = 1010
