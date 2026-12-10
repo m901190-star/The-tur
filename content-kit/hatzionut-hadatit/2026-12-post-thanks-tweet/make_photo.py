@@ -50,15 +50,22 @@ from PIL import ImageEnhance
 VAR = sys.argv[1] if len(sys.argv) > 1 else 'podium'
 if VAR == 'podium':
     ph = Image.open(HERE + '/src/smotrich_podium.jpg').convert('RGB'); moff = int(.08 * ph.height); mfile = 'smotrich_mask.png'; sy0 = 120
+elif VAR == 'client':
+    ph = Image.open(HERE + '/src/client_photo.jpg').convert('RGB'); moff = 0; mfile = 'client_mask.png'; sy0 = 0
 else:
     ph = Image.open(HERE + '/src/farewell_frame.png').convert('RGB'); moff = 0; mfile = 'farewell_mask.png'; sy0 = 60
     ph = ImageEnhance.Color(ph).enhance(.92)
     r_, g_, b_ = ph.split(); ph = Image.merge('RGB', (r_.point(lambda v: v * .96), g_, b_.point(lambda v: min(255, v * 1.07))))  # cool the yellow cast
-mk = Image.new('L', ph.size, 0); mk.paste(Image.open(HERE + '/src/' + mfile).split()[3], (0, moff))
-mk = mk.filter(ImageFilter.MinFilter(5)).filter(ImageFilter.GaussianBlur(5))
+mk = Image.new('L', ph.size, 0); mi = Image.open(HERE + '/src/' + mfile); mk.paste(mi.getchannel('A') if mi.mode == 'RGBA' else mi.convert('L'), (0, moff))
+mk = mk.filter(ImageFilter.MinFilter(11 if VAR == 'client' else 5)).filter(ImageFilter.GaussianBlur(4))
 soft = ImageEnhance.Brightness(ImageEnhance.Color(ph.filter(ImageFilter.GaussianBlur(34))).enhance(.45)).enhance(.6)
 soft = Image.blend(soft, Image.new('RGB', ph.size, DEEP), .45)
 ph = Image.composite(ph, soft, mk)
+if VAR == 'client':  # crop out the channel logo + phone UI circle (left), extend the soft background upward
+    ph = ph.crop((170, 0, ph.width, ph.height)); P = 60
+    top = soft.crop((170, 0, soft.width, 40)).resize((ph.width, P + 40))
+    ext = Image.new('RGB', (ph.width, ph.height + P)); ext.paste(top, (0, 0)); ext.paste(ph, (0, P))
+    ph = ext
 SC = W / ph.width; PT = 470                      # canvas y of the crop top
 sy1 = sy0 + int((H - PT) / SC) + 2
 ph = ph.crop((0, sy0, ph.width, sy1)).resize((W, H - PT), Image.LANCZOS)
