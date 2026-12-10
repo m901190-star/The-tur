@@ -1,4 +1,4 @@
-"""Yesha reel (1080x1920): 'מאות מתפללים נכנסו באור יום לקבר יוסף שבשכם / בתום תפילת חנוכה וראש חודש פצחו בריקודים'.
+"""Yesha reel (1080x1920), news lower-third style (client ref: N12 translucent band, in blue): 'מאות מתפללים נכנסו באור יום לקבר יוסף שבשכם / בתום תפילת חנוכה וראש חודש פצחו בריקודים'.
 Client footage only (src/v1-v4.mov), natural sound (singing) loudness-normalised, no music. Order: prayer in tallitot (v4) ->
 the tomb dome (v1) -> dancing (v2, v3). White Yesha logo top. Text verbatim from client, no '!'."""
 import os, subprocess
@@ -10,31 +10,33 @@ BLUE, GOLD = (37, 102, 162), (255, 196, 92)
 def F(s): return ImageFont.truetype(HAIM, s, layout_engine=ImageFont.Layout.RAQM)
 os.makedirs(HERE + '/chk', exist_ok=True); O = HERE + '/chk/'
 
-def layer(lines, y0):
-    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sh = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    d, ds = ImageDraw.Draw(im), ImageDraw.Draw(sh); y = y0
-    for t, s, c, box in lines:
-        f = F(s)
-        if box:
-            bb = d.textbbox((W / 2, y), t, font=f, anchor='ma', direction='rtl')
-            d.rounded_rectangle((bb[0] - 34, bb[1] - 20, bb[2] + 34, bb[3] + 22), 16, fill=box)
-        else:
-            ds.text((W / 2, y), t, font=f, fill=(0, 0, 0, 230), anchor='ma', direction='rtl')
-        d.text((W / 2, y), t, font=f, fill=c, anchor='ma', direction='rtl'); y += int(s * 1.18) + (24 if box else 0)
-    sh = sh.filter(ImageFilter.GaussianBlur(12)); sh.alpha_composite(im); return sh
+def layer(tag, lines, y0, size):
+    """news-style lower third: white tag box (blue text) over a full-width translucent blue band (white text)."""
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    f = F(size); lh = int(size * 1.22); bh = lh * len(lines) + 56
+    by = y0 + 104
+    d.rectangle((0, by, W, by + bh), fill=BLUE + (215,))
+    y = by + 30
+    for t in lines:
+        d.text((W / 2, y), t, font=f, fill='white', anchor='ma', direction='rtl'); y += lh
+    ft = F(50); tw = d.textlength(tag, font=ft, direction='rtl')
+    sh = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rectangle((W / 2 - tw / 2 - 44, y0 + 8, W / 2 + tw / 2 + 44, by - 14 + 8), fill=(0, 0, 0, 120))
+    sh = sh.filter(ImageFilter.GaussianBlur(10)); sh.alpha_composite(im); im = sh; d = ImageDraw.Draw(im)
+    d.rectangle((W / 2 - tw / 2 - 44, y0, W / 2 + tw / 2 + 44, by - 14), fill=(255, 255, 255, 255))
+    d.text((W / 2, (y0 + by - 14) / 2 + 2), tag, font=ft, fill=BLUE, anchor='mm', direction='rtl')
+    return im
 
 # static: shade + logo
 st = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
 for y in range(H):
-    a = 150 * max(0, 1 - y / 420) ** 1.5 + 215 * min(1, max(0, (y - 1050) / 700)) ** 1.4
+    a = 150 * max(0, 1 - y / 420) ** 1.5 + 90 * min(1, max(0, (y - 1300) / 620)) ** 1.4
     sd.line((0, y, W, y), fill=(0, 0, 0, int(min(225, a))))
 lg = Image.open(KIT + '/clients/yesha/logo_white.png').convert('RGBA'); lg = lg.crop(lg.getbbox())
 lg = lg.resize((int(lg.width * 96 / lg.height), 96), Image.LANCZOS); st.alpha_composite(lg, ((W - lg.width) // 2, 120))
 st.save(O + 'o_static.png')
-layer([('מאות מתפללים נכנסו', 92, 'white', None), ('באור יום', 104, GOLD, None),
-       ('לקבר יוסף שבשכם', 92, 'white', None)], 1230).save(O + 'o_a.png')
-layer([('בתום תפילת חנוכה וראש חודש', 58, 'white', BLUE + (255,)), ('פצחו', 118, 'white', None),
-       ('בריקודים', 140, GOLD, None)], 1190).save(O + 'o_b.png')
+layer('שכם · קבר יוסף', ['מאות מתפללים נכנסו', 'באור יום לקבר יוסף שבשכם'], 1110, 74).save(O + 'o_a.png')
+layer('בתום תפילת חנוכה וראש חודש', ['פצחו בריקודים'], 1110, 112).save(O + 'o_b.png')
 
 S = HERE + '/src/'
 clips = ['v4', 'v1', 'v2', 'v3']
