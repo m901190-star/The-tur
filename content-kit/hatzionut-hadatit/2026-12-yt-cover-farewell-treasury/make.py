@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 HERE = os.path.dirname(os.path.abspath(__file__)); KIT = os.path.abspath(HERE + '/../..')
 HAIM = KIT + '/fonts/HaimClassicv2FM-Bold.ttf'
 W, H = 1280, 720
-NIGHT, RED, GOLD, PALE = (9, 22, 26), (204, 34, 46), (240, 194, 100), (173, 213, 217)
+NIGHT, TEAL, LT, PALE = (12, 34, 38), (80, 146, 153), (105, 180, 189), (173, 213, 217)   # party palette (client: no orange)
 def F(s): return ImageFont.truetype(HAIM, s, layout_engine=ImageFont.Layout.RAQM)
 
 ph = Image.open(HERE + '/src/photo.jpg').convert('RGB')
@@ -26,10 +26,10 @@ f1 = fit('נאום הפרידה', 140); d.text((R, 70), 'נאום הפרידה',
 y = 70 + f1.size + 40
 f2 = fit('מתפקיד שר האוצר', 86); s2 = 'מתפקיד שר האוצר'
 bb = d.textbbox((R - 16, y), s2, font=f2, anchor='ra', direction='rtl')
-d.polygon([(bb[0] - 20, bb[1] - 14), (bb[2] + 14, bb[1] - 20), (bb[2] + 20, bb[3] + 14), (bb[0] - 14, bb[3] + 20)], fill=RED)
+d.polygon([(bb[0] - 20, bb[1] - 14), (bb[2] + 14, bb[1] - 20), (bb[2] + 20, bb[3] + 14), (bb[0] - 14, bb[3] + 20)], fill=TEAL)
 d.text((R - 16, y), s2, font=f2, fill='white', anchor='ra', direction='rtl')
 y = bb[3] + 56
-d.rectangle((R - 90, y, R, y + 7), fill=GOLD); y += 34
-for s3, c in [('4 שנים מאתגרות', GOLD), ('ומספקות', GOLD)]:
+d.rectangle((R - 90, y, R, y + 7), fill=LT); y += 34
+for s3, c in [('4 שנים מאתגרות', LT), ('ומספקות', LT)]:
     f3 = F(78); d.text((R, y), s3, font=f3, fill=c, anchor='ra', direction='rtl'); y += 92
 im.convert('RGB').save(HERE + '/cover.jpg', quality=95); print('ok', f1.size, f2.size, y)
