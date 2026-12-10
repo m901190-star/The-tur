@@ -45,7 +45,7 @@ def track(t0, t1):
     sm = np.convolve(np.pad(xs, 15, mode='edge'), k, 'valid')
     return np.clip(sm, CW / 2, W0 - CW / 2)
 
-def static_shots(x, tol=95, hold=int(0.6 * FPS), min_len=3 * FPS):
+def static_shots(x, tol=85, hold=int(0.4 * FPS), min_len=2 * FPS):
     """client: no camera movement. Locked-off framing; a hard cut to a new locked framing only when the head
     stays more than `tol` px off-centre for `hold` frames (and the current shot is at least `min_len` long)."""
     out = np.empty_like(x); n = len(x); c = float(np.median(x[:2 * FPS])); start = 0; off = 0
