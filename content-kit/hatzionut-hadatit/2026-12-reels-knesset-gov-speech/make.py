@@ -50,7 +50,7 @@ def make(i, t0, t1):
     n = int(round((t1 - t0) * FPS)); xi = np.interp(np.arange(n) / FPS, np.arange(len(xs)) / 5, xs)
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{CW}x{CH}', '-r', str(FPS), '-i', '-',
         '-ss', str(t0), '-t', str(t1 - t0), '-i', SRC, '-map', '0:v', '-map', '1:a',
-        '-vf', 'scale=1080:1920:flags=lanczos,unsharp=5:5:0.45,format=yuv420p', '-c:v', 'libx264', '-crf', '19', '-preset', 'medium',
+        '-vf', 'scale=1080:1920:flags=lanczos,unsharp=5:5:0.45,format=yuv420p', '-c:v', 'libx264', '-crf', '23', '-preset', 'medium',
         '-af', f'loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=in:d=0.15,afade=t=out:st={t1 - t0 - 0.3:.2f}:d=0.3', '-c:a', 'aac', '-b:a', '192k',
         '-movflags', '+faststart', '-shortest', out], stdin=subprocess.PIPE)
     for j, im in enumerate(frames(t0, t1)):
@@ -63,4 +63,4 @@ if __name__ == '__main__':
     sm = {t: s for t in [80, 194, 240, 406, 480] for s in [snap(t)]}
     only = [int(a) for a in sys.argv[1:]] or range(1, 6)
     for i, (a, b) in enumerate(REELS, 1):
-        if i in only: make(i, sm[a], sm[b] if b else DUR - 0.05)
+        if i in only: make(i, sm[a], sm[b] if b else 558.3)  # reel 5 ends before the last broadcast cut (to the chair) at 558.36
