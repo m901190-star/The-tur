@@ -60,17 +60,18 @@ mk = Image.new('L', ph.size, 0); mi = Image.open(HERE + '/src/' + mfile); mk.pas
 mk = mk.filter(ImageFilter.MinFilter(11 if VAR == 'client' else 5)).filter(ImageFilter.GaussianBlur(4))
 soft = ImageEnhance.Brightness(ImageEnhance.Color(ph.filter(ImageFilter.GaussianBlur(34))).enhance(.45)).enhance(.6)
 soft = Image.blend(soft, Image.new('RGB', ph.size, DEEP), .45)
-ph = Image.composite(ph, soft, mk)
+ph = ph if VAR == 'client' else Image.composite(ph, soft, mk)  # client: keep the original background (no blur)
 if VAR == 'client':  # crop out the channel logo + phone UI circle (left), extend the soft background upward
-    ph = ph.crop((170, 0, ph.width, ph.height)); P = 60
-    top = soft.crop((170, 0, soft.width, 40)).resize((ph.width, P + 40))
+    ph = ph.crop((170, 8, ph.width, ph.height)); P = 0
+    top = ph.crop((0, 0, ph.width, 30)).filter(ImageFilter.GaussianBlur(12)).resize((ph.width, P + 40))
     ext = Image.new('RGB', (ph.width, ph.height + P)); ext.paste(top, (0, 0)); ext.paste(ph, (0, P))
     ph = ext
 SC = W / ph.width; PT = int(sys.argv[2]) if len(sys.argv) > 2 else 470                      # canvas y of the crop top
 sy1 = sy0 + int((H - PT) / SC) + 2
 ph = ph.crop((0, sy0, ph.width, sy1)).resize((W, H - PT), Image.LANCZOS)
 fm = Image.new('L', ph.size, 255); fd = ImageDraw.Draw(fm)
-for yy_ in range(130): fd.line([(0, yy_), (W, yy_)], fill=int(255 * (yy_ / 130) ** 1.4))
+FD = 100 if VAR == 'client' else 150
+for yy_ in range(FD): fd.line([(0, yy_), (W, yy_)], fill=int(255 * (yy_ / FD) ** 1.4))
 im.paste(ph, (0, PT), fm)
 
 # --- cover-style typography (client: 'like the covers'), exact tweet text ---
