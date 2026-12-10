@@ -45,12 +45,12 @@ def boxes(t):
                 u = 0 if tb == ta else (t - ta) / (tb - ta); out.append([a[i] + (b[i] - a[i]) * u for i in range(4)]); break
     return out
 
-GRADE = ('colortemperature=temperature=6000:mix=0.55,'          # pull the yellow tungsten cast toward neutral
-         'eq=contrast=1.07:brightness=-0.015:saturation=1.06:gamma=0.97,'
-         'curves=master=0/0 0.12/0.10 0.5/0.5 0.88/0.92 1/1,unsharp=5:5:0.35')
+GRADE = ('colortemperature=temperature=8200:mix=0.8,'            # cool the yellow tungsten cast toward neutral
+         'eq=contrast=1.08:brightness=-0.02:saturation=0.98:gamma=0.95,'
+         'curves=master=0/0 0.15/0.12 0.5/0.5 0.85/0.88 1/1,unsharp=5:5:0.35')
 dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', SRC, '-vf', f'fps={FPS}', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE)
 enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                        '-i', SRC, '-map', '0:v', '-map', '1:a', '-vf', GRADE + ',format=yuv420p', '-c:v', 'libx264', '-crf', '17',
+                        '-i', SRC, '-map', '0:v', '-map', '1:a', '-vf', GRADE + ',format=yuv420p', '-c:v', 'libx264', '-crf', '20',
                         '-preset', 'medium', '-c:a', 'copy', '-shortest', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
 n = 0; PAD = .03
 while True:
@@ -58,8 +58,8 @@ while True:
     if len(buf) < W * H * 3: break
     f = np.frombuffer(buf, np.uint8).reshape(H, W, 3).copy(); bx = boxes(n / FPS)
     if bx:
-        small = cv2.resize(f, (W // 16, H // 16), interpolation=cv2.INTER_AREA)
-        blur = cv2.GaussianBlur(cv2.resize(small, (W, H), interpolation=cv2.INTER_LINEAR), (0, 0), 18)
+        small = cv2.resize(f, (W // 24, H // 24), interpolation=cv2.INTER_AREA)
+        blur = cv2.GaussianBlur(cv2.resize(small, (W, H), interpolation=cv2.INTER_LINEAR), (0, 0), 24)
         m = np.zeros((H, W), np.float32)
         for x0, y0, x1, y1 in bx:
             X0, Y0, X1, Y1 = int(max(0, x0 - PAD) * W), int(max(0, y0 - PAD) * H), int(min(1, x1 + PAD) * W), int(min(1, y1 + PAD) * H)
