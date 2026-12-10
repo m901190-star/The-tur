@@ -17,19 +17,24 @@ cv = bg.convert('RGBA')
 # left-side darkening for text
 g = Image.new('L', (W, H), 0); gd = ImageDraw.Draw(g)
 for x in range(W):
-    gd.line([(x, 0), (x, H)], fill=int(235 * max(0, min(1, (820 - x) / 600))))
+    gd.line([(x, 0), (x, H)], fill=int(235 * max(0, min(1, (900 - x) / 600))))
 cv.alpha_composite(Image.composite(Image.new('RGBA', (W, H), NIGHT + (255,)), Image.new('RGBA', (W, H), (0, 0, 0, 0)), g))
 
-# cutout, flush right/bottom
-cut = Image.open(HERE + '/src/cut.png')
-ch = 860; cw = int(cut.width * ch / cut.height); cut = cut.resize((cw, ch), Image.LANCZOS)
-cx, cy = W - cw + 40, H - ch + 150
-glow = Image.new('RGBA', (W, H), (0, 0, 0, 0)); a = cut.split()[3].filter(ImageFilter.GaussianBlur(28))
-glow.paste(Image.new('RGBA', cut.size, LT + (150,)), (cx, cy), a); cv.alpha_composite(glow)
-cv.alpha_composite(cut, (cx, cy))
+# photo: original frame (no cutting of the face) with background softened, portrait-style
+src = Image.open(HERE + '/src/smotrich_podium.jpg').convert('RGB'); y0 = int(.08 * src.height)
+alpha = Image.open(HERE + '/src/cut.png').split()[3]  # mask in crop coords (starts at y0)
+OFF = 90; box = (0, y0 - OFF, 1100, y0 - OFF + 1440); ph = src.crop(box)
+m = Image.new('L', ph.size, 0); m.paste(alpha.crop((0, 0, 1100, 1440 - OFF)), (0, OFF))
+m = m.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(10))
+soft = ImageEnhance.Brightness(ImageEnhance.Color(ph.filter(ImageFilter.GaussianBlur(32))).enhance(.5)).enhance(.55)
+soft = Image.blend(soft, Image.new('RGB', ph.size, DEEP), .35)
+ph = Image.composite(ph, soft, m).resize((550, 720), Image.LANCZOS)
+PX = W - 550; pm = Image.new('L', ph.size, 255); pd = ImageDraw.Draw(pm)
+for x in range(260): pd.line([(x, 0), (x, H)], fill=int(255 * (x / 260) ** 1.2))
+cv.paste(ph, (PX, 0), pm)
 
 d = ImageDraw.Draw(cv)
-RX = 700  # right edge of text block
+RX = 760  # right edge of text block
 def txt(y, s, size, fill):
     f = F(size); bb = d.textbbox((0, 0), s, font=f, direction='rtl')
     d.text((RX - bb[2], y - bb[1]), s, font=f, fill=fill, direction='rtl'); return bb[2] - bb[0], bb[3] - bb[1]
