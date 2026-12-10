@@ -4,7 +4,7 @@ Cut points snapped to the quietest moment within +-1.5 s of the requested time (
 import os, subprocess, numpy as np, cv2, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); SRC = HERE + '/src/speech.mp4'
 W0, H0, FPS = 1280, 720, 25
-CH = 550; CW = int(CH * 9 / 16) // 2 * 2  # crop box above the lower-third bar (bar starts y=555)
+CH = 720; CW = 405  # client: zoom all the way out - full frame height (Knesset-channel lower third included; client fixes it)
 DUR = 559.48
 REELS = [(80, 194), (194, 240), (240, 406), (406, 480), (480, None)]
 
@@ -58,7 +58,7 @@ def static_shots(x, tol=85, hold=int(0.4 * FPS), min_len=2 * FPS):
 
 def make(i, t0, t1):
     out = f'{HERE}/smotrich-knesset-reel-{i}.mp4'; xs = track(t0, t1)
-    n = int(round((t1 - t0) * FPS)); xi = static_shots(np.interp(np.arange(n) / FPS, np.arange(len(xs)) / 5, xs))
+    n = int(round((t1 - t0) * FPS)); lo, hi = np.percentile(xs, [2, 98]); xi = np.full(n, float(np.clip((lo + hi) / 2, CW / 2, W0 - CW / 2)))  # one locked frame per reel
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{CW}x{CH}', '-r', str(FPS), '-i', '-',
         '-ss', str(t0), '-t', str(t1 - t0), '-i', SRC, '-map', '0:v', '-map', '1:a',
         '-vf', 'scale=1080:1920:flags=lanczos,unsharp=5:5:0.45,format=yuv420p', '-c:v', 'libx264', '-crf', '23', '-preset', 'medium',
