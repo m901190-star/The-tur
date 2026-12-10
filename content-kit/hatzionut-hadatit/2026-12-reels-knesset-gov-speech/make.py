@@ -45,9 +45,20 @@ def track(t0, t1):
     sm = np.convolve(np.pad(xs, 15, mode='edge'), k, 'valid')
     return np.clip(sm, CW / 2, W0 - CW / 2)
 
+def static_shots(x, tol=95, hold=int(0.6 * FPS), min_len=3 * FPS):
+    """client: no camera movement. Locked-off framing; a hard cut to a new locked framing only when the head
+    stays more than `tol` px off-centre for `hold` frames (and the current shot is at least `min_len` long)."""
+    out = np.empty_like(x); n = len(x); c = float(np.median(x[:2 * FPS])); start = 0; off = 0
+    for j in range(n):
+        off = off + 1 if abs(x[j] - c) > tol else 0
+        if off >= hold and j - start >= min_len:
+            k = j - hold + 1; c = float(np.median(x[k:k + 2 * FPS])); out[k:j + 1] = c; start = k; off = 0
+        out[j] = c
+    return np.clip(out, CW / 2, W0 - CW / 2)
+
 def make(i, t0, t1):
     out = f'{HERE}/smotrich-knesset-reel-{i}.mp4'; xs = track(t0, t1)
-    n = int(round((t1 - t0) * FPS)); xi = np.interp(np.arange(n) / FPS, np.arange(len(xs)) / 5, xs)
+    n = int(round((t1 - t0) * FPS)); xi = static_shots(np.interp(np.arange(n) / FPS, np.arange(len(xs)) / 5, xs))
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{CW}x{CH}', '-r', str(FPS), '-i', '-',
         '-ss', str(t0), '-t', str(t1 - t0), '-i', SRC, '-map', '0:v', '-map', '1:a',
         '-vf', 'scale=1080:1920:flags=lanczos,unsharp=5:5:0.45,format=yuv420p', '-c:v', 'libx264', '-crf', '23', '-preset', 'medium',
