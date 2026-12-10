@@ -35,7 +35,7 @@ for y in range(H):
 lg = Image.open(KIT + '/clients/yesha/logo_white.png').convert('RGBA'); lg = lg.crop(lg.getbbox())
 lg = lg.resize((int(lg.width * 96 / lg.height), 96), Image.LANCZOS); st.alpha_composite(lg, ((W - lg.width) // 2, 120))
 st.save(O + 'o_static.png')
-layer('שכם · קבר יוסף', ['מאות מתפללים נכנסו באור יום', 'לקבר יוסף שבשכם, בתום תפילת', 'חנוכה וראש חודש פצחו בריקודים'], 1100, 66).save(O + 'o_a.png')
+layer('שכם · קבר יוסף', ['מאות מתפללים נכנסו באור יום', 'לקבר יוסף שבשכם, בתום תפילת', 'חנוכה וראש חודש יצאו בריקודים'], 1100, 66).save(O + 'o_a.png')
 Image.new('RGBA', (W, H), (0, 0, 0, 0)).save(O + 'o_b.png')   # client: one fixed stripe for the whole reel
 
 S = HERE + '/src/'
