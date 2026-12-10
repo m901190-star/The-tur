@@ -35,8 +35,8 @@ for y in range(H):
 lg = Image.open(KIT + '/clients/yesha/logo_white.png').convert('RGBA'); lg = lg.crop(lg.getbbox())
 lg = lg.resize((int(lg.width * 96 / lg.height), 96), Image.LANCZOS); st.alpha_composite(lg, ((W - lg.width) // 2, 120))
 st.save(O + 'o_static.png')
-layer('שכם · קבר יוסף', ['מאות מתפללים נכנסו', 'באור יום לקבר יוסף שבשכם'], 1110, 74).save(O + 'o_a.png')
-layer('בתום תפילת חנוכה וראש חודש', ['פצחו בריקודים'], 1110, 112).save(O + 'o_b.png')
+layer('שכם · קבר יוסף', ['מאות מתפללים נכנסו באור יום', 'לקבר יוסף שבשכם', 'בתום תפילת חנוכה וראש חודש', 'פצחו בריקודים'], 1040, 66).save(O + 'o_a.png')
+Image.new('RGBA', (W, H), (0, 0, 0, 0)).save(O + 'o_b.png')   # client: one fixed stripe for the whole reel
 
 S = HERE + '/src/'
 clips = ['v4', 'v1', 'v2', 'v3']
@@ -44,7 +44,7 @@ durs = [float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries'
 XF = .4; offs = []; acc = durs[0]
 for d in durs[1:]: offs.append(acc - XF); acc += d - XF
 TOTAL = acc
-A0, A1 = .3, offs[1] - .2          # title A until the dome clip ends
+A0, A1 = .3, TOTAL + .5            # one stripe, whole reel
 B0, B1 = offs[1] + .5, TOTAL - .1  # title B over the dancing
 args = ['ffmpeg', '-v', 'error', '-y']
 for c in clips: args += ['-i', S + c + '.mov']
