@@ -1,5 +1,5 @@
 """Smotrich reel cover (1080x1920), reel 3 of the Knesset speech (Eisenkot-Abbas government swearing-in): Yaakov Asher.
-(unity government talks). Frame from the speech video at 5:49 (upscaled crop above the channel's lower third). Text = exact quotes from the speech (client transcript): 'לא אוכלים חזיר כשהריר נוזל על הזקן' + 'לא ניתן לך לקרוע את הברית של המחנה האמוני'. Party palette,
+(unity government talks). Photo: faction-meeting press photo (client library, 2026-11-story-faction-meeting-30). Text = exact quotes from the speech (client transcript): 'לא אוכלים חזיר כשהריר נוזל על הזקן' + 'לא ניתן לך לקרוע את הברית של המחנה האמוני'. Party palette,
 no logo/name. Text in the grid-safe band (y 285-1635), below his face."""
 import os, numpy as np
 from PIL import Image, ImageDraw, ImageFont
