@@ -12,13 +12,16 @@ def F(s): return ImageFont.truetype(HAIM, s, layout_engine=ImageFont.Layout.RAQM
 ph = Image.open(HERE + '/src/photo.jpg').convert('RGB')
 ph = ph.resize((round(ph.width * H / ph.height), H), Image.LANCZOS); x0 = (ph.width - W) // 2; ph = ph.crop((x0, 0, x0 + W, H))
 a = np.asarray(ph).astype(np.float32); yy = np.arange(H)[:, None, None]
-t = np.maximum(np.clip((yy - 820) / 420, 0, 1) ** 1.2 * .97, np.clip((yy - 1480) / 60, 0, 1))  # bottom fully covers the channel lower third
+t = np.maximum(np.clip((yy - 700) / 420, 0, 1) ** 1.2 * .97, np.clip((yy - 1480) / 60, 0, 1))  # bottom fully covers the channel lower third
 a = a * (1 - t) + np.array(NIGHT, np.float32) * t
 im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert('RGBA'); d = ImageDraw.Draw(im)
 
-C = W / 2; y = 1000
+C = W / 2; y = 870
 def line(s_, n, fill, adv):
     global y; d.text((C, y), s_, font=F(n), fill=fill, anchor='ma', direction='rtl'); y += adv
+f = F(84); bb = d.textbbox((C, y), 'ולך יעקב אשר:', font=f, anchor='ma', direction='rtl')
+d.rounded_rectangle((bb[0] - 36, bb[1] - 22, bb[2] + 36, bb[3] + 26), 18, fill=PALE)
+d.text((C, y), 'ולך יעקב אשר:', font=f, fill=NIGHT, anchor='ma', direction='rtl'); y = bb[3] + 62
 line('״לא אוכלים חזיר', 72, 'white', 120)
 for s, sk in (('כשהריר נוזל', 1), ('על הזקן״', -1)):
     f = F(150); bb = d.textbbox((C, y), s, font=f, anchor='ma', direction='rtl'); k = 8 * sk
