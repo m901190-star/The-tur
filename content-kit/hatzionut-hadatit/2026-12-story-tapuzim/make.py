@@ -34,6 +34,20 @@ bg = cv2.cvtColor(np.clip(bg, 0, 255).astype(np.uint8), cv2.COLOR_BGR2RGB)
 im = Image.fromarray(bg).resize((W, round(739 * K)), Image.LANCZOS).crop((0, 0, W, H))
 im = im.filter(ImageFilter.UnsharpMask(2, 60, 2))
 
+# --- Moshe's bust in place of the removed person (src/me_cut.png from cutout.py) ---
+me = Image.open(HERE + '/src/me_cut.png'); SC = 0.66
+me = me.resize((round(me.width * SC), round(me.height * SC)), Image.LANCZOS)
+mx, my = round(540 - 600 * SC), round(115 - 105 * SC)            # face centre -> x 540, hair top -> y 115
+al = np.asarray(me.getchannel('A')).astype(np.float32)
+yy_ = (np.arange(me.height)[:, None] + my).astype(np.float32)
+al *= np.clip((730 - yy_) / 150, 0, 1)                            # fade the chest out into the dark behind the text
+xx_ = np.arange(me.width)[None, :].astype(np.float32)
+al *= np.clip(xx_ / 60, 0, 1)                                     # soften the photo's cut left edge
+me.putalpha(Image.fromarray(al.astype(np.uint8)))
+sh = Image.new('RGBA', me.size, (0, 0, 0, 0)); sh.putalpha(Image.fromarray((al * 0.5).astype(np.uint8)))
+im.paste(sh.filter(ImageFilter.GaussianBlur(18)), (mx + 10, my + 14), sh.filter(ImageFilter.GaussianBlur(18)))
+im.paste(me, (mx, my), me)
+
 def F(s, p=FONT): return ImageFont.truetype(p, s, layout_engine=ImageFont.Layout.RAQM)
 def word(txt, h, fill):
     f = F(400, LATIN if txt[0] in '0123456789' else FONT); bb = ImageDraw.Draw(Image.new('L', (1, 1))).textbbox((0, 0), txt, font=f, anchor='ls', direction='rtl')
