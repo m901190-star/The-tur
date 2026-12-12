@@ -5,6 +5,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__)); KIT = os.path.abspath(HERE + '/../..')
 HAIM = KIT + '/fonts/HaimClassicv2FM-Bold.ttf'
 W, H = 1080, 1350
+RED = (200, 32, 40)
 NIGHT, DEEP, TEAL, LT = (10, 26, 30), (43, 81, 85), (80, 146, 153), (105, 180, 189)
 def F(s): return ImageFont.truetype(HAIM, s, layout_engine=ImageFont.Layout.RAQM)
 
@@ -27,7 +28,7 @@ C = W / 2; y = 70
 d.text((C, y), 'אשר וגולדקנופף', font=F(76), fill='white', anchor='ma', direction='rtl'); y += 118
 for s, sk in (('חרדים רק', 1), ('לג׳ובים שלהם.', -1)):
     f = F(128); bb = d.textbbox((C, y), s, font=f, anchor='ma', direction='rtl'); k = 7 * sk
-    d.polygon([(bb[0] - 32, bb[1] - 18 + k), (bb[2] + 28, bb[1] - 18 - k), (bb[2] + 32, bb[3] + 22 - k), (bb[0] - 28, bb[3] + 22 + k)], fill=TEAL)
+    d.polygon([(bb[0] - 32, bb[1] - 18 + k), (bb[2] + 28, bb[1] - 18 - k), (bb[2] + 32, bb[3] + 22 - k), (bb[0] - 28, bb[3] + 22 + k)], fill=RED)
     d.text((C, y), s, font=f, fill='white', anchor='ma', direction='rtl'); y = bb[3] + 48
 y += 6
 d.text((C, y), 'שבת מה יהא עליה?', font=F(60), fill=LT, anchor='ma', direction='rtl')
