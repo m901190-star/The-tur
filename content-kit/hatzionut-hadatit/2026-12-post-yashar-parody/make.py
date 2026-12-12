@@ -38,6 +38,6 @@ def make(word, out):
     im.paste(bl, (round(P(45, 0)[0] + (333 * S - bl.width) / 2), round(P(0, 195)[1])), bl)
     im.save(out, quality=95)
 
-for i, wd in enumerate(['לך', 'סע', 'רמאי'], 1):
+for i, wd in enumerate(['לך', 'סע', 'רמאי', 'עוף'], 1):
     make(wd, f'{HERE}/post-{i}.jpg')
 print('ok')
