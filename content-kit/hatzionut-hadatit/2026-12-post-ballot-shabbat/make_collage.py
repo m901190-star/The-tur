@@ -42,16 +42,9 @@ a = np.clip(ink + grime * (1 - ink), 0, 1)[..., None]
 col = np.where(ink[..., None] > grime[..., None], 12, 120)
 sa[..., :3] = sa[..., :3] * (1 - a) + col * a
 slip = Image.fromarray(sa.astype(np.uint8)); s = ImageDraw.Draw(slip)
-for i in range(26):   # eraser crumbs
-    cx = random.uniform(x0 - 60, x0 + (x1 - x0) * .6); cy = random.uniform(y1 + 4, y1 + 30); rr = random.uniform(2, 5)
-    s.ellipse((cx - rr, cy - rr * .7, cx + rr, cy + rr * .7), fill=(222, 196, 192, 255))
-# eraser block resting on the word (pink pencil-top eraser shape, simple)
-er = Image.new('RGBA', (260, 120), (0, 0, 0, 0)); e = ImageDraw.Draw(er)
-e.rounded_rectangle((0, 10, 150, 110), 26, fill=(226, 140, 140)); e.rectangle((130, 6, 200, 114), fill=(190, 190, 196))
-for k in range(3): e.line((145 + k * 18, 8, 145 + k * 18, 112), fill=(150, 150, 158), width=4)
-e.rectangle((200, 18, 260, 102), fill=(232, 190, 60))
-er = er.resize((230, 106), Image.LANCZOS).transpose(Image.FLIP_LEFT_RIGHT).rotate(-35, resample=Image.BICUBIC, expand=True)
-tx, ty = x0 + (x1 - x0) * .25, y0 + 25   # eraser tip target (slip coords), drawn on the canvas below
+import sys; sys.path.insert(0, HERE); import eraser
+eraser.shavings(s, x0 - 30, x0 + (x1 - x0) * .8, y1 + 150, y1 + 190, n=9)
+tx, ty = x0 + (x1 - x0) * .10, (y0 + y1) / 2   # eraser tip target (slip coords), drawn on the canvas below
 
 SS = .78; slip = slip.resize((round(PW * SS), round(PH * SS)), Image.LANCZOS); tx, ty, PW, PH = tx * SS, ty * SS, slip.width, slip.height
 # --- the three, behind the ballot: (name, eye-y, mouth-y, face-x in source px, canvas eye-x, eye-y)
@@ -73,8 +66,8 @@ im.alpha_composite(sh, (px + 10, py + 18)); im.alpha_composite(slip, (px, py))
 import math
 th = math.radians(4); u, v = tx - PW / 2, ty - PH / 2
 cx_, cy_ = px + slip.width / 2 + u * math.cos(th) + v * math.sin(th), py + slip.height / 2 - u * math.sin(th) + v * math.cos(th)
-esh = Image.merge('RGBA', (*Image.new('RGB', er.size, 'black').split(), er.getchannel('A').point(lambda q: q * .5))).filter(ImageFilter.GaussianBlur(8))
-ex, ey = int(cx_ - er.width + 46), int(cy_ - er.height + 30)
+er, (etx, ety) = eraser.build(L=230, T=84, angle=-26)
+esh = eraser.shadow(er, 9, .5); ex, ey = int(cx_ - etx), int(cy_ - ety)
 im.alpha_composite(esh, (ex + 8, ey + 12)); im.alpha_composite(er, (ex, ey))
 
 C = W / 2; d = ImageDraw.Draw(im)
