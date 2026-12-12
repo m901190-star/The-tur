@@ -75,3 +75,30 @@ place(word('0%', 170, RED), CX, 1060)
 banner('סוכרים', CX, 1240, RED, 7, 2.5)
 im.save(HERE + '/story.jpg', quality=94)
 print('ok')
+
+# --- ballot: replace the ל with a drawn orange ---
+def orange_icon(R):
+    s = 4; n = R * 2 * s + 80 * s; lay = Image.new('RGBA', (n, n), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    c = n // 2; r = R * s
+    d.ellipse((c - r, c - r + 10 * s, c + r, c + r + 10 * s), fill=(226, 104, 10, 255))           # body
+    d.ellipse((c - r * .86, c - r * .80 + 10 * s, c + r * .70, c + r * .74 + 10 * s), fill=(247, 140, 26, 255))
+    d.ellipse((c - r * .55, c - r * .55 + 10 * s, c - r * .05, c - r * .15 + 10 * s), fill=(255, 196, 110, 255))  # highlight
+    rnd = random.Random(5)
+    for _ in range(70):                                                                             # peel dimples
+        a_ = rnd.uniform(0, 6.283); q = r * math.sqrt(rnd.uniform(0, .8)); x, y = c + q * math.cos(a_), c + 10 * s + q * math.sin(a_)
+        d.ellipse((x - 2 * s, y - 2 * s, x + 2 * s, y + 2 * s), fill=(214, 96, 8, 255))
+    d.line((c, c - r + 14 * s, c + 3 * s, c - r - 4 * s), fill=(92, 64, 30, 255), width=5 * s)       # stem
+    d.polygon([(c + 2 * s, c - r - 2 * s), (c + r * .55, c - r * 1.15), (c + r * .95, c - r * .8),
+               (c + r * .45, c - r * .7)], fill=(46, 140, 52, 255))                                  # leaf
+    d.line((c + 2 * s, c - r - 2 * s, c + r * .9, c - r * .82), fill=(30, 105, 40, 255), width=2 * s)
+    return lay.resize((n // s, n // s), Image.LANCZOS)
+
+arr = np.asarray(im).copy()
+box = (arr[1470:1625, 205:285].mean(2) < 150).astype(np.uint8)
+n_, lab_, st_, _ = cv2.connectedComponentsWithStats(box); big = 1 + np.argmax(st_[1:, 4])   # the ל glyph only
+lam = np.zeros(arr.shape[:2], np.uint8); lam[1470:1625, 205:285][lab_ == big] = 255
+lam = cv2.dilate(lam, np.ones((7, 7), np.uint8))
+im = Image.fromarray(cv2.inpaint(arr, lam, 9, cv2.INPAINT_TELEA))
+place(orange_icon(48).rotate(-13.6, resample=Image.BICUBIC, expand=True), 248, 1550)
+im.save(HERE + '/story.jpg', quality=94)
+print('ballot ok')
