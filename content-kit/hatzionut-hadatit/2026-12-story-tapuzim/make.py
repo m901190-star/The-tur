@@ -102,3 +102,27 @@ im = Image.fromarray(cv2.inpaint(arr, lam, 9, cv2.INPAINT_TELEA))
 place(orange_icon(48).rotate(-13.6, resample=Image.BICUBIC, expand=True), 248, 1550)
 im.save(HERE + '/story.jpg', quality=94)
 print('ballot ok')
+
+# --- logo + ballot wording -> 'תפוזים בביתנו' ---
+arr = np.asarray(im).copy()
+mk = np.zeros(arr.shape[:2], np.uint8)
+band = np.zeros_like(mk); cv2.fillPoly(band, [cv2.boxPoints(((200, 1676), (170, 72), 13.6)).astype(np.int32)], 1)
+mk[(band > 0) & (arr.mean(2) < 160)] = 255                                                       # ballot small print (dark)
+mk = cv2.dilate(mk, np.ones((7, 7), np.uint8))
+arr = cv2.inpaint(arr, mk, 7, cv2.INPAINT_TELEA)
+# logo words: rebuild rows 1586..1676 by interpolating the clean background on both sides
+x0, x1 = 352, 700; L = arr[1586:1676, x0 - 6:x0].mean(1); Rr = arr[1586:1676, x1:x1 + 6].mean(1)
+t = np.linspace(0, 1, x1 - x0)[None, :, None]
+arr[1586:1676, x0:x1] = (L[:, None, :] * (1 - t) + Rr[:, None, :] * t).astype(np.uint8)
+im = Image.fromarray(arr)
+def fit(txt, font, w, h, fill):
+    f = ImageFont.truetype(font, 300, layout_engine=ImageFont.Layout.RAQM)
+    bb = ImageDraw.Draw(Image.new('L', (1, 1))).textbbox((0, 0), txt, font=f, anchor='ls', direction='rtl')
+    lay = Image.new('L', (bb[2] - bb[0] + 20, bb[3] - bb[1] + 20)); ImageDraw.Draw(lay).text((10 - bb[0], 10 - bb[1]), txt, font=f, fill=255, anchor='ls', direction='rtl')
+    lay = lay.crop(lay.getbbox()); k = min(w / lay.width, h / lay.height)
+    lay = lay.resize((round(lay.width * k), round(lay.height * k)), Image.LANCZOS)
+    c = Image.new('RGBA', lay.size, fill + (255,)); c.putalpha(lay); return c
+place(fit('תפוזים בביתנו', FONT, 300, 64, WHITE), 526, 1626)
+place(fit('תפוזים בביתנו', '/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf', 120, 26, (25, 25, 25)).rotate(-13.6, resample=Image.BICUBIC, expand=True), 205, 1670)
+im.save(HERE + '/story.jpg', quality=94)
+print('text ok')
