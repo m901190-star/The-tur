@@ -126,3 +126,16 @@ place(fit('תפוזים בביתנו', FONT, 300, 64, WHITE), 526, 1626)
 place(fit('תפוזים בביתנו', '/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf', 120, 26, (25, 25, 25)).rotate(-13.6, resample=Image.BICUBIC, expand=True), 205, 1670)
 im.save(HERE + '/story.jpg', quality=94)
 print('text ok')
+
+# --- roof: turquoise (left slope) -> orange ---
+arr = np.asarray(im).astype(np.float32)
+reg = arr[1545:1595, 365:700]; Gc, Bc = reg[:, :, 1], reg[:, :, 2]
+cy = (Gc > 60) & (Gc > 0.72 * Bc); cy[:, 512 - 365:] = False             # left slope only (apex at x~511)
+ys, xs = np.nonzero(cy); print('turq x', xs.min() + 365, xs.max() + 365)
+w = np.clip((Gc - 30) / 170, 0, 1) * cy
+bgc = np.array([10, 20, 40], np.float32)
+a_ = np.clip(w * 1.15, 0, 1)[..., None]
+reg[:] = np.where(cy[..., None], bgc * (1 - a_) + np.array(ORANGE, np.float32) * a_, reg)
+im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
+im.save(HERE + '/story.jpg', quality=94)
+print('roof ok')
