@@ -1,6 +1,7 @@
 """Smotrich YouTube cover (1280x720): farewell speech as Finance Minister, Chief Economist conference.
 Photo: Roni Natan (client-supplied, credit in the video description). Text = client's own words. Masked man on the
-right sits under the dark text panel; nothing on Smotrich's face. No logo, no name."""
+right is cropped out (tight crop); nothing on Smotrich's face. No logo, no name.
+v2: client convention - photo on the right, text on the left (v1 kept in make_v1.py)."""
 import os, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 HERE = os.path.dirname(os.path.abspath(__file__)); KIT = os.path.abspath(HERE + '/../..')
@@ -10,17 +11,17 @@ NIGHT, TEAL, LT, PALE = (12, 34, 38), (80, 146, 153), (105, 180, 189), (173, 213
 def F(s): return ImageFont.truetype(HAIM, s, layout_engine=ImageFont.Layout.RAQM)
 
 ph = Image.open(HERE + '/src/photo.jpg').convert('RGB')
-s = 800 / ph.height; ph = ph.resize((int(ph.width * s), 800), Image.LANCZOS)
+s = 1.32; ph = ph.resize((int(ph.width * s), int(ph.height * s)), Image.LANCZOS)   # tight: masked man (x>~960 src) out of frame
 ph = ImageEnhance.Contrast(ImageEnhance.Color(ph).enhance(1.1)).enhance(1.05)
-im = Image.new('RGB', (W, H)); im.paste(ph, (-300, -40))
+im = Image.new('RGB', (W, H)); im.paste(ph, (round(930 - 690 * s), round(250 - 250 * s)))
 a = np.asarray(im).astype(np.float32)
 xx = np.arange(W)[None, :, None]
-t = np.clip((xx - 600) / 230, 0, 1) ** 1.1 * .97                        # dark panel on the right
+t = np.clip((830 - xx) / 230, 0, 1) ** 1.1 * .97                        # dark panel on the left
 a = a * (1 - t) + np.array(NIGHT, np.float32) * t
 yy = np.arange(H)[:, None, None]; a *= 1 - .35 * np.clip((yy - 520) / 200, 0, 1)
 im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert('RGBA'); d = ImageDraw.Draw(im)
 
-R, MW = W - 48, 580
+R, MW = 640, 580
 fit = lambda s, z: next(F(k) for k in range(z, 20, -2) if d.textlength(s, font=F(k), direction='rtl') <= MW)
 f1 = fit('נאום הפרידה', 140); d.text((R, 70), 'נאום הפרידה', font=f1, fill='white', anchor='ra', direction='rtl')
 y = 70 + f1.size + 40

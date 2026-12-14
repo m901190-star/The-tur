@@ -7,7 +7,7 @@ W, H = 1280, 720; RED, TEAL = (228, 24, 30), (80, 146, 153); HAIM = 'HaimClassic
 def F(s): return ImageFont.truetype(FD + HAIM, s, layout_engine=ImageFont.Layout.RAQM)
 def blank(): return Image.new('RGBA', (W, H), (0, 0, 0, 0))
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-CX, CY = 330, 300; N = 34; rnd = random.Random(14)
+CX, CY = 950, 300; N = 34; rnd = random.Random(14)   # v2: photo right, text left (client convention); v1 in make_v1.py
 im = Image.new('RGBA', (W, H)); d0 = ImageDraw.Draw(im)
 for i in range(N):
     a0, a1 = 2 * math.pi * i / N, 2 * math.pi * (i + 1) / N
@@ -34,7 +34,7 @@ sh = Image.new('RGBA', (W, H), (0, 5, 40, 255)); sh.putalpha(A.point(lambda v: i
 ring = ImageChops.subtract(A.filter(ImageFilter.MaxFilter(9)), A).filter(ImageFilter.GaussianBlur(8))
 rl = Image.new('RGBA', (W, H), (220, 235, 255, 255)); rl.putalpha(ring.point(lambda v: int(v * .8))); im.alpha_composite(rl); im.alpha_composite(lay)
 # logos top-right: show logo + 14
-TXC = 960   # text column centre
+TXC = 330   # text column centre
 lg = Image.open(SRC + 'patriots_logo.png'); lw = 300; lg = lg.resize((lw, round(lg.height * lw / lg.width)), Image.LANCZOS)
 L14 = 92; l14 = Image.open(SRC + 'logo14.webp').convert('RGBA').resize((L14, L14), Image.LANCZOS)
 gx = TXC - (lw + 24 + L14) // 2
