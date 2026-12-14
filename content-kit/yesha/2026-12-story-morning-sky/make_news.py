@@ -27,11 +27,12 @@ for y in range(H):
 lg = Image.open(KIT + '/clients/yesha/logo_white.png').convert('RGBA'); lg = lg.crop(lg.getbbox())
 lg = lg.resize((int(lg.width * 96 / lg.height), 96), Image.LANCZOS); st.alpha_composite(lg, ((W - lg.width) // 2, 120))
 
-for n, cx, ty in ((1, 1000, 1260), (2, 1150, 1400)):   # band kept off each photo's bright horizon
-    TXT = layer('מזרח הגוש', ['ואיך השמיים שלכם', 'הבוקר הזה?'], ty, 76)
-    src = Image.open(f'{HERE}/src/sky{n}.jpg').convert('RGB'); src = src.crop((0, 0, src.width, src.height - (40 if n == 2 else 0)))
-    cw = round(src.height * W / H); x0 = max(0, min(src.width - cw, cx - cw // 2))
-    im = src.crop((x0, 0, x0 + cw, src.height)).resize((W, H), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2, 50, 2)).convert('RGBA')
-    im.alpha_composite(st); im.alpha_composite(TXT)
-    im.convert('RGB').save(f'{HERE}/yesha-story-sky-{n}.jpg', quality=94)
-print('ok')
+if __name__ == '__main__':
+  for n, cx, ty in ((1, 1000, 1260), (2, 1150, 1400)):   # band kept off each photo's bright horizon
+      TXT = layer('מזרח הגוש', ['ואיך השמיים שלכם', 'הבוקר הזה?'], ty, 76)
+      src = Image.open(f'{HERE}/src/sky{n}.jpg').convert('RGB'); src = src.crop((0, 0, src.width, src.height - (40 if n == 2 else 0)))
+      cw = round(src.height * W / H); x0 = max(0, min(src.width - cw, cx - cw // 2))
+      im = src.crop((x0, 0, x0 + cw, src.height)).resize((W, H), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2, 50, 2)).convert('RGBA')
+      im.alpha_composite(st); im.alpha_composite(TXT)
+      im.convert('RGB').save(f'{HERE}/yesha-story-sky-{n}.jpg', quality=94)
+  print('ok')
