@@ -4,6 +4,8 @@ stacked red caption boxes, time line. Earlier versions: make_v2..v4.py."""
 import os, math, random, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 HERE = os.path.dirname(os.path.abspath(__file__)); FD = HERE + '/../../fonts/'
+HEAD = os.environ.get('HEAD', 'Heebo-Black.ttf'); OUT = os.environ.get('OUT', 'story.jpg')   # headline font variants
+TEAL, DEEP = (80, 146, 153), (43, 81, 85)   # party palette
 W, H = 1080, 1920; GOLD, RED, NAVY = (246, 196, 70), (228, 24, 30), (10, 24, 86)
 def F(n, s): return ImageFont.truetype(FD + n, s, layout_engine=ImageFont.Layout.RAQM)
 def blank(): return Image.new('RGBA', (W, H), (0, 0, 0, 0))
@@ -57,13 +59,11 @@ def box(y, text, font, fill, fg, padx=34, h=None):
     shd = blank(); ImageDraw.Draw(shd).rectangle((x0 + 8, y + 12, x1 + 8, y + h + 12), fill=(0, 0, 25, 150)); im.alpha_composite(shd.filter(ImageFilter.GaussianBlur(10)))
     dd = ImageDraw.Draw(im); dd.rectangle((x0, y, x1, y + h), fill=fill)
     dd.text((W / 2, y + h / 2 + 2), text, font=font, fill=fg, anchor='mm', direction='rtl'); return y + h
-y = box(1262, 'יו״ר הציונות הדתית', F('HaimClassicv2FM-Bold.ttf', 50), NAVY, GOLD, padx=26)
-y = box(y + 4, 'בצלאל סמוטריץ׳', F('Heebo-Black.ttf', 112), RED, 'white')
-y = box(y + 14, 'יתארח בפטריוטים', F('Heebo-Black.ttf', 104), RED, 'white')
-# time line
-tf = F('Heebo-Black.ttf', 72); tt = 'הערב ב-21:50'
-L = blank(); ImageDraw.Draw(L).text((W / 2, y + 36 + 4), tt, font=tf, fill=(0, 0, 0, 230), anchor='ma', direction='rtl'); im.alpha_composite(L.filter(ImageFilter.GaussianBlur(7)))
-ImageDraw.Draw(im).text((W / 2, y + 36), tt, font=tf, fill='white', anchor='ma', direction='rtl')
-print('time line top', y + 36)
+y = box(1250, 'יו״ר הציונות הדתית', F(HEAD, 58), TEAL, 'white', padx=30)
+y = box(y + 4, 'בצלאל סמוטריץ׳', F(HEAD, 112 if 'Heebo' in HEAD else 124), RED, 'white')
+y = box(y + 14, 'יתארח בפטריוטים', F(HEAD, 104 if 'Heebo' in HEAD else 116), RED, 'white')
+# time line: teal box (party colours)
+y = box(y + 14, 'הערב בשעה 21:50', F(HEAD, 64 if 'Heebo' in HEAD else 70), TEAL, 'white', padx=30)
+print('bottom', y)
 arr = np.asarray(im.convert('RGB')).astype(np.float32) + np.random.default_rng(7).normal(0, 3, (H, W, 1))
-Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).save(HERE + '/story.jpg', quality=95)
+Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).save(HERE + '/' + OUT, quality=95)
