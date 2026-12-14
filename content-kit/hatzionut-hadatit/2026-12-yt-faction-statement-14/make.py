@@ -1,5 +1,5 @@
 """YouTube cover (1280x720), weekly faction statement 14.12.2026 / ד׳ טבת תשפ״ז. Smotrich right, teal text panel left.
-Generic version (no quote yet - the speech video was not received)."""
+Quote = his exact words (speech text from the client): 'אבל היא לא ממשלה לגיטימית בשום צורה. מוסרית, יהודית וציונית.'"""
 import os, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -17,14 +17,21 @@ a = np.asarray(im).astype(np.float32); xs = np.arange(W)
 m = np.clip((820 - xs) / 300, 0, 1)[None, :, None] ** .9
 panel = np.array(DEEP, np.float32) * .55 + np.array(NIGHT, np.float32) * .45
 im = Image.fromarray((a * (1 - m) + panel * m).astype(np.uint8)); d = ImageDraw.Draw(im)
-R = 690
-k = 'ישיבת סיעת הציונות הדתית'
-d.text((R, 120), k, font=F(40), fill=PALE, anchor='ra', direction='rtl')
-d.rectangle((R - d.textlength(k, font=F(40), direction='rtl'), 176, R, 181), fill=LT)
-y = 215
-for t, sz in (('ההצהרה', 120), ('השבועית', 120)):
-    f = F(sz); d.text((R + 4, y + 5), t, font=f, fill=(0, 0, 0), anchor='ra', direction='rtl'); d.text((R, y), t, font=f, fill='white', anchor='ra', direction='rtl'); y += 122
-y += 22
-pill = 'ד׳ טבת תשפ״ז · 14.12.2026'; pf = F(40); tw = d.textlength(pill, font=pf, direction='rtl')
-d.rounded_rectangle((R - tw - 52, y, R, y + 66), 33, fill=LT); d.text((R - 26, y + 33), pill, font=pf, fill=NIGHT, anchor='rm', direction='rtl')
-im.save(HERE + '/cover.jpg', quality=95); print('ok')
+R, L = 700, 50; MAXW = R - L
+k = 'סמוטריץ׳ בישיבת הסיעה'
+d.text((R, 70), k, font=F(40), fill=PALE, anchor='ra', direction='rtl')
+d.rectangle((R - d.textlength(k, font=F(40), direction='rtl'), 126, R, 131), fill=LT)
+def line(t, y, size, col='white'):
+    f = F(size)
+    while d.textlength(t, font=f, direction='rtl') > MAXW: f = F(f.size - 2)
+    d.text((R + 4, y + 5), t, font=f, fill=(0, 0, 0), anchor='ra', direction='rtl'); d.text((R, y), t, font=f, fill=col, anchor='ra', direction='rtl'); return f
+d.text((R + 8, 138), '״', font=F(120), fill=LT, anchor='la')
+y = 165
+f = line('היא לא ממשלה', y, 104); y += int(f.size * 1.06)
+t2 = 'לגיטימית'; f = F(118); bb = d.textbbox((R, y), t2, font=f, anchor='ra', direction='rtl')
+d.polygon([(bb[2] + 14, bb[1] - 14), (bb[0] - 18, bb[1] - 6), (bb[0] - 12, bb[3] + 14), (bb[2] + 18, bb[3] + 8)], fill=TEAL)
+d.text((R, y), t2, font=f, fill='white', anchor='ra', direction='rtl'); y += int(f.size * 1.16)
+f = line('בשום צורה״', y, 104); y += int(f.size * 1.18)
+f = line('מוסרית, יהודית וציונית', y, 50, PALE); y += int(f.size * 1.3)
+d.text((R, y), 'ד׳ טבת תשפ״ז · 14.12.2026', font=F(32), fill=LT, anchor='ra', direction='rtl')
+im.save(HERE + '/cover.jpg', quality=95); print('ok', y)
