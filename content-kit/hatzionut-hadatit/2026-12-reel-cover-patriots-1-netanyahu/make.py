@@ -56,32 +56,12 @@ def segline(y, segs, size, fg='white'):   # one line of joined boxes, segments l
         d.rectangle((x0, y, x, y + h), fill=fill)
         cx = x - (pad if k == 0 else sp / 2) - w / 2; d.text((cx, y + h / 2 + 2), t_, font=f, fill=fg, anchor='mm', direction='rtl'); x = x0
     return y + h
-# client: ONE size for the whole text block; red on 'שלא נכנע', white highlight on 'הליכודניקים'. Own wording, no quote marks.
-WHITE = (255, 255, 255)
-LINES = [[('נתניהו הוא איש ברזל', TEAL)],
-         [('עם יכולת עמידה', TEAL), ('שלא נכנע', RED)],
-         ]
-SUB = [[('הליכודניקים הוכיחו פעם אחר פעם', WHITE)],    # client: sub-headline smaller, all on white like 'הליכודניקים'
-       [('את החושים הפוליטיים המחודדים', WHITE)]]
-def lw_(segs, sz):
-    f = F(sz); return sum(d.textlength(t_, font=f, direction='rtl') for t_, _ in segs) + d.textlength(' ', font=f) * (len(segs) - 1) + 52
-def segline2(y, segs, size):   # like segline, but navy text on white segments
-    f = F(size); ws = [d.textlength(t_, font=f, direction='rtl') for t_, _ in segs]; sp = d.textlength(' ', font=f)
-    bb = f.getbbox('נכנע', direction='rtl'); h = bb[3] - bb[1] + int(size * .42); pad = 26
-    x = C + (sum(ws) + sp * (len(segs) - 1) + 2 * pad) / 2
-    for k, ((t_, fill), w) in enumerate(zip(segs, ws)):
-        x0 = x - w - (pad if k == 0 else sp / 2) - (pad if k == len(segs) - 1 else sp / 2)
-        d.rectangle((x0, y, x, y + h), fill=fill)
-        d.text((x - (pad if k == 0 else sp / 2) - w / 2, y + h / 2 + 2), t_, font=f, fill=NIGHT if fill == WHITE else 'white', anchor='mm', direction='rtl'); x = x0
-    return y + h
-SZ = 96
-while max(lw_(l, SZ) for l in LINES) > 1000: SZ -= 2
-SB = 64
-while max(lw_(l, SB) for l in SUB) > 940: SB -= 2
-y = 970
-for l in LINES: y = segline2(y, l, SZ) + 8
-y += 34
-for l in SUB: y = segline2(y, l, SB) + 6
-print('size', SZ, SB)
+y = 975   # client's own wording (v4), no quote marks - a summary line, not a verbatim quote
+y = text(y, 'נתניהו הוא', 62, 'white') + 16
+y = segline(y, [('איש ברזל עם', TEAL)], 100) + 10
+y = segline(y, [('יכולת עמידה', TEAL)], 100) + 10
+y = segline(y, [('שלא נכנע', RED)], 100) + 34
+y = text(y, 'הליכודניקים הוכיחו פעם אחר פעם', 48, PALE)
+y = text(y, 'את החושים הפוליטיים המחודדים', 48, PALE)
 print('bottom', y)
 im.convert('RGB').save(HERE + '/cover.jpg', quality=95)
