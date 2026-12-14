@@ -1,5 +1,5 @@
 """Yesha story (9:16) collage: sky photo 1 on top, sky photo 2 below, the news-style blue band between them
-(white tag 'מזרח הגוש' + 'ואיך השמיים שלכם הבוקר הזה?'). White Yesha logo top. No '!'."""
+(white tag 'מזרח גוש עציון' + 'ואיך השמיים שלכם הבוקר הזה?'). White Yesha logo top. No '!'."""
 import os
 from PIL import Image, ImageDraw, ImageFilter
 from make_news import layer, lg, BLUE, W, H, HERE   # same band/tag/logo as the single stories
@@ -16,6 +16,6 @@ sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
 for y in range(420): sd.line((0, y, W, y), fill=(0, 0, 0, int(150 * (1 - y / 420) ** 1.5)))
 im.alpha_composite(sh); im.alpha_composite(lg, ((W - lg.width) // 2, 120))
 ImageDraw.Draw(im).rectangle((0, PH, W, PH + BAND), fill=BLUE + (255,))
-L = layer('מזרח הגוש', ['ואיך השמיים שלכם', 'הבוקר הזה?'], PH - 104, 76)
+L = layer('מזרח גוש עציון', ['ואיך השמיים שלכם', 'הבוקר הזה?'], PH - 104, 76)
 im.alpha_composite(L)
 im.convert('RGB').save(HERE + '/yesha-story-sky-collage.jpg', quality=94); print('ok', PH)

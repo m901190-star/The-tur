@@ -1,4 +1,4 @@
-"""Yesha stories (9:16), news lower-third style like 2026-12-reel-joseph-tomb: white tag 'מזרח הגוש' over a translucent
+"""Yesha stories (9:16), news lower-third style like 2026-12-reel-joseph-tomb: white tag 'מזרח גוש עציון' over a translucent
 blue band 'ואיך השמיים שלכם הבוקר הזה?'. One story per sky photo. White Yesha logo top. No '!'."""
 import os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -29,7 +29,7 @@ lg = lg.resize((int(lg.width * 96 / lg.height), 96), Image.LANCZOS); st.alpha_co
 
 if __name__ == '__main__':
   for n, cx, ty in ((1, 1000, 1260), (2, 1150, 1400)):   # band kept off each photo's bright horizon
-      TXT = layer('מזרח הגוש', ['ואיך השמיים שלכם', 'הבוקר הזה?'], ty, 76)
+      TXT = layer('מזרח גוש עציון', ['ואיך השמיים שלכם', 'הבוקר הזה?'], ty, 76)
       src = Image.open(f'{HERE}/src/sky{n}.jpg').convert('RGB'); src = src.crop((0, 0, src.width, src.height - (40 if n == 2 else 0)))
       cw = round(src.height * W / H); x0 = max(0, min(src.width - cw, cx - cw // 2))
       im = src.crop((x0, 0, x0 + cw, src.height)).resize((W, H), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2, 50, 2)).convert('RGBA')
