@@ -4,7 +4,7 @@ stacked red caption boxes, time line. Earlier versions: make_v2..v4.py."""
 import os, math, random, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 HERE = os.path.dirname(os.path.abspath(__file__)); FD = HERE + '/../../fonts/'
-HEAD = os.environ.get('HEAD', 'Heebo-Black.ttf'); OUT = os.environ.get('OUT', 'story.jpg')   # headline font variants
+HEAD = os.environ.get('HEAD', 'HaimClassicv2FM-Bold.ttf'); OUT = os.environ.get('OUT', 'story.jpg')   # headline font variants
 TEAL, DEEP = (80, 146, 153), (43, 81, 85)   # party palette
 W, H = 1080, 1920; GOLD, RED, NAVY = (246, 196, 70), (228, 24, 30), (10, 24, 86)
 def F(n, s): return ImageFont.truetype(FD + n, s, layout_engine=ImageFont.Layout.RAQM)
