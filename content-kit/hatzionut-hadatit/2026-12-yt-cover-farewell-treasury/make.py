@@ -11,12 +11,12 @@ NIGHT, TEAL, LT, PALE = (12, 34, 38), (80, 146, 153), (105, 180, 189), (173, 213
 def F(s): return ImageFont.truetype(HAIM, s, layout_engine=ImageFont.Layout.RAQM)
 
 ph = Image.open(HERE + '/src/photo.jpg').convert('RGB')
-s = 1.32; ph = ph.resize((int(ph.width * s), int(ph.height * s)), Image.LANCZOS)   # tight: masked man (x>~960 src) out of frame
+s = 1.2; ph = ph.resize((int(ph.width * s), int(ph.height * s)), Image.LANCZOS)   # between v1 (1.11) and the too-tight 1.32
 ph = ImageEnhance.Contrast(ImageEnhance.Color(ph).enhance(1.1)).enhance(1.05)
-im = Image.new('RGB', (W, H)); im.paste(ph, (round(930 - 690 * s), round(250 - 250 * s)))
+im = Image.new('RGB', (W, H)); im.paste(ph, (round(880 - 690 * s), round(230 - 250 * s)))   # masked man's face falls off the right edge
 a = np.asarray(im).astype(np.float32)
 xx = np.arange(W)[None, :, None]
-t = np.clip((830 - xx) / 230, 0, 1) ** 1.1 * .97                        # dark panel on the left
+t = np.clip((830 - xx) / 230, 0, 1) ** 1.1 * .97 + np.clip((xx - 1205) / 45, 0, 1) * .92   # dark panel left; right edge darkened (masked man's shoulder)
 a = a * (1 - t) + np.array(NIGHT, np.float32) * t
 yy = np.arange(H)[:, None, None]; a *= 1 - .35 * np.clip((yy - 520) / 200, 0, 1)
 im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert('RGBA'); d = ImageDraw.Draw(im)
