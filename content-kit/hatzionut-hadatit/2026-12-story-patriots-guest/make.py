@@ -63,7 +63,7 @@ y = box(1250, 'יו״ר הציונות הדתית', F(HEAD, 58), TEAL, 'white', 
 y = box(y + 4, 'בצלאל סמוטריץ׳', F(HEAD, 112 if 'Heebo' in HEAD else 124), RED, 'white')
 y = box(y + 14, 'יתארח בפטריוטים', F(HEAD, 104 if 'Heebo' in HEAD else 116), RED, 'white')
 # time line: teal box (party colours)
-y = box(y + 14, 'הערב בשעה 21:50', F(HEAD, 64 if 'Heebo' in HEAD else 70), TEAL, 'white', padx=30)
+y = box(y + 14, 'הערב בשעה 22:00', F(HEAD, 64 if 'Heebo' in HEAD else 70), TEAL, 'white', padx=30)
 print('bottom', y)
 arr = np.asarray(im.convert('RGB')).astype(np.float32) + np.random.default_rng(7).normal(0, 3, (H, W, 1))
 Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).save(HERE + '/' + OUT, quality=95)
