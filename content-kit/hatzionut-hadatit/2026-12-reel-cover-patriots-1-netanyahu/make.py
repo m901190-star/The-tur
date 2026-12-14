@@ -60,14 +60,11 @@ def segline(y, segs, size, fg='white'):   # one line of joined boxes, segments l
 WHITE = (255, 255, 255)
 LINES = [[('נתניהו הוא איש ברזל', TEAL)],
          [('עם יכולת עמידה', TEAL), ('שלא נכנע', RED)],
-         None,
-         [('הליכודניקים', WHITE), ('הוכיחו', TEAL)],
-         [('פעם אחר פעם את החושים', TEAL)],
-         [('הפוליטיים המחודדים', TEAL)]]
-SZ = 96
+         ]
+SUB = [[('הליכודניקים הוכיחו פעם אחר פעם', WHITE)],    # client: sub-headline smaller, all on white like 'הליכודניקים'
+       [('את החושים הפוליטיים המחודדים', WHITE)]]
 def lw_(segs, sz):
     f = F(sz); return sum(d.textlength(t_, font=f, direction='rtl') for t_, _ in segs) + d.textlength(' ', font=f) * (len(segs) - 1) + 52
-while max(lw_(l, SZ) for l in LINES if l) > 1000: SZ -= 2
 def segline2(y, segs, size):   # like segline, but navy text on white segments
     f = F(size); ws = [d.textlength(t_, font=f, direction='rtl') for t_, _ in segs]; sp = d.textlength(' ', font=f)
     bb = f.getbbox('נכנע', direction='rtl'); h = bb[3] - bb[1] + int(size * .42); pad = 26
@@ -77,9 +74,14 @@ def segline2(y, segs, size):   # like segline, but navy text on white segments
         d.rectangle((x0, y, x, y + h), fill=fill)
         d.text((x - (pad if k == 0 else sp / 2) - w / 2, y + h / 2 + 2), t_, font=f, fill=NIGHT if fill == WHITE else 'white', anchor='mm', direction='rtl'); x = x0
     return y + h
-y = 960
-for l in LINES:
-    y = y + 30 if l is None else segline2(y, l, SZ) + 8
-print('size', SZ)
+SZ = 96
+while max(lw_(l, SZ) for l in LINES) > 1000: SZ -= 2
+SB = 64
+while max(lw_(l, SB) for l in SUB) > 940: SB -= 2
+y = 970
+for l in LINES: y = segline2(y, l, SZ) + 8
+y += 34
+for l in SUB: y = segline2(y, l, SB) + 6
+print('size', SZ, SB)
 print('bottom', y)
 im.convert('RGB').save(HERE + '/cover.jpg', quality=95)
