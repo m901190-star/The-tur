@@ -9,7 +9,7 @@ cv2.rectangle(m, (560, 1150), (760, 1650), cv2.GC_FGD, -1)
 hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV)
 teal = (hsv[:, :, 0] > 80) & (hsv[:, :, 0] < 100) & (hsv[:, :, 1] > 60); m[teal & (m != cv2.GC_FGD)] = cv2.GC_BGD
 m[:700] = cv2.GC_BGD; m[1720:] = cv2.GC_BGD
-wh = (hsv[:, :, 1] < 45) & (hsv[:, :, 2] > 190); reg = np.zeros_like(wh); reg[880:1180, 420:545] = True
+wh = (hsv[:, :, 1] < 50) & (hsv[:, :, 2] > 100); reg = np.zeros_like(wh); reg[880:1180, 420:545] = True; reg[1030:1210, 480:575] = True
 m[wh & reg] = cv2.GC_BGD                           # white backdrop letters behind the ear/neck
 m[1330:1720, 1080:] = cv2.GC_BGD                   # chopped mic stands on the right
 bg, fg = np.zeros((1, 65)), np.zeros((1, 65))
