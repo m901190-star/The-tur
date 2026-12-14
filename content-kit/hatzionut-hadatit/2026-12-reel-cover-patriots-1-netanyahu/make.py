@@ -61,8 +61,6 @@ y = boxline(y, 'על נתניהו:', 54, (255, 255, 255), NIGHT) + 26
 y = text(y, '״איש ברזל עם יכולת עמידה,', 56, 'white') + 14
 y = segline(y, [('לא נכנע', RED), ('וגם עכשיו', TEAL)], 104) + 10    # client: red marker on 'לא נכנע'
 y = segline(y, [('הוא', TEAL), ('לא נכנע״', RED)], 104) + 34
-y = text(y, '״אני גם רוצה לפרגן לליכודניקים...', 46, PALE)
-y = text(y, 'הם הוכיחו פעם אחר פעם אחר פעם', 46, PALE)
-y = text(y, 'את החושים הפוליטיים המחודדים״', 46, PALE)
+y = text(y, '״אני גם רוצה לפרגן לליכודניקים״', 52, PALE)   # client: Likud line only
 print('bottom', y)
 im.convert('RGB').save(HERE + '/cover.jpg', quality=95)
