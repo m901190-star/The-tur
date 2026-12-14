@@ -56,11 +56,12 @@ def segline(y, segs, size, fg='white'):   # one line of joined boxes, segments l
         d.rectangle((x0, y, x, y + h), fill=fill)
         cx = x - (pad if k == 0 else sp / 2) - w / 2; d.text((cx, y + h / 2 + 2), t_, font=f, fill=fg, anchor='mm', direction='rtl'); x = x0
     return y + h
-y = 960
-y = boxline(y, 'על נתניהו:', 54, (255, 255, 255), NIGHT) + 26
-y = text(y, '״איש ברזל עם יכולת עמידה,', 56, 'white') + 14
-y = segline(y, [('לא נכנע', RED), ('וגם עכשיו', TEAL)], 104) + 10    # client: red marker on 'לא נכנע'
-y = segline(y, [('הוא', TEAL), ('לא נכנע״', RED)], 104) + 34
-y = text(y, '״אני גם רוצה לפרגן לליכודניקים״', 52, PALE)   # client: Likud line only
+y = 975   # client's own wording (v4), no quote marks - a summary line, not a verbatim quote
+y = text(y, 'נתניהו הוא', 62, 'white') + 16
+y = segline(y, [('איש ברזל עם', TEAL)], 100) + 10
+y = segline(y, [('יכולת עמידה', TEAL)], 100) + 10
+y = segline(y, [('שלא נכנע', RED)], 100) + 34
+y = text(y, 'הליכודניקים הוכיחו פעם אחר פעם', 48, PALE)
+y = text(y, 'את החושים הפוליטיים המחודדים', 48, PALE)
 print('bottom', y)
 im.convert('RGB').save(HERE + '/cover.jpg', quality=95)
