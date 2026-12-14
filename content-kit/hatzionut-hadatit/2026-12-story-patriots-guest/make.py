@@ -43,18 +43,18 @@ grad[:] = np.array(GOLD2) * (1 - k) + np.array([200, 140, 40]) * k
 gs = Image.fromarray(grad.astype(np.uint8)).convert('RGBA'); gs.putalpha(sa); im.alpha_composite(gs)
 st2 = blank(); hexagram(ImageDraw.Draw(st2), CX, SY, SR + 46, 0, outline=GOLD + (90,), width=2); im.alpha_composite(st2)
 im = Image.composite(im, im0, Image.fromarray((np.clip((800 - yy) / 140, 0, 1) * 255).astype(np.uint8)))
-# --- Smotrich (client's 2nd photo, cutout2.py): graded, rim light, faded at the chest (mic out)
-cut = Image.open(HERE + '/src/smotrich_cut2.png'); s = 1150 / cut.width
-cut = cut.resize((round(cut.width * s), round(cut.height * s)), Image.LANCZOS); px, py = round(560 - 725 * s), 130
+# --- Smotrich (client's 3rd photo, cutout3.py): graded, rim light, faded at the chest
+cut = Image.open(HERE + '/src/smotrich_cut3.png'); s = .68   # client's 3rd photo (cutout3.py)
+cut = cut.resize((round(cut.width * s), round(cut.height * s)), Image.LANCZOS); px, py = round(545 - 810 * s), 105
 rgb = np.asarray(cut.convert('RGB')).astype(np.float32) / 255
 rgb = np.clip((rgb - .5) * 1.12 + .5, 0, 1); lum = rgb.mean(2, keepdims=True)
 rgb = rgb + (1 - lum) ** 2 * np.array([-.03, 0, .06]) * .8                       # cool shadows, skin kept
 a = np.asarray(cut.getchannel('A')).astype(np.float32)
 cy_ = np.arange(cut.height)[:, None]; cx_ = np.arange(cut.width)[None, :]
-fade = np.clip((900 - py - cy_) / 170, 0, 1) * np.clip((cut.width - 330 * s / .69 - cx_) / 160, 0, 1)
+fade = np.clip((890 - py - cy_) / 160, 0, 1)
 fade = np.maximum(fade, np.clip((720 - py - cy_) / 1, 0, 1) * 0)                  # head/shoulders untouched
 a = a * fade
-cut = Image.fromarray((np.dstack([rgb * 255, a])).astype(np.uint8), 'RGBA')
+cut = Image.fromarray(np.clip(np.dstack([rgb * 255, a]), 0, 255).astype(np.uint8), 'RGBA')   # clip: dark hair went <0 and wrapped to red
 lay = blank(); lay.alpha_composite(cut, (px, py))
 A = lay.getchannel('A'); rim = A.filter(ImageFilter.MaxFilter(9)); rim = ImageChops.subtract(rim, A.filter(ImageFilter.MinFilter(3)))
 rim = rim.filter(ImageFilter.GaussianBlur(10)); rl = Image.new('RGBA', (W, H), (170, 210, 255, 255)); rl.putalpha(rim.point(lambda v: int(v * .75)))
@@ -79,7 +79,7 @@ def grad_text(xy, txt, font, c1, c2, anchor='ma'):
     sh = Image.new('RGBA', (W, H), (0, 0, 0, 255)); sh.putalpha(m.point(lambda v: int(v * .8))); sh = sh.filter(ImageFilter.GaussianBlur(12))
     im.alpha_composite(sh, (0, 8)); im.alpha_composite(L); return bb
 # eyebrow with hairlines
-ef = F('HaimClassicv2FM-Bold.ttf', 46); et = 'יו״ר הציונות הדתית'; ew = d.textlength(et, font=ef, direction='rtl'); EY = 815
+ef = F('HaimClassicv2FM-Bold.ttf', 46); et = 'יו״ר הציונות הדתית'; ew = d.textlength(et, font=ef, direction='rtl'); EY = 840
 shadow_text((540, EY), et, ef, GOLD, blur=6, off=(0, 3))
 HL = blank(); hl_ = ImageDraw.Draw(HL)
 for sgn in (-1, 1):
@@ -87,7 +87,7 @@ for sgn in (-1, 1):
     for i in range(124):
         tt = i / 123; xa = x0 + (x1 - x0) * tt; hl_.line((xa, EY + 29, xa + 1, EY + 29), fill=GOLD + (int(255 * (1 - tt)),), width=3)
 im.alpha_composite(HL)
-nb = grad_text((540, 852), 'בצלאל סמוטריץ׳', F('Heebo-Black.ttf', 128), (255, 255, 255), (190, 210, 255))
+nb = grad_text((540, 877), 'בצלאל סמוטריץ׳', F('Heebo-Black.ttf', 128), (255, 255, 255), (190, 210, 255))
 shadow_text((540, nb[3] + 26), 'יתארח בתוכנית', F('HaimClassicv2FM-Bold.ttf', 62), (225, 235, 255), blur=8)
 # show logo (cut from the client's key art) with glow
 lg = Image.open(HERE + '/src/patriots_logo.png'); lw = 500; lg = lg.resize((lw, round(lg.height * lw / lg.width)), Image.LANCZOS)
