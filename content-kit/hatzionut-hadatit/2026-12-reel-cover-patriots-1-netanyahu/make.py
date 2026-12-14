@@ -1,4 +1,4 @@
-"""Reel cover 1080x1920 - Patriots interview reel 1 (Smotrich on Netanyahu + the Likud voters).
+"""Reel cover 1080x1920 - Patriots interview reel 1 (Smotrich on Netanyahu + the Likud voters). v2: first-person lines + 14/show logos.
 Same structure as the Knesset reel covers (tag / small quote / teal hero boxes / closing quote, grid-safe band 285-1635),
 over the Patriots sunburst with the client's studio portrait (story cutout3). Text = exact words from the reel
 (vidIQ word-timed transcript, ../2026-12-reels-patriots-interview)."""
@@ -38,11 +38,19 @@ def text(y, s_, size, fill):
 def boxline(y, s_, size, fill, fg):
     f = F(size); tw = d.textlength(s_, font=f, direction='rtl'); bb = f.getbbox('נכנע', direction='rtl'); h = bb[3] - bb[1] + int(size * .42)
     d.rectangle((C - tw / 2 - 26, y, C + tw / 2 + 26, y + h), fill=fill); d.text((C, y + h / 2 + 2), s_, font=f, fill=fg, anchor='mm', direction='rtl'); return y + h
+# client: first person (Smotrich's own 'I' lines), + Channel 14 / show logos
+L14 = 130; l14 = Image.open(SRC + 'logo14.webp').convert('RGBA').resize((L14, L14), Image.LANCZOS)
+lg = Image.open(SRC + 'patriots_logo.png'); lw = 255; lg = lg.resize((lw, round(lg.height * lw / lg.width)), Image.LANCZOS)
+LY = 300   # inside the 4:5 grid crop (285-1635)
+for img, x, y0 in ((l14, 46, LY + (lg.height - L14) // 2), (lg, W - lw - 22, LY)):
+    sd = blank(); s0 = Image.new('RGBA', img.size, (0, 0, 30, 190)); s0.putalpha(img.getchannel('A')); sd.alpha_composite(s0, (x + 5, y0 + 12))
+    im.alpha_composite(sd.filter(ImageFilter.GaussianBlur(10))); im.alpha_composite(img, (x, y0))
+d = ImageDraw.Draw(im)
 y = 1000
-y = boxline(y, 'על נתניהו:', 54, (255, 255, 255), NIGHT) + 26
-y = text(y, '״איש ברזל עם יכולת עמידה,', 56, 'white') + 14
-y = boxline(y, 'לא נכנע וגם עכשיו', 104, TEAL, 'white') + 10
-y = boxline(y, 'הוא לא נכנע״', 104, TEAL, 'white') + 34
+y = boxline(y, 'לנתניהו:', 54, (255, 255, 255), NIGHT) + 26
+y = text(y, '״אני רוצה לשלוח חיזוק גדול...', 56, 'white') + 14
+y = boxline(y, 'למנהיג', 104, TEAL, 'white') + 10
+y = boxline(y, 'המחנה הלאומי״', 104, TEAL, 'white') + 34
 y = text(y, '״אני גם רוצה לפרגן', 50, PALE)
 y = text(y, 'לליכודניקים״', 50, PALE)
 print('bottom', y)
