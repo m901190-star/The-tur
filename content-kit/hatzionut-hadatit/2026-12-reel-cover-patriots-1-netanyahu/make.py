@@ -56,12 +56,15 @@ def segline(y, segs, size, fg='white'):   # one line of joined boxes, segments l
         d.rectangle((x0, y, x, y + h), fill=fill)
         cx = x - (pad if k == 0 else sp / 2) - w / 2; d.text((cx, y + h / 2 + 2), t_, font=f, fill=fg, anchor='mm', direction='rtl'); x = x0
     return y + h
-y = 975   # client's own wording (v4), no quote marks - a summary line, not a verbatim quote
+y = 965   # client's own wording, no quote marks - a summary line, not a verbatim quote
+def fit(t_, size, maxw=990):
+    while d.textlength(t_, font=F(size), direction='rtl') + 52 > maxw: size -= 2
+    return size
 y = text(y, 'נתניהו הוא', 62, 'white') + 16
-y = segline(y, [('איש ברזל עם', TEAL)], 100) + 10
-y = segline(y, [('יכולת עמידה', TEAL)], 100) + 10
-y = segline(y, [('שלא נכנע', RED)], 100) + 34
-y = text(y, 'הליכודניקים הוכיחו פעם אחר פעם', 48, PALE)
-y = text(y, 'את החושים הפוליטיים המחודדים', 48, PALE)
+y = segline(y, [('איש ברזל עם יכולת עמידה', TEAL)], fit('איש ברזל עם יכולת עמידה', 100)) + 10
+y = segline(y, [('שלא נכנע', RED)], 100) + 44
+y = segline(y, [('הליכודניקים', (255, 255, 255))], 76, fg=NIGHT) + 18     # client: make the Likud voters stand out
+y = text(y, 'הוכיחו פעם אחר פעם', 50, PALE)
+y = text(y, 'את החושים הפוליטיים המחודדים', 50, PALE)
 print('bottom', y)
 im.convert('RGB').save(HERE + '/cover.jpg', quality=95)
