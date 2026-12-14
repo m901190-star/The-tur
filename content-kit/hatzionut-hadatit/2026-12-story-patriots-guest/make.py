@@ -27,13 +27,13 @@ vg = Image.new('RGBA', (W, H), (0, 0, 0, 0)); vd = ImageDraw.Draw(vg)
 for y in range(H): vd.line((0, y, W, y), fill=NAVY + (int(200 * min(1, max(0, (y - 650) / 450)) ** 1.2),))
 im.alpha_composite(vg)
 # Smotrich
-cut = Image.open(HERE + '/src/smotrich_cut.png'); s = 1150 / cut.width
+cut = Image.open(HERE + '/src/smotrich_cut2.png'); s = 800 / cut.width   # client's 2nd photo (cutout2.py)
 cut = cut.resize((round(cut.width * s), round(cut.height * s)), Image.LANCZOS)
 al = np.asarray(cut.getchannel('A')).astype(np.float32); yy = np.arange(cut.height)[:, None]
-xx = np.arange(cut.width)[None, :]; fx = 640 * s
-al *= np.clip((680 - yy) / 170, 0, 1) * np.clip((1 - np.hypot((xx - fx) / 330, (yy - 330) / 500)) / .4, 0, 1)   # soft oval: no hard shoulder/mic edges
+xx = np.arange(cut.width)[None, :]; fx = 605 * s
+al *= np.clip((640 - yy) / 170, 0, 1) * np.clip((1 - np.hypot((xx - fx) / 520, (yy - 300) / 600)) / .3, 0, 1)   # mic below ~560 faded out   # soft oval: no hard shoulder/mic edges
 cut.putalpha(Image.fromarray(al.astype(np.uint8)))
-cx = round(W / 2 - 640 * s); im.alpha_composite(cut, (cx, 60))
+cx = round(W / 2 - 605 * s); im.alpha_composite(cut, (cx, 95))
 d = ImageDraw.Draw(im); R = W // 2
 def ctext(t, y, size, col='white'):
     f = F(size); d.text((R + 4, y + 5), t, font=f, fill=(0, 0, 0, 200), anchor='ma', direction='rtl'); d.text((R, y), t, font=f, fill=col, anchor='ma', direction='rtl')
