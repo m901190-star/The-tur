@@ -59,8 +59,8 @@ def segline(y, segs, size, fg='white'):   # one line of joined boxes, segments l
 y = 975   # words from reel 3 (vidIQ transcript); client dropped 'הזה'
 y = text(y, 'העולם הצבוע', 62, 'white') + 16
 y = segline(y, [('אוהב אותנו', TEAL)], 100) + 10
-y = segline(y, [('כשאנחנו', TEAL)], 100) + 10
-y = segline(y, [('חלשים', RED)], 100) + 34
+y = segline(y, [('חלשים, כנועים', RED)], 100) + 10   # client: 'הוא אוהב אותנו חלשים, כנועים ומוכים'
+y = segline(y, [('ומוכים', RED)], 100) + 34
 y = text(y, 'אי אפשר לגנוב את המדינה', 48, PALE)
 y = text(y, 'מהעם לאורך זמן', 48, PALE)
 print('bottom', y)
