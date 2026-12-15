@@ -6,9 +6,19 @@ HERE = os.path.dirname(os.path.abspath(__file__)); FD = HERE + '/../../fonts/'
 W, H = 1280, 720; NIGHT, TEAL, RED = (10, 26, 30), (80, 146, 153), (200, 32, 40)
 def F(s): return ImageFont.truetype(FD + 'HaimClassicv2FM-Bold.ttf', s, layout_engine=ImageFont.Layout.RAQM)
 def blank(): return Image.new('RGBA', (W, H), (0, 0, 0, 0))
-fr = Image.open(HERE + '/frame.png').convert('RGB'); g = .9
-fr = fr.resize((round(1920 * g), round(1080 * g)), Image.LANCZOS)
-im = Image.new('RGBA', (W, H), NIGHT + (255,)); im.paste(fr, (round(940 - 1020 * g), round(-60 * g)))
+from PIL import ImageChops
+fr = Image.open(HERE + '/frame.png').convert('RGB')                 # v2: the speech set (flag + posters, without him) as a soft background
+L = fr.crop((0, 0, 760, 1080)); bgf = Image.new('RGB', (1520, 1080)); bgf.paste(L, (0, 0)); bgf.paste(L.transpose(Image.FLIP_LEFT_RIGHT), (760, 0))
+bgf = bgf.resize((round(1520 * 720 / 1080), 720), Image.LANCZOS).filter(ImageFilter.GaussianBlur(12))
+im = Image.new('RGBA', (W, H), NIGHT + (255,)); im.paste(bgf, (W - bgf.width, 0))
+dk = Image.new('RGBA', (W, H), NIGHT + (255,)); dk.putalpha(110); im.alpha_composite(dk)
+# client's studio portrait (approved in the Patriots story) instead of a mid-speech video frame
+cut = Image.open(HERE + '/../2026-12-story-patriots-guest/src/smotrich_cut3.png'); s = .62
+cut = cut.resize((round(cut.width * s), round(cut.height * s)), Image.LANCZOS); px, py = round(950 - 810 * s), 40
+lay = blank(); lay.alpha_composite(cut, (px, py)); A = lay.getchannel('A')
+sh = Image.new('RGBA', (W, H), (0, 0, 0, 255)); sh.putalpha(A.point(lambda v: int(v * .55))); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(22)))
+ring = ImageChops.subtract(A.filter(ImageFilter.MaxFilter(9)), A).filter(ImageFilter.GaussianBlur(8))
+rl = Image.new('RGBA', (W, H), (215, 240, 242, 255)); rl.putalpha(ring.point(lambda v: int(v * .7))); im.alpha_composite(rl); im.alpha_composite(lay)
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 t = np.clip((760 - xx) / 300, 0, 1) ** 1.2 * .96                      # night panel on the left, soft edge into the photo
 t = np.maximum(t, np.clip((yy - 560) / 160, 0, 1) * .35)
