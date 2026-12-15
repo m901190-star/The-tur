@@ -56,8 +56,8 @@ def segline(y, segs, size, fg='white'):   # one line of joined boxes, segments l
         d.rectangle((x0, y, x, y + h), fill=fill)
         cx = x - (pad if k == 0 else sp / 2) - w / 2; d.text((cx, y + h / 2 + 2), t_, font=f, fill=fg, anchor='mm', direction='rtl'); x = x0
     return y + h
-y = 975   # exact words from reel 3 (vidIQ transcript)
-y = text(y, 'העולם הצבוע הזה', 62, 'white') + 16
+y = 975   # words from reel 3 (vidIQ transcript); client dropped 'הזה'
+y = text(y, 'העולם הצבוע', 62, 'white') + 16
 y = segline(y, [('אוהב אותנו', TEAL)], 100) + 10
 y = segline(y, [('כשאנחנו', TEAL)], 100) + 10
 y = segline(y, [('חלשים', RED)], 100) + 34
