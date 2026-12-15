@@ -19,7 +19,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 def t(s): h, m, r = s.split(':'); sec, ms = r.split(','); return f'{int(h)}:{m}:{sec}.{ms[:2]}'
 ev = []
 for b in open('smotrich-speech-clean.srt', encoding='utf-8').read().strip().split('\n\n'):
-    l = b.split('\n'); a, c = l[1].split(' --> '); ev.append(f'Dialogue: 0,{t(a)},{t(c)},S,,0,0,0,,{l[2]}')
+    l = b.split('\n'); a, c = l[1].split(' --> '); ev.append(f'Dialogue: 0,{t(a)},{t(c)},S,,0,0,0,,\u202b{l[2]}\u202c')
 open('src/subs.ass', 'w', encoding='utf-8').write(hdr + '\n'.join(ev) + '\n')
 vf = f"ass=src/subs.ass:fontsdir={FD}"
 if len(sys.argv) > 1:   # preview frame at given second
