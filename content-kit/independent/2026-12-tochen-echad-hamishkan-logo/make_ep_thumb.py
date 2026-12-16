@@ -16,6 +16,14 @@ def text_img(s, size, font=FONT, sx=SX):
 def build(num, lines, base=HERE + '/final/hamishkan-ep12-thumb.jpg'):
     out = Image.open(base).convert('RGB'); d = ImageDraw.Draw(out)
     CX, BOXH, PADX = 762, 146, 30; tops = (979, 1156)                # photo area is x 115..1410
+    from glyph_title import library, render, BASE, DESC
+    G = library()
+    if all(ch in G or ch == ' ' for l in lines for ch in l):          # original cover typeface, letter by letter
+        for top, l in zip(tops, lines):
+            m, rows = render(l, G); h = BOXH + (12 if m.getbbox()[3] > BASE + 4 else 0)
+            w = max(m.width + 60, 800); d.rectangle((CX - w // 2, top, CX + w // 2, top + h), fill='white')
+            out.paste(Image.new('RGB', m.size, BLUE), (CX - m.width // 2, top + 6), m)
+        return badge(out, d, num)
     size = 176; ims = [text_img(l, size) for l in lines]
     while max(i.width for i in ims) + 2 * PADX > 1250 or max(i.height for i in ims) > 138: size -= 4; ims = [text_img(l, size) for l in lines]
     ims = [i.resize((i.width, i.height)) for i in ims]
@@ -23,6 +31,9 @@ def build(num, lines, base=HERE + '/final/hamishkan-ep12-thumb.jpg'):
         w = max(m.width + 2 * PADX, 800)                               # always wide enough to cover the old boxes (350..1132)
         d.rectangle((CX - w // 2, top, CX + w // 2, top + BOXH), fill='white')
         out.paste(Image.new('RGB', m.size, BLUE), (CX - m.width // 2, top + (BOXH - m.height) // 2), m)
+    return badge(out, d, num)
+
+def badge(out, d, num):
     # episode badge: white disc (49..191, 149..290) with the number
     d.ellipse((49, 149, 191, 290), fill='white'); n = text_img(str(num), 118, HERE + '/../../fonts/Heebo-Black.ttf', .72)
     out.paste(Image.new('RGB', n.size, BLUE), (120 - n.width // 2, 219 - n.height // 2), n)
