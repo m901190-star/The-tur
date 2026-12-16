@@ -113,7 +113,7 @@ def stamp():
     im.putalpha(Image.fromarray(a.astype(np.uint8)))
     return im.rotate(14, Image.BICUBIC, expand=True)
 
-SLIP_T, STAMP_DT = 9.6, 0.8  # seconds into the single
+SLIP_T = 2.9  # seconds into the single: the ג slip pops up under the text
 def gimel_slip():
     w, h = 700, 880; m = 50; im = Image.new('RGBA', (w + 2 * m, h + 2 * m), (0, 0, 0, 0))
     sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rectangle((m + 12, m + 20, m + w + 12, m + h + 20), fill=(0, 0, 0, 150))
@@ -129,7 +129,7 @@ def gimel_slip():
 BALLOTS = [ballot(*m) for m in MKS]
 ROT = [-4, 3.5, -2]
 STAMP = stamp()
-SLIP = gimel_slip(); STAMP2 = STAMP
+SLIP = gimel_slip()
 CLOSER_BG = C.bg()
 HEAD1 = layer_text('ההצבעה על ביטול', F(96)); HEAD2 = layer_text('פיצול תפקיד היועמ״שית', F(96))
 WHO = slant_layer('ומי הצביע בעד?', 92)
@@ -187,7 +187,7 @@ def frame(t):
         d.rectangle((x0 - 6, y0 - 6, x1 + 5, y1 + 5), outline=(255, 255, 255, int(255 * k)), width=6)
         text_rtl(d, (W / 2, 290), 'תוצאות ההצבעה', F(64), PALE)
         paste_c(im, CREDIT, W - 140, y1 + 40)
-        tc = T_C + 1.0
+        tc = T_C + 0.6  # "בעד 59, נגד 40" starts ~0.6s into the read-out
         if t > tc:
             n_for = int(round(59 * ease((t - tc) / 1.0))); n_ag = int(round(40 * ease((t - tc) / 1.0))); fn = F(230, 'Heebo-Black.ttf')
             d.text((W * .70, 1040), str(n_for), font=fn, fill=RED, anchor='mm'); text_rtl(d, (W * .70, 1210), 'בעד', F(80), RED)
@@ -201,20 +201,14 @@ def frame(t):
     u = t - T_D; im = CLOSER_BG.copy()
     beats = [3.65, 6.05, 7.6]
     pulse = 1 + max([.035 * max(0, 1 - (u - b) / .25) for b in beats if u >= b] + [0])
-    out = 1 - ease((u - SLIP_T + .2) / .2)  # card leaves just before the slip
-    if u > .1 and out > 0:
-        k = back((u - .1) / .28); paste_c(im, CL_BOX, W / 2, 690, scale=(1.5 - .5 * k) * pulse * (.6 + .4 * out), alpha=min(1, (u - .1) / .1) * out)
-    if u > 1.25 and out > 0:
-        k = ease((u - 1.25) / .35); paste_c(im, CL1, W / 2, 900 + 60 * (1 - k), alpha=k * out, scale=pulse * (.6 + .4 * out))
-    if u > 2.0 and out > 0:
-        k = back((u - 2.0) / .3); paste_c(im, CL2, W / 2, 1110, scale=(.7 + .3 * k) * pulse * (.6 + .4 * out), alpha=min(1, (u - 2.0) / .1) * out)
-    if u > SLIP_T:  # their real closer ends on the ג ballot slip; ours gets the stamp
-        k = back((u - SLIP_T) / .35); slip = SLIP.copy()
-        if u > SLIP_T + STAMP_DT:
-            s_ = (u - SLIP_T - STAMP_DT) / .12; sc = 1.0 if s_ >= 1 else 2.3 - 1.3 * ease(s_)
-            st = STAMP2 if sc == 1.0 else STAMP2.resize((int(STAMP2.width * sc), int(STAMP2.height * sc)), Image.BICUBIC)
-            slip.alpha_composite(st, (int(slip.width * .70 - st.width / 2), int(slip.height * .50 - st.height / 2)))
-        paste_c(im, slip, W / 2, 940, scale=.55 + .45 * k, alpha=min(1, (u - SLIP_T) / .1), rot=4)
+    if u > .1:
+        k = back((u - .1) / .28); paste_c(im, CL_BOX, W / 2, 560, scale=(1.5 - .5 * k) * pulse, alpha=min(1, (u - .1) / .1))
+    if u > 1.25:
+        k = ease((u - 1.25) / .35); paste_c(im, CL1, W / 2, 770 + 60 * (1 - k), alpha=k, scale=pulse)
+    if u > 2.0:
+        k = back((u - 2.0) / .3); paste_c(im, CL2, W / 2, 980, scale=(.7 + .3 * k) * pulse, alpha=min(1, (u - 2.0) / .1))
+    if u > SLIP_T:  # like their closer: the ג ballot slip pops up underneath
+        k = back((u - SLIP_T) / .35); paste_c(im, SLIP, W / 2, 1530 + 120 * (1 - min(1, (u - SLIP_T) / .35)), scale=(.3 + .2 * k) * pulse, alpha=min(1, (u - SLIP_T) / .12), rot=4)
     if u > DUR - T_D - .7:  # fade out
         im.alpha_composite(Image.new('RGBA', (W, H), (0, 0, 0, int(255 * min(1, (u - (DUR - T_D - .7)) / .6)))))
     return im
@@ -226,8 +220,6 @@ def thumps(path):
         t0 = int((T_B + STEP * i + .85) * sr); L = int(.35 * sr); tt = np.arange(L) / sr
         hit = .9 * np.sin(2 * np.pi * (55 + 60 * np.exp(-tt * 30)) * tt) * np.exp(-tt * 11) + .35 * rng.normal(0, 1, L) * np.exp(-tt * 70)
         x[t0:t0 + L] += hit[:max(0, min(L, n - t0))]
-    t0 = int((T_D + SLIP_T + STAMP_DT) * sr); L = int(.35 * sr); tt = np.arange(L) / sr
-    x[t0:t0 + L] += .9 * np.sin(2 * np.pi * (55 + 60 * np.exp(-tt * 30)) * tt) * np.exp(-tt * 11) + .35 * rng.normal(0, 1, L) * np.exp(-tt * 70)
     for t_ in (T_B + STEP * i for i in range(len(MKS))):  # paper landing swish
         t0 = int((t_ + .3) * sr); L = int(.18 * sr); tt = np.arange(L) / sr
         x[t0:t0 + L] += .12 * rng.normal(0, 1, L) * np.exp(-tt * 25)
