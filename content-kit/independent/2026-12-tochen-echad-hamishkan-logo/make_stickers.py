@@ -57,8 +57,8 @@ def place(t, st, cx, by, width, angle):
 
 if __name__ == '__main__':
     a, b = load('cut-a.png'), load('cut-b.png')
-    base = fc.yt(); cx = 755 + (base.width - 755) // 2          # centre of the Knesset panel
-    va = base.copy(); H = base.height; place(va, diecut(a), cx - 480, H + 90, 1080, 3); place(va, diecut(b), cx + 480, H + 90, 1080, -3)   # rising from the bottom edge, so the flat cut is off-screen   # facing each other, as in the studio
+    base = fc.yt(); cx = fc.VCX                                     # centre of the visible screen window
+    va = base.copy(); H = fc.VIS[3]; place(va, diecut(a), cx - 480, H + 90, 1080, 3); place(va, diecut(b), cx + 480, H + 90, 1080, -3)   # rising from the bottom of the visible screen, so the flat cut is off-screen   # facing each other, as in the studio
     vb = base.copy(); place(vb, roundst(a), cx - 430, 4560, 880, 4); place(vb, roundst(b), cx + 430, 4520, 880, -4)
     for v, n in ((va, 'A-diecut'), (vb, 'B-round')):
         v.rotate(-90, expand=True).save(F + f'option-stickers-{n}-youtube-template.png')

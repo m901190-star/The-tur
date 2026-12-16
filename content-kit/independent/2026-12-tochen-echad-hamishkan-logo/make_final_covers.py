@@ -27,19 +27,21 @@ def sub_mask(img, box):
     a = np.array(img.convert('RGB'))[box[1]:box[3], box[0]:box[2]].min(axis=2).astype(np.float32)
     return Image.fromarray(np.clip((a - 150) / (225 - 150) * 255, 0, 255).astype(np.uint8))
 
-def yt():
+# Studio screen: measured from the client's photo of the screen (src/studio/screen-photo.jpg), the screen shows only
+# about x 583..2953, y 337..4275 of the upright template. Everything is laid out inside that window.
+VIS = (600, 350, 2953, 4270); VCX = (VIS[0] + VIS[2]) // 2
+
+def yt(logo_w=1500, logo_top=880):
     t = Image.open(HERE + '/src/yt-template.png').convert('RGBA').rotate(90, expand=True)
     t = mc.erase(t, (1120, 1640, 2760, 2250), grow=19, mode='colour')
     sub_box = (1100, 2250, 2800, 2560); sub = t.crop(sub_box); sm = sub_mask(t, sub_box)
-    X0, Y0 = 755, 1150; W, H = t.width - X0, t.height - Y0
-    new = knesset(W, H).convert('RGBA'); fade = Image.new('L', new.size); d = ImageDraw.Draw(fade)
-    for y in range(H): d.line((0, y, W, y), fill=int(255 * min(1, y / 250)))
-    a = t.split()[3]; base = t.crop((X0, Y0, t.width, t.height)); t.paste(Image.composite(new, base, fade), (X0, Y0))
-    a.paste(Image.composite(Image.new('L', new.size, 255), a.crop((X0, Y0, t.width, t.height)), fade), (X0, Y0)); t.putalpha(a)
-    lg = mc.fit(Image.open(WHITE), 1560); lx = 2742 - lg.width; t.alpha_composite(lg, (lx, 2236 - lg.height))
-    b = sm.getbbox(); sub_c = sub_box[0] + (b[0] + b[2]) / 2; logo_c = lx + lg.width / 2   # centre the guests line under the logo
-    t.paste(sub, (sub_box[0] + round(logo_c - sub_c), sub_box[1]), sm)
-    return t
+    W, H = t.size                                        # full-bleed Knesset: one sky colour all the way to the top
+    s = max(2 * VCX / KB.width, H / KB.height) * 1.01; im = KB.resize((round(KB.width * s), round(KB.height * s)), Image.LANCZOS)
+    x = im.width // 2 - VCX; y = min(im.height - H, int(im.height * .98) - H); out = im.crop((x, y, x + W, y + H)).convert('RGBA')
+    lg = mc.fit(Image.open(WHITE), logo_w); lx = VCX - lg.width // 2; out.alpha_composite(lg, (lx, logo_top))
+    b = sm.getbbox(); sy = logo_top + lg.height + 40 - b[1]
+    out.paste(sub, (round(VCX - (b[0] + b[2]) / 2), sy), sm)
+    return out
 
 if __name__ == '__main__':
     thumb().save(F + 'hamishkan-ep12-thumb.jpg', quality=93)
