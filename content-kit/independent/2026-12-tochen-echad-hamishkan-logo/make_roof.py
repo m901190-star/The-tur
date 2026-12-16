@@ -16,13 +16,13 @@ def wide_roof(width, s):
     out.alpha_composite(left, (0, 0)); out.alpha_composite(mid.resize((W - 124, h), Image.LANCZOS), (62, 0)); out.alpha_composite(right, (W - 62, 0))
     return out.resize((width, round(h * s)), Image.LANCZOS)
 
-def build(letter_col, shadow):
+def build(letter_col, shadow, refined=False):
     size, ms = letters_mask(); kb = ms[KEY].getbbox()
     allm = Image.new('L', size)
     for m in ms: allm = ImageChops.lighter(allm, m)
     mb = ms[1].getbbox(); top, base = mb[1], mb[3]; LH = base - top          # height of a regular letter (מ), not the ן descender
     bw = int((kb[2] - kb[0]) * 1.12); s = bw / (756 - 80)                    # body x-range in the art is 80..756
-    g = (bw - (kb[2] - kb[0])) // 2 + int(FS * .04)
+    g = (bw - (kb[2] - kb[0])) // 2 + int(FS * (.015 if refined else .04))
     ms = [ImageChops.offset(m, g if i < KEY else -g if i > KEY else 0, 0) for i, m in enumerate(ms)]
     others = Image.new('L', size)
     for i, m in enumerate(ms):
@@ -46,13 +46,36 @@ def build(letter_col, shadow):
         a = oth.copy(); tmp = Image.new('RGBA', (W, H)); tmp.alpha_composite(shin, (sx, shin_y)); tmp.alpha_composite(roof, (x0, roof_y))
         a = ImageChops.lighter(a, tmp.split()[3]).filter(ImageFilter.GaussianBlur(FS * .03)).point(lambda v: v * 140 // 255)
         sl = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sl.putalpha(a); im.alpha_composite(sl, (int(FS * .035), int(FS * .045)))
-    lay = Image.new('RGBA', (W, H), letter_col + (255,)); lay.putalpha(oth); im.alpha_composite(lay)
+    lay = Image.new('RGBA', (W, H), letter_col + (255,))
+    if refined:   # light from the roof: warm at the top of the letters, cooler at the foot
+        from PIL import ImageDraw
+        gd = ImageDraw.Draw(lay); t0, t1 = ltop, ltop + LH
+        for yy in range(0, H):
+            f = min(1, max(0, (yy - t0) / LH))
+            if letter_col == (255, 255, 255):
+                c = (255, int(238 + 17 * min(1, f * 2.5)), int(205 + 50 * min(1, f * 2.5))) if f < .4 else tuple(int(255 - 22 * (f - .4) / .6) for _ in range(3))
+            else:
+                c = tuple(min(255, int(v + 40 * max(0, .35 - f))) for v in letter_col)
+            gd.line((0, yy, W, yy), fill=c + (255,))
+    lay.putalpha(oth); im.alpha_composite(lay)
     im.alpha_composite(roof, (x0, roof_y))
+    if refined:   # a soft downlight over every letter, not only over the ש
+        from PIL import ImageDraw
+        glow = Image.new('L', (W, H)); gd = ImageDraw.Draw(glow); yb = roof_y + roof.height
+        for i, m in enumerate(ms):
+            if i == KEY: continue
+            b = m.getbbox(); cx = (b[0] + b[2]) // 2; r = int(FS * .17)
+            gd.ellipse((cx - r * 1.4, yb - r * .5, cx + r * 1.4, yb + r * .6), fill=200)
+        glow = glow.filter(ImageFilter.GaussianBlur(FS * .06))
+        gl = Image.new('RGBA', (W, H), (255, 200, 120, 0)); gl.putalpha(glow.point(lambda v: v * 170 // 255)); im.alpha_composite(gl)
+        im.alpha_composite(roof, (x0, roof_y))
     im.alpha_composite(shin, (sx, shin_y))
     fx = (x0 + x1) // 2 - flag.width // 2; im.alpha_composite(flag, (fx, roof_y - flag.height + int(4 * s)))
     return im.crop(im.getbbox())
 
 if __name__ == '__main__':
+    import sys
+    ref = '--refined' in sys.argv; out = HERE + ('/options/refined-logo-{}.png' if ref else '/hamishkan-logo-{}.png')
     for name, col, sh in [('white', (255, 255, 255), True), ('navy', (19, 42, 74), False)]:
-        im = build(col, sh); im = im.resize((2400, round(im.height * 2400 / im.width)), Image.LANCZOS); im.save(HERE + f'/hamishkan-logo-{name}.png')
+        im = build(col, sh, ref); im = im.resize((2400, round(im.height * 2400 / im.width)), Image.LANCZOS); im.save(out.format(name))
     print('ok')
