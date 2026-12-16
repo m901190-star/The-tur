@@ -10,7 +10,9 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import closer as C
 FD = HERE + '/../../fonts/'
 W, H, FPS = 1080, 1920, 30
-def GF(s): return ImageFont.truetype('/usr/share/fonts/truetype/freefont/FreeSerifBold.ttf', s, layout_engine=ImageFont.Layout.RAQM)
+def FRL(s, wght):  # Frank Ruhl Libre (variable) - the serif of UTJ's real ballot slip
+    f = ImageFont.truetype(FD + 'FrankRuhlLibre-VF.ttf', s, layout_engine=ImageFont.Layout.RAQM); f.set_variation_by_axes([wght]); return f
+def GF(s): return FRL(s, 900)
 def F(s, f='HaimClassicv2FM-Bold.ttf'): return ImageFont.truetype(FD + f, s, layout_engine=ImageFont.Layout.RAQM)
 RED = (226, 30, 36); INK = (190, 22, 30); PAPER = (246, 243, 234); PALE = (173, 213, 217); GREEN = (40, 190, 90)
 
@@ -116,10 +118,8 @@ def gimel_slip():
     sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rectangle((m + 12, m + 20, m + w + 12, m + h + 20), fill=(0, 0, 0, 150))
     im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(18)))
     d = ImageDraw.Draw(im); d.rectangle((m, m, m + w, m + h), fill=(252, 252, 250))
-    SER = '/usr/share/fonts/truetype/freefont/'
-    gf = ImageFont.truetype(SER + 'FreeSerifBold.ttf', 560, layout_engine=ImageFont.Layout.RAQM)
-    tf = ImageFont.truetype(SER + 'FreeSerif.ttf', 50, layout_engine=ImageFont.Layout.RAQM)
-    d.text((m + w / 2, m + 340), 'ג', font=gf, fill=(24, 24, 24), anchor='mm', direction='rtl', stroke_width=9, stroke_fill=(24, 24, 24))
+    gf = FRL(600, 900); tf = ImageFont.truetype('/usr/share/fonts/truetype/freefont/FreeSans.ttf', 50, layout_engine=ImageFont.Layout.RAQM)
+    d.text((m + w / 2, m + 340), 'ג', font=gf, fill=(24, 24, 24), anchor='mm', direction='rtl')
     text_rtl(d, (m + w / 2, m + 700), 'יהדות התורה והשבת', tf, (24, 24, 24))
     text_rtl(d, (m + w / 2, m + 770), 'אגודת ישראל - דגל התורה', tf, (24, 24, 24))
     return im
@@ -212,7 +212,7 @@ def frame(t):
         if u > SLIP_T + STAMP_DT:
             s_ = (u - SLIP_T - STAMP_DT) / .12; sc = 1.0 if s_ >= 1 else 2.3 - 1.3 * ease(s_)
             st = STAMP2 if sc == 1.0 else STAMP2.resize((int(STAMP2.width * sc), int(STAMP2.height * sc)), Image.BICUBIC)
-            slip.alpha_composite(st, (int(slip.width * .70 - st.width / 2), int(slip.height * .62 - st.height / 2)))
+            slip.alpha_composite(st, (int(slip.width * .70 - st.width / 2), int(slip.height * .50 - st.height / 2)))
         paste_c(im, slip, W / 2, 940, scale=.55 + .45 * k, alpha=min(1, (u - SLIP_T) / .1), rot=4)
     if u > DUR - T_D - .7:  # fade out
         im.alpha_composite(Image.new('RGBA', (W, H), (0, 0, 0, int(255 * min(1, (u - (DUR - T_D - .7)) / .6)))))
