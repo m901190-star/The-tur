@@ -36,7 +36,7 @@ def wrap(d, text, f, maxw):
         else: line = t
     return out + [line]
 def stxt(d, xy, t, f, fill='white', anchor='ra'):
-    d.text((xy[0] + 4, xy[1] + 6), t, font=f, fill=(0, 0, 0, 190), anchor=anchor, direction='rtl'); d.text(xy, t, font=f, fill=fill, anchor=anchor, direction='rtl')
+    d.text((xy[0] + 4, xy[1] + 6), t, font=f, fill=(0, 0, 0, 220), anchor=anchor, direction='rtl'); d.text(xy, t, font=f, fill=fill, anchor=anchor, direction='rtl')
 def head(d, y, text, size, maxw=W - 160, lh=None, fill='white'):
     f = F(size); lh = lh or int(size * 1.02)
     for l in wrap(d, text, f, maxw): stxt(d, (R, y), l, f, fill); y += lh
@@ -56,6 +56,20 @@ def ghost(im, txt, size, xy, anchor='la', a=38):
 def save(im, k):
     foot(im, k - 1); im.convert('RGB').save(f'{HERE}/slide-{k}.jpg', quality=95); return im
 
+def art(k, top_dark=900, bottom=1080):
+    """full-bleed AI illustration ai/k.png, dark gradient on top (text) and bottom (footer), marked 'איור AI'"""
+    from PIL import ImageOps
+    im = ImageOps.fit(Image.open(f'{HERE}/ai/{k}.png').convert('RGB'), (W, H), Image.LANCZOS)
+    im = ImageEnhance.Color(im).enhance(1.1).convert('RGBA')
+    g = Image.new('RGBA', (W, H)); gd = ImageDraw.Draw(g)
+    for y in range(H):
+        a = (150 + 50 * max(0, 1 - y / 500)) if y < top_dark - 280 else 150 * max(0, 1 - (y - top_dark + 280) / 380)
+        b = 225 * max(0, (y - bottom) / (H - bottom)) ** 1.3 if y > bottom else 0
+        gd.line((0, y, W, y), fill=NIGHT + (int(min(250, a + b)),))
+    im.alpha_composite(g)
+    ImageDraw.Draw(im).text((80, H - 140), 'איור AI', font=ImageFont.truetype(KIT + '/fonts/SecularOne-Regular.ttf', 24, layout_engine=ImageFont.Layout.RAQM), fill=(200, 210, 225), anchor='ls', direction='rtl')
+    return im
+
 out = []
 # 1 - cover: photo on top, quote below
 src = Image.open(HERE + '/photo-ir-hanadlan.jpg').convert('RGB')  # Ganz at the conference (sent by the client)
@@ -73,7 +87,7 @@ head(d, 860, '״לא ניתן לכם להחזיר את יהודה ושומרון
 out.append(save(im, 1))
 
 # 2 - the first test: 2,688
-im = background(); ghost(im, '2,688', 520, (W // 2, 700), 'mm', 22); d = ImageDraw.Draw(im)
+im = art(2, 1120); d = ImageDraw.Draw(im)
 label(d, 110, 'המבחן הראשון של הממשלה החדשה')
 stxt(d, (R, 215), '2,688', F(300), GOLD)
 stxt(d, (R, 520), 'יחידות דיור', F(130))
@@ -82,7 +96,7 @@ bars(d, 790, '״ממש ברגעים אלו עומדת הממשלה החדשה ב
 out.append(save(im, 2))
 
 # 3 - not asking for favours
-im = background(); ghost(im, '״', 900, (60, 80), 'la', 30); d = ImageDraw.Draw(im)
+im = art(3, 1180); d = ImageDraw.Draw(im)
 label(d, 110, 'לממשלה החדשה')
 y = head(d, 210, '״אנחנו לא מבקשים מהממשלה החדשה טובות״', 116, lh=118)
 y = bars(d, y + 40, '״תושבי יהודה ושומרון משרתים בצבא, משלמים מיסים ונושאים באחריות הלאומית כמו כל אזרח אחר במדינת ישראל.')
@@ -90,21 +104,21 @@ stxt(d, (R, y + 30), 'מגיעות להם אותן זכויות״', F(84), GOLD)
 out.append(save(im, 3))
 
 # 4 - demand
-im = background(); ghost(im, '״', 900, (60, 80), 'la', 30); d = ImageDraw.Draw(im)
+im = art(4, 1300); d = ImageDraw.Draw(im)
 label(d, 110, 'תנופת הבנייה')
 y = bars(d, 220, '״ביישובים החדשים שהקמנו נרשמים ביקושים אדירים, ביישובים הוותיקים ישנן רשימות המתנה ארוכות וצעירים מכל רחבי הארץ מבקשים להגיע.')
 y = head(d, y + 50, 'האתגר שלנו היום הוא לא להביא אנשים ליהודה ושומרון, אלא לבנות מספיק בתים עבורם״', 100, lh=104)
 out.append(save(im, 4))
 
 # 5 - not the periphery
-im = background(); ghost(im, '״', 900, (60, 80), 'la', 30); d = ImageDraw.Draw(im)
+im = art(5, 1060); d = ImageDraw.Draw(im)
 label(d, 110, 'לא פריפריה')
 y = head(d, 230, '״יהודה ושומרון היא כבר מזמן לא הפריפריה של מדינת ישראל,', 112, lh=116)
 y = head(d, y + 10, 'אלא מרחב הטבעי של מרכז הארץ״', 112, lh=116, fill=GOLD)
 out.append(save(im, 5))
 
 # 6 - closer
-im = background(.75); ghost(im, '״', 900, (60, 80), 'la', 30); d = ImageDraw.Draw(im)
+im = art(6, 1150); d = ImageDraw.Draw(im)
 label(d, 110, 'הסיפור הבא של הנדל״ן')
 y = head(d, 230, '״אחד מסיפורי ההצלחה הגדולים של ענף הנדל״ן הישראלי בשנים הקרובות', 106, lh=110)
 y = head(d, y + 10, 'ייכתב ביהודה ושומרון״', 106, lh=110, fill=GOLD)
