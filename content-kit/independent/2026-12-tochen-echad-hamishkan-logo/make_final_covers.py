@@ -30,8 +30,9 @@ def yt():
     for y in range(H): d.line((0, y, W, y), fill=int(255 * min(1, y / 250)))
     a = t.split()[3]; base = t.crop((X0, Y0, t.width, t.height)); t.paste(Image.composite(new, base, fade), (X0, Y0))
     a.paste(Image.composite(Image.new('L', new.size, 255), a.crop((X0, Y0, t.width, t.height)), fade), (X0, Y0)); t.putalpha(a)
-    t.paste(sub, sub_box[:2], sm)
-    lg = mc.fit(Image.open(WHITE), 1560); t.alpha_composite(lg, (2742 - lg.width, 2236 - lg.height))
+    lg = mc.fit(Image.open(WHITE), 1560); lx = 2742 - lg.width; t.alpha_composite(lg, (lx, 2236 - lg.height))
+    b = sm.getbbox(); sub_c = sub_box[0] + (b[0] + b[2]) / 2; logo_c = lx + lg.width / 2   # centre the guests line under the logo
+    t.paste(sub, (sub_box[0] + round(logo_c - sub_c), sub_box[1]), sm)
     return t
 
 if __name__ == '__main__':
