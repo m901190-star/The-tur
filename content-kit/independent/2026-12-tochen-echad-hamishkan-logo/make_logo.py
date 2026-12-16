@@ -69,8 +69,8 @@ def save(im, name, width=2400):
 
 if __name__ == '__main__':
     BLUE, LBLUE, NAVY = (102, 175, 234), (150, 205, 245), (19, 42, 74)
-    a = save(build((255, 255, 255), BLUE, LBLUE + (255,), (28, 52, 86)), 'hamishkan-logo-white.png')
-    b = save(build(NAVY, (47, 111, 189), (255, 255, 255, 255), NAVY, shadow=False, gloss=0), 'hamishkan-logo-navy.png')
+    a = save(build((255, 255, 255), BLUE, LBLUE + (255,), (28, 52, 86)), 'v1-drawn-logo-white.png')
+    b = save(build(NAVY, (47, 111, 189), (255, 255, 255, 255), NAVY, shadow=False, gloss=0), 'v1-drawn-logo-navy.png')
     prev = Image.new('RGB', (2600, a.height + b.height + 300), (120, 120, 120))
     prev.paste(a, (100, 100), a); light = Image.new('RGB', (2600, b.height + 100), (111, 176, 226)); prev.paste(light, (0, a.height + 200))
     prev.paste(b, (100, a.height + 250), b); prev.thumbnail((1300, 1300)); prev.save(HERE + '/preview-logo.jpg', quality=90)
