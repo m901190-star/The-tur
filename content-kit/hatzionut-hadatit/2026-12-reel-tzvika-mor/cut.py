@@ -12,14 +12,17 @@ SEG = [
     (613.55, 619.50),   # cutaway: Eitan in the gallery
     (628.95, 651.00),   # "דרישה מממשלת ישראל לשחרר אותך..." -> "...להביאם לקבר ישראל" + 3 s pause
     (656.95, 662.80),   # "אני מוסר לכם משפחות יקרות תנחומים וחיבוק"
-    (670.20, 794.20),   # cutaway Smotrich -> "זכינו בחייך..." ... "להקים מחדש את מולדתנו ומדינתנו."
+    (670.20, 777.95),   # cutaway Smotrich -> "זכינו בחייך..." ... "עם פלאי פלאים." (client: end here)
+    (1890.40, 1900.60), # applause at the end of the speech: gallery, then Eitan clapping
 ]
+APPLAUSE_GAIN_DB = 8  # applause is ~18 dB below speech on the feed; lift it a little
 # camera shots (raw start times, from scene detection) -> crop centre x for the 9:16 version
 SHOTS = [(0, 590), (570.68, 940), (579.44, 590), (613.24, 855), (622.72, 590), (632.80, 855), (639.40, 590),
          (670.16, 940), (675.12, 590), (693.76, 560), (698.16, 855), (702.72, 590), (721.36, 855), (726.08, 590),
-         (735.36, 855), (741.36, 590), (753.60, 940), (759.32, 590), (770.56, 940), (775.32, 590)]
+         (735.36, 855), (741.36, 590), (753.60, 940), (759.32, 590), (770.56, 940), (775.32, 590),
+         (1890.36, 1040), (1894.76, 760)]
 SMOT_SHOT_X = 940  # Smotrich/Strook bench shot: blur the 'צבי מור' seat plate under Smotrich so he isn't mislabelled
-PLATE = (945, 430, 1085, 485)
+PLATE = (940, 425, 1095, 505)  # covers both the wide and the tighter bench framing
 CW = 405
 
 def cx_at(t):
@@ -31,10 +34,13 @@ def cx_at(t):
 def h169():
     parts = []
     for i, (a, b) in enumerate(SEG):
-        p = f'{HERE}/src/seg{i}.mp4'; d = b - a
+        p = f'{HERE}/src/seg{i}.mp4'; d = b - a; last = i == len(SEG) - 1
+        fo = 1.2 if last else 0.06
+        af = f'afade=t=in:d=0.04,afade=t=out:st={d - fo:.2f}:d={fo}' + (f',volume={APPLAUSE_GAIN_DB}dB' if last else '')
+        vf = 'setsar=1' + (f',fade=t=out:st={d - 0.8:.2f}:d=0.8' if last else '')
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(a), '-i', SRC, '-t', f'{d:.2f}',
-                        '-vf', 'setsar=1', '-c:v', 'libx264', '-crf', '12', '-preset', 'fast', '-r', '25',
-                        '-af', f'afade=t=in:d=0.04,afade=t=out:st={d - 0.06:.2f}:d=0.06', '-c:a', 'pcm_s16le', '-ar', '48000',
+                        '-vf', vf, '-c:v', 'libx264', '-crf', '12', '-preset', 'fast', '-r', '25',
+                        '-af', af, '-c:a', 'pcm_s16le', '-ar', '48000',
                         p.replace('.mp4', '.mkv')], check=True)
         parts.append(p.replace('.mp4', '.mkv'))
     lst = HERE + '/src/list.txt'; open(lst, 'w').write(''.join(f"file '{p}'\n" for p in parts))
@@ -49,7 +55,7 @@ def h169():
             if hi > lo: rng.append((starts[i] + lo - a, starts[i] + hi - a))
     en = '+'.join(f'between(t,{a:.2f},{b:.2f})' for a, b in rng)
     x0, y0, x1, y1 = PLATE
-    fc = (f'[0:v]split[m][c];[c]crop={x1-x0}:{y1-y0}:{x0}:{y0},gblur=sigma=9[bl];'
+    fc = (f'[0:v]split[m][c];[c]crop={x1-x0}:{y1-y0}:{x0}:{y0},gblur=sigma=20[bl];'
           f"[m][bl]overlay={x0}:{y0}:enable='{en}'[v]")
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', HERE + '/src/joined.mkv', '-filter_complex', fc, '-map', '[v]', '-map', '0:a',
                     '-c:v', 'libx264', '-crf', '12', '-preset', 'fast', '-c:a', 'copy', HERE + '/src/blurred.mkv'], check=True)
