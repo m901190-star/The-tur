@@ -13,7 +13,7 @@ W, H, FPS = 1080, 1920, 30
 def FRL(s, wght):  # Frank Ruhl Libre (variable) - the serif of UTJ's real ballot slip
     f = ImageFont.truetype(FD + 'FrankRuhlLibre-VF.ttf', s, layout_engine=ImageFont.Layout.RAQM); f.set_variation_by_axes([wght]); return f
 def GF(s): return FRL(s, 900)
-MAIN = os.environ.get('MAINFONT', 'HaimClassicv2FM-Bold.ttf')  # display font; switchable for font tests
+MAIN = os.environ.get('MAINFONT', 'SuezOne-Regular.ttf')  # display font; switchable for font tests
 def F(s, f=None):
     f = f or MAIN; p = f if f.startswith('/') else FD + f
     fo = ImageFont.truetype(p, s, layout_engine=ImageFont.Layout.RAQM)

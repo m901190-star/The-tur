@@ -3,7 +3,7 @@ import os, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__)); FD = HERE + '/../../fonts/'
 W, H = 1080, 1920
-def F(s): return ImageFont.truetype(FD + 'HaimClassicv2FM-Bold.ttf', s, layout_engine=ImageFont.Layout.RAQM)
+def F(s): return ImageFont.truetype(FD + 'SuezOne-Regular.ttf', s, layout_engine=ImageFont.Layout.RAQM)
 RED = (226, 30, 36)
 def bg():
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); r = np.hypot((xx - W / 2) / W, (yy - H * .45) / H)
