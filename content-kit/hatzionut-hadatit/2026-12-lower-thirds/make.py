@@ -88,8 +88,8 @@ def render(tag, name, title, W, H, right, base, k):
             pv = Image.new('RGBA', (W, H), (40, 40, 40, 255)); pv.alpha_composite(f); pv.convert('RGB').save(out + '-preview.jpg', quality=90)
     for q in (p, g): q.stdin.close(); q.wait()
 
-TITLES = [('smotrich', 'בצלאל סמוטריץ׳', 'יו״ר הציונות הדתית'), ('mor', 'צביקה מור', 'חבר הכנסת, הציונות הדתית')]
+TITLES = [('smotrich', 'בצלאל סמוטריץ׳', 'חבר כנסת, יו״ר הציונות הדתית'), ('mor', 'צביקה מור', 'חבר כנסת, הציונות הדתית')]   # client wording
 if __name__ == '__main__':
     for tag, n, ti in TITLES:
         render(f'title-{tag}-16x9', n, ti, 1920, 1080, 110, 935, 1.0)
-        render(f'title-{tag}-9x16', n, ti, 1080, 1920, 50, 1400, 1.22)
+        render(f'title-{tag}-9x16', n, ti, 1080, 1920, 60, 1420, 0.95)   # client: the smaller corner version
