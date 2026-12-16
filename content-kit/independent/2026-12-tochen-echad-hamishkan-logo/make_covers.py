@@ -30,26 +30,31 @@ def erase(im, box, grow=25, mode='diff'):
     if im.mode == 'RGBA': res.putalpha(im.split()[3])
     return res
 
-# 1. reels cover: old combined logo over the transparent video window → clear it, keep the Tochen Echad half
-rc = Image.open(S + 'reels-cover-template.png').convert('RGBA')
-L, T, R, B = 1028, 3722, 2278, 4055
-te = rc.crop((L, T, L + 500, B))                      # Tochen Echad mark + its shadow
-clear = Image.new('RGBA', (R - L, B - T), (0, 0, 0, 0)); rc.paste(clear, (L, T))
-rc.alpha_composite(te, (L, T))
-lg = fit(WHITE, 720); rc.alpha_composite(lg, (L + 545, B - 20 - lg.height))
-rc.save(O + 'hamishkan-reels-cover.png')
+def main():
+    # 1. reels cover: old combined logo over the transparent video window → clear it, keep the Tochen Echad half
+    rc = Image.open(S + 'reels-cover-template.png').convert('RGBA')
+    L, T, R, B = 1028, 3722, 2278, 4055
+    te = rc.crop((L, T, L + 500, B))                      # Tochen Echad mark + its shadow
+    clear = Image.new('RGBA', (R - L, B - T), (0, 0, 0, 0)); rc.paste(clear, (L, T))
+    rc.alpha_composite(te, (L, T))
+    lg = fit(WHITE, 720); rc.alpha_composite(lg, (L + 545, B - 20 - lg.height))
+    rc.save(O + 'hamishkan-reels-cover.png')
 
-# 2. YouTube template (file is delivered sideways: work upright, rotate back)
-yt = Image.open(S + 'yt-template.png').convert('RGBA').rotate(90, expand=True)
-box = (1120, 1640, 2760, 2250)
-yt = erase(yt, box, grow=19, mode='colour')
-lg = fit(NAVY, 1560); yt.alpha_composite(lg, (2742 - lg.width, 2236 - lg.height))
-yt.rotate(-90, expand=True).save(O + 'hamishkan-youtube-template.png')
-yt.convert('RGB').resize((yt.width // 4, yt.height // 4)).save(O + 'preview-youtube-template-upright.jpg', quality=88)
+    # 2. YouTube template (file is delivered sideways: work upright, rotate back)
+    yt = Image.open(S + 'yt-template.png').convert('RGBA').rotate(90, expand=True)
+    box = (1120, 1640, 2760, 2250)
+    yt = erase(yt, box, grow=19, mode='colour')
+    lg = fit(NAVY, 1560); yt.alpha_composite(lg, (2742 - lg.width, 2236 - lg.height))
+    yt.rotate(-90, expand=True).save(O + 'hamishkan-youtube-template.png')
+    yt.convert('RGB').resize((yt.width // 4, yt.height // 4)).save(O + 'preview-youtube-template-upright.jpg', quality=88)
 
-# 3. episode 12 thumbnail (finished jpg): white logo over the ballot photo
-ep = Image.open(S + 'yt-episode12-thumb.jpg').convert('RGB')
-ep = erase(ep, (1590, 235, 2470, 530))
-lg = fit(WHITE, 800); epa = ep.convert('RGBA'); epa.alpha_composite(lg, (2440 - lg.width, 515 - lg.height))
-epa.convert('RGB').save(O + 'hamishkan-episode12-thumb.jpg', quality=93)
-print('ok')
+    # 3. episode 12 thumbnail (finished jpg): white logo over the ballot photo
+    ep = Image.open(S + 'yt-episode12-thumb.jpg').convert('RGB')
+    ep = erase(ep, (1590, 235, 2470, 530))
+    lg = fit(WHITE, 800); epa = ep.convert('RGBA'); epa.alpha_composite(lg, (2440 - lg.width, 515 - lg.height))
+    epa.convert('RGB').save(O + 'hamishkan-episode12-thumb.jpg', quality=93)
+    print('ok')
+
+
+if __name__ == '__main__':
+    main()
