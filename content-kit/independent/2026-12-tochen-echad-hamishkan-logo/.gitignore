@@ -3,3 +3,5 @@ out/
 options/*.mp4
 final/*.png
 final/*.jpg
+stickers/crop-*.png
+stickers/cut-*.png
