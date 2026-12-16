@@ -8,11 +8,8 @@ W0, H0, FPS = 1280, 720, 25
 
 # pieces kept (raw seconds). Long silent pauses trimmed, the emotional beats kept.
 SEG = [
-    (561.95, 594.60),   # "ולבסוף אני רוצה להודות... ובמיוחד לך חבר הכנסת בצלאל סמוטריץ'..." + "איתן שלנו, שנתיים חיכינו לך" + ~9 s of him choked up
-    (613.55, 619.50),   # cutaway: Eitan in the gallery
-    (628.95, 651.00),   # "דרישה מממשלת ישראל לשחרר אותך..." -> "...להביאם לקבר ישראל" + 3 s pause
-    (656.95, 662.80),   # "אני מוסר לכם משפחות יקרות תנחומים וחיבוק"
-    (670.20, 777.95),   # cutaway Smotrich -> "זכינו בחייך..." ... "עם פלאי פלאים." (client: end here)
+    # client: keep it continuous - the silences are him crying, they stay. No cuts inside the speech.
+    (561.95, 777.95),   # "ולבסוף אני רוצה להודות... בצלאל סמוטריץ'..." -> "איתן שלנו, שנתיים חיכינו לך" (crying) -> ... "עם פלאי פלאים."
     (1890.40, 1900.60), # applause at the end of the speech: gallery, then Eitan clapping
 ]
 APPLAUSE_GAIN_DB = 8  # applause is ~18 dB below speech on the feed; lift it a little
