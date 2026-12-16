@@ -1,8 +1,8 @@
 """Yesha carousel 1080x1350 x6: Israel Ganz at the 'Ir HaNadlan' conference (Israel Builders Association), 16.12.26.
 House style of the recent Yesha posts (Chanukah carousel / caucus post): Haim Classic everywhere, big white headlines
 with a dark drop shadow, body lines on Yesha-blue bars, gold labels, page dots, white logo bottom-right.
-All quoted text is verbatim from the Yesha Council press release. Cover photo: archive photo of Ganz at a podium
-(photo.jpg) - swap for a photo from the conference itself if one arrives."""
+All quoted text is verbatim from the Yesha Council press release. Cover photo: Ganz at the conference
+(photo-ir-hanadlan.jpg, from the client)."""
 import os, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 HERE = os.path.dirname(os.path.abspath(__file__)); KIT = os.path.abspath(HERE + '/../..')
@@ -58,7 +58,8 @@ def save(im, k):
 
 out = []
 # 1 - cover: photo on top, quote below
-src = Image.open(HERE + '/photo.jpg').convert('RGB')
+src = Image.open(HERE + '/photo-ir-hanadlan.jpg').convert('RGB')  # Ganz at the conference (sent by the client)
+cw = int(src.height * W / 740); cx = int(src.width * .5); src = src.crop((cx - cw // 2, 0, cx + cw // 2, src.height))
 im = background(.9)
 ph = src.resize((W, int(W * src.height / src.width)), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2, 80, 2))
 ph = ImageEnhance.Color(ph).enhance(1.05).convert('RGBA'); PH = ph.height
