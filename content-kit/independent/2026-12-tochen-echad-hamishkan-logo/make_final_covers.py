@@ -31,16 +31,25 @@ def sub_mask(img, box):
 # about x 583..2953, y 337..4275 of the upright template. Everything is laid out inside that window.
 VIS = (600, 350, 2953, 4270); VCX = (VIS[0] + VIS[2]) // 2
 
-def yt(logo_w=1500, logo_top=880):
+# Sizes and positions follow the client's reference (the old בחירות screen, src/studio/old-reference.png):
+# old letters box x 1147..2736, y 1731..2224; old guests line y 2295..2471.
+OLD_LETTERS = (1147, 2736, 1731, 2224); OLD_SUB = (2295, 2471)
+LOGO_LETTERS = (98, 2255, 265, 650)      # letter bodies inside hamishkan-logo-white.png (2400 wide): x0, x1, top, baseline
+
+def yt():
     t = Image.open(HERE + '/src/yt-template.png').convert('RGBA').rotate(90, expand=True)
     t = mc.erase(t, (1120, 1640, 2760, 2250), grow=19, mode='colour')
     sub_box = (1100, 2250, 2800, 2560); sub = t.crop(sub_box); sm = sub_mask(t, sub_box)
     W, H = t.size                                        # full-bleed Knesset: one sky colour all the way to the top
     s = max(2 * VCX / KB.width, H / KB.height) * 1.01; im = KB.resize((round(KB.width * s), round(KB.height * s)), Image.LANCZOS)
     x = im.width // 2 - VCX; y = min(im.height - H, int(im.height * .98) - H); out = im.crop((x, y, x + W, y + H)).convert('RGBA')
-    lg = mc.fit(Image.open(WHITE), logo_w); lx = VCX - lg.width // 2; out.alpha_composite(lg, (lx, logo_top))
-    b = sm.getbbox(); sy = logo_top + lg.height + 40 - b[1]
-    out.paste(sub, (round(VCX - (b[0] + b[2]) / 2), sy), sm)
+    L = Image.open(WHITE); k = (OLD_LETTERS[1] - OLD_LETTERS[0]) / (LOGO_LETTERS[1] - LOGO_LETTERS[0])
+    lg = L.resize((round(L.width * k), round(L.height * k)), Image.LANCZOS)
+    lx = round(OLD_LETTERS[0] - LOGO_LETTERS[0] * k); ly = round(OLD_LETTERS[3] - LOGO_LETTERS[3] * k); out.alpha_composite(lg, (lx, ly))
+    b = sm.getbbox(); ks = (OLD_SUB[1] - OLD_SUB[0]) / (b[3] - b[1])
+    sub, sm = sub.crop(b), sm.crop(b); sub = sub.resize((round(sub.width * ks), round(sub.height * ks)), Image.LANCZOS); sm = sm.resize(sub.size, Image.LANCZOS)
+    cx = (OLD_LETTERS[0] + OLD_LETTERS[1]) // 2                       # guests line centred under the logo
+    out.paste(sub, (cx - sub.width // 2, OLD_SUB[0]), sm)
     return out
 
 if __name__ == '__main__':
