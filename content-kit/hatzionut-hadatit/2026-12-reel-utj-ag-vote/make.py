@@ -70,7 +70,7 @@ def placeholder(w, h):
     text_rtl(d, (w / 2, 60), 'תמונה', F(44), (110, 110, 116))
     return im
 
-CROP = {'tessler': (0.17, 0.06, 1.0, 0.62), 'weisfish': (0.12, 0.0, 0.68, 0.86), 'pindrus': (0.0, 0.0, 1.0, 0.68)}  # face-centred crop boxes (fractions of the source photo)
+CROP = {'tessler': (0.17, 0.06, 1.0, 0.62), 'weisfish': (0.12, 0.0, 0.68, 0.86), 'pindrus': (0.0, 0.0, 1.0, 0.68), 'rosenthal': (0.0, 0.05, 1.0, 0.7)}  # face-centred crop boxes (fractions of the source photo)
 def photo(key, w, h):
     p = HERE + f'/src/mk/{key}.jpg'
     if not os.path.exists(p): return placeholder(w, h)
