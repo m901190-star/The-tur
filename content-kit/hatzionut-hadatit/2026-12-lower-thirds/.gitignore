@@ -1,0 +1,4 @@
+*.mov
+*.mp4
+frames/
+__pycache__/
