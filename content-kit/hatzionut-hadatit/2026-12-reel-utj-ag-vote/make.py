@@ -1,6 +1,6 @@
 """UTJ voted to repeal the AG split -> 9:16 reel.
 A 0-4    plenum footage + headline, jingle
-B 4-14   ballot-slip cards ('ג' like UTJ's ballot) land on a pile, red 'בעד' stamp slams on each
+B        roll call: footage + the secretary's voice per MK, ballot slip lands, red 'בעד' stamp on his answer
 C 14-23.3 the chair reads the result (his footage + voice), counters 59 red / 40 green
 D 17-end parody closer 'הזכות לשמור על היועמ״שית!!' on the client's single (src/single.wav)
 Photos: src/mk/<key>.jpg (placeholder silhouette when missing)."""
@@ -16,10 +16,17 @@ def GF(s): return FRL(s, 900)
 def F(s, f='HaimClassicv2FM-Bold.ttf'): return ImageFont.truetype(FD + f, s, layout_engine=ImageFont.Layout.RAQM)
 RED = (226, 30, 36); INK = (190, 22, 30); PAPER = (246, 243, 234); PALE = (173, 213, 217); GREEN = (40, 190, 90)
 
-MKS = [('weisfish', 'יהודה וייספיש', 'דגל התורה'), ('pindrus', 'יצחק פינדרוס', 'דגל התורה'), ('rosenthal', 'משה רוזנטל', 'דגל התורה')]
+# roll call (הצבעה שמית) in src/vote.mp4: (key, name, party, clip start, clip end, the 'בעד' moment) - seconds in the source
+MKS = [('weisfish', 'יהודה וייספיש', 'דגל התורה', 229.7, 232.8, 232.1),
+       ('tessler', 'יעקב טסלר', 'אגודת ישראל', 293.0, 296.3, 295.1),
+       ('pindrus', 'יצחק פינדרוס', 'דגל התורה', 598.5, 602.0, 601.5),
+       ('rosenthal', 'משה רוזנטל', 'דגל התורה', 647.3, 649.95, 649.3)]
 ANN_SS, ANN_DUR = 868.4, 9.3  # the chair reading out the result
-T_B, STEP = 4.0, 2.5
-T_C = T_B + STEP * len(MKS)
+T_B, HOLD = 4.0, 0.5
+BSTART = []; _t = T_B
+for _m in MKS: BSTART.append(_t); _t += _m[4] - _m[3] + HOLD
+T_C = _t
+STAMP_AT = [BSTART[i] + m[5] - m[3] for i, m in enumerate(MKS)]
 T_D = T_C + ANN_DUR
 SINGLE = HERE + '/src/single.wav'
 DUR = T_D + float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', SINGLE], capture_output=True, text=True).stdout)
@@ -126,8 +133,8 @@ def gimel_slip():
     return im
 
 # ---------- static assets ----------
-BALLOTS = [ballot(*m) for m in MKS]
-ROT = [-4, 3.5, -2]
+BALLOTS = [ballot(*m[:3]) for m in MKS]
+ROT = [-4, 3.5, -2, 4]
 STAMP = stamp()
 SLIP = gimel_slip()
 CLOSER_BG = C.bg()
@@ -139,6 +146,7 @@ CL_BOX = slant_layer('הזכות', 190, pad=56, skew=34); CL1 = layer_text('לש
 CREDIT = layer_text('צילום: ערוץ הכנסת', F(30), (220, 220, 220), pad=12, shadow=False)
 PANEL = (40, 700, 1040, 1122)
 PANEL_C = (40, 380, 1040, 802)
+PANEL_B = (40, 270, 1040, 692)  # roll-call footage window in part B
 RES_BOX2 = slant_layer('ביטול הפיצול אושר', 92)  # footage window in part A (drawn by ffmpeg)
 
 def frame(t):
@@ -153,15 +161,17 @@ def frame(t):
             k = back((t - 1.6) / .3); paste_c(im, WHO, W / 2, 1330, scale=.6 + .4 * k, alpha=min(1, (t - 1.6) / .12))
         paste_c(im, CREDIT, W - 140, 1150)
         return im
-    if t < T_C:  # ---- B
-        k = ease((t - T_B) / .4); paste_c(im, BTOP, W / 2, 190 - 40 * (1 - k), alpha=k); paste_c(im, BTOP2, W / 2, 290, alpha=k)
+    if t < T_C:  # ---- B: roll-call footage on top, ballot pile below, stamp lands on the 'בעד'
+        d = ImageDraw.Draw(im); x0, y0, x1, y1 = PANEL_B
+        k = ease((t - T_B) / .4); paste_c(im, BTOP, W / 2, 150 - 40 * (1 - k), alpha=k)
+        d.rectangle((x0 - 6, y0 - 6, x1 + 5, y1 + 5), outline='white', width=6)
+        paste_c(im, CREDIT, W - 140, y1 + 36)
         shake = (0, 0)
         for i, b in enumerate(BALLOTS):
-            ti = T_B + STEP * i
+            ti = BSTART[i]
             if t < ti: break
-            f = ease((t - ti) / .4); cy = -900 + (1080 + 900) * f; rot = ROT[i] + (1 - f) * 18 * (1 if i % 2 else -1)
-            layer = b.copy()
-            ts = ti + .85
+            f = ease((t - ti) / .4); cy = -700 + (1300 + 700) * f; rot = ROT[i] + (1 - f) * 18 * (1 if i % 2 else -1)
+            layer = b.copy(); ts = STAMP_AT[i]
             if t >= ts:
                 s = (t - ts) / .12; sc = 1.0 if s >= 1 else 2.3 - 1.3 * ease(s)
                 st = STAMP if sc == 1.0 else STAMP.resize((int(STAMP.width * sc), int(STAMP.height * sc)), Image.BICUBIC)
@@ -169,13 +179,12 @@ def frame(t):
                     st = st.copy(); st.putalpha(st.getchannel('A').point(lambda v: int(v * min(1, s * 1.3 + .2))))
                 layer.alpha_composite(st, (int(50 + 190 - st.width / 2), int(50 + 190 - st.height / 2)))
                 if 0 <= t - ts < .2:
-                    a = 16 * (1 - (t - ts) / .2); shake = (a * math.sin((t - ts) * 90), a * math.cos((t - ts) * 70))
-            if i < len(BALLOTS) - 1 and t >= ti + STEP:  # older slips sink back into the pile
-                dim = min(1, (t - ti - STEP) / .3)
+                    a = 14 * (1 - (t - ts) / .2); shake = (a * math.sin((t - ts) * 90), a * math.cos((t - ts) * 70))
+            if i + 1 < len(BALLOTS) and t >= BSTART[i + 1]:  # older slips sink back into the pile
+                dim = min(1, (t - BSTART[i + 1]) / .3)
                 veil = Image.new('RGBA', layer.size, (14, 24, 40, 0)); veil.putalpha(layer.getchannel('A').point(lambda v: int(v * .38 * dim)))
                 layer.alpha_composite(veil)
-            paste_c(im, layer, W / 2, cy + 30, scale=.88, rot=rot)
-        paste_c(im, CREDIT, W - 140, H - 70)
+            paste_c(im, layer, W / 2, cy, scale=.78, rot=rot)
         if shake != (0, 0):
             out = Image.new('RGBA', (W, H), (0, 0, 0, 0)); out.paste(im, (int(shake[0]), int(shake[1]))); im = out
         return im
@@ -217,10 +226,10 @@ def thumps(path):
     sr = 48000; n = int(DUR * sr); x = np.zeros(n)
     rng = np.random.default_rng(1)
     for i in range(len(MKS)):
-        t0 = int((T_B + STEP * i + .85) * sr); L = int(.35 * sr); tt = np.arange(L) / sr
+        t0 = int(STAMP_AT[i] * sr); L = int(.35 * sr); tt = np.arange(L) / sr
         hit = .9 * np.sin(2 * np.pi * (55 + 60 * np.exp(-tt * 30)) * tt) * np.exp(-tt * 11) + .35 * rng.normal(0, 1, L) * np.exp(-tt * 70)
         x[t0:t0 + L] += hit[:max(0, min(L, n - t0))]
-    for t_ in (T_B + STEP * i for i in range(len(MKS))):  # paper landing swish
+    for t_ in BSTART:  # paper landing swish
         t0 = int((t_ + .3) * sr); L = int(.18 * sr); tt = np.arange(L) / sr
         x[t0:t0 + L] += .12 * rng.normal(0, 1, L) * np.exp(-tt * 25)
     y = (np.clip(x, -1, 1) * 32000).astype(np.int16)
@@ -228,7 +237,7 @@ def thumps(path):
 
 def render(out, preview_only=False):
     if preview_only:
-        for t in (2.5, 5.5, 8.2, 13.8, T_C + 4.0, T_D + 3.0, T_D + 11.5):
+        for t in (2.5, STAMP_AT[1] + .5, T_C - .3, T_C + 4.0, T_D + 5.0):
             frame(t).save(HERE + f'/preview_{t:.1f}.png')
         return
     sfx = HERE + '/sfx.wav'; thumps(sfx)
@@ -238,17 +247,26 @@ def render(out, preview_only=False):
           f"[b]scale={x1 - x0}:{y1 - y0}[pn];"
           f"[bg][pn]overlay={x0}:{y0}:enable='lt(t,{T_B})'[v0];"
           f"[5:v]fps={FPS},crop=1280:540:0:0,scale={PANEL_C[2] - PANEL_C[0]}:{PANEL_C[3] - PANEL_C[1]},setpts=PTS-STARTPTS+{T_C}/TB[an];"
-          f"[v0][an]overlay={PANEL_C[0]}:{PANEL_C[1]}:eof_action=pass:enable='between(t,{T_C},{T_D})'[v1];"
-          f"[v1][1:v]overlay=0:0:format=auto,format=yuv420p[v];"
-          f"[2:a]atrim=0.4:{0.4 + T_D + .3},asetpts=PTS-STARTPTS,volume='0.8-0.7*clip((t-{T_C - .3})/0.3,0,1)':eval=frame,afade=t=out:st={T_D - .3}:d=0.6[j];"
-          f"[5:a]atrim=0:{ANN_DUR},asetpts=PTS-STARTPTS,afade=t=in:d=0.1,afade=t=out:st={ANN_DUR - .3}:d=0.3,volume=1.6,aformat=channel_layouts=stereo,adelay={int(T_C * 1000)}|{int(T_C * 1000)}[k];"
-          f"[3:a]adelay={int(T_D * 1000)}|{int(T_D * 1000)},volume=1.0[s];"
-          f"[4:a]volume=0.9,aformat=channel_layouts=stereo[x];"
-          f"[j][s][x][k]amix=inputs=4:normalize=0:duration=longest,atrim=0:{DUR},loudnorm=I=-14:TP=-1.5[aout]")
+          f"[v0][an]overlay={PANEL_C[0]}:{PANEL_C[1]}:eof_action=pass:enable='between(t,{T_C},{T_D})'[w];")
+    prev = 'w'
+    for i, m in enumerate(MKS):  # roll-call clips: footage in the top window + the secretary's voice
+        L = m[4] - m[3]
+        fc += (f"[{6 + i}:v]fps={FPS},crop=1280:540:0:0,scale={PANEL_B[2] - PANEL_B[0]}:{PANEL_B[3] - PANEL_B[1]},setpts=PTS-STARTPTS+{BSTART[i]}/TB[r{i}];"
+               f"[{prev}][r{i}]overlay={PANEL_B[0]}:{PANEL_B[1]}:eof_action=pass:enable='between(t,{BSTART[i]},{BSTART[i] + L + HOLD})'[w{i}];"
+               f"[{6 + i}:a]atrim=0:{L},asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st={L - .15}:d=0.15,volume=1.6,aformat=channel_layouts=stereo,adelay={int(BSTART[i] * 1000)}|{int(BSTART[i] * 1000)}[q{i}];")
+        prev = f'w{i}'
+    fc += (f"[{prev}][1:v]overlay=0:0:format=auto,format=yuv420p[v];"
+           f"[2:a]atrim=0.4:{0.4 + T_D + .3},asetpts=PTS-STARTPTS,volume='0.8-0.68*clip((t-{T_B - .3})/0.3,0,1)':eval=frame,afade=t=out:st={T_D - .3}:d=0.6[j];"
+           f"[5:a]atrim=0:{ANN_DUR},asetpts=PTS-STARTPTS,afade=t=in:d=0.1,afade=t=out:st={ANN_DUR - .3}:d=0.3,volume=1.6,aformat=channel_layouts=stereo,adelay={int(T_C * 1000)}|{int(T_C * 1000)}[k];"
+           f"[3:a]adelay={int(T_D * 1000)}|{int(T_D * 1000)},volume=1.0[s];"
+           f"[4:a]volume=0.9,aformat=channel_layouts=stereo[x];"
+           + ''.join(f'[q{i}]' for i in range(len(MKS))) +
+           f"[j][s][x][k]amix=inputs={4 + len(MKS)}:normalize=0:duration=longest,atrim=0:{DUR},loudnorm=I=-14:TP=-1.5[aout]")
     cmd = ['ffmpeg', '-v', 'error', '-y', '-ss', str(VOTE_SS), '-t', str(DUR), '-i', HERE + '/src/vote.mp4',
            '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
            '-i', HERE + '/src/jingle.mp4', '-i', SINGLE, '-i', sfx,
            '-ss', str(ANN_SS), '-t', str(ANN_DUR), '-i', HERE + '/src/vote.mp4',
+           *sum((['-ss', str(m[3]), '-t', str(m[4] - m[3] + HOLD), '-i', HERE + '/src/vote.mp4'] for m in MKS), []),
            '-filter_complex', fc, '-map', '[v]', '-map', '[aout]', '-t', str(DUR),
            '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-movflags', '+faststart', out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
