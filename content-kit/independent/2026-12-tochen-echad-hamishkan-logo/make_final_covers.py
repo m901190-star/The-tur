@@ -14,10 +14,19 @@ def knesset(w, h, zoom=1.3, bottom=.98):
 mo.knesset = lambda w, h, tint=0: knesset(w, h)          # no wash
 
 def thumb():
+    """Knesset photo straight from the hosts' photo edge (x 1410), no light-blue strip or gradient; the dots bump kept
+    as a small blue tab on the seam."""
     src = mc.erase(Image.open(HERE + '/src/yt-episode12-thumb.jpg').convert('RGB'), (1590, 235, 2470, 530)); W, H = src.size
-    X0 = 1640; new = knesset(W - X0, H); fade = Image.new('L', new.size); d = ImageDraw.Draw(fade)
-    for x in range(new.width): d.line((x, 0, x, H), fill=int(255 * min(1, x / 140)))
-    out = src.copy(); out.paste(Image.composite(new, Image.new('RGB', new.size, mo.PANEL_BLUE), fade), (X0, 0))
+    X0 = 1403; out = src.copy(); out.paste(knesset(W - X0, H, zoom=1.09), (X0, 0))   # same building scale as before
+    a = np.array(src).astype(int); blue = np.abs(a - np.array([110, 176, 226])).max(axis=2) < 20
+    dz = (1400, 1185, 1510, 1230); dm = Image.fromarray(((~blue[dz[1]:dz[3], dz[0]:dz[2]]) * 255).astype(np.uint8))
+    m = np.zeros((H, W), np.uint8)                                      # the original bump, mirrored onto the photo side
+    for y in range(1070, 1330):
+        xs = np.nonzero(blue[y, 1250:1411])[0]
+        if len(xs): l = 1250 + xs.min(); m[y, l:1410 + (1410 - l)] = 255
+    out.paste(Image.new('RGB', (W, H), mo.PANEL_BLUE), (0, 0), Image.fromarray(m).filter(ImageFilter.GaussianBlur(1.5)))
+    dz = (dz[0], dz[1], dz[2], dz[3]); shift = -38                       # dots centred on the seam
+    out.paste(src.crop(dz), (dz[0] + shift, dz[1]), dm)               # the three dots
     pill = (1540, 640, 2520, 880); out.paste(src.crop(pill), pill[:2], mo.keep_mask(src, pill))
     o = out.convert('RGBA'); lg = mc.fit(Image.open(WHITE), 800); o.alpha_composite(lg, (2440 - lg.width, 520 - lg.height))
     return o.convert('RGB')
