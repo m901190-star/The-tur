@@ -2,6 +2,7 @@
 light-blue wash, and the building larger. Uses the 4K upscale of the AI Knesset (ai/knesset-bg-1-4k.png)."""
 import os
 from PIL import Image, ImageDraw
+import numpy as np
 import make_options as mo, make_covers as mc
 HERE = os.path.dirname(os.path.abspath(__file__)); F = HERE + '/final/'; os.makedirs(F, exist_ok=True)
 KB = Image.open(HERE + '/ai/knesset-bg-1-4k.png').convert('RGB')
@@ -21,10 +22,15 @@ def thumb():
     o = out.convert('RGBA'); lg = mc.fit(Image.open(WHITE), 800); o.alpha_composite(lg, (2440 - lg.width, 520 - lg.height))
     return o.convert('RGB')
 
+def sub_mask(img, box):
+    """white subtitle letters only, soft edges, no hole-fill (closed letters like ם keep the new background inside)"""
+    a = np.array(img.convert('RGB'))[box[1]:box[3], box[0]:box[2]].min(axis=2).astype(np.float32)
+    return Image.fromarray(np.clip((a - 150) / (225 - 150) * 255, 0, 255).astype(np.uint8))
+
 def yt():
     t = Image.open(HERE + '/src/yt-template.png').convert('RGBA').rotate(90, expand=True)
     t = mc.erase(t, (1120, 1640, 2760, 2250), grow=19, mode='colour')
-    sub_box = (1100, 2250, 2800, 2560); sub = t.crop(sub_box); sm = mo.keep_mask(t, sub_box, 225)
+    sub_box = (1100, 2250, 2800, 2560); sub = t.crop(sub_box); sm = sub_mask(t, sub_box)
     X0, Y0 = 755, 1150; W, H = t.width - X0, t.height - Y0
     new = knesset(W, H).convert('RGBA'); fade = Image.new('L', new.size); d = ImageDraw.Draw(fade)
     for y in range(H): d.line((0, y, W, y), fill=int(255 * min(1, y / 250)))
