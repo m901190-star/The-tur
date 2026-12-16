@@ -13,7 +13,12 @@ W, H, FPS = 1080, 1920, 30
 def FRL(s, wght):  # Frank Ruhl Libre (variable) - the serif of UTJ's real ballot slip
     f = ImageFont.truetype(FD + 'FrankRuhlLibre-VF.ttf', s, layout_engine=ImageFont.Layout.RAQM); f.set_variation_by_axes([wght]); return f
 def GF(s): return FRL(s, 900)
-def F(s, f='HaimClassicv2FM-Bold.ttf'): return ImageFont.truetype(FD + f, s, layout_engine=ImageFont.Layout.RAQM)
+MAIN = os.environ.get('MAINFONT', 'HaimClassicv2FM-Bold.ttf')  # display font; switchable for font tests
+def F(s, f=None):
+    f = f or MAIN; p = f if f.startswith('/') else FD + f
+    fo = ImageFont.truetype(p, s, layout_engine=ImageFont.Layout.RAQM)
+    if 'FrankRuhl' in p: fo.set_variation_by_axes([900])
+    return fo
 RED = (226, 30, 36); INK = (190, 22, 30); PAPER = (246, 243, 234); PALE = (173, 213, 217); GREEN = (40, 190, 90)
 
 # roll call (הצבעה שמית) in src/vote.mp4: (key, name, party, clip start, clip end, the 'בעד' moment) - seconds in the source
