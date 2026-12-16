@@ -1,3 +1,5 @@
 src/
 out/
 options/*.mp4
+final/*.png
+final/*.jpg
