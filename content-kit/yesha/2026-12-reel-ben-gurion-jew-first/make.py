@@ -11,9 +11,10 @@ W, H, FPS = 1080, 1920, 30
 BLUE, NAVY, GOLD = (37, 102, 162), (23, 64, 104), (246, 190, 90)
 F = lambda s: ImageFont.truetype(KIT + '/fonts/HaimClassicv2FM-Bold.ttf', s, layout_engine=ImageFont.Layout.RAQM)
 ARCH = HERE + '/../2026-11-reel-29-november/archive/'
-END = 42.0
+OFF = 1.2   # voice file has 1.2 s of room noise and a click before the first word; start straight on speech
+END = 42.0 - OFF
 # (start, end, kind, source, source-in, credit)
-SEG = [(0.0, 6.6, 'vid', M + 'v11.mp4', 42.0, ''),
+SEG = [(0.0 + OFF, 6.6, 'vid', M + 'v11.mp4', 42.0 + OFF, ''),
        (6.6, 10.4, 'vid', M + 'v16.mov', 0.8, ''),
        (10.4, 12.0, 'vid', M + 'v13.mov', 0.0, ''),
        (12.0, 14.2, 'vid', M + 'v14.mov', 0.0, ''),
@@ -25,7 +26,8 @@ SEG = [(0.0, 6.6, 'vid', M + 'v11.mp4', 42.0, ''),
        (30.8, 33.9, 'vid', M + 'v03.mov', 0.0, ''),
        (33.9, 37.4, 'still', M + 'p_telaviv.jpg', 0, ''),
        (37.4, 38.9, 'vid', M + 'v05.mov', 0.0, ''),
-       (38.9, END, 'vid', M + 'v02.mov', 0.0, '')]
+       (38.9, END + OFF, 'vid', M + 'v02.mov', 0.0, '')]
+SEG = [(a - OFF, b - OFF) + tuple(r) for a, b, *r in SEG]
 # speech spans (silencedetect) split into single lines in proportion to their length
 CUES = [(0.34, 5.37, ['אני יהודי תחילה', 'ורק אחר כך ישראלי']),
         (7.16, 13.94, ['כי המדינה, לפי הכרתי, נוצרה', 'למען העם היהודי כולו ובזכותו']),
@@ -37,6 +39,7 @@ CUES = [(0.34, 5.37, ['אני יהודי תחילה', 'ורק אחר כך ישר
         (37.4, 39.85, ['של חזון משיחי זה'])]
 CAPS = []
 for a, b, ls in CUES:
+    a, b = max(0.05, a - OFF), b - OFF
     tot = sum(len(l) for l in ls); t = a
     for l in ls:
         e = t + (b - a) * len(l) / tot; CAPS.append((round(t, 2), round(e, 2) if l != ls[-1] else b + 0.2, l)); t = e
@@ -95,6 +98,13 @@ def corner_logo(im):
     m = Image.new('L', im.size); m.paste(lg.split()[3], (W - 60 - lg.width + 3, 105)); sh.putalpha(m.point(lambda v: v * 150 // 255))
     im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(5))); im.alpha_composite(lg, (W - 60 - lg.width, 100))
 
+def who(im):   # small speaker tag, low on the frame, under the caption line
+    d = ImageDraw.Draw(im); f1, f2 = F(40), F(30); R = W - 60; y = 1560
+    for t, f, col, dy in [('דוד בן גוריון', f1, BLUE, 0), ('ראש הממשלה הראשון', f2, NAVY, 58)]:
+        tw = d.textlength(t, font=f, direction='rtl'); a, b = f.getbbox('אב')[1], f.getbbox('אב')[3]
+        d.rectangle((R - tw - 22, y + dy + a - 10, R + 12, y + dy + b + 12), fill=col + (235,))
+        d.text((R - 6, y + dy), t, font=f, fill='white', anchor='ra', direction='rtl')
+
 def credit(t):
     return lambda im: stxt(im, (W - 40, 1830), t, F(30), (225, 230, 235), 'ra')
 
@@ -103,24 +113,24 @@ def main():
     with open(T + 'list.txt', 'w') as f: f.writelines(f"file '{p}'\n" for p in parts)
     run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', T + 'list.txt', '-c', 'copy', T + 'base.mp4'])
     ovs = []   # (png, start, end)
-    ovs.append((HERE + '/overlay-hook.png', 0.0, 2.6))
-    ovs.append((HERE + '/overlay-lowerthird.png', 2.6, 6.4))
-    ovs.append((overlay_png('arch_note', credit('הקלטת ארכיון')), 0.0, 6.6))
-    ovs.append((overlay_png('logo', corner_logo), 0.0, 40.2))
+    ovs.append((overlay_png('who', who), 0.0, 5.2))
+    ovs.append((overlay_png('arch_note', credit('הקלטת ארכיון')), 0.0, 5.2))
+    ovs.append((overlay_png('logo', corner_logo), 0.0, END - 1.8))
     for k, (a, b, t) in enumerate(CAPS): ovs.append((overlay_png(f'cap{k}', cap(t)), a, b))
     for i, s in enumerate(SEG):
         if s[5]: ovs.append((overlay_png(f'cr{i}', credit(s[5])), s[0], s[1]))
-    ovs.append((HERE + '/overlay-endcard.png', 40.2, END))
+    ovs.append((HERE + '/overlay-endcard.png', END - 1.8, END))
     cmd = ['ffmpeg', '-y', '-i', T + 'base.mp4', '-i', HERE + '/ben-gurion-voice.m4a']
     for p, _, _ in ovs: cmd += ['-i', p]
     fc = '[0:v]'
     fc_parts, last = [], '0:v'
     # darken the last shot under the end card
     fc_parts.append(f"[0:v]eq=brightness=0:eval=frame,fade=t=out:st={END - 0.5}:d=0.5[v0]"); last = 'v0'
-    fc_parts.append(f"[{last}]drawbox=x=0:y=0:w=iw:h=ih:color=black@0.45:t=fill:enable='gte(t,40.0)'[vd]"); last = 'vd'
+    fc_parts.append(f"[{last}]drawbox=x=0:y=0:w=iw:h=ih:color=black@0.45:t=fill:enable='gte(t,%s)'" % (END - 2.0) + "[vd]"); last = 'vd'
     for k, (p, a, b) in enumerate(ovs):
         fc_parts.append(f"[{last}][{k + 2}:v]overlay=0:0:enable='between(t,{a},{b})'[o{k}]"); last = f'o{k}'
-    fc_parts.append("[1:a]apad,atrim=0:%s,loudnorm=I=-14:TP=-1.5:LRA=11[a]" % END)
+    fc_parts.append(f"[1:a]atrim=start={OFF},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,apad,atrim=0:{END},"
+                    "loudnorm=I=-14:TP=-1.5:LRA=11[a]")
     cmd += ['-filter_complex', ';'.join(fc_parts), '-map', f'[{last}]', '-map', '[a]', '-t', str(END),
             '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
             '-movflags', '+faststart', HERE + '/yesha-ben-gurion-reel-9x16.mp4']
