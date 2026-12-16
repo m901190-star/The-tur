@@ -29,7 +29,7 @@ def sub_mask(img, box):
 
 # Studio screen: measured from the client's photo of the screen (src/studio/screen-photo.jpg), the screen shows only
 # about x 583..2953, y 337..4275 of the upright template. Everything is laid out inside that window.
-VIS = (600, 350, 2953, 4270); VCX = (VIS[0] + VIS[2]) // 2
+VIS = (756, 350, 2953, 4270); VCX = (VIS[0] + VIS[2]) // 2       # the blue side strip (x < 756) is margin, not shown: centre on the rest
 
 # Sizes and positions follow the client's reference (the old בחירות screen, src/studio/old-reference.png):
 # old letters box x 1147..2736, y 1731..2224; old guests line y 2295..2471.
@@ -45,10 +45,10 @@ def yt():
     x = im.width // 2 - VCX; y = min(im.height - H, int(im.height * .98) - H); out = im.crop((x, y, x + W, y + H)).convert('RGBA')
     L = Image.open(WHITE); k = (OLD_LETTERS[1] - OLD_LETTERS[0]) / (LOGO_LETTERS[1] - LOGO_LETTERS[0])
     lg = L.resize((round(L.width * k), round(L.height * k)), Image.LANCZOS)
-    lx = round(OLD_LETTERS[0] - LOGO_LETTERS[0] * k); ly = round(OLD_LETTERS[3] - LOGO_LETTERS[3] * k); out.alpha_composite(lg, (lx, ly))
+    lx = VCX - lg.width // 2; ly = round(OLD_LETTERS[3] - LOGO_LETTERS[3] * k); out.alpha_composite(lg, (lx, ly))
     b = sm.getbbox(); ks = (OLD_SUB[1] - OLD_SUB[0]) / (b[3] - b[1])
     sub, sm = sub.crop(b), sm.crop(b); sub = sub.resize((round(sub.width * ks), round(sub.height * ks)), Image.LANCZOS); sm = sm.resize(sub.size, Image.LANCZOS)
-    cx = (OLD_LETTERS[0] + OLD_LETTERS[1]) // 2                       # guests line centred under the logo
+    cx = VCX                                                          # logo and guests line centred on the screen
     out.paste(sub, (cx - sub.width // 2, OLD_SUB[0]), sm)
     return out
 
