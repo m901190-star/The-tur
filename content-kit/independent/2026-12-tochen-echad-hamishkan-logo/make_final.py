@@ -31,5 +31,5 @@ def build(letter_col, shadow):
 
 if __name__ == '__main__':
     for name, col, sh in [('white', (255, 255, 255), True), ('navy', (19, 42, 74), False)]:
-        im = build(col, sh); im = im.resize((2400, round(im.height * 2400 / im.width)), Image.LANCZOS); im.save(HERE + f'/hamishkan-logo-{name}.png')
+        im = build(col, sh); im = im.resize((2400, round(im.height * 2400 / im.width)), Image.LANCZOS); im.save(HERE + f'/v2-shin-logo-{name}.png')
     print('ok')
