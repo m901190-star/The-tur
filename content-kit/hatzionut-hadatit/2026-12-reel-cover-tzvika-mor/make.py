@@ -31,10 +31,9 @@ def text(y, s_, size, fill):
 def box(y, s_, size, fill, fg='white'):
     f = F(size); tw = d.textlength(s_, font=f, direction='rtl'); bb = f.getbbox('נכנע', direction='rtl'); h = bb[3] - bb[1] + int(size * .42)
     d.rectangle((C - tw / 2 - 28, y, C + tw / 2 + 28, y + h), fill=fill); d.text((C, y + h / 2 + 2), s_, font=f, fill=fg, anchor='mm', direction='rtl'); return y + h
-y = 1135
-y = text(y, 'ח״כ צביקה מור, נאום הבכורה', 52, 'white') + 22
+y = 1160
+y = text(y, 'חבר הכנסת צביקה מור בנאום הבכורה', 50, 'white') + 22   # client wording
 y = box(y, 'איתן שלנו,', 118, TEAL) + 12
 y = box(y, 'שנתיים חיכינו לך', 112, RED) + 34
-y = text(y, 'האב שבנו חזר מהשבי, נשבר על דוכן הכנסת', 44, PALE)
 print('bottom', y)
 im.convert('RGB').save(HERE + '/cover.jpg', quality=95)
