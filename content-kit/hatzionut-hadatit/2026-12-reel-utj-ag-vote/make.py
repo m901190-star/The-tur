@@ -16,9 +16,10 @@ def GF(s): return FRL(s, 900)
 def F(s, f='HaimClassicv2FM-Bold.ttf'): return ImageFont.truetype(FD + f, s, layout_engine=ImageFont.Layout.RAQM)
 RED = (226, 30, 36); INK = (190, 22, 30); PAPER = (246, 243, 234); PALE = (173, 213, 217); GREEN = (40, 190, 90)
 
-MKS = [('tessler', 'יעקב טסלר', 'אגודת ישראל'), ('weisfish', 'יהודה וייספיש', 'דגל התורה'), ('pindrus', 'יצחק פינדרוס', 'דגל התורה'), ('rosenthal', 'משה רוזנטל', 'דגל התורה')]
+MKS = [('weisfish', 'יהודה וייספיש', 'דגל התורה'), ('pindrus', 'יצחק פינדרוס', 'דגל התורה'), ('rosenthal', 'משה רוזנטל', 'דגל התורה')]
 ANN_SS, ANN_DUR = 868.4, 9.3  # the chair reading out the result
-T_B, STEP, T_C = 4.0, 2.5, 14.0
+T_B, STEP = 4.0, 2.5
+T_C = T_B + STEP * len(MKS)
 T_D = T_C + ANN_DUR
 SINGLE = HERE + '/src/single.wav'
 DUR = T_D + float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', SINGLE], capture_output=True, text=True).stdout)
@@ -126,13 +127,13 @@ def gimel_slip():
 
 # ---------- static assets ----------
 BALLOTS = [ballot(*m) for m in MKS]
-ROT = [-4, 3.5, -2, 5]
+ROT = [-4, 3.5, -2]
 STAMP = stamp()
 SLIP = gimel_slip(); STAMP2 = STAMP
 CLOSER_BG = C.bg()
 HEAD1 = layer_text('ההצבעה על ביטול', F(96)); HEAD2 = layer_text('פיצול תפקיד היועמ״שית', F(96))
 WHO = slant_layer('ומי הצביע בעד?', 92)
-BTOP = layer_text('הצביעו בעד ביטול הפיצול', F(74)); BTOP2 = layer_text('חברי הכנסת של דגל התורה ואגודת ישראל', F(48), PALE)
+BTOP = layer_text('הצביעו בעד ביטול הפיצול', F(74)); BTOP2 = layer_text('חברי הכנסת של דגל התורה', F(48), PALE)
 RES = layer_text('ביטול הפיצול אושר', F(70)); RES_BOX = slant_layer('59 בעד  ·  40 נגד', 96)
 CL_BOX = slant_layer('הזכות', 190, pad=56, skew=34); CL1 = layer_text('לשמור על', F(170)); CL2 = layer_text('היועמ״שית!!', F(170))
 CREDIT = layer_text('צילום: ערוץ הכנסת', F(30), (220, 220, 220), pad=12, shadow=False)
