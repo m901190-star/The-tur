@@ -21,7 +21,7 @@ SEG = [(0.0 + OFF, 6.6, 'vid', M + 'v11.mp4', 42.0 + OFF, ''),
        (14.2, 18.6, 'still', M + 'p_hebron.webp', 0, ''),
        (18.6, 22.0, 'vid', M + 'v08.mov', 4.5, ''),
        (22.0, 26.6, 'vid', M + 'v15.mov', 2.0, ''),
-       (26.6, 28.8, 'vid', M + 'v08.mov', 1.0, ''),
+       (26.6, 28.8, 'vid', M + 'v06.mov', 0.0, ''),   # v08 already used at 18.6
        (28.8, 30.8, 'vid', M + 'v10.mov', 3.0, ''),
        (30.8, 33.9, 'vid', M + 'v03.mov', 0.0, ''),
        (33.9, 37.4, 'still', M + 'p_telaviv.jpg', 0, ''),
@@ -120,7 +120,7 @@ def main():
     for i, s in enumerate(SEG):
         if s[5]: ovs.append((overlay_png(f'cr{i}', credit(s[5])), s[0], s[1]))
     ovs.append((HERE + '/overlay-endcard.png', END - 1.8, END))
-    cmd = ['ffmpeg', '-y', '-i', T + 'base.mp4', '-i', HERE + '/ben-gurion-voice.m4a']
+    cmd = ['ffmpeg', '-y', '-i', T + 'base.mp4', '-i', HERE + '/ben-gurion-voice.m4a', '-i', HERE + '/src/music_hope_quartett.wav']
     for p, _, _ in ovs: cmd += ['-i', p]
     fc = '[0:v]'
     fc_parts, last = [], '0:v'
@@ -128,9 +128,13 @@ def main():
     fc_parts.append(f"[0:v]eq=brightness=0:eval=frame,fade=t=out:st={END - 0.5}:d=0.5[v0]"); last = 'v0'
     fc_parts.append(f"[{last}]drawbox=x=0:y=0:w=iw:h=ih:color=black@0.45:t=fill:enable='gte(t,%s)'" % (END - 2.0) + "[vd]"); last = 'vd'
     for k, (p, a, b) in enumerate(ovs):
-        fc_parts.append(f"[{last}][{k + 2}:v]overlay=0:0:enable='between(t,{a},{b})'[o{k}]"); last = f'o{k}'
-    fc_parts.append(f"[1:a]atrim=start={OFF},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,apad,atrim=0:{END},"
-                    "loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+        fc_parts.append(f"[{last}][{k + 3}:v]overlay=0:0:enable='between(t,{a},{b})'[o{k}]"); last = f'o{k}'
+    # voice up front, Splice string-quartet bed underneath (looped once with a crossfade so it runs to the end card)
+    fc_parts.append(f"[1:a]atrim=start={OFF},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,"
+                    f"loudnorm=I=-15:TP=-2:LRA=11,aresample=48000,apad,atrim=0:{END}[vo]")
+    fc_parts.append("[2:a]asplit[m1][m2];[m1]atrim=0:33.2[m1t];[m1t][m2]acrossfade=d=1.5")   # loop once so the bed lasts
+    fc_parts[-1] += f",afade=t=in:d=1.5,adelay=1000|1000,volume=0.16,aresample=48000,apad,atrim=0:{END},afade=t=out:st={END - 1.5}:d=1.5[mu]"
+    fc_parts.append(f"[vo][mu]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.89,atrim=0:{END}[a]")
     cmd += ['-filter_complex', ';'.join(fc_parts), '-map', f'[{last}]', '-map', '[a]', '-t', str(END),
             '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
             '-movflags', '+faststart', HERE + '/yesha-ben-gurion-reel-9x16.mp4']
