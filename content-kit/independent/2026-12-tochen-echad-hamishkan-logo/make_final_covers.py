@@ -1,8 +1,8 @@
 """Final covers (client decision): white logo with the ש in light blue everywhere, Knesset background without the
 light-blue wash, and the building larger. Uses the 4K upscale of the AI Knesset (ai/knesset-bg-1-4k.png)."""
 import os
-from PIL import Image, ImageDraw
-import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+import numpy as np, cv2
 import make_options as mo, make_covers as mc
 HERE = os.path.dirname(os.path.abspath(__file__)); F = HERE + '/final/'; os.makedirs(F, exist_ok=True)
 KB = Image.open(HERE + '/ai/knesset-bg-1-4k.png').convert('RGB')
@@ -52,7 +52,39 @@ def yt():
     out.paste(sub, (cx - sub.width // 2, OLD_SUB[0]), sm)
     return out
 
+
+def notch_mask(t):
+    """the blue bump with the three Tochen Echad dots on the panel's left edge, as in the original template"""
+    u = np.array(t.convert('RGB')).astype(int); X0, X1, Y0, Y1 = 756, 1120, 1760, 2520
+    r = u[Y0:Y1, X0:X1]; blue = (np.abs(r - np.array([111, 176, 226])).max(axis=2) < 22).astype(np.uint8) * 255
+    n, lab = cv2.connectedComponents(blue); keep = np.isin(lab, np.unique(lab[:, 0][lab[:, 0] > 0]))
+    m = (keep * 255).astype(np.uint8); ff = m.copy(); cv2.floodFill(ff, np.zeros((m.shape[0] + 2, m.shape[1] + 2), np.uint8), (m.shape[1] - 1, m.shape[0] // 2), 255)
+    m = m | cv2.bitwise_not(ff)                                   # fill the dots in
+    full = np.zeros((t.height, t.width), np.uint8); full[Y0:Y1, X0:X1] = m
+    w0 = int(np.nonzero(m[0])[0].max()) if m[0].any() else 0       # taper the top of the bump into the panel edge
+    for i, y in enumerate(range(Y0 - 60, Y0)): full[y, X0:X0 + int(w0 * i / 60)] = 255
+    return Image.fromarray(full).filter(ImageFilter.GaussianBlur(1.2))
+
+def yt_classic():
+    """1:1 with the old בחירות screen: blue side strip and top, the dots bump, Knesset photo in the panel."""
+    src = Image.open(HERE + '/src/yt-template.png').convert('RGBA').rotate(90, expand=True)
+    t = mc.erase(src, (1120, 1640, 2760, 2250), grow=19, mode='colour')
+    sub_box = (1100, 2250, 2800, 2560); sub = t.crop(sub_box); sm = sub_mask(t, sub_box)
+    X0, Y0 = 756, 1150; W, H = t.width - X0, t.height - Y0
+    new = knesset(W, H).convert('RGBA'); fade = Image.new('L', new.size); d = ImageDraw.Draw(fade)
+    for y in range(H): d.line((0, y, W, y), fill=int(255 * min(1, y / 300)))
+    out = Image.new('RGBA', t.size, mo.PANEL_BLUE + (255,)); out.paste(Image.composite(new, Image.new('RGBA', new.size, mo.PANEL_BLUE + (255,)), fade), (X0, Y0))
+    out.paste(src.convert('RGB'), (0, 0), notch_mask(src))
+    L = Image.open(WHITE); k = (OLD_LETTERS[1] - OLD_LETTERS[0]) / (LOGO_LETTERS[1] - LOGO_LETTERS[0])
+    lg = L.resize((round(L.width * k), round(L.height * k)), Image.LANCZOS); out.alpha_composite(lg, (VCX - lg.width // 2, round(OLD_LETTERS[3] - LOGO_LETTERS[3] * k)))
+    b = sm.getbbox(); ks = (OLD_SUB[1] - OLD_SUB[0]) / (b[3] - b[1]); sub, sm = sub.crop(b), sm.crop(b)
+    sub = sub.resize((round(sub.width * ks), round(sub.height * ks)), Image.LANCZOS); sm = sm.resize(sub.size, Image.LANCZOS)
+    out.paste(sub, (VCX - sub.width // 2, OLD_SUB[0]), sm)
+    return out
+
 if __name__ == '__main__':
+    c = yt_classic(); c.rotate(-90, expand=True).save(F + 'hamishkan-screen-classic.png')
+    c.convert('RGB').resize((c.width // 4, c.height // 4)).save(F + 'preview-screen-classic-upright.jpg', quality=88)
     thumb().save(F + 'hamishkan-ep12-thumb.jpg', quality=93)
     y = yt(); y.rotate(-90, expand=True).save(F + 'hamishkan-youtube-template.png')
     y.convert('RGB').resize((y.width // 4, y.height // 4)).save(F + 'preview-youtube-template-upright.jpg', quality=88)
