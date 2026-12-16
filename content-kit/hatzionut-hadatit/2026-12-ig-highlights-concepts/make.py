@@ -21,7 +21,7 @@ def icon(i, frac=.56):
     m = Image.fromarray(np.clip((sat - 30) * 5, 0, 255).astype(np.uint8))
     m = m.crop(m.point(lambda v: 255 if v > 128 else 0).getbbox())
     t = int(S * frac); sc = t / max(m.size); m = m.resize((max(1, int(m.width * sc)), max(1, int(m.height * sc))), Image.LANCZOS)
-    m = m.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(1.5)).point(lambda v: 255 if v > 120 else int(v * 2.1))
+    m = m.filter(ImageFilter.GaussianBlur(4)).point(lambda v: 0 if v < 80 else (255 if v > 110 else (v - 80) * 8))   # smooth, slightly bolder outline
     full = Image.new('L', (S, S)); full.paste(m, ((S - m.width) // 2, (S - m.height) // 2))
     out = Image.new('RGBA', (S, S), (255, 255, 255, 0)); out.putalpha(full); return out
 
