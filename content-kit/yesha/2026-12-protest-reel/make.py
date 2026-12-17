@@ -86,28 +86,31 @@ def chunks(name, t0, t1, maxc=24, override=None):
 
 # (file, in, out, crop centre x for 16:9 sources or None, [overlays (start, end, png)])
 SEG = []
-def seg(f, a, b, cx=None, ov=(), subs=None, fixes=None):
+def seg(f, a, b, cx=None, ov=(), subs=None, fixes=None, amb=False):
     o = list(ov)
     if subs and subs in SPEAKERS: o.append((0, 9, title(*SPEAKERS[subs])))
-    SEG.append((f, a, b, cx, o, bool(subs)))
+    SEG.append((f, a, b, cx, o, 'amb' if amb else bool(subs)))
 
-seg('IMG_3576.MOV', 23.8, 29.2, ov=[(0, 9, card('מצב חירום', y=1150, size=150, color=RED)),
+seg('IMG_3576.MOV', 20.6, 26.0, amb=True, ov=[(0, 9, card('מצב חירום', y=1150, size=150, color=RED)),
                                     (1.2, 9, card('עשרות רכבי ביטחון מיהודה ושומרון', y=1380))])
 seg('IMG_3502.MOV', 0, 3.4, ov=[(0, 9, card('חסמו את הכביש בין הכנסת למשרד הפנים', y=1300))])
 seg('IMG_3506.MOV', 0, 2.6, ov=[(0, 9, card('תקציבי הביטחון לשנת 2026 טרם הועברו', y=1300))])
-seg('IMG_3537.MOV', 10.1, 18.7, subs='IMG_3537', fixes={'לידי האויב שנטע מסביבנו': 'לידי האויב'})
+seg('IMG_3537.MOV', 10.5, 15.75, subs='IMG_3537')
+seg('IMG_3537.MOV', 16.2, 18.7, subs='IMG_3537')
 seg('IMG_3546.MOV', 0, 4.3, ov=[(0, 9, card('אם הממשלה לא תעביר מיידית את תקציבי הביטחון', y=1060)),
                                (1.4, 9, card('בשבוע הבא ייסגרו מוקדי החירום ביו״ש', y=1440, color=RED))])
 seg(CP + '.mov', 0, 10.8, cx=1054, subs=CP)
-seg('IMG_3515.MOV', 1.4, 9.7, cx=760, subs='IMG_3515')
+seg('IMG_3575.MOV', 2.0, 7.0, amb=True)  # security vehicles, sirens only
+seg('IMG_3515.MOV', 2.15, 6.55, cx=760, subs='IMG_3515')
+seg('IMG_3515.MOV', 6.9, 9.7, cx=760, subs='IMG_3515')
 seg('IMG_3515.MOV', 19.8, 23.1, cx=760, subs='IMG_3515')
 seg('IMG_3507.MOV', 0, 3.6, ov=[(0, 9, card('רק השבוע התרחשו ביו״ש', y=1180)),
                                (.6, 9, card('75 אירועי טרור', y=1440, size=130, color=RED))])
-seg('IMG_3518.MOV', 1.45, 8.95, cx=1000, subs='IMG_3518', fixes={"חבר 'ה, לא מדובר פה": "חבר'ה, לא מדובר פה", "חבר'ה, לא מדובר פה": "חבר'ה, לא מדובר פה"})
+seg('IMG_3518.MOV', 1.95, 8.95, cx=1000, subs='IMG_3518', fixes={"חבר 'ה, לא מדובר פה": "חבר'ה, לא מדובר פה", "חבר'ה, לא מדובר פה": "חבר'ה, לא מדובר פה"})
 seg('IMG_3513.MOV', 5.2, 10.1, cx=1040, subs='IMG_3513')
-seg('IMG_3536.MOV', 15.6, 19.0, subs='IMG_3536')
-seg('IMG_3537.MOV', 28.6, 32.1, subs='IMG_3537')
-seg('IMG_3576.MOV', 10.5, 14.6, ov=[(0, 9, card('אסור לחכות לרצח הבא', y=1380, size=110))])
+seg('IMG_3536.MOV', 16.1, 19.0, subs='IMG_3536')
+seg('IMG_3537.MOV', 28.8, 32.1, subs='IMG_3537')
+seg('IMG_3576.MOV', 10.5, 14.6, amb=True, ov=[(0, 9, card('אסור לחכות לרצח הבא', y=1380, size=110))])
 
 # top logo for the whole reel
 LOGO = Image.open(KIT + '/clients/yesha/logo_white.png').convert('RGBA'); LOGO = LOGO.crop(LOGO.getbbox())
@@ -129,7 +132,7 @@ for i, (f, a, b, cx, ov, voice) in enumerate(SEG):
         fl.append(f'[v{k}][{k + 1}:v]overlay=0:0:enable=\'between(t,{s:.2f},{min(e, d):.2f})\'[v{k + 1}]')
     ai = subprocess.run(['ffprobe','-v','error','-select_streams','a','-show_entries','stream=index,codec_name','-of','csv=p=0',SRC+f],capture_output=True,text=True).stdout.split()
     ai = [int(x.split(',')[0]) for x in ai if x.endswith('aac')][0]
-    fl.append(f'[0:{ai}]aresample=48000,highpass=f=90,afftdn=nr=10,loudnorm=I=-15:TP=-1.5:LRA=11,volume={1 if voice else 0},afade=t=in:d=0.03,afade=t=out:st={d - .05:.2f}:d=0.05[a]')
+    fl.append(f'[0:{ai}]aresample=48000,highpass=f=90,{'' if voice == 'amb' else 'afftdn=nr=10,'}loudnorm=I={-21 if voice == 'amb' else -15}:TP=-1.5:LRA=11,volume={1 if voice else 0},afade=t=in:d=0.03,afade=t=out:st={d - .05:.2f}:d=0.05[a]')
     run(['ffmpeg', '-y', *ins, '-filter_complex', ';'.join(fl), '-map', f'[v{len(ov)}]', '-map', '[a]',
          '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
          '-ar', '48000', '-t', str(d), p])
