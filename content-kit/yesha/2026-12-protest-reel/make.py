@@ -1,6 +1,7 @@
 """Yesha Council protest reel (17.12.2026): security vehicles block the road between the Knesset and the Interior Ministry.
-Original sound only (no narration). On-screen text explains; facts come word for word from the press release.
-Speech subtitles come from the transcript (ivrit-ai whisper) - check spelling before publishing. No '!'. White logo, Haim font."""
+No narration. Speakers keep their own voice; b-roll is muted (no crowd chatter) and carries the music bed
+(Splice: ESM Cinematic Underscore 'Hazard', ducked under speech). Explainer text sits low so it does not hide the picture.
+No speech subtitles (the client writes them). Speaker titles from SPEAKERS. No '!'. White logo, Haim font."""
 import os, json, subprocess
 from PIL import Image, ImageDraw, ImageFont
 
@@ -26,7 +27,7 @@ N = [0]
 def save(im):
     N[0] += 1; p = WK + f'png/{N[0]:03d}.png'; im.save(p); return p
 
-def card(text, y=560, size=92, color=NAVY, accent=None):
+def card(text, y=1300, size=92, color=NAVY, accent=None):
     """Explainer text: white letters on navy boxes, one box per line."""
     im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im); f = F(size)
     lines = wrap(d, text, f, W - 200)
@@ -44,6 +45,22 @@ def sub(text, y=1430, size=64):
         d.text((W / 2, y + i * int(size * 1.2)), ln, font=f, fill=WHITE, anchor='mm', direction='rtl',
                stroke_width=7, stroke_fill=(0, 0, 0))
     return save(im)
+
+def title(name, role, y=1420):
+    """Lower third: name on white, role on navy below it, right-aligned (RTL)."""
+    im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im); R = W - 60
+    f1, f2 = F(74), F(48)
+    w1 = d.textlength(name, font=f1, direction='rtl'); w2 = d.textlength(role, font=f2, direction='rtl')
+    d.rectangle((R - w1 - 50, y, R, y + 104), fill=WHITE + (245,))
+    d.text((R - 25, y + 52), name, font=f1, fill=NAVY, anchor='rm', direction='rtl')
+    d.rectangle((R - w2 - 40, y + 104, R, y + 176), fill=NAVY + (245,))
+    d.text((R - 20, y + 140), role, font=f2, fill=WHITE, anchor='rm', direction='rtl')
+    return save(im)
+
+# who speaks in which clip (client to confirm); clips without an entry get no title yet
+SPEAKERS = {
+    CP: ('ישראל גנץ', 'ראש מועצת בנימין ויו״ר מועצת יש״ע'),
+}
 
 def chunks(name, t0, t1, maxc=24, override=None):
     """Subtitle chunks (start, end, text) from word timings inside [t0, t1], relative to t0."""
@@ -67,27 +84,26 @@ def chunks(name, t0, t1, maxc=24, override=None):
 SEG = []
 def seg(f, a, b, cx=None, ov=(), subs=None, fixes=None):
     o = list(ov)
-    if subs:
-        for s, e, t in chunks(subs, a, b, override=fixes): o.append((s, e, sub(t)))
-    SEG.append((f, a, b, cx, o))
+    if subs and subs in SPEAKERS: o.append((0, 9, title(*SPEAKERS[subs])))
+    SEG.append((f, a, b, cx, o, bool(subs)))
 
-seg('IMG_3576.MOV', 23.8, 29.2, ov=[(0, 9, card('מצב חירום', y=470, size=150, color=RED)),
-                                    (1.2, 9, card('עשרות רכבי ביטחון מיהודה ושומרון', y=720))])
-seg('IMG_3502.MOV', 0, 3.4, ov=[(0, 9, card('חסמו את הכביש בין הכנסת למשרד הפנים', y=620))])
-seg('IMG_3506.MOV', 0, 2.6, ov=[(0, 9, card('תקציבי הביטחון לשנת 2026 טרם הועברו', y=620))])
+seg('IMG_3576.MOV', 23.8, 29.2, ov=[(0, 9, card('מצב חירום', y=1150, size=150, color=RED)),
+                                    (1.2, 9, card('עשרות רכבי ביטחון מיהודה ושומרון', y=1380))])
+seg('IMG_3502.MOV', 0, 3.4, ov=[(0, 9, card('חסמו את הכביש בין הכנסת למשרד הפנים', y=1300))])
+seg('IMG_3506.MOV', 0, 2.6, ov=[(0, 9, card('תקציבי הביטחון לשנת 2026 טרם הועברו', y=1300))])
 seg('IMG_3537.MOV', 10.1, 18.7, subs='IMG_3537', fixes={'לידי האויב שנטע מסביבנו': 'לידי האויב'})
-seg('IMG_3546.MOV', 0, 4.3, ov=[(0, 9, card('אם הממשלה לא תעביר מיידית את תקציבי הביטחון', y=520)),
-                               (1.4, 9, card('בשבוע הבא ייסגרו מוקדי החירום ביו״ש', y=900, color=RED))])
+seg('IMG_3546.MOV', 0, 4.3, ov=[(0, 9, card('אם הממשלה לא תעביר מיידית את תקציבי הביטחון', y=1060)),
+                               (1.4, 9, card('בשבוע הבא ייסגרו מוקדי החירום ביו״ש', y=1440, color=RED))])
 seg(CP + '.mov', 0, 10.8, cx=1054, subs=CP)
 seg('IMG_3515.MOV', 1.4, 9.7, cx=760, subs='IMG_3515')
 seg('IMG_3515.MOV', 19.8, 23.1, cx=760, subs='IMG_3515')
-seg('IMG_3507.MOV', 0, 3.6, ov=[(0, 9, card('רק השבוע התרחשו ביו״ש', y=600)),
-                               (.6, 9, card('75 אירועי טרור', y=860, size=130, color=RED))])
+seg('IMG_3507.MOV', 0, 3.6, ov=[(0, 9, card('רק השבוע התרחשו ביו״ש', y=1180)),
+                               (.6, 9, card('75 אירועי טרור', y=1440, size=130, color=RED))])
 seg('IMG_3518.MOV', 1.45, 8.95, cx=1000, subs='IMG_3518', fixes={"חבר 'ה, לא מדובר פה": "חבר'ה, לא מדובר פה", "חבר'ה, לא מדובר פה": "חבר'ה, לא מדובר פה"})
 seg('IMG_3513.MOV', 5.2, 10.1, cx=1040, subs='IMG_3513')
 seg('IMG_3536.MOV', 15.6, 19.0, subs='IMG_3536')
 seg('IMG_3537.MOV', 28.6, 32.1, subs='IMG_3537')
-seg('IMG_3576.MOV', 10.5, 14.6, ov=[(0, 9, card('אסור לחכות לרצח הבא', y=760, size=110))])
+seg('IMG_3576.MOV', 10.5, 14.6, ov=[(0, 9, card('אסור לחכות לרצח הבא', y=1380, size=110))])
 
 # top logo for the whole reel
 LOGO = Image.open(KIT + '/clients/yesha/logo_white.png').convert('RGBA'); LOGO = LOGO.crop(LOGO.getbbox())
@@ -99,7 +115,7 @@ top.alpha_composite(LOGO, ((W - LOGO.width) // 2, 70)); TOP = save(top)
 def run(cmd): r = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True); assert r.returncode == 0, r.stderr[-1500:]
 
 parts = []
-for i, (f, a, b, cx, ov) in enumerate(SEG):
+for i, (f, a, b, cx, ov, voice) in enumerate(SEG):
     d = b - a; p = WK + f'seg/{i:02d}.mp4'; parts.append(p)
     v = f'crop=608:1080:{cx - 304}:0,scale={W}:{H}' if cx else f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}'
     fl = [f'[0:v]{v},setsar=1,fps=30,eq=contrast=1.05:saturation=1.08[v0]']
@@ -109,15 +125,19 @@ for i, (f, a, b, cx, ov) in enumerate(SEG):
         fl.append(f'[v{k}][{k + 1}:v]overlay=0:0:enable=\'between(t,{s:.2f},{min(e, d):.2f})\'[v{k + 1}]')
     ai = subprocess.run(['ffprobe','-v','error','-select_streams','a','-show_entries','stream=index,codec_name','-of','csv=p=0',SRC+f],capture_output=True,text=True).stdout.split()
     ai = [int(x.split(',')[0]) for x in ai if x.endswith('aac')][0]
-    fl.append(f'[0:{ai}]aresample=48000,loudnorm=I=-15:TP=-1.5:LRA=11,afade=t=in:d=0.03,afade=t=out:st={d - .05:.2f}:d=0.05[a]')
+    fl.append(f'[0:{ai}]aresample=48000,highpass=f=90,afftdn=nr=10,loudnorm=I=-15:TP=-1.5:LRA=11,volume={1 if voice else 0},afade=t=in:d=0.03,afade=t=out:st={d - .05:.2f}:d=0.05[a]')
     run(['ffmpeg', '-y', *ins, '-filter_complex', ';'.join(fl), '-map', f'[v{len(ov)}]', '-map', '[a]',
          '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
          '-ar', '48000', '-t', str(d), p])
     print('seg', i, f, round(d, 1))
 
 open(WK + 'list.txt', 'w').write(''.join(f"file '{p}'\n" for p in parts))
-run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', WK + 'list.txt', '-i', TOP,
-     '-filter_complex', '[0:v][1:v]overlay=0:0[v]', '-map', '[v]', '-map', '0:a',
+TOT = sum(b - a for _, a, b, *_ in SEG)
+run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', WK + 'list.txt', '-i', TOP, '-stream_loop', '-1', '-i', WK + 'music.wav',
+     '-filter_complex', '[0:v][1:v]overlay=0:0[v];[0:a]asplit=2[vo][key];'
+     f'[2:a]atrim=0:{TOT:.2f},volume=0.55,afade=t=in:d=0.4,afade=t=out:st={TOT - 2.5:.2f}:d=2.5[mus];'
+     '[mus][key]sidechaincompress=threshold=0.02:ratio=12:attack=40:release=500:makeup=1[duck];'
+     '[vo][duck]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]', '-map', '[v]', '-map', '[a]',
      '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
      '-movflags', '+faststart', OUT + 'yesha-protest-reel.mp4'])
 print('done', OUT + 'yesha-protest-reel.mp4')
