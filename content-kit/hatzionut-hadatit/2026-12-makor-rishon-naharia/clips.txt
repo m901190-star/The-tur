@@ -1,0 +1,10 @@
+01-trampistim 569.5 691.5
+02-mecha-bli-alimut 695.0 777.5
+03-murkavut-eina-bilbul 218.8 261.4
+04-nishenet-al-oyvei-israel 352.8 386.2
+05-memshelet-achdut 401.3 455.0
+06-kav-adom-echad 823.8 875.0
+07-sarat-haotzar 1007.0 1040.7
+08-shoftim-minuyim 1160.0 1220.0
+09-12-o-14 1651.0 1682.3
+10-golan-amona-regish 894.0 956.8
