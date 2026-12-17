@@ -60,6 +60,10 @@ def title(name, role, y=1420):
 # who speaks in which clip (client to confirm); clips without an entry get no title yet
 SPEAKERS = {
     CP: ('ישראל גנץ', 'ראש מועצת בנימין ויו״ר מועצת יש״ע'),
+    'IMG_3537': ('ירון רוזנטל', 'ראש המועצה האזורית גוש עציון'),
+    'IMG_3515': ('ישראל ברמסון', 'ראש המועצה המקומית קריית ארבע'),
+    'IMG_3518': ('יאיר שטבון', 'ראש עיריית אריאל'),
+    'IMG_3513': ('אלירם אזולאי', 'ראש המועצה האזורית הר חברון'),
 }
 
 def chunks(name, t0, t1, maxc=24, override=None):
