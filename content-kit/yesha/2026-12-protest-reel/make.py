@@ -64,6 +64,7 @@ SPEAKERS = {
     'IMG_3515': ('ישראל ברמסון', 'ראש המועצה המקומית קריית ארבע'),
     'IMG_3518': ('יאיר שטבון', 'ראש עיריית אריאל'),
     'IMG_3513': ('אלירם אזולאי', 'ראש המועצה האזורית הר חברון'),
+    'IMG_3536': ('אלירם אזולאי', 'ראש המועצה האזורית הר חברון'),
 }
 
 def chunks(name, t0, t1, maxc=24, override=None):
@@ -91,6 +92,8 @@ def seg(f, a, b, cx=None, ov=(), subs=None, fixes=None, amb=False):
     if subs and subs in SPEAKERS: o.append((0, 9, title(*SPEAKERS[subs])))
     SEG.append((f, a, b, cx, o, 'amb' if amb else bool(subs)))
 
+# hook: 'זה לא עניין של ימין ושמאל, זה עניין של ביטחון'
+seg('IMG_3536.MOV', 16.1, 19.0, subs='IMG_3536')
 seg('IMG_3576.MOV', 20.6, 26.0, amb=True, ov=[(0, 9, card('מצב חירום', y=1150, size=150, color=RED)),
                                     (1.2, 9, card('עשרות רכבי ביטחון מיהודה ושומרון', y=1380))])
 seg('IMG_3502.MOV', 0, 3.4, ov=[(0, 9, card('חסמו את הכביש בין הכנסת למשרד הפנים', y=1300))])
@@ -108,7 +111,6 @@ seg('IMG_3507.MOV', 0, 3.6, ov=[(0, 9, card('רק השבוע התרחשו ביו
                                (.6, 9, card('75 אירועי טרור', y=1440, size=130, color=RED))])
 seg('IMG_3518.MOV', 1.95, 8.95, cx=1000, subs='IMG_3518', fixes={"חבר 'ה, לא מדובר פה": "חבר'ה, לא מדובר פה", "חבר'ה, לא מדובר פה": "חבר'ה, לא מדובר פה"})
 seg('IMG_3513.MOV', 5.2, 10.1, cx=1040, subs='IMG_3513')
-seg('IMG_3536.MOV', 16.1, 19.0, subs='IMG_3536')
 seg('IMG_3537.MOV', 28.8, 32.1, subs='IMG_3537')
 seg('IMG_3576.MOV', 10.5, 14.6, amb=True, ov=[(0, 9, card('אסור לחכות לרצח הבא', y=1380, size=110))])
 
