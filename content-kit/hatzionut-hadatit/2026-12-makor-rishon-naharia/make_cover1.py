@@ -1,5 +1,6 @@
 """Reel 1 cover (1080x1920): 'אנחנו לא טרמפיסטים' - Smotrich, Makor Rishon conference, Naharia (17.12.2026).
 Frame from the event video (fist raised), background removed (Higgsfield) and set on the party palette.
+Background: AI road (ai/road.png, Higgsfield nano_banana_3), dimmed and toned to the palette.
 Text = his exact words, no quote marks. Haim font, no logo."""
 import os, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
@@ -15,6 +16,11 @@ g = np.exp(-(((xx - 470) / 620) ** 2 + ((yy - 1420) / 620) ** 2))
 v = np.clip(yy / H, 0, 1)
 bg = np.array(NIGHT, np.float32) * (1 - v[..., None] * .4) + np.array(PANEL, np.float32) * (v[..., None] * .4)
 bg = bg * (1 - g[..., None] * .9) + np.array(TEAL, np.float32) * (g[..., None] * .9)
+road = Image.open(HERE + '/ai/road.png').convert('L').resize((W, round(W * 2720 / 1530)), Image.LANCZOS).crop((0, 0, W, H))
+L = (np.asarray(road).astype(np.float32) / 255)[..., None]
+duo = np.array(NIGHT, np.float32) * (1 - L) + np.array(LT, np.float32) * L       # teal duotone of the road
+R = float(os.environ.get('ROAD', .42))                                          # how much road shows
+bg = bg * (1 - R) + duo * R
 im = Image.fromarray(np.clip(bg, 0, 255).astype(np.uint8)).convert('RGBA')
 
 cut = Image.open(HERE + '/work/cut-620.png').convert('RGBA')
