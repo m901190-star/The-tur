@@ -1,5 +1,5 @@
 """Yesha Council protest reel (17.12.2026): security vehicles block the road between the Knesset and the Interior Ministry.
-No narration. Speakers keep their own voice; b-roll is muted (no crowd chatter) and carries the music bed
+No narration. Speakers keep their own voice; b-roll is muted (no crowd chatter) and carries the music bed (Splice: Called Out, Audio Imperia)
 (Splice: ESM Cinematic Underscore 'Hazard', ducked under speech). Explainer text sits low so it does not hide the picture.
 No speech subtitles (the client writes them). Speaker titles from SPEAKERS. No '!'. White logo, Haim font."""
 import os, json, subprocess
@@ -133,9 +133,9 @@ for i, (f, a, b, cx, ov, voice) in enumerate(SEG):
 
 open(WK + 'list.txt', 'w').write(''.join(f"file '{p}'\n" for p in parts))
 TOT = sum(b - a for _, a, b, *_ in SEG)
-run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', WK + 'list.txt', '-i', TOP, '-stream_loop', '-1', '-i', WK + 'music.wav',
+run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', WK + 'list.txt', '-i', TOP, '-stream_loop', '-1', '-i', WK + 'music2.wav',
      '-filter_complex', '[0:v][1:v]overlay=0:0[v];[0:a]asplit=2[vo][key];'
-     f'[2:a]atrim=0:{TOT:.2f},volume=0.55,afade=t=in:d=0.4,afade=t=out:st={TOT - 2.5:.2f}:d=2.5[mus];'
+     f'[2:a]atrim=0:{TOT:.2f},volume=0.75,afade=t=in:d=0.4,afade=t=out:st={TOT - 2.5:.2f}:d=2.5[mus];'
      '[mus][key]sidechaincompress=threshold=0.02:ratio=12:attack=40:release=500:makeup=1[duck];'
      '[vo][duck]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]', '-map', '[v]', '-map', '[a]',
      '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
