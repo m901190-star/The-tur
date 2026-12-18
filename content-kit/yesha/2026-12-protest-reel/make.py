@@ -101,7 +101,7 @@ seg('IMG_3506.MOV', 0, 2.6, ov=[(0, 9, card('תקציבי הביטחון לשנ�
 seg('IMG_3537.MOV', 10.5, 15.75, subs='IMG_3537')
 seg('IMG_3537.MOV', 16.2, 18.7, subs='IMG_3537')
 seg('IMG_3546.MOV', 0, 4.3, ov=[(0, 9, card('אם הממשלה לא תעביר מיידית את תקציבי הביטחון', y=1060)),
-                               (1.4, 9, card('בשבוע הבא ייסגרו מוקדי החירום ביו״ש', y=1440, color=RED))])
+                               (1.4, 9, card('בשבוע הבא ייסגרו מוקדי הביטחון ביו״ש', y=1440, color=RED))])
 seg(CP + '.mov', 0, 10.8, cx=1054, subs=CP)
 seg('IMG_3575.MOV', 2.0, 7.0, amb=True)  # security vehicles, sirens only
 seg('IMG_3515.MOV', 2.15, 6.55, cx=760, subs='IMG_3515')
