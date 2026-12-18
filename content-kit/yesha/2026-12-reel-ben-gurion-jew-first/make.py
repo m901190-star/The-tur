@@ -14,7 +14,9 @@ ARCH = HERE + '/../2026-11-reel-29-november/archive/'
 OFF = 1.2   # voice file has 1.2 s of room noise and a click before the first word; start straight on speech
 END = 42.0 - OFF
 # (start, end, kind, source, source-in, credit)
-SEG = [(0.0 + OFF, 6.6, 'vid', M + 'v11.mp4', 42.0 + OFF, ''),
+# opener over Israeli flags (client request): v02 at half speed, then v03
+SEG = [(0.0 + OFF, 3.9, 'slow', M + 'v02.mov', 0.0, ''),
+       (3.9, 6.6, 'vid', M + 'v03.mov', 0.2, ''),
        (6.6, 10.4, 'vid', M + 'v16.mov', 0.8, ''),
        (10.4, 12.0, 'vid', M + 'v13.mov', 0.0, ''),
        (12.0, 14.2, 'vid', M + 'v14.mov', 0.0, ''),
@@ -23,10 +25,10 @@ SEG = [(0.0 + OFF, 6.6, 'vid', M + 'v11.mp4', 42.0 + OFF, ''),
        (22.0, 26.6, 'vid', M + 'v15.mov', 2.0, ''),
        (26.6, 28.8, 'vid', M + 'v06.mov', 0.0, ''),   # v08 already used at 18.6
        (28.8, 30.8, 'vid', M + 'v10.mov', 3.0, ''),
-       (30.8, 33.9, 'vid', M + 'v03.mov', 0.0, ''),
+       (30.8, 33.9, 'vid', M + 'v11.mp4', 27.0, ''),  # v03 moved to the opener
        (33.9, 37.4, 'still', M + 'p_telaviv.jpg', 0, ''),
        (37.4, 38.9, 'vid', M + 'v05.mov', 0.0, ''),
-       (38.9, END + OFF, 'vid', M + 'v02.mov', 0.0, '')]
+       (38.9, END + OFF, 'vid', M + 'v11.mp4', 21.5, '')]  # v02 moved to the opener
 SEG = [(a - OFF, b - OFF) + tuple(r) for a, b, *r in SEG]
 # speech spans (silencedetect) split into single lines in proportion to their length
 CUES = [(0.34, 5.37, ['אני יהודי תחילה', 'ורק אחר כך ישראלי']),
@@ -54,7 +56,11 @@ def zoom(i, d):
 
 def seg(i, a, b, kind, src, ss, _):
     out = f'{T}s{i:02d}.mp4'; d = b - a
-    if kind == 'vid':
+    if kind == 'slow':   # half speed (short clip stretched over the line)
+        vf = (f'setpts=2*PTS,scale={2*W}:{2*H}:force_original_aspect_ratio=increase,crop={2*W}:{2*H},setsar=1,fps={FPS},'
+              f'tpad=stop_mode=clone:stop_duration={d},trim=duration={d},{zoom(i, d)}')
+        run(['ffmpeg', '-y', '-ss', str(ss), '-i', src, '-vf', vf, '-t', str(d)] + ENC + [out])
+    elif kind == 'vid':
         vf = (f'scale={2*W}:{2*H}:force_original_aspect_ratio=increase,crop={2*W}:{2*H},setsar=1,'
               f'tpad=stop_mode=clone:stop_duration={d},trim=duration={d},{zoom(i, d)}')
         run(['ffmpeg', '-y', '-ss', str(ss), '-i', src, '-t', str(d), '-vf', vf, '-t', str(d)] + ENC + [out])
