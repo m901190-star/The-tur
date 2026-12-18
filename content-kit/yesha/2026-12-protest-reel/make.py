@@ -30,7 +30,7 @@ def save(im):
 def card(text, y=1300, size=92, color=NAVY, accent=None):
     """Explainer text: white letters on navy boxes, one box per line."""
     im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im); f = F(size)
-    lines = wrap(d, text, f, W - 200)
+    lines = text.split('|') if '|' in text else wrap(d, text, f, W - 200)
     lh = int(size * 1.32)
     for i, ln in enumerate(lines):
         tw = d.textlength(ln, font=f, direction='rtl'); yy = y + i * lh
@@ -87,13 +87,15 @@ def chunks(name, t0, t1, maxc=24, override=None):
 
 # (file, in, out, crop centre x for 16:9 sources or None, [overlays (start, end, png)])
 SEG = []
+BRIDGE = os.environ.get('BRIDGE', 'ומה עם הביטחון|של היהודים|ביהודה ושומרון?')
 def seg(f, a, b, cx=None, ov=(), subs=None, fixes=None, amb=False):
     o = list(ov)
     if subs and subs in SPEAKERS: o.append((0, 9, title(*SPEAKERS[subs])))
     SEG.append((f, a, b, cx, o, 'amb' if amb else bool(subs)))
 
-seg('IMG_3576.MOV', 20.6, 26.0, amb=True, ov=[(0, 9, card('מצב חירום', y=1150, size=150, color=RED)),
-                                    (1.2, 9, card('עשרות רכבי ביטחון מיהודה ושומרון', y=1380))])
+seg('IMG_3576.MOV', 18.6, 26.0, amb=True, ov=[(0, 2.2, card(BRIDGE, y=1240, size=92)),
+                                    (2.2, 9, card('מצב חירום', y=1150, size=150, color=RED)),
+                                    (3.4, 9, card('עשרות רכבי ביטחון מיהודה ושומרון', y=1380))])
 seg('IMG_3502.MOV', 0, 3.4, ov=[(0, 9, card('חסמו את הכביש בין הכנסת למשרד הפנים', y=1300))])
 seg('IMG_3506.MOV', 0, 2.6, ov=[(0, 9, card('תקציבי הביטחון לשנת 2026 טרם הועברו', y=1300))])
 seg('IMG_3537.MOV', 10.5, 15.75, subs='IMG_3537')
@@ -122,7 +124,18 @@ top.alpha_composite(LOGO, ((W - LOGO.width) // 2, 70)); TOP = save(top)
 
 def run(cmd): r = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True); assert r.returncode == 0, r.stderr[-1500:]
 
-parts = []
+# hook: opening of the Ben-Gurion reel (flags, "אני יהודי תחילה, ורק אחר כך ישראלי"), its captions + speaker tag
+BG = KIT + '/yesha/2026-12-reel-ben-gurion-jew-first/'; BGT = BG + 'src/tmp/'; HOOK_D = 4.9
+HOOK = WK + 'seg/hook.mp4'
+run(['ffmpeg', '-y', '-i', BGT + 's00.mp4', '-i', BGT + 's01.mp4', '-ss', '1.2', '-i', BG + 'ben-gurion-voice.m4a',
+     '-i', BGT + 'cap0.png', '-i', BGT + 'cap1.png', '-i', BGT + 'who.png', '-i', BGT + 'arch_note.png',
+     '-filter_complex', '[0:v][1:v]concat=n=2:v=1[c];'
+     "[c][3:v]overlay=0:0:enable='between(t,0.05,2.05)'[o1];[o1][4:v]overlay=0:0:enable='between(t,2.05,4.6)'[o2];"
+     "[o2][5:v]overlay=0:0[o3];[o3][6:v]overlay=0:0,fps=30,format=yuv420p[v];"
+     f'[2:a]afade=t=in:d=0.02,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000,aformat=channel_layouts=stereo,apad,atrim=0:{HOOK_D},afade=t=out:st={HOOK_D - 0.15}:d=0.15[a]',
+     '-map', '[v]', '-map', '[a]', '-t', str(HOOK_D), '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p',
+     '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', HOOK])
+parts = [HOOK]
 for i, (f, a, b, cx, ov, voice) in enumerate(SEG):
     d = b - a; p = WK + f'seg/{i:02d}.mp4'; parts.append(p)
     v = f'crop=608:1080:{cx - 304}:0,scale={W}:{H}' if cx else f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}'
@@ -140,10 +153,10 @@ for i, (f, a, b, cx, ov, voice) in enumerate(SEG):
     print('seg', i, f, round(d, 1))
 
 open(WK + 'list.txt', 'w').write(''.join(f"file '{p}'\n" for p in parts))
-TOT = sum(b - a for _, a, b, *_ in SEG)
+TOT = sum(b - a for _, a, b, *_ in SEG) + HOOK_D
 run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', WK + 'list.txt', '-i', TOP, '-stream_loop', '-1', '-i', WK + 'music2.wav',
      '-filter_complex', '[0:v][1:v]overlay=0:0[v];[0:a]asplit=2[vo][key];'
-     f'[2:a]atrim=0:{TOT:.2f},volume=0.75,afade=t=in:d=0.4,afade=t=out:st={TOT - 2.5:.2f}:d=2.5[mus];'
+     f'[2:a]atrim=0:{TOT - HOOK_D:.2f},volume=0.75,afade=t=in:d=0.3,afade=t=out:st={TOT - HOOK_D - 2.5:.2f}:d=2.5,adelay={int(HOOK_D * 1000)}:all=1,apad,atrim=0:{TOT:.2f}[mus];'  # music kicks in after the Ben-Gurion hook
      '[mus][key]sidechaincompress=threshold=0.02:ratio=12:attack=40:release=500:makeup=1[duck];'
      '[vo][duck]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]', '-map', '[v]', '-map', '[a]',
      '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
