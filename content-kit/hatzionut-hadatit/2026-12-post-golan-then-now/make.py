@@ -1,65 +1,76 @@
-"""RZ Instagram carousel (4:5): Yair Golan then (June 2024, police vs MK Naama Lazimi) and now (police restraint with elected officials).
-Slide 1: his own words, quoted exactly (omission marked (...)); slides 2-3: the screenshots themselves.
-Caption is Smotrich's text, verbatim (caption.txt)."""
+"""Smotrich Instagram carousel (4:5, no party logo): Yair Golan then (June 2024, police vs MK Naama Lazimi) and now.
+Design: 'receipts' - his two real tweets as tilted cards on a dark teal ground, the key phrases marked with a highlighter
+(painted behind the text pixels only, the words themselves untouched), big ghost years behind.
+Slide 1 = both cards; slides 2-3 = each tweet full size. Caption = Smotrich's text, verbatim (caption.txt)."""
 import os, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__)); KIT = os.path.abspath(HERE + '/../..')
 W, H = 1080, 1350
-DEEP, TEAL, LT, PALE, MIST, NIGHT = (43, 81, 85), (80, 146, 153), (105, 180, 189), (173, 213, 217), (234, 242, 243), (14, 30, 33)
+DEEP, TEAL, LT, PALE, NIGHT = (43, 81, 85), (80, 146, 153), (105, 180, 189), (173, 213, 217), (10, 24, 27)
 F = lambda s: ImageFont.truetype(KIT + '/fonts/HaimClassicv2FM-Bold.ttf', s, layout_engine=ImageFont.Layout.RAQM)
-rng = np.random.default_rng(3)
+rng = np.random.default_rng(7)
 
-def bg(top=DEEP, bot=NIGHT):
-    t = np.linspace(0, 1, H)[:, None, None]; a = np.array(top, np.float32) * (1 - t) + np.array(bot, np.float32) * t
-    a = np.repeat(a, W, 1) + rng.normal(0, 3, (H, W, 3)); return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert('RGBA')
+# highlight boxes in source pixels: (x0, y0, x1, y1); found from the text-line / word-gap profile of each screenshot
+HL_2024 = [(140, 452, 703, 493), (470, 508, 1068, 549)]     # "היא חציית קו אדום, מבהילה / ומזכירה משטרים טוטליטריים."
+HL_NOW = [(26, 766, 370, 812), (562, 831, 1006, 869)]       # "ומעמד ציבורי אינו / מקנה זכות להפר אותו."
 
-def logo(im, w=200):
-    lg = Image.open(KIT + '/clients/hatzionut-hadatit/logo.png').convert('RGBA'); lg = lg.crop(lg.getbbox())
-    lg = lg.resize((w, round(lg.height * w / lg.width)), Image.LANCZOS); im.alpha_composite(lg, (W - 60 - w, 56)); return lg.height
+def marked(src, boxes, dark):
+    im = Image.open(HERE + '/src/' + src).convert('RGB'); a = np.asarray(im).astype(np.float32)
+    lum = a.mean(2); text = (lum > 120) if dark else (lum < 140)
+    col = np.array(TEAL if dark else PALE, np.float32)
+    for x0, y0, x1, y1 in boxes:
+        sub = a[y0:y1, x0:x1]; t = text[y0:y1, x0:x1]
+        w = np.clip((lum[y0:y1, x0:x1] - 120) / 120, 0, 1) if dark else np.clip((lum[y0:y1, x0:x1] - 60) / 150, 0, 1)
+        w = (1 - w)[..., None] if dark else w[..., None]      # weight of the highlighter on each pixel (0 on the letters)
+        a[y0:y1, x0:x1] = sub * (1 - w) + col * w
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
-def pill(d, xr, y, t, f, fill, col='white'):
-    tw = d.textlength(t, font=f, direction='rtl'); a, b = f.getbbox('אב')[1], f.getbbox('אב')[3]
-    d.rounded_rectangle((xr - tw - 56, y + a - 16, xr, y + b + 18), radius=14, fill=fill)
-    d.text((xr - 28, y), t, font=f, fill=col, anchor='ra', direction='rtl')
+def ground(years):
+    t = np.linspace(0, 1, H)[:, None, None]; g = np.array(DEEP, np.float32) * (1 - t) + np.array(NIGHT, np.float32) * t
+    g = np.repeat(g, W, 1) + rng.normal(0, 3.5, (H, W, 3)); im = Image.fromarray(np.clip(g, 0, 255).astype(np.uint8)).convert('RGBA')
+    gl = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(gl)
+    for txt, xy, anc in years: d.text(xy, txt, font=F(420), fill=(0, 0, 0, 0), anchor=anc, stroke_width=3, stroke_fill=TEAL + (70,))
+    im.alpha_composite(gl); return im
 
-def lines(d, xr, y, ls, f, lh):
-    for t, col in ls:
-        d.text((xr, y), t, font=f, fill=col, anchor='ra', direction='rtl'); y += lh
-    return y
+def card(img, width, angle, radius=30):
+    img = img.resize((width, round(img.height * width / img.width)), Image.LANCZOS).convert('RGBA')
+    m = Image.new('L', img.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, img.width - 1, img.height - 1), radius=radius, fill=255)
+    img.putalpha(m); return img.rotate(angle, resample=Image.BICUBIC, expand=True)
 
-R = W - 80
-# ---------- slide 1: his words, then and now ----------
-im = bg(); d = ImageDraw.Draw(im); logo(im)
-fq, fa = F(54), F(34)
-# then
-pill(d, R, 230, 'יוני 2024', F(40), NIGHT, PALE)
-d.text((80, 150), '“', font=F(260), fill=TEAL + (255,), anchor='la')
-y = lines(d, R, 320, [('אלימות המשטרה שהופנתה הערב', 'white'), ('כלפי ח״כ נעמה לזימי (...)', 'white'),
-                      ('היא חציית קו אדום,', LT), ('מבהילה ומזכירה משטרים טוטליטריים', LT)], fq, 72)
-d.text((R, y + 12), 'יאיר גולן, 30 ביוני 2024', font=fa, fill=PALE, anchor='ra', direction='rtl')
-# divider
-d.line((80, 730, R, 730), fill=TEAL, width=3)
-# now
-pill(d, R, 790, 'היום', F(40), LT, NIGHT)
-y = lines(d, R, 880, [('לשוטרות ולשוטרים יהיה גיבוי מלא', 'white'), ('ממני למילוי תפקידם.', 'white'),
-                      ('איפוק אינו ויתור על אכיפת החוק,', 'white'), ('ומעמד ציבורי אינו מקנה', LT), ('זכות להפר אותו', LT)], fq, 72)
-d.text((R, y + 12), 'יאיר גולן, היום', font=fa, fill=PALE, anchor='ra', direction='rtl')
+def place(im, c, x, y):
+    sh = Image.new('RGBA', im.size); a = c.getchannel('A').point(lambda v: v * 190 // 255)
+    sh.paste(Image.new('RGBA', c.size, (0, 0, 0, 255)), (x + 14, y + 26), a); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(26)))
+    im.alpha_composite(c, (x, y))
+
+def sticker(im, cx, cy, t, fill, col, angle, size=54):
+    f = F(size); d0 = ImageDraw.Draw(im); tw = d0.textlength(t, font=f, direction='rtl'); a, b = f.getbbox('אב2')[1], f.getbbox('אב2')[3]
+    s = Image.new('RGBA', (int(tw) + 80, b - a + 46)); d = ImageDraw.Draw(s)
+    d.rounded_rectangle((0, 0, s.width - 1, s.height - 1), radius=16, fill=fill)
+    d.text((s.width / 2, s.height / 2), t, font=f, fill=col, anchor='mm', direction='rtl')
+    s = s.rotate(angle, resample=Image.BICUBIC, expand=True)
+    sh = Image.new('RGBA', im.size); sh.paste((0, 0, 0, 150), (cx - s.width // 2 + 6, cy - s.height // 2 + 10), s.getchannel('A'))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10))); im.alpha_composite(s, (cx - s.width // 2, cy - s.height // 2))
+
+T24 = marked('tweet-2024.jpg', HL_2024, True).crop((0, 0, 1098, 1160))
+TNOW = marked('tweet-now.jpg', HL_NOW, False)
+
+# ---------- slide 1: both receipts ----------
+im = ground([('2024', (W - 40, -40), 'ra'), ('היום', (40, H + 60), 'ld')])
+a = card(T24, 830, 3.0); place(im, a, 22, 46)
+b = card(TNOW, 850, -2.4); place(im, b, W - b.width - 18, H - b.height - 36)
+sticker(im, 760, 70, 'יוני 2024', NIGHT, PALE, 3.0)
+sticker(im, W - 140, H - b.height - 36 + 4, 'היום', LT, NIGHT, -2.4)
 im.convert('RGB').save(HERE + '/slide-1.jpg', quality=93)
 
-# ---------- slides 2-3: the screenshots ----------
-def shot(src, crop, label, lab_fill, lab_col, out):
-    im = bg(); d = ImageDraw.Draw(im); logo(im)
-    s = Image.open(HERE + '/src/' + src).convert('RGB'); s = s.crop(crop)
-    sw = W - 120; s = s.resize((sw, round(s.height * sw / s.width)), Image.LANCZOS)
-    maxh = H - 330 - 60
-    if s.height > maxh: s = s.resize((round(s.width * maxh / s.height), maxh), Image.LANCZOS)
-    x, y = (W - s.width) // 2, 300 + (maxh - s.height) // 2
-    m = Image.new('L', s.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, s.width - 1, s.height - 1), radius=28, fill=255)
-    sh = Image.new('RGBA', (W, H)); sh.paste((0, 0, 0, 170), (x + 10, y + 18), m); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(22)))
-    im.paste(s, (x, y), m)
-    pill(d, R, 200, label, F(44), lab_fill, lab_col)
+# ---------- slides 2-3: each tweet, full ----------
+def single(img, label, fill, col, ghost, out):
+    im = ground([ghost])
+    c = card(img, W - 130, 0); maxh = H - 300
+    if c.height > maxh: c = card(img, round((W - 130) * maxh / c.height), 0)
+    x, y = (W - c.width) // 2, 200 + (H - 260 - c.height) // 2
+    place(im, c, x, y); sticker(im, W - 190, y - 6, label, fill, col, -3)
     im.convert('RGB').save(HERE + '/' + out, quality=93)
 
-shot('tweet-2024.jpg', (0, 0, 1098, 1280), 'יוני 2024', NIGHT, PALE, 'slide-2.jpg')
-shot('tweet-now.jpg', (0, 0, 1206, 1003), 'היום', LT, NIGHT, 'slide-3.jpg')
+single(T24, 'יוני 2024', NIGHT, PALE, ('2024', (W // 2, H + 40), 'md'), 'slide-2.jpg')
+single(TNOW, 'היום', LT, NIGHT, ('היום', (W // 2, H + 40), 'md'), 'slide-3.jpg')
 print('ok')
