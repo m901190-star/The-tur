@@ -39,3 +39,18 @@ run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', HERE + '/work/list.txt'
      '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-maxrate', '10M', '-bufsize', '20M',
      '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', OUT + 'smotrich-kotel-asara-betevet-no-music.mp4'])
 print('done', round(TOT, 1))
+
+# music version: chorus of 'שערי שמיים פתח' (user's file, work/music/song.m4a) on top; prayers very low, shofar blasts a bit higher
+SONG, M0 = HERE + '/work/music/song.m4a', 198.3        # the last big chorus: 'שערי שמיים פתח' sung at 199.2
+SHOFAR = {3894, 3893, 3901}
+g, t = [], 0.0
+for n, a, b in SEG:
+    g.append((t, t + b - a, 0.55 if n in SHOFAR else 0.12)); t += b - a
+gain = '+'.join(f"between(t,{x:.2f},{y:.2f})*{v}" for x, y, v in g)
+run(['ffmpeg', '-y', '-i', OUT + 'smotrich-kotel-asara-betevet-no-music.mp4', '-ss', str(M0), '-t', f'{TOT:.2f}', '-i', SONG, '-filter_complex',
+     f"[0:a]volume='{gain}':eval=frame[amb];[1:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-16:TP=-2,"
+     f"afade=t=in:d=0.4,afade=t=out:st={TOT - 2.5:.2f}:d=2.5[mus];"
+     '[mus][amb]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]',
+     '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart',
+     OUT + 'smotrich-kotel-asara-betevet-music.mp4'])
+print('music done')
