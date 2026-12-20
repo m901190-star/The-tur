@@ -1,6 +1,6 @@
 """Yesha Council - handover. v3 = v1 text order + Yesha colours, on v2's full-bleed photo.
 Ganz = src/IMG_3827.jpg (outgoing chair, Binyamin), Alon = src/IMG_3795.jpg (incoming chair, Beit El).
-Logo on top, 'תודה'/'בהצלחה' in a light-blue box, big name, role, body; story 1 also carries the Alon row.
+Logo on top, 'תודה'/'בהצלחה' in a light-blue box, big name, role, body; each story focuses on one person.
 Haim font, white logo, no '!'."""
 import os, numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -58,14 +58,9 @@ A_BODY = ['מאחלים הצלחה רבה בהמשך הדרך,', 'בביטחון
 os.makedirs(HERE + '/out', exist_ok=True)
 for f in os.listdir(HERE + '/out'): os.remove(HERE + '/out/' + f)
 
-# story 1 (Ganz + Alon row)
-im, d, y = card(GANZ, (0, 0, 1450, 2576), 1080, 1920, 740, 'תודה', LB, 'ישראל גנץ', G_ROLE, G_BODY, 960)
-d.line([(170, y + 28), (910, y + 28)], fill=(255, 255, 255), width=2)
-cy = y + 150; circle(im, ALON.crop((970, 190, 1870, 1090)), 1080 - 260, cy, 100); d = ImageDraw.Draw(im); R = 1080 - 400
-b = text(d, (R, cy - 92), 'בהצלחה לשי אלון', F(62), 'white', 'ra')
-b = text(d, (R, b[3] + 16), 'יו״ר מועצת יש״ע הנכנס', F(42), LB, 'ra')
-text(d, (R, b[3] + 12), 'ראש מועצת בית אל', F(42), ICE, 'ra')
-im.convert('RGB').save(HERE + '/out/story-1-ganz.jpg', quality=94); print('story1', cy + 110)
+# story 1 (Ganz)
+im, d, y = card(GANZ, (0, 0, 1450, 2576), 1080, 1920, 800, 'תודה', LB, 'ישראל גנץ', G_ROLE, G_BODY, 1040)
+im.convert('RGB').save(HERE + '/out/story-1-ganz.jpg', quality=94); print('story1', y)
 # story 2 (Alon)
 im, d, y = card(ALON, (800, 0, 1990, 1450), 1080, 1920, 740, 'בהצלחה', BLUE, 'שי אלון', A_ROLE, A_BODY, 1040)
 im.convert('RGB').save(HERE + '/out/story-2-alon.jpg', quality=94); print('story2', y)
