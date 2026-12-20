@@ -1,7 +1,8 @@
 """Yesha Council atmosphere reel: the 20.12 security-budget protest of the Yesha council heads.
 Mostly atmosphere (flags, the stage banner, the 'בושה' chant) with four short lines from the stage, in the speakers' own words.
 No subtitles, no name titles (user's call). Music: Splice 'Called Out', ducked under the speech. White logo, Haim font, no '!'."""
-import os, subprocess
+import os, subprocess, sys
+NOMUSIC = '--no-music' in sys.argv   # clean version: natural sound only, user adds music himself
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__)); KIT = os.path.abspath(HERE + '/../..')
@@ -83,6 +84,14 @@ def env():
         r = f'clip(min((t-{s - 0.3:.2f})/0.3,({x + 0.3:.2f}-t)/0.3),0,1)'
         e = f'({e})*(1-(1-{lv})*{r})'
     return e
+open(WK + 'list.txt', 'w').write(''.join(f"file '{p}'\n" for p in parts))
+if NOMUSIC:
+    run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', WK + 'list.txt', '-i', TOP,
+         '-filter_complex', f'[0:v][1:v]overlay=0:0,fade=t=out:st={TOT - 0.7:.2f}:d=0.7[v];'
+         f'[0:a]afade=t=out:st={TOT - 1:.2f}:d=1,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]', '-map', '[v]', '-map', '[a]',
+         '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-maxrate', '10M', '-bufsize', '20M', '-pix_fmt', 'yuv420p',
+         '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', OUT + 'yesha-protest-20-12-reel-no-music.mp4'])
+    print('done (no music)', round(TOT, 1)); sys.exit()
 open(WK + 'list.txt', 'w').write(''.join(f"file '{p}'\n" for p in parts))
 run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', WK + 'list.txt', '-i', TOP, '-stream_loop', '-1', '-i', MUSIC,
      '-filter_complex', f'[0:v][1:v]overlay=0:0,fade=t=out:st={TOT - 0.7:.2f}:d=0.7[v];'
