@@ -9,7 +9,7 @@ os.makedirs(OUT, exist_ok=True)
 W, H = 1080, 1920
 def F(s):
     f = ImageFont.truetype(KIT + '/fonts/NotoSansHebrew-VF.ttf', s, layout_engine=ImageFont.Layout.RAQM)
-    f.set_variation_by_name('Bold'); return f
+    f.set_variation_by_name('Medium'); return f
 EMO = ImageFont.truetype('/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf', 109)
 LG = Image.open(KIT + '/clients/yesha/logo_white.png').convert('RGBA'); LG = LG.crop(LG.getbbox())
 
@@ -28,13 +28,14 @@ def bg_for(path, focus=.5):
     ph = im.resize((W, int(im.height * W / im.width)), Image.LANCZOS); b.alpha_composite(ph, (0, (H - ph.height) // 2)); return b
 
 def text(im, lines, y, size, emo=None):
-    d = ImageDraw.Draw(im); f = F(size); lh = int(size * 1.28)
+    """IG text-tool look: white, thin black outline, one size, emoji after the last line (on its left in RTL)"""
+    d = ImageDraw.Draw(im); f = F(size); lh = int(size * 1.22); cx = im.width / 2
     for i, ln in enumerate(lines):
-        yy = y + i * lh
-        d.text((W / 2, yy), ln, font=f, fill='white', anchor='mm', direction='rtl', stroke_width=max(6, size // 9), stroke_fill='black')
-        if emo and i == 0:
-            e = emoji(emo, int(size * 1.05)); tw = d.textlength(ln, font=f, direction='rtl')
-            im.alpha_composite(e, (int(W / 2 + tw / 2 + 18), int(yy - e.height / 2)))
+        yy = y + i * lh; tw = d.textlength(ln, font=f, direction='rtl')
+        e = emoji(emo, int(size * 0.95)) if (emo and i == len(lines) - 1) else None
+        x = cx + (e.width + 10) / 2 if e else cx
+        d.text((x, yy), ln, font=f, fill='white', anchor='mm', direction='rtl', stroke_width=3, stroke_fill='black')
+        if e: im.alpha_composite(e, (int(x - tw / 2 - 10 - e.width), int(yy - e.height / 2 + 2)))
 
 def logo(im, h=96, y=80):
     lg = LG.resize((int(LG.width * h / LG.height), h), Image.LANCZOS)
@@ -43,18 +44,23 @@ def logo(im, h=96, y=80):
     im.alpha_composite(s2, ((W - lg.width) // 2 + 2, y + 3)); im.alpha_composite(lg, ((W - lg.width) // 2, y))
 
 SLIDES = [
-    ('tent.jpg', .42, [('⛺', ['כעת מול משרד רה״מ'], 330, 84), (None, ['ראשי הרשויות במועצת יש״ע', 'העבירו את הלשכות', 'ל״מאהל הביטחון״'], 470, 66)]),
-    ('banner.jpg', .6, [('🗣', ['לא נזוז מכאן'], 420, 92), (None, ['עד להעברת', 'תקציבי הביטחון'], 1500, 80)]),
-    ('bus.jpg', .5, [('🚌', ['אוטובוסים ממוגני ירי'], 420, 80), (None, ['חונים לאורך הכביש', 'בין הכנסת למשרדי הממשלה'], 1480, 66)]),
-    ('street.jpg', .5, [('⏰', ['היום המועד האחרון'], 420, 84), (None, ['לאישור תקציבי הביטחון', 'לשנת 2026'], 540, 72),
-                        ('🛡', ['ביטחונם של למעלה מחצי מיליון'], 1440, 62), (None, ['אזרחי ישראל', 'אינו נתון למשא ומתן'], 1530, 62)]),
+    ('tent.jpg', .2, .5, [('⛺', ['כעת מול משרד רה״מ:', 'ראשי הרשויות במועצת יש״ע', 'העבירו את הלשכות', 'ל״מאהל הביטחון״'], 110)]),
+    ('banner.jpg', .55, .5, [('💪', ['לא נזוז מכאן', 'עד להעברת תקציבי הביטחון'], 900)]),
+    ('bus.jpg', .5, .5, [('🚌', ['אוטובוסים ממוגני ירי חונים', 'בין הכנסת למשרדי הממשלה'], 880)]),
+    ('street.jpg', .5, .55, [('⏰', ['היום המועד האחרון', 'לאישור תקציבי הביטחון לשנת 2026'], 220),
+                             ('🛡', ['ביטחונם של למעלה מחצי מיליון', 'אזרחי ישראל אינו נתון למשא ומתן'], 860)]),
 ]
-paths = []
-for i, (f, foc, blocks) in enumerate(SLIDES, 1):
-    im = bg_for(S + f, foc); logo(im)
-    for emo, lines, y, sz in blocks: text(im, lines, y, sz, emo)
-    p = OUT + f'slide-{i}.jpg'; im.convert('RGB').save(p, quality=93); paths.append(p)
-
+SQ = 1080; SIZE = 60                      # square carousel, one text size everywhere (like the IG text tool)
+def square(path, fx, fy):
+    im = ImageOps.exif_transpose(Image.open(path)).convert('RGBA'); s = SQ / min(im.size)
+    im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+    x = int((im.width - SQ) * fx); y = int((im.height - SQ) * fy); return im.crop((x, y, x + SQ, y + SQ))
+for i, (f, fx, fy, blocks) in enumerate(SLIDES, 1):
+    im = square(S + f, fx, fy)
+    for emo, lines, y in blocks: text(im, lines, y, SIZE, emo)
+    im.convert('RGB').save(OUT + f'post-{i}.jpg', quality=93)
+print('square done')
+raise SystemExit
 # slideshow video, 4 s a slide, gentle push-in, crossfades, music bed
 MUSIC = HERE + '/../2026-12-protest-reel/work/music2.wav'
 D, XF = 4.0, 0.35; TOT = len(paths) * D - (len(paths) - 1) * XF; n = int(D * 30)
