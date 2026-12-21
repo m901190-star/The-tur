@@ -65,6 +65,23 @@ boxes(bg, ['שיירת אוטובוסים ממוגני ירי', 'חונה בין
 boxes(bg, ['היום המועד האחרון', 'לאישור תקציבי הביטחון', 'לשנת 2026'], 1420, 80, NAVY, LB)
 bg.convert('RGB').save(OUT + 'story-3-bus.jpg', quality=93)
 
+# --- story 4: the tents along the road (landscape photo as a card)
+bg = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(bg)
+for y in range(H):
+    t = y / H; d.line((0, y, W, y), fill=tuple(int(NAVY[i] * (1 - t) + DEEP[i] * t) for i in range(3)) + (255,))
+st = ImageOps.exif_transpose(Image.open(S + 'street.jpg')).convert('RGBA')
+st = st.crop((0, int(st.height * .18), st.width, int(st.height * .82)))      # trim empty sky / asphalt
+cw = W - 80; ch = int(st.height * cw / st.width); card = st.resize((cw, ch), Image.LANCZOS)
+cx, cy = 40, 760
+sh = Image.new('RGBA', (W, H)); ImageDraw.Draw(sh).rectangle((cx + 10, cy + 20, cx + cw + 10, cy + ch + 20), fill=(0, 0, 0, 150))
+bg.alpha_composite(sh.filter(ImageFilter.GaussianBlur(24))); bg.alpha_composite(card, (cx, cy))
+ImageDraw.Draw(bg).rectangle((cx, cy, cx + cw - 1, cy + ch - 1), outline=LB + (255,), width=6)
+logo(bg)
+tag(bg, '״מאהל הביטחון״', 300)
+boxes(bg, ['ראשי הרשויות הודיעו', 'כי לא יעזבו עד', 'להעברת התקציבים'], 420, 80, NAVY, None)
+boxes(bg, ['ביטחונם של למעלה', 'מחצי מיליון אזרחי ישראל', 'אינו נתון למשא ומתן'], 1330, 74, BLUE, LB)
+bg.convert('RGB').save(OUT + 'story-4-tents.jpg', quality=93)
+
 # --- story 1: video of the convoy, 15 s, silent track (the clip has no audio)
 ov = Image.new('RGBA', (W, H)); shade(ov, top=520, bottom=640, a_top=190, a_bot=230); logo(ov)
 tag(ov, 'כעת מול משרד רה״מ', 300)
@@ -76,4 +93,27 @@ subprocess.run(['ffmpeg', '-v', 'error', '-y', '-t', '15', '-i', S + 'video.mov'
                 , '-map', '[vo]', '-map', '2:a', '-t', '15',
                 '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k',
                 '-movflags', '+faststart', OUT + 'story-1-convoy.mp4'], check=True)
-print('done')
+
+# --- one combined story: convoy video (6 s) -> tent -> bus -> tents, slow push-in on the stills, crossfades, music bed
+MUSIC = HERE + '/../2026-12-protest-reel/work/music2.wav'   # Splice 'Called Out', licensed for Yesha reels
+STILLS = [OUT + 'story-2-tent.jpg', OUT + 'story-3-bus.jpg', OUT + 'story-4-tents.jpg']
+V, D, XF = 6.0, 5.0, 0.4
+ins = ['-t', str(V), '-i', S + 'video.mov', '-loop', '1', '-i', WK + 'ov1.png']
+for p in STILLS: ins += ['-loop', '1', '-t', str(D), '-i', p]
+TOT = V + len(STILLS) * (D - XF)
+ins += ['-i', MUSIC]
+fc = [f'[0:v]scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},setsar=1,fps=30,unsharp=5:5:0.6[v0r];'
+      f'[1:v]format=rgba,trim=duration={V}[o];[v0r][o]overlay=0:0,format=yuv420p,settb=1/30[s0]']
+for i in range(len(STILLS)):
+    n = int(D * 30)
+    fc.append(f'[{i + 2}:v]scale={W * 2}:{H * 2},zoompan=z=\'1+0.05*on/{n}\':x=\'iw/2-(iw/zoom/2)\':y=\'ih/2-(ih/zoom/2)\':d={n}:s={W}x{H}:fps=30,'
+              f'trim=duration={D},format=yuv420p,setsar=1,settb=1/30[s{i + 1}]')
+prev, off = 's0', V - XF
+for i in range(1, len(STILLS) + 1):
+    fc.append(f'[{prev}][s{i}]xfade=transition=fade:duration={XF}:offset={off:.2f}[x{i}]'); prev = f'x{i}'; off += D - XF
+fc.append(f'[{prev}]fade=t=out:st={TOT - 0.5:.2f}:d=0.5[v]')
+fc.append(f'[{len(STILLS) + 2}:a]atrim=0:{TOT:.2f},afade=t=in:d=0.3,afade=t=out:st={TOT - 1.5:.2f}:d=1.5,loudnorm=I=-15:TP=-1.5[a]')
+subprocess.run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fc), '-map', '[v]', '-map', '[a]', '-t', f'{TOT:.2f}',
+                '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
+                '-movflags', '+faststart', OUT + 'story-security-tent-all.mp4'], check=True)
+print('done', round(TOT, 1))
