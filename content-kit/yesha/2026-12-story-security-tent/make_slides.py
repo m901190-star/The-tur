@@ -68,7 +68,7 @@ def square(path, fx, fy):
     x = int((im.width - SQ) * fx); y = int((im.height - SQ) * fy); return im.crop((x, y, x + SQ, y + SQ))
 for i, (f, fx, fy, blocks) in enumerate(SLIDES, 1):
     im = square(S + f, fx, fy)
-    for emo, lines, y in blocks: text(im, lines, y, SIZE, emo)
+    for emo, lines, y in blocks: text(im, lines, y, SIZE, None)   # client: no emojis
     lg = LG.resize((int(LG.width * 64 / LG.height), 64), Image.LANCZOS)
     sh = Image.new('RGBA', im.size); sh.paste((0, 0, 0, 255), (30, SQ - 92), lg); sh = sh.filter(ImageFilter.GaussianBlur(8))
     sh.putalpha(sh.split()[3].point(lambda v: int(v * .75))); im.alpha_composite(sh); im.alpha_composite(lg, (30, SQ - 64 - 28))
