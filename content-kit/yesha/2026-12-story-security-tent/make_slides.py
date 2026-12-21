@@ -9,7 +9,7 @@ os.makedirs(OUT, exist_ok=True)
 W, H = 1080, 1920
 def F(s):
     f = ImageFont.truetype(KIT + '/fonts/NotoSansHebrew-VF.ttf', s, layout_engine=ImageFont.Layout.RAQM)
-    f.set_variation_by_name('Medium'); return f
+    f.set_variation_by_name('Bold'); return f
 EMO = ImageFont.truetype('/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf', 109)
 LG = Image.open(KIT + '/clients/yesha/logo_white.png').convert('RGBA'); LG = LG.crop(LG.getbbox())
 
@@ -27,15 +27,26 @@ def bg_for(path, focus=.5):
     b = Image.blend(b, Image.new('RGBA', (W, H), (0, 0, 0, 255)), .35)
     ph = im.resize((W, int(im.height * W / im.width)), Image.LANCZOS); b.alpha_composite(ph, (0, (H - ph.height) // 2)); return b
 
+LB, NAVY = (39, 164, 209), (23, 64, 104)
 def text(im, lines, y, size, emo=None):
-    """IG text-tool look: white, thin black outline, one size, emoji after the last line (on its left in RTL)"""
-    d = ImageDraw.Draw(im); f = F(size); lh = int(size * 1.22); cx = im.width / 2
+    """IG 'highlight' text look: one rounded box per line, centred; first line LB box with white text, the rest white boxes
+    with navy text; the emoji as a large tilted sticker on the block's corner"""
+    d = ImageDraw.Draw(im); f = F(size); lh = int(size * 1.42); cx = im.width / 2; pad = size * .42
+    sh = Image.new('RGBA', im.size); sd = ImageDraw.Draw(sh)
+    rects = []
     for i, ln in enumerate(lines):
-        yy = y + i * lh; tw = d.textlength(ln, font=f, direction='rtl')
-        e = emoji(emo, int(size * 0.95)) if (emo and i == len(lines) - 1) else None
-        x = cx + (e.width + 10) / 2 if e else cx
-        d.text((x, yy), ln, font=f, fill='white', anchor='mm', direction='rtl', stroke_width=3, stroke_fill='black')
-        if e: im.alpha_composite(e, (int(x - tw / 2 - 10 - e.width), int(yy - e.height / 2 + 2)))
+        tw = d.textlength(ln, font=f, direction='rtl'); yy = y + i * (lh - 2)
+        rects.append((cx - tw / 2 - pad, yy - lh / 2, cx + tw / 2 + pad, yy + lh / 2))
+    for r in rects: sd.rounded_rectangle((r[0] + 4, r[1] + 8, r[2] + 4, r[3] + 8), radius=size * .32, fill=(0, 0, 0, 90))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)))
+    for i, (ln, r) in enumerate(zip(lines, rects)):
+        box, col = (LB, 'white') if i == 0 else ((255, 255, 255), NAVY)
+        d.rounded_rectangle(r, radius=size * .32, fill=box)
+        d.text((cx, (r[1] + r[3]) / 2 + 1), ln, font=f, fill=col, anchor='mm', direction='rtl')
+    if emo:
+        e = emoji(emo, int(size * 1.6)).rotate(-12, expand=True, resample=Image.BICUBIC)
+        x = int(max(r[2] for r in rects) - e.width * .45); yv = int(rects[0][1] - e.height * .55)
+        im.alpha_composite(e, (min(x, im.width - e.width - 10), max(yv, 6)))
 
 def logo(im, h=96, y=80):
     lg = LG.resize((int(LG.width * h / LG.height), h), Image.LANCZOS)
@@ -44,13 +55,13 @@ def logo(im, h=96, y=80):
     im.alpha_composite(s2, ((W - lg.width) // 2 + 2, y + 3)); im.alpha_composite(lg, ((W - lg.width) // 2, y))
 
 SLIDES = [
-    ('tent.jpg', .2, .5, [('⛺', ['כעת מול משרד רה״מ:', 'ראשי הרשויות במועצת יש״ע', 'העבירו את הלשכות', 'ל״מאהל הביטחון״'], 110)]),
-    ('banner.jpg', .55, .5, [('💪', ['לא נזוז מכאן', 'עד להעברת תקציבי הביטחון'], 503)]),
-    ('bus.jpg', .5, .5, [('🚌', ['אוטובוסים ממוגני ירי חונים', 'בין הכנסת למשרדי הממשלה'], 503)]),
-    ('street.jpg', .5, .55, [('⏰', ['היום המועד האחרון', 'לאישור תקציבי הביטחון לשנת 2026'], 220),
-                             ('🛡', ['ביטחונם של למעלה מחצי מיליון', 'אזרחי ישראל אינו נתון למשא ומתן'], 860)]),
+    ('tent.jpg', .2, .5, [('⛺', ['כעת מול משרד רה״מ:', 'ראשי הרשויות במועצת יש״ע', 'העבירו את הלשכות', 'ל״מאהל הביטחון״'], 120)]),
+    ('banner.jpg', .55, .5, [('💪', ['לא נזוז מכאן', 'עד להעברת תקציבי הביטחון'], 880)]),
+    ('bus.jpg', .5, .5, [('🚌', ['אוטובוסים ממוגני ירי חונים', 'בין הכנסת למשרדי הממשלה'], 860)]),
+    ('street.jpg', .5, .55, [('⏰', ['היום המועד האחרון', 'לאישור תקציבי הביטחון לשנת 2026'], 200),
+                             ('🛡', ['ביטחונם של למעלה מחצי מיליון', 'אזרחי ישראל אינו נתון למשא ומתן'], 880)]),
 ]
-SQ = 1080; SIZE = 60                      # square carousel, one text size everywhere (like the IG text tool)
+SQ = 1080; SIZE = 46                      # square carousel, one text size everywhere (like the IG text tool)
 def square(path, fx, fy):
     im = ImageOps.exif_transpose(Image.open(path)).convert('RGBA'); s = SQ / min(im.size)
     im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
@@ -58,6 +69,9 @@ def square(path, fx, fy):
 for i, (f, fx, fy, blocks) in enumerate(SLIDES, 1):
     im = square(S + f, fx, fy)
     for emo, lines, y in blocks: text(im, lines, y, SIZE, emo)
+    lg = LG.resize((int(LG.width * 64 / LG.height), 64), Image.LANCZOS)
+    sh = Image.new('RGBA', im.size); sh.paste((0, 0, 0, 255), (30, SQ - 92), lg); sh = sh.filter(ImageFilter.GaussianBlur(8))
+    sh.putalpha(sh.split()[3].point(lambda v: int(v * .75))); im.alpha_composite(sh); im.alpha_composite(lg, (30, SQ - 64 - 28))
     im.convert('RGB').save(OUT + f'post-{i}.jpg', quality=93)
 print('square done')
 raise SystemExit
