@@ -1,10 +1,11 @@
 """Satirical cartoon for Smotrich/RZ Instagram: Eisenkot leaning on Tibi and Abbas, who hold committee-chair nameplates.
 Base: AI cartoon (Higgsfield, user approved AI + cartoon style). Hebrew bubbles and nameplate text drawn here (RTL)."""
 import os
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); KIT = os.path.abspath(HERE + '/../..')
 F = lambda s: ImageFont.truetype(KIT + '/fonts/HaimClassicv2FM-Bold.ttf', s, layout_engine=ImageFont.Layout.RAQM)
-im = Image.open(HERE + '/work/b.png').convert('RGB'); W, H = im.size
+im = Image.open(HERE + '/work/d.png').convert('RGB'); W, H = im.size
 d = ImageDraw.Draw(im)
 INK = (35, 30, 28)
 
@@ -17,20 +18,32 @@ def bubble(cx, cy, text, size, tail):
     d.polygon([(bx - 34, cy + h / 2 - 14), (bx + 34, cy + h / 2 - 14), (tail[0] + (bx - tail[0]) * .1, tail[1] - 14)], fill='white')
     d.text((cx, cy + 4), text, font=f, fill=INK, anchor='mm', direction='rtl')
 
-def plate(x0, x1, y0, y1, lines):
-    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-    for s in range(130, 30, -2):
-        f = F(s)
-        if max(d.textlength(t, font=f, direction='rtl') for t in lines) < (x1 - x0) * .95: break
-    lh = s * 1.15
-    for i, t in enumerate(lines):
-        d.text((cx, cy + (i - (len(lines) - 1) / 2) * lh), t, font=f, fill=(250, 240, 215), anchor='mm', direction='rtl',
-               stroke_width=3, stroke_fill=(90, 55, 25))
+def coeffs(dst, src):
+    """PIL perspective coeffs mapping output quad dst -> input rect src"""
+    A = []; B = []
+    for (x, y), (u, v) in zip(dst, src):
+        A += [[x, y, 1, 0, 0, 0, -u * x, -u * y], [0, 0, 0, x, y, 1, -v * x, -v * y]]; B += [u, v]
+    return np.linalg.solve(np.array(A, float), np.array(B, float)).tolist()
+
+def plate(quad, lines):
+    """text burned into the wooden plate face: drawn flat, then warped onto the face quad (TL, TR, BR, BL)"""
+    PW, PH = 1000, 520
+    t = Image.new('RGBA', (PW, PH)); td = ImageDraw.Draw(t)
+    sizes = [150, 180]
+    for i, (ln, sz) in enumerate(zip(lines, sizes)):
+        f = F(sz)
+        while td.textlength(ln, font=f, direction='rtl') > PW * .9: sz -= 4; f = F(sz)
+        y = PH * (.3 if i == 0 else .68)
+        td.text((PW / 2 + 3, y + 4), ln, font=f, fill=(255, 225, 170, 150), anchor='mm', direction='rtl')   # lower lip highlight
+        td.text((PW / 2, y), ln, font=f, fill=(62, 34, 14, 235), anchor='mm', direction='rtl')             # burned-in dark
+    src = [(0, 0), (PW, 0), (PW, PH), (0, PH)]
+    w = t.transform(im.size, Image.PERSPECTIVE, coeffs(quad, src), Image.BICUBIC)
+    im.paste(w, (0, 0), w)
 
 bubble(1060, 330, 'אפשר להישען עליכם?', 92, (900, 800))
 bubble(430, 590, 'בוודאי', 92, (470, 860))
-plate(*PL1, ['יו״ר', 'ועדת הבריאות']) if (PL1 := (285, 680, 1380, 1580)) else None
-plate(*PL2, ['יו״ר', 'ועדת הכלכלה']) if (PL2 := (1110, 1505, 1380, 1580)) else None
+plate([(275, 1355), (632, 1328), (685, 1515), (308, 1558)], ['יו״ר', 'ועדת הבריאות'])
+plate([(1158, 1350), (1510, 1362), (1472, 1560), (1098, 1530)], ['יו״ר', 'ועדת הכלכלה'])
 os.makedirs(HERE + '/out', exist_ok=True)
 im.save(HERE + '/out/eisenkot-leaning.jpg', quality=93)
 im.resize((1080, int(1080 * H / W)), Image.LANCZOS).save(HERE + '/out/eisenkot-leaning-1080.jpg', quality=93)
