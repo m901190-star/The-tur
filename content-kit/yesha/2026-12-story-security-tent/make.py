@@ -82,6 +82,23 @@ boxes(bg, ['ראשי הרשויות הודיעו', 'כי לא יעזבו עד', 
 boxes(bg, ['ביטחונם של למעלה', 'מחצי מיליון אזרחי ישראל', 'אינו נתון למשא ומתן'], 1330, 74, BLUE, LB)
 bg.convert('RGB').save(OUT + 'story-4-tents.jpg', quality=93)
 
+# --- story 5: the tent banner (landscape photo as a card)
+bg = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(bg)
+for y in range(H):
+    t = y / H; d.line((0, y, W, y), fill=tuple(int(NAVY[i] * (1 - t) + DEEP[i] * t) for i in range(3)) + (255,))
+bn = ImageOps.exif_transpose(Image.open(S + 'banner.jpg')).convert('RGBA')
+bn = bn.crop((int(bn.width * .22), int(bn.height * .2), bn.width, int(bn.height * .92)))   # the banner side of the tent
+cw = W - 80; ch = int(bn.height * cw / bn.width); card = bn.resize((cw, ch), Image.LANCZOS)
+cx, cy = 40, 700
+sh = Image.new('RGBA', (W, H)); ImageDraw.Draw(sh).rectangle((cx + 10, cy + 20, cx + cw + 10, cy + ch + 20), fill=(0, 0, 0, 150))
+bg.alpha_composite(sh.filter(ImageFilter.GaussianBlur(24))); bg.alpha_composite(card, (cx, cy))
+ImageDraw.Draw(bg).rectangle((cx, cy, cx + cw - 1, cy + ch - 1), outline=LB + (255,), width=6)
+logo(bg)
+tag(bg, 'ראשי הרשויות בהצהרה משותפת', 300)
+boxes(bg, ['במשך למעלה משלושים שנה', 'מדינת ישראל מתקצבת את מערכי', 'הביטחון ביישובי יהודה ושומרון'], 410, 58, BLUE)
+boxes(bg, ['עצירת התקציבים', 'משמעותה הפקרת חייהם', 'של ילדינו ותושבינו'], 1430, 76, NAVY, LB)
+bg.convert('RGB').save(OUT + 'story-5-banner.jpg', quality=93)
+
 # --- story 1: video of the convoy, 15 s, silent track (the clip has no audio)
 ov = Image.new('RGBA', (W, H)); shade(ov, top=520, bottom=640, a_top=190, a_bot=230); logo(ov)
 tag(ov, 'כעת מול משרד רה״מ', 300)
@@ -96,7 +113,7 @@ subprocess.run(['ffmpeg', '-v', 'error', '-y', '-t', '15', '-i', S + 'video.mov'
 
 # --- one combined story: convoy video (6 s) -> tent -> bus -> tents, slow push-in on the stills, crossfades, music bed
 MUSIC = HERE + '/../2026-12-protest-reel/work/music2.wav'   # Splice 'Called Out', licensed for Yesha reels
-STILLS = [OUT + 'story-2-tent.jpg', OUT + 'story-3-bus.jpg', OUT + 'story-4-tents.jpg']
+STILLS = [OUT + 'story-2-tent.jpg', OUT + 'story-5-banner.jpg', OUT + 'story-3-bus.jpg', OUT + 'story-4-tents.jpg']
 V, D, XF = 6.0, 5.0, 0.4
 ins = ['-t', str(V), '-i', S + 'video.mov', '-loop', '1', '-i', WK + 'ov1.png']
 for p in STILLS: ins += ['-loop', '1', '-t', str(D), '-i', p]
