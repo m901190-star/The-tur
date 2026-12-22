@@ -15,6 +15,9 @@ COVERS = {
                                    ['מורכבות', 'איננה בלבול']),
     'point-3-gvulot-hamecha-golan': (936.0, 860, 'יאיר גולן, אלה השיטות שלו',
                                      ['להיות בשליטה עצמית', 'ולא לשחק לידיהם']),
+    # alt cover for the same reel, the anti-violence line (finger raised at 730.5 'לא נרים יד')
+    'point-3-lo-narim-yad': (731.0, 900, 'לא נשחית את המידות של עצמנו',
+                             ['חס וחלילה', 'לא נרים יד']),
 }
 
 def frame(t):
@@ -56,4 +59,6 @@ def render(name, t, cx, kicker, lines):
     im.convert('RGB').save(f'{HERE}/out/points/cover-{name}.jpg', quality=93)
 
 os.makedirs(HERE + '/work/pc', exist_ok=True)
-for k, v in COVERS.items(): render(k, *v)
+import sys
+for k, v in COVERS.items():
+    if len(sys.argv) < 2 or k in sys.argv[1:]: render(k, *v)
