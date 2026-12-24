@@ -1,0 +1,8 @@
+*.mov
+*.mp4
+frames/
+__pycache__/
+png/
+*.webm
+*.zip
+png-mor/

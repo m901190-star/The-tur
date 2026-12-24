@@ -1,0 +1,7 @@
+src/*.MOV
+src/*.HEIC
+src/*.mov
+src/jpg/
+work/
+out/*.mp4
+fetch.log

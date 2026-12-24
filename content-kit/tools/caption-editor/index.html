@@ -1,0 +1,155 @@
+<title>עורך כתוביות</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool, everyday
+   IDEA an editor's subtitle timeline: picture on one side, numbered caption cards with timecodes on the other
+   PICTURE the video itself, large, with the current caption burned in below it as it plays
+   COLOUR ink ground, white cards, one yellow highlight for the playing line, red for unsaved
+   TYPE Heebo 800 titles + Heebo 400 text
+   LAYOUT laptop: video column (sticky) + list; phone: small sticky video on top, list below */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#0f1216);--card:light-dark(#ffffff,#1a1f26);--ink:light-dark(#14181d,#eef1f4);--mute:light-dark(#69727d,#98a2ad);--line:light-dark(#dde1e6,#2a313a);--hi:#ffe419;--hiink:#14181d;--warn:#d9342b;--ok:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Heebo,system-ui,sans-serif;overflow-x:clip;margin:0}
+.wrap{padding-block:20px 40px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:16px}
+h1{font-size:clamp(26px,4vw,38px);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
+.sub{color:var(--mute);font-size:15px;margin-top:4px}
+select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media(min-width:860px){.grid{grid-template-columns:minmax(0,380px) minmax(0,1fr)}.player{position:sticky;top:16px;align-self:start}}
+.player{background:#000;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+video{width:100%;display:block;max-height:68vh;background:#000}
+.now{background:#000;color:#fff;font-weight:800;font-size:19px;text-align:center;padding:10px 12px;min-height:50px}
+.now span{background:var(--hi);color:var(--hiink);padding:2px 10px;border-radius:6px}
+@media(max-width:859px){.player{position:sticky;top:0;z-index:5}video{max-height:34vh}}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+button{font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--mute)}
+button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.primary:disabled{opacity:.35;cursor:default}
+button.done{background:var(--hi);color:var(--hiink);border-color:var(--hi)}
+.state{font-size:14px;color:var(--mute)}
+.state.dirty{color:var(--warn);font-weight:600}
+.state.ok{color:var(--ok);font-weight:600}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+li.cur{border-color:var(--hi);box-shadow:inset 4px 0 0 var(--hi)}
+li.chg{border-color:color-mix(in srgb,var(--warn) 55%,var(--line))}
+.tc{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute);background:none;border:0;padding:6px 4px;min-height:40px;white-space:nowrap}
+.tc:hover{color:var(--ink)}
+input.txt{font:inherit;font-size:17px;width:100%;border:1px solid transparent;border-radius:8px;padding:8px 10px;background:transparent;color:var(--ink)}
+input.txt:focus{outline:none;border-color:var(--line);background:var(--bg)}
+.undo{font-size:13px;padding:4px 10px;min-height:32px;color:var(--warn)}
+.undo[hidden]{display:none}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:32px;text-align:center;color:var(--mute)}
+.hint{font-size:14px;color:var(--mute);margin:14px 0 0}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1 id="title">עורך כתוביות</h1>
+      <div class="sub" id="sub">מתחבר…</div>
+    </div>
+    <select id="pick" hidden aria-label="בחירת סרטון"></select>
+  </header>
+
+  <div id="empty" class="empty" hidden>אין עדיין תמלול לעריכה. כשאכין תמלול חדש הוא יופיע כאן.</div>
+
+  <div class="grid" id="main" hidden>
+    <div class="player">
+      <video id="vid" controls playsinline preload="metadata"></video>
+      <div class="now" id="now"></div>
+    </div>
+    <div>
+      <div class="bar">
+        <button class="primary" id="save" disabled>שמירה</button>
+        <button class="done" id="ready">סיימתי – אפשר לייצא</button>
+        <span class="state" id="state"></span>
+      </div>
+      <ol id="list"></ol>
+      <p class="hint">לחיצה על הזמן מנגנת מהשורה. Enter עובר לשורה הבאה. שורה ריקה = הכתובית תוסר.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+let db = null, docs = {}, curId = null, lines = [], dirty = false, unsub = null, loadTimer = null;
+const fmt = s => { const m = Math.floor(s / 60), x = (s - m * 60).toFixed(1).padStart(4, '0'); return m + ':' + x; };
+
+function setState(t, cls){ const el = $('state'); el.textContent = t; el.className = 'state ' + (cls || ''); }
+function markDirty(v){ dirty = v; $('save').disabled = !v; if (v) setState('יש שינויים שלא נשמרו', 'dirty'); }
+
+function renderList(){
+  const ol = $('list'); ol.textContent = '';
+  lines.forEach((l, i) => {
+    const li = document.createElement('li'); li.dataset.i = i;
+    const tc = document.createElement('button'); tc.className = 'tc'; tc.textContent = fmt(l.s); tc.title = 'נגן מכאן';
+    tc.onclick = () => { const v = $('vid'); v.currentTime = Math.max(0, l.s - .15); v.play().catch(()=>{}); };
+    const inp = document.createElement('input'); inp.className = 'txt'; inp.id = 'line-' + i; inp.value = l.t; inp.dir = 'rtl';
+    const un = document.createElement('button'); un.className = 'undo'; un.textContent = 'בטל'; un.hidden = l.t === l.o;
+    inp.oninput = () => { l.t = inp.value; un.hidden = l.t === l.o; li.classList.toggle('chg', l.t !== l.o); markDirty(true); };
+    inp.onkeydown = e => { if (e.key === 'Enter'){ e.preventDefault(); const n = $('line-' + (i + 1)); if (n) n.focus(); } };
+    un.onclick = () => { l.t = l.o; inp.value = l.o; un.hidden = true; li.classList.remove('chg'); markDirty(true); };
+    li.classList.toggle('chg', l.t !== l.o);
+    li.append(tc, inp, un); ol.append(li);
+  });
+}
+
+function show(id){
+  curId = id; const d = docs[id]; if (!d) return;
+  $('title').textContent = d.title || 'עורך כתוביות';
+  lines = (d.lines || []).map(l => ({ s: +l.s, e: +l.e, t: String(l.t ?? ''), o: String(l.o ?? l.t ?? '') }));
+  const ch = lines.filter(l => l.t !== l.o).length;
+  $('sub').textContent = lines.length + ' שורות' + (ch ? ' · ' + ch + ' תוקנו' : '') + (d.status === 'ready' ? ' · מסומן כמוכן לייצוא' : '');
+  const v = $('vid'); const url = typeof d.video === 'string' && (d.video.startsWith('/_blob/') || d.video.startsWith('https://')) ? d.video : '';
+  if (v.getAttribute('src') !== url){ if (url) v.src = url; else v.removeAttribute('src'); }
+  renderList(); markDirty(false); setState(d.status === 'ready' ? 'נשלח לייצוא' : 'הכל שמור', 'ok');
+  $('main').hidden = false; $('empty').hidden = true;
+}
+
+$('vid').addEventListener('timeupdate', () => {
+  const t = $('vid').currentTime; let k = -1;
+  lines.forEach((l, i) => { if (t >= l.s - .05 && t < l.e + .12) k = i; });
+  document.querySelectorAll('#list li').forEach(li => li.classList.toggle('cur', +li.dataset.i === k));
+  const now = $('now'); now.textContent = '';
+  if (k >= 0 && lines[k].t){ const sp = document.createElement('span'); sp.textContent = lines[k].t; now.append(sp); }
+});
+
+async function save(status){
+  if (!db || !curId) return;
+  $('save').disabled = true; setState('שומר…');
+  const body = { lines: lines.map(l => ({ s: l.s, e: l.e, t: l.t.trim(), o: l.o })), updatedAt: new Date().toISOString() };
+  if (status) body.status = status; else body.status = 'editing';
+  try { await db.doc('projects/' + curId).update(body); dirty = false; setState(status ? 'נשלח לייצוא' : 'נשמר', 'ok'); }
+  catch(e){ markDirty(true); setState(e && e.code === 'permission_denied' ? 'אין הרשאה לשמור' : 'השמירה נכשלה, נסה שוב', 'dirty'); }
+}
+$('save').onclick = () => save();
+$('ready').onclick = () => save('ready');
+$('pick').onchange = e => { if (dirty) save(); show(e.target.value); };
+
+(async () => {
+  const c = window.claude;
+  db = c && c.use ? await c.use('db') : null;
+  if (!db){ $('sub').textContent = 'צריך להיות מחובר כדי לערוך'; $('empty').hidden = false; return; }
+  loadTimer = setTimeout(() => { $('sub').textContent = 'לא מצליח להתחבר לנתונים כרגע'; }, 10000);
+  unsub = db.collection('projects').onSnapshot(snap => {
+    clearTimeout(loadTimer);
+    docs = {}; const ids = [];
+    snap.docs.forEach(d => { docs[d.id] = d.data() || {}; ids.push(d.id); });
+    ids.sort((a, b) => String(docs[b].createdAt || '').localeCompare(String(docs[a].createdAt || '')));
+    if (!ids.length){ $('main').hidden = true; $('empty').hidden = false; $('sub').textContent = ''; return; }
+    const p = $('pick'); p.textContent = '';
+    ids.forEach(id => { const o = document.createElement('option'); o.value = id; o.textContent = docs[id].title || id; p.append(o); });
+    p.hidden = ids.length < 2;
+    const target = ids.includes(curId) ? curId : ids[0]; p.value = target;
+    if (!dirty || target !== curId) show(target);
+  }, err => { clearTimeout(loadTimer); $('sub').textContent = 'שגיאה בטעינת הנתונים'; });
+})();
+}
+</script>
