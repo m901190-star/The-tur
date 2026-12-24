@@ -1,66 +1,93 @@
-"""Reel: Smotrich's selfie call to the Saturday-night protest in Tel Aviv (20:30).
-- Voice: classic cleanup only (high-pass, light denoise, EQ for 'mic' presence, gentle compression, loudnorm). No AI voice processing.
-- B-roll: the client-approved atmosphere footage of the 1.12 rally opposite the Knesset (../2026-12-reels-rally/rz-rally-atmosphere.mp4,
-  already cleared: no Ben Gvir, no yellow flags), labelled as such. Its audio is not used.
-- Music: Splice 'FL_CA_KIT05_DEMO.wav' (cinematic), under the voice. Personal account -> no party logo. No captions (client adds them)."""
-import os, subprocess
+"""Reel v2: Smotrich's selfie call to the Saturday-night protest in Tel Aviv (20:30).
+Client notes v2: voice = noise reduction only (no EQ/compression); no location label on the B-roll; energetic epic music;
+less generic titles -> slanted kinetic bar-stack (slides in with overshoot, docks as a mini tag, big takeover end card).
+B-roll: client-approved rally atmosphere footage (no Ben Gvir, no yellow flags), its audio unused.
+Music: Splice AS_140_strings_villain_cello_full_Cm + SO_CP_140_bassdrum_hand_tamtam_biston (drums enter at bar 9), work/music2.wav."""
+import os, shutil, subprocess, math
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__)); FD = HERE + '/../../fonts/'
-SRC = HERE + '/src/speech.mov'; RALLY = HERE + '/../2026-12-reels-rally/rz-rally-atmosphere.mp4'; MUS = HERE + '/work/music.wav'
-W, H = 1080, 1920; DUR = 62.1
+SRC = HERE + '/src/speech.mov'; RALLY = HERE + '/../2026-12-reels-rally/rz-rally-atmosphere.mp4'; MUS = HERE + '/work/music2.wav'
+W, H, FPS = 1080, 1920, 30; DUR = 62.1
 NIGHT, DEEP, TEAL, LT, PALE = (10, 26, 30), (43, 81, 85), (80, 146, 153), (105, 180, 189), (173, 213, 217)
 def F(s): return ImageFont.truetype(FD + 'HaimClassicv2FM-Bold.ttf', s, layout_engine=ImageFont.Layout.RAQM)
-# (out_start, out_end, rally_src_start) - each over a line about the protest itself
-BROLL = [(4.26, 10.10, 5.0),     # 'ניפגש כולנו בהפגנת ענק, במחאה ענקית נגד ממשלת המיעוט...'
-         (34.78, 39.45, 11.0),   # 'אנחנו לא ניתן להם. אנחנו נבוא ונמחה... אבל נמחה באצילות'
-         (44.34, 47.30, 2.6),    # 'אנחנו שומרים על הטהרה והניקיון של המחאה'
-         (51.40, 55.90, 19.0)]   # 'שתסלק את הממשלה הרעה הזאת ותחזיר את מדינת ישראל...'
-M0 = 70.67 - DUR - 2.4           # music runs out on its own ending
-os.makedirs(HERE + '/work', exist_ok=True); os.makedirs(HERE + '/out', exist_ok=True)
-
-def layer(name, draw):
-    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); draw(ImageDraw.Draw(im), im); im.save(f'{HERE}/work/{name}.png'); return f'{HERE}/work/{name}.png'
-def shadow_box(im, box, fill, r=0):
-    sh = Image.new('RGBA', (W, H)); ImageDraw.Draw(sh).rounded_rectangle((box[0], box[1] + 10, box[2], box[3] + 10), r, fill=(0, 0, 0, 120))
-    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14))); ImageDraw.Draw(im).rounded_rectangle(box, r, fill=fill)
-def badge(d, im):   # the call to action, bottom of the 4:5 band (on the shirt, never the face)
-    t1, t2 = 'מוצאי שבת', '20:30 · תל אביב'
-    f1, f2 = F(64), F(54); w = max(d.textlength(t1, font=f1, direction='rtl'), d.textlength(t2, font=f2, direction='rtl')) + 90
-    x1 = W - 60; x0 = x1 - w; y0 = 1400
-    shadow_box(im, (x0, y0, x1, y0 + 96), TEAL); shadow_box(im, (x0, y0 + 96, x1, y0 + 180), NIGHT)
-    d = ImageDraw.Draw(im); d.text((x1 - 45, y0 + 50), t1, font=f1, fill='white', anchor='rm', direction='rtl'); d.text((x1 - 45, y0 + 139), t2, font=f2, fill=PALE, anchor='rm', direction='rtl')
-def label(d, im):   # honest label on the archive B-roll
-    s = 'מתוך ההפגנה מול הכנסת, 1.12'; f = F(38); w = d.textlength(s, font=f, direction='rtl')
-    shadow_box(im, (W - 60 - w - 44, 300, W - 60, 364), (10, 26, 30, 200), 10)
-    ImageDraw.Draw(im).text((W - 82, 333), s, font=f, fill='white', anchor='rm', direction='rtl')
-def endcard(d, im):
-    shadow_box(im, (90, 1250, 990, 1600), (10, 26, 30, 225), 26)
-    d = ImageDraw.Draw(im); C = W / 2
-    d.text((C, 1290), 'נתראה שם', font=F(110), fill='white', anchor='ma', direction='rtl')
-    d.rectangle((C - 70, 1430, C + 70, 1436), fill=LT)
-    d.text((C, 1462), 'מוצאי שבת · 20:30 · תל אביב', font=F(56), fill=PALE, anchor='ma', direction='rtl')
-L_BADGE = layer('badge', badge); L_LABEL = layer('label', label); L_END = layer('end', endcard)
-
+BROLL = [(4.26, 10.10, 5.0), (34.78, 39.45, 11.0), (44.34, 47.30, 2.6), (51.40, 55.90, 19.0)]
+T_IN, T_OUT, T_END = 1.6, 6.0, 56.0
+def clamp(x): return max(0., min(1., x))
+def out_back(t): t = clamp(t); c = 1.9; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2
+def out_cubic(t): t = clamp(t); return 1 - (1 - t) ** 3
+def in_cubic(t): t = clamp(t); return t ** 3
+BARS = [('מוצאי שבת', 96, TEAL, 'white'), ('20:30', 210, 'white', NIGHT), ('תל אביב', 88, NIGHT, 'white')]
+_cache = {}
+def bar_img(s, size, bg, fg):
+    k = (s, size)
+    if k not in _cache:
+        f = F(size); d = ImageDraw.Draw(Image.new('L', (1, 1))); tw = d.textlength(s, font=f, direction='rtl')
+        bb = f.getbbox('אב20:', direction='rtl'); th = bb[3] - bb[1]; ph, pv = int(size * .42), int(size * .2)
+        im = Image.new('RGBA', (int(tw + 2 * ph), int(th + 2 * pv)), bg if isinstance(bg, tuple) and len(bg) == 4 else (bg if bg != 'white' else (255, 255, 255)) + (255,) if bg != 'white' else (255, 255, 255, 255))
+        ImageDraw.Draw(im).text((im.width / 2, im.height / 2 + size * .04), s, font=f, fill=fg, anchor='mm', direction='rtl')
+        _cache[k] = im
+    return _cache[k]
+def shear(im, k=.2):
+    w2 = im.width + int(im.height * k)
+    return im.transform((w2, im.height), Image.AFFINE, (1, k, -im.height * k, 0, 1, 0), resample=Image.BICUBIC)
+def stack(canvas, t0, t, R, Y, sc, align='right', gap=0):
+    """bars slide in from the right edge, staggered; R = right edge (or centre for align='center')"""
+    y = Y
+    for i, (s, size, bg, fg) in enumerate(BARS):
+        b = shear(bar_img(s, int(size * sc), bg, fg))
+        p = out_back((t - t0 - i * .09) / .45)
+        if p <= 0: y += b.height + gap; continue
+        x_target = R - b.width if align == 'right' else R - b.width / 2
+        x = x_target + (1 - p) * (W - x_target + 40)
+        sh = Image.new('RGBA', b.size, (0, 0, 0, 0)); sh.putalpha(b.split()[-1].point(lambda v: v * .5))
+        canvas.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12)), (int(x) + 8, int(y) + 14)); canvas.alpha_composite(b, (int(x), int(y)))
+        y += b.height + gap
+def frame(t):
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    if T_IN <= t < T_OUT + .5:                                    # intro kinetic stack
+        if t < T_OUT: stack(im, T_IN, t, W - 50, 1180, 1.0)
+        else:
+            q = in_cubic((t - T_OUT) / .4); tmp = Image.new('RGBA', (W, H)); stack(tmp, -9, 9, W - 50, 1180, 1.0)
+            im.alpha_composite(tmp, (int(q * 900), 0))
+    if T_OUT + .3 <= t < T_END:                                  # docked mini tag
+        stack(im, T_OUT + .3, t, W - 40, 1430, .5)
+    if t >= T_END:                                               # takeover end card
+        a = out_cubic((t - T_END) / .5)
+        g = Image.new('RGBA', (W, H)); gd = ImageDraw.Draw(g)
+        for yy in range(900, H, 8): gd.rectangle((0, yy, W, yy + 8), fill=NIGHT + (int(a * 235 * clamp((yy - 900) / 450)),))
+        im.alpha_composite(g)
+        d = ImageDraw.Draw(im); p = out_cubic((t - T_END - .1) / .5)
+        d.text((W / 2, 1080 + (1 - p) * 60), 'נתראה שם', font=F(120), fill=(255, 255, 255, int(255 * p)), anchor='ma', direction='rtl')
+        lw = 300 * out_cubic((t - T_END - .35) / .5); d.rectangle((W / 2 - lw / 2, 1225, W / 2 + lw / 2, 1233), fill=LT)
+        stack(im, T_END + .45, t, W / 2, 1275, .92, align='center')
+    return im
+# render the title layer as a PNG sequence (identical frames are hard-linked)
+seq = HERE + '/work/titles'; shutil.rmtree(seq, ignore_errors=True); os.makedirs(seq)
+N = int(round(DUR * FPS)); last_key = None; last_path = None
+def key(t):
+    if T_IN + 1.2 <= t < T_OUT: return 'hold'
+    if T_OUT + 1.2 <= t < T_END: return 'dock'
+    if t >= T_END + 1.8: return 'end'
+    if t < T_IN: return 'empty'
+    return None
+for n in range(N):
+    t = n / FPS; k = key(t); p = f'{seq}/{n:05d}.png'
+    if k is not None and k == last_key: os.link(last_path, p); continue
+    frame(t).save(p, compress_level=1); last_key, last_path = k, p
+print('titles rendered')
 ins = ['-i', SRC]
 for a, b, s in BROLL: ins += ['-ss', f'{s:.2f}', '-t', f'{b - a:.2f}', '-i', RALLY]
-nb = len(BROLL)
-ins += ['-loop', '1', '-t', f'{DUR}', '-i', L_BADGE, '-loop', '1', '-t', f'{DUR}', '-i', L_LABEL, '-loop', '1', '-t', f'{DUR}', '-i', L_END,
-        '-ss', f'{M0:.2f}', '-t', f'{DUR + 0.5}', '-i', MUS]
-iB, iL, iE, iM = nb + 1, nb + 2, nb + 3, nb + 4
-fc = [f'[0:v]scale={W}:{H}:flags=lanczos,eq=contrast=1.05:saturation=1.06:brightness=0.01,unsharp=5:5:0.5,setsar=1,fps=30[v0]']
+nb = len(BROLL); iT, iM = nb + 1, nb + 2
+ins += ['-framerate', str(FPS), '-i', f'{seq}/%05d.png', '-i', MUS]
+fc = [f'[0:v]scale={W}:{H}:flags=lanczos,eq=contrast=1.05:saturation=1.06,unsharp=5:5:0.5,setsar=1,fps={FPS}[v0]']
 cur = 'v0'
 for i, (a, b, s) in enumerate(BROLL, 1):
-    fc.append(f'[{i}:v]scale={W}:{H},setsar=1,fps=30,setpts=PTS-STARTPTS+{a}/TB[b{i}]')
+    fc.append(f'[{i}:v]scale={W}:{H},setsar=1,fps={FPS},setpts=PTS-STARTPTS+{a}/TB[b{i}]')
     fc.append(f"[{cur}][b{i}]overlay=0:0:eof_action=pass:enable='between(t,{a},{b})'[o{i}]"); cur = f'o{i}'
-bexpr = '+'.join(f'between(t,{a},{b})' for a, b, s in BROLL)
-fc.append(f"[{cur}][{iL}:v]overlay=0:0:enable='{bexpr}'[ol]")
-fc.append(f"[ol][{iB}:v]overlay=0:0:enable='between(t,1.6,55.9)'[ob]")
-fc.append(f"[{iE}:v]format=rgba,fade=t=in:st=56.0:d=0.35:alpha=1[ee];[ob][ee]overlay=0:0:enable='gte(t,56)',format=yuv420p[v]")
-# voice: mic-like cleanup
-fc.append('[0:a]highpass=f=85,afftdn=nf=-28:nr=10,equalizer=f=220:t=o:w=1.2:g=-3,equalizer=f=3200:t=o:w=1.4:g=3.5,'
-          'equalizer=f=9500:t=o:w=1.5:g=1.5,acompressor=threshold=-22dB:ratio=3:attack=8:release=140:makeup=2,'
-          'loudnorm=I=-15:TP=-2:LRA=9,aresample=48000[vo]')
-fc.append(f'[{iM}:a]aresample=48000,loudnorm=I=-16:TP=-2,volume=0.17,afade=t=in:d=1.2,afade=t=out:st={DUR - 2.2}:d=2.2[mu]')
+fc.append(f'[{cur}][{iT}:v]overlay=0:0,format=yuv420p[v]')
+fc.append('[0:a]afftdn=nf=-28:nr=10,aresample=48000,loudnorm=I=-15:TP=-2:LRA=11[vo]')   # client: noise reduction only
+bx = '+'.join(f'between(t,{a},{b})' for a, b, s in BROLL)
+fc.append(f"[{iM}:a]loudnorm=I=-16:TP=-2,volume='0.24+0.08*({bx})+0.22*gte(t,{T_END})':eval=frame,afade=t=in:d=0.6[mu]")
 fc.append('[vo][mu]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]')
 out = HERE + '/out/smotrich-protest-call-reel.mp4'
 subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', *ins, '-filter_complex', ';'.join(fc), '-map', '[v]', '-map', '[a]', '-t', f'{DUR}',
