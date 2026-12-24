@@ -4,7 +4,8 @@ less generic titles -> slanted kinetic bar-stack (slides in with overshoot, dock
 B-roll: client-approved rally atmosphere footage (no Ben Gvir, no yellow flags), its audio unused.
 Music v3 (client: energetic, not Game-of-Thrones): Splice ESM_Cinematic_Underscore_Loops_Moving_Mountains_Full_Loop_120_Bpm_Gm, looped, work/music3.wav.
 Location per client: בגין, תל אביב."""
-import os, shutil, subprocess, math
+import os, sys, shutil, subprocess, math
+NOMUS = '--no-music' in sys.argv
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__)); FD = HERE + '/../../fonts/'
 SRC = HERE + '/src/speech.mov'; RALLY = HERE + '/../2026-12-reels-rally/rz-rally-atmosphere.mp4'; MUS = HERE + '/work/music3.wav'
@@ -89,8 +90,9 @@ fc.append(f'[{cur}][{iT}:v]overlay=0:0,format=yuv420p[v]')
 fc.append('[0:a]afftdn=nf=-28:nr=10,aresample=48000,loudnorm=I=-15:TP=-2:LRA=11[vo]')   # client: noise reduction only
 bx = '+'.join(f'between(t,{a},{b})' for a, b, s in BROLL)
 fc.append(f"[{iM}:a]loudnorm=I=-16:TP=-2,volume='0.24+0.08*({bx})+0.22*gte(t,{T_END})':eval=frame,afade=t=in:d=0.6[mu]")
-fc.append('[vo][mu]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]')
-out = HERE + '/out/smotrich-protest-call-reel.mp4'
+if NOMUS: fc[-1] = f'[{iM}:a]anullsink'; fc.append('[vo]loudnorm=I=-14:TP=-1.5:LRA=11[a]')
+else: fc.append('[vo][mu]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]')
+out = HERE + ('/out/smotrich-protest-call-reel-no-music.mp4' if NOMUS else '/out/smotrich-protest-call-reel.mp4')
 subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', *ins, '-filter_complex', ';'.join(fc), '-map', '[v]', '-map', '[a]', '-t', f'{DUR}',
                 '-c:v', 'libx264', '-crf', '20', '-maxrate', '10M', '-bufsize', '20M', '-preset', 'medium', '-c:a', 'aac', '-b:a', '192k',
                 '-movflags', '+faststart', out], check=True)
