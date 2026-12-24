@@ -2,11 +2,12 @@
 Client notes v2: voice = noise reduction only (no EQ/compression); no location label on the B-roll; energetic epic music;
 less generic titles -> slanted kinetic bar-stack (slides in with overshoot, docks as a mini tag, big takeover end card).
 B-roll: client-approved rally atmosphere footage (no Ben Gvir, no yellow flags), its audio unused.
-Music: Splice AS_140_strings_villain_cello_full_Cm + SO_CP_140_bassdrum_hand_tamtam_biston (drums enter at bar 9), work/music2.wav."""
+Music v3 (client: energetic, not Game-of-Thrones): Splice ESM_Cinematic_Underscore_Loops_Moving_Mountains_Full_Loop_120_Bpm_Gm, looped, work/music3.wav.
+Location per client: בגין, תל אביב."""
 import os, shutil, subprocess, math
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__)); FD = HERE + '/../../fonts/'
-SRC = HERE + '/src/speech.mov'; RALLY = HERE + '/../2026-12-reels-rally/rz-rally-atmosphere.mp4'; MUS = HERE + '/work/music2.wav'
+SRC = HERE + '/src/speech.mov'; RALLY = HERE + '/../2026-12-reels-rally/rz-rally-atmosphere.mp4'; MUS = HERE + '/work/music3.wav'
 W, H, FPS = 1080, 1920, 30; DUR = 62.1
 NIGHT, DEEP, TEAL, LT, PALE = (10, 26, 30), (43, 81, 85), (80, 146, 153), (105, 180, 189), (173, 213, 217)
 def F(s): return ImageFont.truetype(FD + 'HaimClassicv2FM-Bold.ttf', s, layout_engine=ImageFont.Layout.RAQM)
@@ -16,7 +17,7 @@ def clamp(x): return max(0., min(1., x))
 def out_back(t): t = clamp(t); c = 1.9; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2
 def out_cubic(t): t = clamp(t); return 1 - (1 - t) ** 3
 def in_cubic(t): t = clamp(t); return t ** 3
-BARS = [('מוצאי שבת', 96, TEAL, 'white'), ('20:30', 210, 'white', NIGHT), ('תל אביב', 88, NIGHT, 'white')]
+BARS = [('מוצאי שבת', 96, TEAL, 'white'), ('20:30', 210, 'white', NIGHT), ('בגין, תל אביב', 88, NIGHT, 'white')]
 _cache = {}
 def bar_img(s, size, bg, fg):
     k = (s, size)
