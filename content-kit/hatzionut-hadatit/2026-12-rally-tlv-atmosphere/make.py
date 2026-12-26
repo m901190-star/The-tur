@@ -18,8 +18,7 @@ SEQ = [('4289', 0.0, 2.0, 'push', 1.0, False),   # flags, crowd roaring
        ('4298', 3.0, 4.0, 'none', 1.0, False),   # walking through the crowd
        ('4301', 0.0, 1.77, 'push', 1.0, True),   # hug, "אוהב אותך"
        ('4302', 0.0, 1.9, 'none', 1.0, False),   # "וואלה, תודה, סמוטריץ'" photo with kids
-       ('4306', 10.0, 3.05, 'push', 1.0, False), # "חולים עליך, חולים עליך, סמוטריץ'"
-       ('4300', 0.0, 2.36, 'pull', 1.0, True)]   # walking toward camera, "אוהבים אותך!"
+       ('4306', 10.0, 3.05, 'push', 1.0, False)] # "חולים עליך, חולים עליך, סמוטריץ'" (client: last shot with the guards removed)
 def F(s): return ImageFont.truetype(FD + 'HaimClassicv2FM-Bold.ttf', s, layout_engine=ImageFont.Layout.RAQM)
 os.makedirs(HERE + '/work', exist_ok=True); os.makedirs(HERE + '/out', exist_ok=True)
 # small location tag for the opening seconds
