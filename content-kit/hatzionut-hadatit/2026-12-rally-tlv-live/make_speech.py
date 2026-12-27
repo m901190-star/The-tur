@@ -15,7 +15,7 @@ GROUPS = [
   # cut: dropout (~20 s missing in both) + the "ציונות" chant removed at client request -> straight to "גדי איזנקוט"
   [(FULL, 62.68, 91.60), (YT, 91.60 + O1, 142.47 + O2), (FULL, 142.47, 148.65)],   # ...אתה מנסה להטיל דופי בציבור ההמונים הזה
   # next sentence ("אתה מנסה להש... גזענות") loses ~1.7 s mid-sentence in BOTH recordings, then ~1.9 s more -> dropped whole; real cut
-  [(FULL, 196.21, 208.00)],   # מנסים להשתיק את המחאה, עוצרים אוטובוסים. אחדות יהודית! + a few seconds of the crowd's "אחדות!"
+  [(FULL, 199.97, 208.00)],   # (review: 'מנסים להשתיק את המחאה, עוצרים אוטובוסים' dropped, felt disconnected) אחדות יהודית! + a few seconds of the crowd's "אחדות!"
   # ending ("עד אז... אתם תפגשו אותנו כאן ובארץ...") dropped on review: broken by dropouts in both recordings, felt disconnected
 ]
 CUTAWAY = [(YT, 180.5), (YT, 188.0), (YT, 183.5), (YT, 244.0)]
@@ -49,8 +49,7 @@ for k in range(1, len(gl)):
     cv, ca = f'xv{k}', f'xa{k}'; joins.append(off + xf / 2); t = off + glen[k]
 # video covers: the two recordings are different cameras, so never flash the other camera; wide stage shots (yt3) cover
 # every real cut and every stretch where the audio comes from yt3. Min 1.6 s each, overlapping ones merged.
-spans = ([(tc - CA / 2, tc + CA / 2) for tc in joins] + [(a_ - 0.4, max(b_ + 0.4, a_ + 1.6)) for a_, b_ in ytspans]
-         + [(joins[1], joins[1] + 2.65)])   # client file's picture is smeared for ~2.5 s after its dropout at 196.2
+spans = ([(tc - CA / 2, tc + CA / 2) for tc in joins] + [(a_ - 0.4, max(b_ + 0.4, a_ + 1.6)) for a_, b_ in ytspans])   # (smeared frames after 196.2 no longer used)
 spans.sort(); merged = []
 for a_, b_ in spans:
     if merged and a_ <= merged[-1][1] + 0.8: merged[-1] = (merged[-1][0], max(merged[-1][1], b_))
