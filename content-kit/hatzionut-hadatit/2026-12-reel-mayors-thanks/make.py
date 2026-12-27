@@ -10,7 +10,7 @@ W, H, FPS = 1080, 1920, 30
 NIGHT, DEEP, TEAL, LT, PALE, ICE, RED = (10, 26, 30), (43, 81, 85), (80, 146, 153), (105, 180, 189), (173, 213, 217), (234, 242, 243), (200, 32, 40)
 NOMUSIC = '--no-music' in sys.argv
 
-INTRO = [('4372', 1.0, 3.6), ('4371', 0.3, 3.3)]            # event sign, handshake (video; music only)
+INTRO = [('4371', 0.0, 4.40)]                               # hook: Smotrich's handshake/embrace in the audience (no hug clip in the folder)
 HEADS = [  # clip, in, out  — sentence-complete
   ('4367', 0.40, 13.55),   # זה הזמן להגיד תודה רבה לבצלאל, לאורית ... בשם תושבי יהודה ושומרון, תודה.
   ('4362', 1.50, 14.72),   # תודה גדולה לבצלאל סמוטריץ' ולמפלגת הציונות הדתית ... בארץ ישראל.
@@ -24,12 +24,16 @@ HEADS = [  # clip, in, out  — sentence-complete
   ('4368', 21.80, 30.30),  # אז אנחנו רוצים להגיד לכם תודה ענקית בשם תושבי אריאל ... ברור לנו שאתם עוד תחזרו.
   ('4385', 6.45, 19.90),   # (from the stage) אם לפני עשר שנים ... איזה מזל שיש לנו משוגעים כמוך. תודה.
 ]
-OUTRO = [('IMG_4387', 3.4)]                                  # applause photo
+OUTRO = [('4386', 0.0, 3.25)]                               # Smotrich & Strook applauding (video only, no photos per client)
 # cutaways over a head's audio: (head clip, at clip-time, length, source, source-in)   — never during the title (first 3.6 s)
-CUTS = [('4367', 5.8, 3.2, 'IMG_4377', 0), ('4362', 8.3, 2.8, '4374', 0.3), ('4370', 14.5, 2.7, 'IMG_4383', 0),
-        ('4363', 6.6, 3.6, '4373', 0.4), ('4369', 9.0, 3.0, '4386', 0.1), ('4385', 14.2, 2.6, 'IMG_4384', 0)]
+CUTS = [('4367', 5.8, 3.0, '4372', 2.4), ('4362', 8.3, 2.8, '4374', 0.3), ('4370', 14.5, 2.7, '4391', 0.2),
+        ('4363', 6.6, 3.6, '4373', 0.4)]   # event video only (client: no photos)
 PHOTO_CX = {'IMG_4377': .50, 'IMG_4383': .40, 'IMG_4387': .55, 'IMG_4384': .45}
-TITLES = {}   # e.g. '4367': ('שם פרטי ומשפחה', 'ראש המועצה האזורית ...')
+TITLES = {   # only where the speaker names the place / the stage screen names the speaker; rest pending the client
+  '4361': ('יהונתן קוזניץ', 'ראש מועצת קרני שומרון'),   # says "לקרני שומרון"; name/role as in the Yesha protest reel
+  '4368': ('יאיר שטבון', 'ראש עיריית אריאל'),            # says "בשם תושבי אריאל"
+  '4385': ('ישראל גנץ', 'יו״ר מועצת יש״ע'),              # stage screen caption at this speech (IMG_4390)
+}
 
 def run(a): subprocess.run(a, check=True)
 def lufs(src, a, b):
@@ -72,8 +76,8 @@ for c, a, b in INTRO:
 for c, a, b in HEADS:
     g = -16.0 - lufs(S + f'IMG_{c}.MOV', a, b)
     p = WK + f'seg/h_{c}.mp4'; vclip(S + f'IMG_{c}.MOV', a, b - a, p, gain=g); parts.append((p, b - a, True)); heads_t[c] = (t, a); t += b - a
-for name, d in OUTRO:
-    p = WK + f'seg/o_{name}.mp4'; photo(name, d, p); parts.append((p, d, False)); t += d
+for c, a, b in OUTRO:
+    p = WK + f'seg/o_{c}.mp4'; vclip(S + f'IMG_{c}.MOV', a, b - a, p, audio=False); parts.append((p, b - a, False)); t += b - a
 T = t
 # cutaway clips
 cuts = []
@@ -112,7 +116,7 @@ if NOMUSIC:
 else:
     ins += ['-i', mus]
     # duck: loud in intro/outro, low under voices
-    hs, he = parts[0][1] + parts[1][1], T - OUTRO[0][1]
+    hs, he = sum(b - a for _, a, b in INTRO), T - sum(b - a for _, a, b in OUTRO)
     vol = f"if(lt(t,{hs - 0.5:.2f}),1,if(gt(t,{he:.2f}),1,0.2))"
     fc.append(f"[{j}:a]volume='{vol}':eval=frame[mb];[va][mb]amix=inputs=2:normalize=0,alimiter=limit=0.89[a]")
 out = HERE + ('/out/mayors-thanks-no-music.mp4' if NOMUSIC else '/out/mayors-thanks.mp4')
