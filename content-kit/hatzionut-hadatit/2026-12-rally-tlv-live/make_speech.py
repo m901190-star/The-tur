@@ -27,12 +27,19 @@ XF, CA = 0.35, 1.6   # crossfade at real cuts, cutaway length
 ins, fc, n = [], [], 0
 def add(src, a, b):
     global n
+    g = ',volume=12dB' if src == YT else ''   # client file is ~12 dB hotter (measured on 4 overlaps: 11.6-12.7 dB)
     ins.extend(['-ss', f'{a:.3f}', '-t', f'{b - a:.3f}', '-i', src])
     fc.append(f'[{n}:v]scale=1920:1080:flags=lanczos,fps=30,setsar=1,format=yuv420p,setpts=PTS-STARTPTS[v{n}];'
-              f'[{n}:a]aresample=48000,aformat=channel_layouts=stereo,asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={b - a - 0.02:.3f}:d=0.02[a{n}]')
+              f'[{n}:a]aresample=48000,aformat=channel_layouts=stereo,asetpts=PTS-STARTPTS{g},afade=t=in:d=0.02,afade=t=out:st={b - a - 0.02:.3f}:d=0.02[a{n}]')
     n += 1; return n - 1
-gl, glen = [], []
-for g in GROUPS:
+gl, glen, ytspans = [], [], []
+gstart = 0.0
+for gi, g in enumerate(GROUPS):
+    if gi: gstart += glen[-1] - XFS[gi - 1]
+    tt = gstart
+    for pi, p_ in enumerate(g):
+        if p_[0] == YT and not (gi == 0 and pi == 0): ytspans.append((tt, tt + p_[2] - p_[1]))
+        tt += p_[2] - p_[1]
     ids = [add(*p) for p in g]
     k = len(gl)
     fc.append(''.join(f'[v{i}][a{i}]' for i in ids) + f'concat=n={len(ids)}:v=1:a=1[gv{k}][ga{k}]')
@@ -43,9 +50,24 @@ for k in range(1, len(gl)):
     xf = XFS[k - 1]; off = t - xf
     fc.append(f'[{cv}][gv{k}]xfade=transition=fade:duration={xf}:offset={off:.3f}[xv{k}];[{ca}][ga{k}]acrossfade=d={xf}[xa{k}]')
     cv, ca = f'xv{k}', f'xa{k}'; joins.append(off + xf / 2); t = off + glen[k]
-# cutaways (video only): centred on each real cut, plus covers for frozen video under continuous audio
-COVERS = []   # out-time, length, source, in-point (frozen picture in both recordings there)
-for j, (st, dur, src, a) in enumerate([(tc - CA / 2, CA, s_, a_) for tc, (s_, a_) in zip(joins, CUTAWAY)] + COVERS):
+# video covers: the two recordings are different cameras, so never flash the other camera; wide stage shots (yt3) cover
+# every real cut and every stretch where the audio comes from yt3. Min 1.6 s each, overlapping ones merged.
+spans = ([(tc - CA / 2, tc + CA / 2) for tc in joins] + [(a_ - 0.4, max(b_ + 0.4, a_ + 1.6)) for a_, b_ in ytspans]
+         + [(joins[1], joins[1] + 2.65)])   # client file's picture is smeared for ~2.5 s after its dropout at 196.2
+spans.sort(); merged = []
+for a_, b_ in spans:
+    if merged and a_ <= merged[-1][1] + 0.8: merged[-1] = (merged[-1][0], max(merged[-1][1], b_))
+    else: merged.append((a_, b_))
+if t - merged[-1][1] < 1.5: merged[-1] = (merged[-1][0], t)   # no sub-1.5 s flash of the close-up at the very end
+WIDE = [(178.6, 190.0), (242.0, 250.8)]   # live wide stage shots in yt3
+pool = [(w0, w1) for w0, w1 in WIDE]; covers = []
+for a_, b_ in merged:
+    dur = b_ - a_
+    for k_, (w0, w1) in enumerate(pool):
+        if w1 - w0 >= dur: covers.append((a_, dur, YT, w0)); pool[k_] = (w0 + dur, w1); break
+    else: raise SystemExit(f'not enough wide footage for {a_:.2f}+{dur:.2f}')
+print('covers', [(round(c[0], 2), round(c[1], 2)) for c in covers])
+for j, (st, dur, src, a) in enumerate(covers):
     ins.extend(['-ss', f'{a}', '-t', f'{dur}', '-i', src]); i = n; n += 1
     CA_ = dur
     fc.append(f'[{i}:v]fps=30,scale=1920:1080:flags=lanczos,setsar=1,eq=contrast=1.05,format=yuv420p,'
