@@ -1,6 +1,6 @@
 """YouTube cover (1280x720), Smotrich's speech at the right-wing rally, Tel Aviv, motzaei Shabbat 26.12.2026.
 Frame: client's own recording of the broadcast (../2026-12-rally-tlv-live/src/full_speech.mp4 @ 77 s, finger raised).
-Headline = his exact words 'איבדת את המצפן הציוני' (no quote marks). Same layout family as the plenum/faction covers."""
+Headline = his exact words 'גדי, איבדת את המצפן הציוני' (no quote marks). Same layout family as the plenum/faction covers."""
 import os, subprocess, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -31,7 +31,7 @@ def line(t, y, size, col='white'):
     while d.textlength(t, font=f, direction='rtl') > MAXW: f = F(f.size - 2)
     d.text((R + 4, y + 5), t, font=f, fill=(0, 0, 0), anchor='ra', direction='rtl'); d.text((R, y), t, font=f, fill=col, anchor='ra', direction='rtl'); return f
 y = 190
-f = line('איבדת את', y, 124); y += int(f.size * 1.16)
+f = line('גדי, איבדת את', y, 124); y += int(f.size * 1.16)
 t2 = 'המצפן הציוני'; f = F(124)
 while d.textlength(t2, font=f, direction='rtl') > MAXW - 30: f = F(f.size - 2)
 bb = d.textbbox((R, y), t2, font=f, anchor='ra', direction='rtl')
