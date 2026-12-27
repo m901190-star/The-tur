@@ -16,7 +16,7 @@ function html(c) {
     <div class="photo">
       <img src="${c.image}">
       <div class="shade"></div>
-      <img class="logo" src="${c.logo||'logo-horizontal-color.png'}">
+      <img class="logo" src="${c.logo||'../logo/logo-horizontal-color.png'}">
     </div>
     <div class="block">
       <div class="kicker"><span>${c.kicker}</span></div>
@@ -31,7 +31,7 @@ function html(c) {
   <div class="post b">
     <img class="bg" src="${c.image}">
     <div class="grad"></div>
-    <img class="logo" src="${c.logo||'logo-horizontal-color.png'}">
+    <img class="logo" src="${c.logo||'../logo/logo-horizontal-color.png'}">
     <div class="block">
       <div class="kicker"><span>${c.kicker}</span></div>
       <h1>${c.headline}</h1>
@@ -43,7 +43,7 @@ function html(c) {
   // C — text-only breaking card, no photo
   C: `
   <div class="post c">
-    <div class="topbar"><img class="logo" src="${c.logo||'logo-horizontal-color.png'}"></div>
+    <div class="topbar"><img class="logo" src="${c.logo||'../logo/logo-horizontal-color.png'}"></div>
     <div class="block">
       <div class="kicker"><span>${c.kicker}</span></div>
       <h1>${c.headline}</h1>
@@ -55,7 +55,7 @@ function html(c) {
   // D — quote card, optional cut-out portrait bottom-left
   D: `
   <div class="post d ${c.cutout?'':'nocut'}">
-    <img class="logo" src="${c.logo||'logo-horizontal-color.png'}">
+    <img class="logo" src="${c.logo||'../logo/logo-horizontal-color.png'}">
     <div class="kicker"><span>${c.kicker}</span></div>
     <h1 class="lede">${c.headline||''}</h1>
     <div class="quote">
@@ -72,7 +72,7 @@ function html(c) {
   E: `
   <div class="post e">
     <div class="studio"></div>
-    <img class="logo" src="${c.logo||'logo-horizontal-color.png'}">
+    <img class="logo" src="${c.logo||'../logo/logo-horizontal-color.png'}">
     ${c.cutout?`<img class="cut" src="${c.cutout}">`:''}
     <div class="lower">
       ${c.name?`<div class="nametag">${c.name}${c.role?`<i>${c.role}</i>`:''}</div>`:''}
@@ -87,10 +87,10 @@ function html(c) {
     <div class="photo">
       <img src="${c.image}">
       ${c.nofade?'':'<div class="fade"></div>'}
-      ${(c.logoOnBlock||c.noLogo)?'':`<img class="logo" src="${c.logo||'logo-horizontal-color.png'}">`}
+      ${(c.logoOnBlock||c.noLogo)?'':`<img class="logo" src="${c.logo||'../logo/logo-horizontal-color.png'}">`}
     </div>
     <div class="block">
-      ${c.logoOnBlock?`<img class="blocklogo" src="${c.logo||'logo-horizontal-color.png'}">`:''}
+      ${c.logoOnBlock?`<img class="blocklogo" src="${c.logo||'../logo/logo-horizontal-color.png'}">`:''}
       <div class="kicker"><span>${c.kicker}</span></div>
       <h1>${c.headline}</h1>
       ${c.sub ? `<p class="sub">${c.sub}</p>` : ''}
@@ -101,7 +101,7 @@ function html(c) {
   // G — number / data card, needs no photo
   G: `
   <div class="post g">
-    <div class="topbar"><img class="logo" src="${c.logo||'logo-horizontal-color.png'}"></div>
+    <div class="topbar"><img class="logo" src="${c.logo||'../logo/logo-horizontal-color.png'}"></div>
     <div class="block">
       <div class="kicker"><span>${c.kicker}</span></div>
       <div class="stats">${(c.stats||[]).map((st,i)=>`<div class="stat${i?' alt':''}"><div class="big">${st.n}</div><div class="slbl">${st.t}</div></div>`).join('<div class="vr"></div>')}</div>
