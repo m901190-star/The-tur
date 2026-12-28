@@ -98,6 +98,21 @@ function html(c) {
     <div class="ffoot"><span dir="ltr">${c.handle}</span></div>
   </div>`,
 
+  // H — two ranked lists side by side (names, polls, standings)
+  H: `
+  <div class="post h">
+    <div class="topbar"><img class="logo" src="${c.logo||'../logo/logo-horizontal-color.png'}"></div>
+    <div class="block">
+      <div class="kicker"><span>${c.kicker}</span></div>
+      <h1>${c.headline}</h1>
+      <div class="cols">${(c.cols||[]).map(col=>`<div class="col">
+        <div class="colhead">${col.title}</div>
+        ${col.rows.map((r,i)=>`<div class="row"><span class="rank">${i+1}</span><span class="nm">${r[0]}</span><span class="ct">${r[1]||''}</span></div>`).join('')}
+      </div>`).join('<div class="cvr"></div>')}</div>
+      ${c.note?`<p class="note">${c.note}</p>`:''}
+    </div>
+    <div class="hfoot"><span dir="ltr">${c.handle}</span></div>
+  </div>`,
   // G — number / data card, needs no photo
   G: `
   <div class="post g">
@@ -122,7 +137,7 @@ function html(c) {
 body{width:${W}px;height:${H}px;font-family:Heebo,Assistant,sans-serif;background:#fff}
 body .post h1{font-family:${c.font||"'Haim',Heebo"};font-weight:${c.fw||700};
   -webkit-text-stroke:${c.stroke||0}px currentColor;paint-order:stroke fill}
-body .kicker span{font-family:${c.font||"'Haim',Heebo"};font-weight:${c.kfw||700}}
+body .kicker span{font-family:${c.kfont||c.font||"'Haim',Heebo"};font-weight:${c.kfw||700}}
 .post{width:${W}px;height:${H}px;position:relative;overflow:hidden;background:#fff}
 
 /* ---------- layout A ---------- */
@@ -261,6 +276,32 @@ body .kicker span{font-family:${c.font||"'Haim',Heebo"};font-weight:${c.kfw||700
 .g .gfoot span{font-weight:700;font-size:30px;color:#fff;opacity:.95}
 .g .gfoot::after{content:"";position:absolute;top:0;right:0;width:33%;height:7px;background:${RED}}
 
+/* ---------- layout H (two ranked lists) ---------- */
+.h{background:radial-gradient(118% 86% at 16% 76%, #0a5aa8 0%, ${BLUE} 34%, #012c56 68%, #02182f 100%);
+  display:flex;flex-direction:column}
+.h .topbar{padding:54px 56px 0;flex:none}
+.h .topbar .logo{width:356px;filter:drop-shadow(0 4px 18px rgba(0,0,0,.5))}
+.h .block{padding:0 56px 112px;flex:1;display:flex;flex-direction:column;justify-content:center}
+.h h1{font-size:${c.hSize||72}px;line-height:1.08;letter-spacing:-.02em;color:#fff;margin-bottom:40px}
+.h .cols{display:flex;align-items:flex-start;gap:${c.colGap||36}px}
+.h .col{flex:1}
+.h .cvr{width:2px;align-self:stretch;background:linear-gradient(to bottom,rgba(255,255,255,0),
+  rgba(255,255,255,.26) 16%,rgba(255,255,255,.26) 84%,rgba(255,255,255,0))}
+.h .colhead{font-family:'Haim',Heebo;font-weight:700;font-size:40px;color:#7fb2e8;
+  padding-bottom:14px;margin-bottom:6px;border-bottom:2px solid rgba(255,255,255,.22)}
+.h .row{display:flex;align-items:baseline;gap:16px;padding:15px 0;
+  border-bottom:1px solid rgba(255,255,255,.12)}
+.h .row:last-child{border-bottom:none}
+.h .rank{width:36px;flex:none;font-weight:900;font-size:31px;color:#5e93cc}
+.h .nm{flex:1;font-family:'Haim',Heebo;font-weight:700;font-size:${c.nmSize||48}px;color:#fff;
+  letter-spacing:-.01em}
+.h .ct{font-weight:600;font-size:27px;color:#9fc2e8}
+.h .note{margin-top:34px;font-family:Heebo;font-weight:400;font-size:28px;line-height:1.42;color:#9fc2e8}
+.h .hfoot{position:absolute;left:0;right:0;bottom:0;height:88px;background:${BLUE};
+  display:flex;align-items:center;padding:0 56px;box-shadow:0 -4px 18px rgba(0,0,0,.3)}
+.h .hfoot span{font-weight:700;font-size:30px;color:#fff;opacity:.95}
+.h .hfoot::after{content:"";position:absolute;top:0;right:0;width:33%;height:7px;background:${RED}}
+
 /* ---------- kicker (shared) ---------- */
 .kicker{margin-bottom:26px}
 .kicker span{display:inline-block;background:${RED};color:#fff;font-weight:800;font-size:27px;
@@ -287,4 +328,4 @@ body .kicker span{font-family:${c.font||"'Haim',Heebo"};font-weight:${c.kfw||700
   await b.close();
 })();
 
-function layoutOk(j){ return ['A','B','C','D','E','F','G'].includes(j.layout); }
+function layoutOk(j){ return ['A','B','C','D','E','F','G','H'].includes(j.layout); }
