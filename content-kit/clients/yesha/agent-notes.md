@@ -20,3 +20,4 @@
 - Moshe 2026-12-28: kit look alone is still "too generic". Each post needs its own visual idea/composition
   (e.g. Florida v4 = map infographic: glowing Florida outline + light arcs to waving flags). Concept first, template second.
 - 2026-12-28: sent 4 template directions (agent/templates-2026-12-28: big-number+bars, verse over photo, diagonal split update, condolence). Waiting for Moshe's pick.
+- Moshe 2026-12-28: headline should be a full sentence, not one oversized keyword (Florida v6). Map/lens concept approved as direction.
