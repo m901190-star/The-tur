@@ -4,3 +4,13 @@
 - israelhayom.co.il blocks automated reading (403); use JPost / inn / srugim / ynet to verify.
 - Archive photos usable: yesha/2026-12-project-chanukah/build/*.jpg (low-res video frames, 576x1024; ok for posts with slanted panels, not full-bleed sharp).
 - (No feedback from Moshe yet.)
+
+## Fixed design system (Moshe 2026-12-28: "עיצוב קבוע, ברמת אפטר אפקטס הכי גבוהה")
+- ALWAYS build posts with content-kit/yesha/agent/kit/yesha_kit.py ("Signature" system). Don't go back to flat templates.
+- Fixed frame on every post: corner crop-marks, white logo top-right, glass kicker chip with LB dot top-left,
+  signature footer bar (hairline + LB tick, "מועצת יש״ע | יהודה ושומרון" right, source/photo credit left), film grain.
+- Two variants: TYPE (bg_type: deep navy + glow + topographic contour lines) for news without a photo;
+  PHOTO (grade_photo + navy gradients + faint contours) for photo posts.
+- Headline = headline3d (gradient face, BLUE→DEEP extrusion, cast shadow). Body text in glass cards / blue shards with an LB edge strip.
+- Avoid the ghost outline word over busy areas (reads as stray lines) — not used for now.
+- Variety stays inside the system: change layout of the middle zone (cards, list, big number, quote, split photo) each post.

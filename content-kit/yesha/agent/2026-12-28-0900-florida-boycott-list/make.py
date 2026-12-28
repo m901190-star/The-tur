@@ -1,40 +1,32 @@
-# Yesha | news post | Florida adds Ireland, Netherlands, Belgium to its Israel-boycott list (JPost 27.12.2026)
-import os
-from PIL import Image, ImageDraw, ImageFont
-HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.abspath(HERE+'/../../..')
-FONT=ROOT+'/fonts/HaimClassicv2FM-Bold.ttf'
-NAVY,BLUE,MID,LB,ICE,DEEP,WHITE=(23,64,104),(37,102,162),(37,135,190),(39,164,209),(232,242,248),(14,42,71),(255,255,255)
+# Yesha | news post | Florida boycott list — Signature system (TYPE variant)
+import os, sys
+HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE+'/../kit')
+from yesha_kit import *
 W,H=1080,1350
-f=lambda s:ImageFont.truetype(FONT,s)
-im=Image.new('RGB',(W,H),ICE); d=ImageDraw.Draw(im)
-def t(xy,s,size,fill,anchor='ra'):
-    d.text(xy,s,font=f(size),fill=fill,anchor=anchor,direction='rtl')
-# top deep band, slanted bottom edge
-d.polygon([(0,0),(W,0),(W,600),(0,660)],fill=DEEP)
-d.polygon([(0,660),(W,600),(W,616),(0,676)],fill=LB)
-logo=Image.open(ROOT+'/clients/yesha/logo_white.png').convert('RGBA'); lw=150
-logo=logo.resize((lw,int(logo.height*lw/logo.width))); im.paste(logo,(W-60-lw,50),logo)
-# label box
-lab='מהעולם'; fl=f(40); bw=d.textlength(lab,font=fl,direction='rtl')+44
-d.rectangle([60,64,60+bw,124],fill=BLUE); t((60+bw/2,94),lab,40,WHITE,'mm')
-t((W-60,200),'פלורידה',150,WHITE)
-t((W-60,362),'מגיבה לחרם',104,LB)
-t((W-62,488),'נגד מוצרי ההתיישבות',58,WHITE)
-# three country rows
-rows=[('אירלנד','חוק שאוסר יבוא מוצרים מההתיישבות'),
-      ('הולנד','צו שאוסר יבוא מוצרים מההתיישבות'),
-      ('בלגיה','איסור יבוא, וחסימת מטוסי נשק לישראל')]
-y=725
-for i,(c,r) in enumerate(rows):
-    d.rectangle([60,y,W-60,y+118],fill=WHITE)
-    d.rectangle([W-72,y,W-60,y+118],fill=BLUE)
-    t((W-100,y+18),c,58,NAVY)
-    t((W-100,y+80),r,32,MID)
-    # number tag on left
-    d.rectangle([60,y,178,y+118],fill=NAVY); t((119,y+59),str(i+1),64,WHITE,'mm')
-    y+=138
-t((W-60,y+20),'נוספו לרשימת המחרימים של מדינת פלורידה.',40,NAVY)
-t((W-60,y+75),'המשמעות: קרן הפנסיה של פלורידה לא תשקיע בהן.',40,BLUE)
-d.rectangle([0,H-20,W,H],fill=NAVY)
-t((W-60,H-62),'מקור: ג׳רוזלם פוסט, 27.12.2026',26,MID)
-im.save(HERE+'/post.jpg',quality=95); print('ok')
+im=bg_type(W,H,seed=11)
+frame_marks(im)
+logo(im)
+chip(im,M,M,'מהעולם')
+headline3d(im,(W-M,215),'פלורידה',178,depth=16)
+text(im,(W-M,440),'מגיבה לחרם על מוצרי ההתיישבות',54,LB)
+# light shard accent
+shard(im,[(M,520),(M+300,508),(M+300,514),(M,526)],LB,0.9,shadow=False)
+# three glass cards
+cards=[('אירלנד','חוק שאוסר יבוא','מההתיישבות'),('הולנד','צו שאוסר יבוא','מההתיישבות'),('בלגיה','איסור יבוא וחסימת','מטוסי נשק לישראל')]
+gap=22; cw=(W-2*M-2*gap)//3; y0,y1=578,905
+for i,(c,a,b) in enumerate(cards):
+    x1=W-M-i*(cw+gap); x0=x1-cw
+    glass(im,(x0,y0,x1,y1),radius=26,tint=NAVY,tint_a=0.35)
+    text(im,(x1-30,y0+26),'0'+str(i+1),40,LB)
+    ImageDraw.Draw(im).line([(x1-30,y0+88),(x1-90,y0+88)],fill=LB,width=3)
+    text(im,(x1-30,y0+118),c,64,WHITE)
+    text(im,(x1-30,y0+214),a,30,ICE,alpha=0.9)
+    text(im,(x1-30,y0+256),b,30,ICE,alpha=0.9)
+# statement block
+shard(im,[(M,955),(W-M,940),(W-M,1120),(M,1135)],BLUE,0.92)
+shard(im,[(W-M-10,940),(W-M,940),(W-M,1120),(W-M-10,1120)],LB,1,shadow=False)
+text(im,(W-M-40,972),'נוספו לרשימת המחרימים של מדינת פלורידה',44,WHITE)
+text(im,(W-M-40,1042),'קרן הפנסיה של פלורידה לא תשקיע בהן',44,ICE)
+footer(im,'מקור: ג׳רוזלם פוסט  27.12.26')
+finish(im,HERE+'/post.jpg')
+print('ok')
