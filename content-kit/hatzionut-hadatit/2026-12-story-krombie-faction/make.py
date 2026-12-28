@@ -1,6 +1,6 @@
 """Smotrich IG story (9:16), v3: support for protest organizer Berale Krombie at today's faction meeting (28.12.2026).
 Editorial layout: photo top (slanted cut), light paper middle with the text, photo bottom (slanted cut), red seam lines.
-Statement lines = Smotrich's exact words from today's faction statement (5:16-5:25), no quote marks (his own wording).
+Text per client (28.12): מחזקים את מארגן המחאה / ברל׳ה קרומבי / מים רבים לא יכבו את המחאה (his words today, 5:16).
 Photos: IMG_4468 (top), IMG_4473 (bottom). No party logo added (it's on the backdrop)."""
 import os, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
@@ -33,14 +33,11 @@ R = W - 80
 y = 800; d.ellipse((R - 22, y + 14, R, y + 36), fill=RED)
 d.text((R - 38, y), 'היום בישיבת סיעת הציונות הדתית', font=N(36, 700), fill=DEEP, anchor='ra', direction='rtl')
 y += 64
-d.text((R, y), 'חיזוק למארגן המחאה', font=F(84), fill=NIGHT, anchor='ra', direction='rtl'); y += 100
-n = 'ברל׳ה קרומבי'; fn = F(100); bb = d.textbbox((R, y), n, font=fn, anchor='ra', direction='rtl')
+d.text((R, y), 'מחזקים את מארגן המחאה', font=F(72), fill=NIGHT, anchor='ra', direction='rtl'); y += 96
+n = 'ברל׳ה קרומבי'; fn = F(110); bb = d.textbbox((R, y), n, font=fn, anchor='ra', direction='rtl')
 d.polygon([(bb[2] + 22, bb[1] - 16), (bb[0] - 26, bb[1] - 8), (bb[0] - 18, bb[3] + 18), (bb[2] + 28, bb[3] + 10)], fill=TEAL)
-d.text((R, y), n, font=fn, fill='white', anchor='ra', direction='rtl'); y = bb[3] + 46
-# statement (exact words)
-d.rectangle((R - 6, y + 4, R, y + 186), fill=RED)
-for i, l in enumerate(['מים רבים, לא יכבו את המחאה.', 'נמשיך בעזרת השם עד שנחזיר את ישראל', 'לידי הרוב היהודי, לידיים ציוניות.']):
-    d.text((R - 28, y + i * 58), l, font=N(40, 600 if i else 800), fill=NIGHT if i == 0 else DEEP, anchor='ra', direction='rtl')
-y += 196
-d.text((R - 28, y), 'בצלאל סמוטריץ׳', font=F(40), fill=RED, anchor='ra', direction='rtl')
+d.text((R, y), n, font=fn, fill='white', anchor='ra', direction='rtl'); y = bb[3] + 64
+d.rectangle((R - 8, y + 8, R, y + 118), fill=RED)
+d.text((R - 30, y), 'מים רבים', font=F(66), fill=DEEP, anchor='ra', direction='rtl')
+d.text((R - 30, y + 62), 'לא יכבו את המחאה', font=F(66), fill=RED, anchor='ra', direction='rtl'); y += 100
 im.convert('RGB').save(HERE + '/story.jpg', quality=95); print('ok', y)
