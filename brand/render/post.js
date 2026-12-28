@@ -117,8 +117,10 @@ function html(c) {
   </div>`,
   // G — number / data card, needs no photo
   G: `
-  <div class="post g">
-    <div class="topbar"><img class="logo" src="${c.logo||'../logo/logo-horizontal-color.png'}"></div>
+  <div class="post g ${c.image?'withband':''}">
+    ${c.image?`<div class="photo"><img src="${c.image}"><div class="fade"></div>
+      <img class="logo" src="${c.logo||'../logo/logo-horizontal-color.png'}"></div>`
+     :`<div class="topbar"><img class="logo" src="${c.logo||'../logo/logo-horizontal-color.png'}"></div>`}
     <div class="block">
       <div class="kicker"><span>${c.kicker}</span></div>
       <div class="stats">${(c.stats||[]).map((st,i)=>`<div class="stat${i?' alt':''}"><div class="big">${st.n}</div><div class="slbl">${st.t}</div></div>`).join('<div class="vr"></div>')}</div>
@@ -251,6 +253,20 @@ body .kicker span{font-family:${c.kfont||c.font||"'Haim',Heebo"};font-weight:${c
 .g{background:radial-gradient(118% 88% at 18% 74%, #0a5aa8 0%, ${BLUE} 34%, #012c56 68%, #02182f 100%);
   display:flex;flex-direction:column}
 .g .topbar{padding:56px 56px 0;flex:none}
+.g .photo{position:relative;width:100%;height:${c.bandH||560}px;overflow:hidden;flex:none}
+.g .photo img:not(.logo){width:100%;height:100%;object-fit:cover;
+  object-position:${c.focus||'center 45%'};display:block}
+.g .photo .fade{position:absolute;left:0;right:0;bottom:0;height:${c.fadeH||330}px;
+  background:linear-gradient(to bottom,
+    rgba(1,37,74,0) 0%, rgba(1,37,74,.07) 20%, rgba(1,37,74,.20) 38%,
+    rgba(1,37,74,.42) 55%, rgba(1,37,74,.68) 71%, rgba(1,37,74,.88) 85%,
+    rgba(1,37,74,.98) 95%, rgb(1,37,74) 100%)}
+.g .photo .logo{position:absolute;top:40px;right:46px;width:330px;
+  filter:drop-shadow(0 4px 18px rgba(0,0,0,.6))}
+.g.withband{background:linear-gradient(to bottom,
+  rgb(1,37,74) 0%, rgb(1,37,74) ${(((c.bandH||560)/H)*100).toFixed(2)}%,
+  #012c56 ${((((c.bandH||560)/H)*100)+26).toFixed(2)}%, #02182f 100%)}
+.g.withband .block{padding:${c.blockTop||26}px 56px ${c.blockBot||104}px;justify-content:${c.blockAlign||'center'}}
 .g .topbar .logo{width:368px;filter:drop-shadow(0 4px 18px rgba(0,0,0,.5))}
 .g .block{padding:0 56px 118px;flex:1;display:flex;flex-direction:column;justify-content:center}
 .g .stats{display:flex;align-items:flex-start;gap:${c.statGap||40}px}
@@ -270,7 +286,7 @@ body .kicker span{font-family:${c.kfont||c.font||"'Haim',Heebo"};font-weight:${c
   padding:10px 21px 13px;border-radius:999px}
 .g .qbar{margin-top:46px;align-self:flex-start;background:${RED};padding:18px 34px 25px;
   border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.42)}
-.g .qbar b{font-family:'Haim',Heebo;font-weight:700;color:#fff;font-size:${c.qSize||60}px;
+.g .qbar b{font-family:${c.qfont||"'Haim',Heebo"};font-weight:700;color:#fff;font-size:${c.qSize||60}px;
   line-height:1.12;display:block}
 .g .attr{margin-top:24px;font-weight:700;font-size:34px;color:#d2e3f7}
 .g .gfoot{position:absolute;left:0;right:0;bottom:0;height:88px;background:${BLUE};
