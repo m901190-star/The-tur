@@ -95,7 +95,7 @@ for p in (p0,):
 put(im,arc.filter(ImageFilter.GaussianBlur(8)),LB,1); put(im,arc,WHITE,1)
 
 # headline
-logo(im); chip(im,M,M,'מהעולם')
+logo(im)
 headline3d(im,(W-M,178),'פלורידה מגיבה לחרם',100,depth=11)
 headline3d(im,(W-M,296),'נגד ההתיישבות',100,depth=11)
 text(im,(W-M,432),'ומטילה סנקציות על המדינות הבאות',46,LB)
