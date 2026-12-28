@@ -16,3 +16,6 @@
 - Variety stays inside the system: change layout of the middle zone (cards, list, big number, quote, split photo) each post.
 - Moshe 2026-12-28: country flags are welcome when a post lists countries (kit.waving_flag: cloth wave + shading). Flags are the one allowed exception to the palette.
 - Moshe 2026-12-28: headlines should state the action plainly ("מגיבה לחרם ... ומטילה סנקציות על המדינות הבאות"), not only a label.
+- Moshe 2026-12-28: NO corner crop-marks (frame_marks) — he dislikes the lines at the edges. Don't use them.
+- Moshe 2026-12-28: kit look alone is still "too generic". Each post needs its own visual idea/composition
+  (e.g. Florida v4 = map infographic: glowing Florida outline + light arcs to waving flags). Concept first, template second.
