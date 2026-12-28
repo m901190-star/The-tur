@@ -1,4 +1,4 @@
-"""YouTube cover (1280x720): faction-meeting statement 28.12.2026. Frame from the client's full recording (316 s).
+"""YouTube cover (1280x720): faction-meeting statement 28.12.2026. Client photo IMG_4477 (vertical), cropped square to the right.
 Headline = Smotrich's exact words (316-318 s): מים רבים, לא יכבו את המחאה."""
 import os, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
@@ -7,12 +7,13 @@ HAIM = os.path.abspath(os.path.join(HERE, '..', '..', 'fonts', 'HaimClassicv2FM-
 W, H = 1280, 720
 DEEP, TEAL, LT, PALE, NIGHT, RED = (43, 81, 85), (80, 146, 153), (105, 180, 189), (173, 213, 217), (14, 26, 28), (200, 32, 40)
 def F(s): return ImageFont.truetype(HAIM, s, layout_engine=ImageFont.Layout.RAQM)
-src = Image.open(HERE + '/photo.jpg').convert('RGB')   # face src x~940 -> ~960 on the cover
+src = Image.open(HERE + '/photo.jpg').convert('RGB'); sw, sh = src.size
+src = src.crop((0, int(sh * .17), sw, int(sh * .17) + int(sw * .98)))
 s = H / src.height; ph = src.resize((int(src.width * s), H), Image.LANCZOS)
 ph = ImageEnhance.Contrast(ImageEnhance.Color(ph).enhance(.95)).enhance(1.06)
-X0 = 335; im = Image.new('RGB', (W, H), NIGHT); im.paste(ph, (X0, 0))
+X0 = W - ph.width + 20; im = Image.new('RGB', (W, H), NIGHT); im.paste(ph, (X0, 0))
 a = np.asarray(im).astype(np.float32); xs = np.arange(W)
-m = np.clip((760 - xs) / 260, 0, 1)[None, :, None] ** .9
+m = np.clip((X0 + 300 - xs) / 270, 0, 1)[None, :, None] ** .9
 panel = np.array(DEEP, np.float32) * .5 + np.array(NIGHT, np.float32) * .5
 a = a * (1 - m) + panel * m
 im = Image.fromarray(a.astype(np.uint8)); d = ImageDraw.Draw(im)
