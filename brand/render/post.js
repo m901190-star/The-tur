@@ -285,11 +285,16 @@ body .kicker span{font-family:${c.kfont||c.font||"'Haim',Heebo"};font-weight:${c
 .h .photo{position:relative;width:100%;height:${c.bandH||520}px;overflow:hidden;flex:none}
 .h .photo img:not(.logo){width:100%;height:100%;object-fit:cover;
   object-position:${c.focus||'center 35%'};display:block}
-.h .photo .fade{position:absolute;left:0;right:0;bottom:0;height:200px;
-  background:linear-gradient(to bottom, rgba(1,40,80,0) 0%, rgba(1,40,80,.6) 46%, #01254a 100%)}
+.h .photo .fade{position:absolute;left:0;right:0;bottom:0;height:${c.fadeH||330}px;
+  background:linear-gradient(to bottom,
+    rgba(1,37,74,0) 0%, rgba(1,37,74,.07) 20%, rgba(1,37,74,.20) 38%,
+    rgba(1,37,74,.42) 55%, rgba(1,37,74,.68) 71%, rgba(1,37,74,.88) 85%,
+    rgba(1,37,74,.98) 95%, rgb(1,37,74) 100%)}
 .h .photo .logo{position:absolute;top:40px;right:46px;width:330px;
   filter:drop-shadow(0 4px 18px rgba(0,0,0,.6))}
-.h.withband{background:linear-gradient(to bottom,#01254a 0%, #012c56 45%, #02182f 100%)}
+.h.withband{background:linear-gradient(to bottom,
+  rgb(1,37,74) 0%, rgb(1,37,74) ${(((c.bandH||520)/H)*100).toFixed(2)}%,
+  #012c56 ${((((c.bandH||520)/H)*100)+26).toFixed(2)}%, #02182f 100%)}
 .h.withband .block{padding:30px 56px 108px;justify-content:flex-start}
 .h.withband h1{margin-bottom:28px}
 .h .topbar .logo{width:356px;filter:drop-shadow(0 4px 18px rgba(0,0,0,.5))}
