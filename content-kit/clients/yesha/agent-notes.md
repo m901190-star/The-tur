@@ -14,3 +14,5 @@
 - Headline = headline3d (gradient face, BLUE→DEEP extrusion, cast shadow). Body text in glass cards / blue shards with an LB edge strip.
 - Avoid the ghost outline word over busy areas (reads as stray lines) — not used for now.
 - Variety stays inside the system: change layout of the middle zone (cards, list, big number, quote, split photo) each post.
+- Moshe 2026-12-28: country flags are welcome when a post lists countries (kit.waving_flag: cloth wave + shading). Flags are the one allowed exception to the palette.
+- Moshe 2026-12-28: headlines should state the action plainly ("מגיבה לחרם ... ומטילה סנקציות על המדינות הבאות"), not only a label.

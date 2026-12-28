@@ -159,3 +159,39 @@ def footer(im, left_text='', y=None, color=WHITE):
 
 def finish(im, path, g=6):
     grain(im, g).save(path, quality=95)
+
+# ---------- flags ----------
+FLAGS = {
+    'ireland': ('v', [(22,155,96), (255,255,255), (255,136,62)]),
+    'netherlands': ('h', [(174,28,40), (255,255,255), (33,70,139)]),
+    'belgium': ('v', [(20,20,20), (253,218,36), (239,51,64)]),
+}
+
+def waving_flag(name, w=260, h=174, amp=9, waves=1.3, phase=0.6, radius=10):
+    """Tricolour flag with a cloth wave, light/shadow folds and a drop shadow. Returns RGBA."""
+    kind, cols = FLAGS[name]
+    pad = amp * 2 + 30
+    flat = Image.new('RGB', (w, h))
+    d = ImageDraw.Draw(flat)
+    for i, c in enumerate(cols):
+        if kind == 'v': d.rectangle([i * w / 3, 0, (i + 1) * w / 3, h], fill=c)
+        else: d.rectangle([0, i * h / 3, w, (i + 1) * h / 3], fill=c)
+    a = np.asarray(flat, float)
+    out = np.zeros((h + pad * 2, w + pad * 2, 4))
+    xs = np.arange(w)
+    t = 2 * np.pi * waves * xs / w + phase
+    dy = amp * np.sin(t) * (0.35 + 0.65 * xs / w)          # pole side moves less
+    shade = 1 + 0.22 * np.cos(t) * (0.4 + 0.6 * xs / w)
+    for x in range(w):
+        y0 = int(round(pad + dy[x]))
+        col = np.clip(a[:, x, :] * shade[x], 0, 255)
+        out[y0:y0 + h, pad + x, :3] = col
+        out[y0:y0 + h, pad + x, 3] = 255
+    img = Image.fromarray(out.astype('uint8'), 'RGBA')
+    m = Image.new('L', img.size, 0)
+    ImageDraw.Draw(m).rounded_rectangle([pad, pad - amp, pad + w - 1, pad + h + amp], radius, fill=255)
+    alpha = ImageChops.multiply(img.split()[3], m)
+    img.putalpha(alpha)
+    sh = Image.new('RGBA', img.size, (0, 0, 0, 0))
+    sh.putalpha(ImageChops.offset(alpha, 6, 12).filter(ImageFilter.GaussianBlur(12)).point(lambda v: int(v * 0.5)))
+    return Image.alpha_composite(sh, img)
