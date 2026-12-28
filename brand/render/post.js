@@ -100,14 +100,16 @@ function html(c) {
 
   // H — two ranked lists side by side (names, polls, standings)
   H: `
-  <div class="post h">
-    <div class="topbar"><img class="logo" src="${c.logo||'../logo/logo-horizontal-color.png'}"></div>
+  <div class="post h ${c.image?'withband':''}">
+    ${c.image?`<div class="photo"><img src="${c.image}"><div class="fade"></div>
+      <img class="logo" src="${c.logo||'../logo/logo-horizontal-color.png'}"></div>`
+     :`<div class="topbar"><img class="logo" src="${c.logo||'../logo/logo-horizontal-color.png'}"></div>`}
     <div class="block">
       <div class="kicker"><span>${c.kicker}</span></div>
       <h1>${c.headline}</h1>
       <div class="cols">${(c.cols||[]).map(col=>`<div class="col">
         <div class="colhead">${col.title}</div>
-        ${col.rows.map((r,i)=>`<div class="row"><span class="rank">${i+1}</span><span class="nm">${r[0]}</span><span class="ct">${r[1]||''}</span></div>`).join('')}
+        ${col.rows.map((r,i)=>`<div class="row${i?'':' top'}"><span class="rank">${i+1}</span><span class="nm">${r[0]}</span><span class="ct">${r[1]||''}</span></div>`).join('')}
       </div>`).join('<div class="cvr"></div>')}</div>
       ${c.note?`<p class="note">${c.note}</p>`:''}
     </div>
@@ -280,6 +282,16 @@ body .kicker span{font-family:${c.kfont||c.font||"'Haim',Heebo"};font-weight:${c
 .h{background:radial-gradient(118% 86% at 16% 76%, #0a5aa8 0%, ${BLUE} 34%, #012c56 68%, #02182f 100%);
   display:flex;flex-direction:column}
 .h .topbar{padding:54px 56px 0;flex:none}
+.h .photo{position:relative;width:100%;height:${c.bandH||520}px;overflow:hidden;flex:none}
+.h .photo img:not(.logo){width:100%;height:100%;object-fit:cover;
+  object-position:${c.focus||'center 35%'};display:block}
+.h .photo .fade{position:absolute;left:0;right:0;bottom:0;height:200px;
+  background:linear-gradient(to bottom, rgba(1,40,80,0) 0%, rgba(1,40,80,.6) 46%, #01254a 100%)}
+.h .photo .logo{position:absolute;top:40px;right:46px;width:330px;
+  filter:drop-shadow(0 4px 18px rgba(0,0,0,.6))}
+.h.withband{background:linear-gradient(to bottom,#01254a 0%, #012c56 45%, #02182f 100%)}
+.h.withband .block{padding:30px 56px 108px;justify-content:flex-start}
+.h.withband h1{margin-bottom:28px}
 .h .topbar .logo{width:356px;filter:drop-shadow(0 4px 18px rgba(0,0,0,.5))}
 .h .block{padding:0 56px 112px;flex:1;display:flex;flex-direction:column;justify-content:center}
 .h h1{font-size:${c.hSize||72}px;line-height:1.08;letter-spacing:-.02em;color:#fff;margin-bottom:40px}
@@ -292,6 +304,12 @@ body .kicker span{font-family:${c.kfont||c.font||"'Haim',Heebo"};font-weight:${c
 .h .row{display:flex;align-items:baseline;gap:16px;padding:15px 0;
   border-bottom:1px solid rgba(255,255,255,.12)}
 .h .row:last-child{border-bottom:none}
+.h .row.top{background:linear-gradient(to left, rgba(41,120,200,.50), rgba(41,120,200,.14));
+  border-bottom:none;border-radius:12px;padding:16px 18px;margin:4px 0 6px;
+  box-shadow:inset 0 0 0 1px rgba(140,190,245,.42)}
+.h .row.top .rank{width:40px;color:#fff;font-size:33px}
+.h .row.top .nm{font-size:${c.topSize||54}px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.h .row.top .ct{color:#d6e7fa;font-weight:700}
 .h .rank{width:36px;flex:none;font-weight:900;font-size:31px;color:#5e93cc}
 .h .nm{flex:1;font-family:'Haim',Heebo;font-weight:700;font-size:${c.nmSize||48}px;color:#fff;
   letter-spacing:-.01em}
