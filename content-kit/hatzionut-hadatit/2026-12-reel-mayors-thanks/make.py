@@ -10,7 +10,9 @@ W, H, FPS = 1080, 1920, 30
 NIGHT, DEEP, TEAL, LT, PALE, ICE, RED = (10, 26, 30), (43, 81, 85), (80, 146, 153), (105, 180, 189), (173, 213, 217), (234, 242, 243), (200, 32, 40)
 NOMUSIC = '--no-music' in sys.argv
 
-INTRO = [('4371', 0.0, 3.30)]                               # hook: Smotrich's handshake/embrace in the audience (no hug clip in the folder)
+INTRO = [('4371', 0.0, 3.30)]
+HOOK = ('4385', 16.55, 18.98)   # teaser after the handshake: איזה מזל שיש לנו משוגעים כמוך. (said by Ganz at the end)
+TDUR = 5.5                      # title on screen (s)                               # hook: Smotrich's handshake/embrace in the audience (no hug clip in the folder)
 HEADS = [  # clip, in, out  — sentence-complete
   ('4367', 0.40, 13.55),   # זה הזמן להגיד תודה רבה לבצלאל, לאורית ... בשם תושבי יהודה ושומרון, תודה.
   ('4362', 2.20, 14.72),   # תודה גדולה לבצלאל סמוטריץ' ולמפלגת הציונות הדתית ... בארץ ישראל.
@@ -29,7 +31,8 @@ OUTRO = [('4386', 0.0, 3.25)]                               # Smotrich & Strook 
 CUTS = [('4367', 5.8, 3.0, '4372', 2.4), ('4362', 8.3, 2.8, '4374', 0.3), ('4370', 14.5, 2.7, '4391', 0.2),
         ('4363', 6.6, 3.6, '4373', 0.4)]   # event video only (client: no photos)
 PHOTO_CX = {'IMG_4377': .50, 'IMG_4383': .40, 'IMG_4387': .55, 'IMG_4384': .45}
-TITLES = {   # names/roles from the client (28.12); 4367 pending
+TITLES = {   # names/roles from the client (28.12)
+  '4367': ('ישראל גנץ', 'יו״ר מועצת יש״ע היוצא וראש מועצת בנימין'),
   '4362': ('גיא יפרח', 'ראש עיריית מעלה אדומים'),
   '4364': ('אור פירון', 'ראש מועצת אורנית'),
   '4370': ('עוזיאל ותיק', 'ראש מועצת קדומים'),
@@ -98,6 +101,9 @@ os.makedirs(WK + 'seg', exist_ok=True); os.makedirs(HERE + '/out', exist_ok=True
 parts, t, heads_t = [], 0.0, {}
 for c, a, b in INTRO:
     p = WK + f'seg/i_{c}.mp4'; vclip(S + f'IMG_{c}.MOV', a, b - a, p, audio=False); parts.append((p, b - a, False)); t += b - a
+c, a, b = HOOK; g = -16.0 - lufs(S + f'IMG_{c}.MOV', a, b)
+for k, (x0, x1) in enumerate(tight(c, a, b)):
+    p = WK + f'seg/k_{k}.mp4'; vclip(S + f'IMG_{c}.MOV', x0, x1 - x0, p, gain=g); parts.append((p, x1 - x0, True)); t += x1 - x0
 HEADMAP = {}   # clip -> list of (src_in, src_out, out_t) to map cutaway clip-times
 for c, a, b in HEADS:
     g = -16.0 - lufs(S + f'IMG_{c}.MOV', a, b); heads_t[c] = (t, a); HEADMAP[c] = []
@@ -115,7 +121,10 @@ for k, (c, at, d, src, si) in enumerate(CUTS):
     for x0, x1, tt in HEADMAP[c]:
         if x0 <= at < x1: st = tt + at - x0; break
     else: st = HEADMAP[c][-1][2]
-    if st - heads_t[c][0] < 3.6: st = heads_t[c][0] + 3.6
+    st = max(st, heads_t[c][0] + TDUR + 0.15)
+    hend = HEADMAP[c][-1][2] + HEADMAP[c][-1][1] - HEADMAP[c][-1][0]
+    if st + d > hend - 0.3: st = hend - 0.3 - d
+    if st < heads_t[c][0] + TDUR + 0.15: continue   # no room after the title
     cuts.append((p, st, d))
 # music bed
 mus = WK + 'music.wav'
@@ -139,8 +148,9 @@ for k, (p, st, d) in enumerate(cuts):
 j = n + len(cuts)
 for c, (name, role) in TITLES.items():
     tp = WK + f'title_{c}.png'; title_png(name, role, tp); t0 = heads_t[c][0] + 0.3
+    hend = HEADMAP[c][-1][2] + HEADMAP[c][-1][1] - HEADMAP[c][-1][0]; td = min(TDUR, hend - t0 - 0.3)
     ins += ['-loop', '1', '-t', f'{T:.3f}', '-i', tp]
-    fc.append(f"[{j}:v]format=rgba,fade=t=in:st={t0:.3f}:d=0.25:alpha=1,fade=t=out:st={t0 + 3.1:.3f}:d=0.3:alpha=1[tt{j}];[{cv}][tt{j}]overlay=0:0:enable='between(t,{t0:.3f},{t0 + 3.5:.3f})'[tv{j}]"); cv = f'tv{j}'; j += 1
+    fc.append(f"[{j}:v]format=rgba,fade=t=in:st={t0:.3f}:d=0.25:alpha=1,fade=t=out:st={t0 + td - 0.35:.3f}:d=0.35:alpha=1[tt{j}];[{cv}][tt{j}]overlay=0:0:enable='between(t,{t0:.3f},{t0 + td:.3f})'[tv{j}]"); cv = f'tv{j}'; j += 1
 fc.append(f'[{cv}]fade=t=in:d=0.4,fade=t=out:st={T - 0.8:.3f}:d=0.8,format=yuv420p[v]')
 if NOMUSIC:
     fc.append('[va]alimiter=limit=0.89[a]')
