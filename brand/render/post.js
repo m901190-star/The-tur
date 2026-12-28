@@ -295,8 +295,12 @@ body .kicker span{font-family:${c.kfont||c.font||"'Haim',Heebo"};font-weight:${c
 .h.withband{background:linear-gradient(to bottom,
   rgb(1,37,74) 0%, rgb(1,37,74) ${(((c.bandH||520)/H)*100).toFixed(2)}%,
   #012c56 ${((((c.bandH||520)/H)*100)+26).toFixed(2)}%, #02182f 100%)}
-.h.withband .block{padding:30px 56px 108px;justify-content:flex-start}
-.h.withband h1{margin-bottom:28px}
+.h.withband .block{padding:${c.blockTop||26}px 56px ${c.blockBot||104}px;justify-content:flex-start}
+.h.withband h1{margin-bottom:${c.hGap||24}px}
+.h.withband .colhead{font-size:36px;padding-bottom:11px;margin-bottom:4px}
+.h.withband .row{padding:11px 0}
+.h.withband .row.top{padding:12px 18px;margin:3px 0 4px}
+.h.withband .note{margin-top:${c.noteGap||24}px;font-size:25px;line-height:1.36}
 .h .topbar .logo{width:356px;filter:drop-shadow(0 4px 18px rgba(0,0,0,.5))}
 .h .block{padding:0 56px 112px;flex:1;display:flex;flex-direction:column;justify-content:center}
 .h h1{font-size:${c.hSize||72}px;line-height:1.08;letter-spacing:-.02em;color:#fff;margin-bottom:40px}
