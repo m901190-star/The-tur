@@ -10,7 +10,7 @@ W, H, FPS = 1080, 1920, 30
 NIGHT, DEEP, TEAL, LT, PALE, ICE, RED = (10, 26, 30), (43, 81, 85), (80, 146, 153), (105, 180, 189), (173, 213, 217), (234, 242, 243), (200, 32, 40)
 NOMUSIC = '--no-music' in sys.argv
 
-INTRO = [('4371', 0.0, 4.40)]                               # hook: Smotrich's handshake/embrace in the audience (no hug clip in the folder)
+INTRO = [('4371', 0.0, 3.30)]                               # hook: Smotrich's handshake/embrace in the audience (no hug clip in the folder)
 HEADS = [  # clip, in, out  — sentence-complete
   ('4367', 0.40, 13.55),   # זה הזמן להגיד תודה רבה לבצלאל, לאורית ... בשם תושבי יהודה ושומרון, תודה.
   ('4362', 1.50, 14.72),   # תודה גדולה לבצלאל סמוטריץ' ולמפלגת הציונות הדתית ... בארץ ישראל.
@@ -36,6 +36,24 @@ TITLES = {   # only where the speaker names the place / the stage screen names t
 }
 
 def run(a): subprocess.run(a, check=True)
+import wave, numpy as np
+def tight(c, a, b, pre=0.05, post=0.14, gap=0.40, keep=0.16):
+    """Speech-only sub-ranges inside [a,b]: drop dead air before/after and shrink pauses >gap to `keep` (never cuts inside words)."""
+    w = wave.open(WK + f'IMG_{c}.wav'); sr = w.getframerate(); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32)
+    if w.getnchannels() == 2: x = x.reshape(-1, 2).mean(1)
+    h = sr // 100; seg = x[int(a * sr):int(b * sr)]; n = len(seg) // h
+    db = 20 * np.log10(np.sqrt((seg[:n * h].reshape(n, h) ** 2).mean(1)) + 1e-3)
+    loud = db > np.percentile(db, 90) - 13
+    idx = np.where(loud)[0]; runs = []; st = idx[0]; pv = idx[0]
+    for i in idx[1:]:
+        if (i - pv) / 100 > gap: runs.append((st, pv)); st = i
+        pv = i
+    runs.append((st, pv))
+    out = []
+    for k, (i, j) in enumerate(runs):
+        s0 = a + i / 100 - (pre if k == 0 else keep / 2); e0 = a + (j + 1) / 100 + (post if k == len(runs) - 1 else keep / 2)
+        out.append((max(a, s0), min(b, e0)))
+    return out
 def lufs(src, a, b):
     o = subprocess.run(['ffmpeg', '-nostats', '-ss', str(a), '-t', str(b - a), '-i', src, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
     return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', o)[-1])
@@ -73,9 +91,11 @@ os.makedirs(WK + 'seg', exist_ok=True); os.makedirs(HERE + '/out', exist_ok=True
 parts, t, heads_t = [], 0.0, {}
 for c, a, b in INTRO:
     p = WK + f'seg/i_{c}.mp4'; vclip(S + f'IMG_{c}.MOV', a, b - a, p, audio=False); parts.append((p, b - a, False)); t += b - a
+HEADMAP = {}   # clip -> list of (src_in, src_out, out_t) to map cutaway clip-times
 for c, a, b in HEADS:
-    g = -16.0 - lufs(S + f'IMG_{c}.MOV', a, b)
-    p = WK + f'seg/h_{c}.mp4'; vclip(S + f'IMG_{c}.MOV', a, b - a, p, gain=g); parts.append((p, b - a, True)); heads_t[c] = (t, a); t += b - a
+    g = -16.0 - lufs(S + f'IMG_{c}.MOV', a, b); heads_t[c] = (t, a); HEADMAP[c] = []
+    for k, (x0, x1) in enumerate(tight(c, a, b)):
+        p = WK + f'seg/h_{c}_{k}.mp4'; vclip(S + f'IMG_{c}.MOV', x0, x1 - x0, p, gain=g); parts.append((p, x1 - x0, True)); HEADMAP[c].append((x0, x1, t)); t += x1 - x0
 for c, a, b in OUTRO:
     p = WK + f'seg/o_{c}.mp4'; vclip(S + f'IMG_{c}.MOV', a, b - a, p, audio=False); parts.append((p, b - a, False)); t += b - a
 T = t
@@ -85,7 +105,11 @@ for k, (c, at, d, src, si) in enumerate(CUTS):
     p = WK + f'seg/c{k}.mp4'
     if src.startswith('IMG_'): photo(src, d, p, zoom_in=k % 2 == 0)
     else: vclip(S + f'IMG_{src}.MOV', si, d, p, audio=False)
-    t0, a0 = heads_t[c]; cuts.append((p, t0 + at - a0, d))
+    for x0, x1, tt in HEADMAP[c]:
+        if x0 <= at < x1: st = tt + at - x0; break
+    else: st = HEADMAP[c][-1][2]
+    if st - heads_t[c][0] < 3.6: st = heads_t[c][0] + 3.6
+    cuts.append((p, st, d))
 # music bed
 mus = WK + 'music.wav'
 if not NOMUSIC:
