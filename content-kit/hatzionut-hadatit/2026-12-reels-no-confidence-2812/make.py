@@ -53,5 +53,5 @@ if not os.path.exists(OUT + 'no-confidence-short.mp4'): run(SHORT, 'null', OUT +
 VP = 'crop=404:555:398:0,scale=1080:1480:flags=lanczos,unsharp=5:5:0.6,setsar=1[vv];[1:v][vv]overlay=0:440'
 for k, segs in REELS.items():
     if len(sys.argv) > 1 and sys.argv[1] == 'header': break
-    run(segs, VP, OUT + f'no-confidence-{k}.mp4', extra_in=[HERE + '/work/canvas.png'])
+    run(segs, 'null', OUT + f'no-confidence-{k}-raw.mp4')  # raw cut only, per Moshe: no header/design
 print('ok')
