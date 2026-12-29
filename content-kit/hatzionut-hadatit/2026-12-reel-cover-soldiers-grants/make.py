@@ -1,6 +1,6 @@
 """Vertical reel cover 1080x1920: Smotrich on cuts to soldiers' combat grants (selfie video, Knesset corridor).
 Clean frame (no burned captions) at 9.2 s. His own exact words, no quote marks:
-'ממשלת איזנקוט, טיבי וליברמן פוגעת במשרתים' (23.2-29.5), 'זו בושה וחרפה' (17.7-22.1)."""
+'ממשלת איזנקוט, טיבי וליברמן פוגעת במשרתים' (23.2-29.5)."""
 import os, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -20,6 +20,4 @@ def slant(y, s, size, fill):
 t(1190, 'ממשלת איזנקוט,', 88, 'white')
 t(1295, 'טיבי וליברמן', 88, 'white')
 slant(1420, 'פוגעת במשרתים', 116, RED)
-d.rectangle((R - 8, 1640, R, 1700), fill=RED)
-d.text((R - 26, 1640), 'זו בושה וחרפה', font=F(60), fill=PALE, anchor='ra', direction='rtl')
 im.save(HERE + '/cover.jpg', quality=94); print('ok')
