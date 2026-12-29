@@ -16,3 +16,5 @@ Checked 29.12: no new J&S news since 28.12; no terror attack reported.
 2026-12-29 10:50 | post 4:5 light editorial | Amos the prophet, shepherd of Tekoa (Amos 1:1, 7:15), still from Moshe's flock clip, slanted photo + ICE panel + blue logo | agent/2026-12-29-1050-amos-tekoa
 2026-12-29 10:50 | reel idea | 'בעקבות עמוס' — shepherd at dawn east of Tekoa, verses on stripe | (suggestion)
 Checked 29.12 10:50: no new J&S news since morning (latest: security budget agreed 23.12, i24); no terror attack.
+2026-12-29 14:50 | post 4:5 stripe look on photo | Deut 11:14 'ונתתי מטר ארצכם בעתו' over green canyon (Moshe IMG_4201) | agent/2026-12-29-1450-matar-baito
+Checked 29.12 14:50: no attack; news: Israel Ganz (Binyamin head) urged PM Eisenkot to cancel Oslo (INN 714290) — political, offered as option only.

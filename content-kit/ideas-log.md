@@ -8,3 +8,4 @@ One line per suggested idea: `YYYY-MM-DD | client | format | idea`.
 2026-12-29 | yesha | post | population 540,327 ring+bars
 2026-12-29 | yesha | reel | 540 אלף – population growth reel
 2026-12-29 | yesha | post | Amos shepherd of Tekoa (place+Tanakh)
+2026-12-29 | yesha | post | Deut 11:14 rain verse stripe
