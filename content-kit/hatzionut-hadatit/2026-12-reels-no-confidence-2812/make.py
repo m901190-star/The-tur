@@ -16,7 +16,7 @@ def drop(segs, cut=SLIP):
 SHORT = drop([(7.2, 55.3), (154.8, 189.3), (248.7, 379.1)])
 REELS = {'reel1': [(7.2, 55.3), (159.7, 231.8)], 'reel2': drop([(252.8, 342.8)]),
          'reel3': [(343.2, 438.6)], 'reel4': [(467.5, 565.5)]}
-AF = 'highpass=f=70,afftdn=nf=-28,loudnorm=I=-14:TP=-1.5:LRA=11'
+AF = 'loudnorm=I=-14:TP=-1.5:LRA=11'  # original audio, level only (Moshe: no noise reduction)
 def graph(segs, vpost):
     f, n = '', len(segs)
     for i, (a, b) in enumerate(segs):
