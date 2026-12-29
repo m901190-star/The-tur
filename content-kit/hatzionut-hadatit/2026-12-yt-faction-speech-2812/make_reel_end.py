@@ -9,3 +9,4 @@ subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', str(A), '-to', str(
   '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart',
   HERE + '/out/reel-end-mayim-rabim.mp4'], check=True)
 print('ok', B - A)
+# raw 16:9: ffmpeg -ss 259.95 -t 66.75, audio cleanup only -> out/reel-end-mayim-rabim-raw.mp4
