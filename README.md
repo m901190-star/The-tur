@@ -44,33 +44,29 @@ enough; a full Xcode install is not required.
 
 ```bash
 git clone <this repo> && cd The-tur
-cmake -B build -G Xcode
-cmake --build build --config Release --target Pastel_AU
+./Scripts/build-au.sh
 ```
 
-JUCE is fetched automatically the first time, which takes a few minutes.
+That configures, builds, installs and validates in one go. JUCE is fetched
+the first time, which takes a few minutes.
 
-The component lands in
-`build/Pastel_artefacts/Release/AU/Pastel.component`. Copy it where Logic
-looks:
+The script installs the component only if `auval` passes, and removes it
+again if it does not — **Logic caches a component that fails validation and
+will not retry it**, so a broken build must never be left in place. On
+failure it prints the `auval` output to send back.
+
+By hand, if you would rather:
 
 ```bash
-cp -R build/Pastel_artefacts/Release/AU/Pastel.component ~/Library/Audio/Plug-Ins/Components/
+cmake -B build-mac -G Xcode
+cmake --build build-mac --config Release --target Pastel_AU
+cp -R build-mac/Pastel_artefacts/Release/AU/Pastel.component ~/Library/Audio/Plug-Ins/Components/
+auval -v aufx Pst1 Pstl        # must print PASS before you open Logic
 ```
 
-Then validate it before opening Logic, because Logic caches a failed
-component and will not retry it:
-
-```bash
-auval -v aufx Pst1 Pstl
-```
-
-`auval` must print **PASS**. Open Logic afterwards; Pastel appears under
-Audio FX → Audio Units → Pastel Audio.
-
-To build the other formats on the same machine, swap the target for
-`Pastel_VST3` or `Pastel_Standalone`, or build them all with
-`cmake --build build --config Release`.
+For the other formats, swap the target for `Pastel_VST3` or
+`Pastel_Standalone`, or build everything with
+`cmake --build build-mac --config Release`.
 
 ### Using it
 
@@ -164,7 +160,13 @@ Source/
 Tests/
   OfflineRender.cpp      the audio check
   UiSnapshot.cpp         the drawing check
+Scripts/
+  build-au.sh            macOS: build, validate, install
 ```
+
+All three targets compile the same `PASTEL_SOURCES` list, set once near the
+top of `CMakeLists.txt`, so a new source file cannot reach the plugin and
+miss the tests.
 
 ### Why the UI is drawn, not styled
 

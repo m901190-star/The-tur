@@ -17,34 +17,16 @@ FetchContent_Declare(JUCE
 FetchContent_MakeAvailable(JUCE)
 
 # ---------------------------------------------------------------- plugin
-juce_add_plugin(Pastel
-    PLUGIN_MANUFACTURER_CODE    Pstl
-    PLUGIN_CODE                 Pst1
-    COMPANY_NAME                "Pastel Audio"
-    BUNDLE_ID                   com.pastelaudio.pastel
-    PRODUCT_NAME                "Pastel"
-    DESCRIPTION                 "Paint effects onto your vocal"
-
-    FORMATS                     AU VST3 Standalone
-    VST3_CATEGORIES             Fx Modulation Pitch
-    AU_MAIN_TYPE                kAudioUnitType_Effect
-
-    IS_SYNTH                    FALSE
-    NEEDS_MIDI_INPUT            FALSE
-    NEEDS_MIDI_OUTPUT           FALSE
-    IS_MIDI_EFFECT              FALSE
-    EDITOR_WANTS_KEYBOARD_FOCUS TRUE
-    COPY_PLUGIN_AFTER_BUILD     FALSE)
-
-juce_generate_juce_header(Pastel)
-
-target_sources(Pastel PRIVATE
+# Every target below compiles the same code, so the list lives in one place:
+# a new source file added here reaches the plugin and both test harnesses.
+set(PASTEL_SOURCES
     Source/PluginProcessor.cpp
     Source/PluginEditor.cpp
 
     Source/dsp/CaptureBuffer.cpp
     Source/dsp/RegionList.cpp
     Source/dsp/PaintEngine.cpp
+
     Source/dsp/effects/EffectFactory.cpp
     Source/dsp/effects/ChopEffect.cpp
     Source/dsp/effects/StutterEffect.cpp
@@ -68,6 +50,30 @@ target_sources(Pastel PRIVATE
     Source/ui/PaletteRail.cpp
     Source/ui/Inspector.cpp
     Source/ui/TransportBar.cpp)
+
+juce_add_plugin(Pastel
+    PLUGIN_MANUFACTURER_CODE    Pstl
+    PLUGIN_CODE                 Pst1
+    COMPANY_NAME                "Pastel Audio"
+    BUNDLE_ID                   com.pastelaudio.pastel
+    PRODUCT_NAME                "Pastel"
+    DESCRIPTION                 "Paint effects onto your vocal"
+
+    FORMATS                     AU VST3 Standalone
+    VST3_CATEGORIES             Fx Modulation Pitch
+    AU_MAIN_TYPE                kAudioUnitType_Effect
+
+    IS_SYNTH                    FALSE
+    NEEDS_MIDI_INPUT            FALSE
+    NEEDS_MIDI_OUTPUT           FALSE
+    IS_MIDI_EFFECT              FALSE
+    EDITOR_WANTS_KEYBOARD_FOCUS TRUE
+    COPY_PLUGIN_AFTER_BUILD     FALSE)
+
+juce_generate_juce_header(Pastel)
+
+target_sources(Pastel PRIVATE
+    ${PASTEL_SOURCES})
 
 target_include_directories(Pastel PRIVATE Source)
 
@@ -93,33 +99,7 @@ juce_add_console_app(PastelOfflineRender PRODUCT_NAME "PastelOfflineRender")
 
 target_sources(PastelOfflineRender PRIVATE
     Tests/OfflineRender.cpp
-    Source/PluginProcessor.cpp
-    Source/PluginEditor.cpp
-    Source/dsp/CaptureBuffer.cpp
-    Source/dsp/RegionList.cpp
-    Source/dsp/PaintEngine.cpp
-    Source/dsp/effects/EffectFactory.cpp
-    Source/dsp/effects/ChopEffect.cpp
-    Source/dsp/effects/StutterEffect.cpp
-    Source/dsp/effects/ReverseEffect.cpp
-    Source/dsp/effects/TapeStopEffect.cpp
-    Source/dsp/effects/HarmonyEffect.cpp
-    Source/dsp/effects/WashEffect.cpp
-    Source/dsp/effects/ThrowEffect.cpp
-    Source/dsp/effects/DropEffect.cpp
-    Source/dsp/effects/ChoirEffect.cpp
-    Source/dsp/effects/RobotEffect.cpp
-    Source/dsp/effects/WhisperEffect.cpp
-    Source/dsp/effects/ShiftEffect.cpp
-    Source/dsp/effects/HighEffect.cpp
-    Source/dsp/effects/MuteEffect.cpp
-    Source/ui/Theme.cpp
-    Source/ui/Widgets.cpp
-    Source/ui/PaintCanvas.cpp
-    Source/ui/RegionRenderer.cpp
-    Source/ui/PaletteRail.cpp
-    Source/ui/Inspector.cpp
-    Source/ui/TransportBar.cpp)
+    ${PASTEL_SOURCES})
 
 target_include_directories(PastelOfflineRender PRIVATE Source)
 
@@ -139,33 +119,9 @@ juce_add_console_app(PastelUiSnapshot PRODUCT_NAME "PastelUiSnapshot")
 
 target_sources(PastelUiSnapshot PRIVATE
     Tests/UiSnapshot.cpp
-    Source/PluginProcessor.cpp
-    Source/PluginEditor.cpp
-    Source/dsp/CaptureBuffer.cpp
-    Source/dsp/RegionList.cpp
-    Source/dsp/PaintEngine.cpp
-    Source/dsp/effects/EffectFactory.cpp
-    Source/dsp/effects/ChopEffect.cpp
-    Source/dsp/effects/StutterEffect.cpp
-    Source/dsp/effects/ReverseEffect.cpp
-    Source/dsp/effects/TapeStopEffect.cpp
-    Source/dsp/effects/HarmonyEffect.cpp
-    Source/dsp/effects/WashEffect.cpp
-    Source/dsp/effects/ThrowEffect.cpp
-    Source/dsp/effects/DropEffect.cpp
-    Source/dsp/effects/ChoirEffect.cpp
-    Source/dsp/effects/RobotEffect.cpp
-    Source/dsp/effects/WhisperEffect.cpp
-    Source/dsp/effects/ShiftEffect.cpp
-    Source/dsp/effects/HighEffect.cpp
-    Source/dsp/effects/MuteEffect.cpp
-    Source/ui/Theme.cpp
-    Source/ui/Widgets.cpp
-    Source/ui/PaintCanvas.cpp
-    Source/ui/RegionRenderer.cpp
-    Source/ui/PaletteRail.cpp
-    Source/ui/Inspector.cpp
-    Source/ui/TransportBar.cpp)
+    ${PASTEL_SOURCES})
+
+target_include_directories(PastelUiSnapshot PRIVATE Source)
 
 target_link_libraries(PastelUiSnapshot PRIVATE
     juce::juce_audio_utils

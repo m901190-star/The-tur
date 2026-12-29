@@ -56,6 +56,11 @@ void PastelProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::Midi
         }
     }
 
+    // a host can report a nonsense tempo, and auval does; everything
+    // downstream divides by it, so clamp before anything sees it
+    if (! (tempo > 1.0 && tempo < 1000.0))
+        tempo = 120.0;
+
     bpm.store (tempo);
     capture.setTempo (tempo);
     transportRunning.store (rolling);
