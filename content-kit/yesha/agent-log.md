@@ -18,3 +18,5 @@ Checked 29.12: no new J&S news since 28.12; no terror attack reported.
 Checked 29.12 10:50: no new J&S news since morning (latest: security budget agreed 23.12, i24); no terror attack.
 2026-12-29 14:50 | post 4:5 stripe look on photo | Deut 11:14 'ונתתי מטר ארצכם בעתו' over green canyon (Moshe IMG_4201) | agent/2026-12-29-1450-matar-baito
 Checked 29.12 14:50: no attack; news: Israel Ganz (Binyamin head) urged PM Eisenkot to cancel Oslo (INN 714290) — political, offered as option only.
+2026-12-29 18:50 | post 4:5 dark map+big number | Shiloh: Mishkan 369 years (Zevachim 118b), land silhouette locator | agent/2026-12-29-1850-shiloh-369
+Checked 29.12 18:50: no attack; alerts in results are from 19.12; nothing new.
