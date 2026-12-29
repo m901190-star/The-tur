@@ -1,4 +1,5 @@
 #include "RegionList.h"
+#include "effects/EffectFactory.h"
 
 namespace pastel
 {
@@ -27,6 +28,8 @@ int RegionList::add (int effectId, double startPpq, double endPpq)
     r.effectId = effectId;
     r.startPpq = startPpq;
     r.endPpq   = endPpq;
+    // a new region starts on the effect's own defaults, not on a bare 0.5
+    r.params   = EffectFactory::getInfo (effectId).defaults;
     editable.push_back (r);
     publish();
     return r.id;
@@ -67,7 +70,15 @@ void RegionList::setParam (int id, int paramIndex, float value)
 void RegionList::setEffect (int id, int effectId)
 {
     for (auto& r : editable)
-        if (r.id == id) { r.effectId = effectId; publish(); return; }
+        if (r.id == id)
+        {
+            // the six slots mean something different for every effect, so
+            // the new effect's defaults come with it
+            r.effectId = effectId;
+            r.params   = EffectFactory::getInfo (effectId).defaults;
+            publish();
+            return;
+        }
 }
 
 const Region* RegionList::find (int id) const noexcept

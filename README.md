@@ -1,166 +1,194 @@
 # Pastel
 
-A vocal plugin you paint on. Record a take, pick a colour, drag it across the
-waveform — that stretch of the voice now runs that effect. Paint several
-colours over one take and they layer.
+A vocal plugin you paint effects onto.
 
-Built with JUCE 8 as one CMake project: **AU** (Logic Pro), **VST3**, and a
-**Standalone** app.
+Record a take, pick an effect, and drag across the waveform. That stretch of
+the recording becomes a region running that effect, with its own six
+parameters. Regions sit side by side across the take, each drawn in its own
+colour and cut the way that effect cuts the voice.
 
----
-
-## What's in it
-
-**Six effects**, each with six knobs of its own:
-
-| Colour | Effect | What it does |
-|---|---|---|
-| pink | **Chop** | rhythmic gate on the host grid, with swing |
-| teal | **Stutter** | retriggers a slice; can accelerate into a roll |
-| blue | **Reverse** | plays the region backwards, whole or in pieces |
-| orange | **TapeStop** | playback rate falls to zero, level and treble with it |
-| purple | **Harmony** | two scale-locked voices under the lead |
-| light blue | **Wash** | reverb that blooms across the region |
-
-Regions are stored in quarter notes from the start of the capture window, so
-they stay locked to the bar when the host tempo changes.
+Built with JUCE. One CMake project produces **AU** (for Logic Pro), **VST3**
+and a **Standalone** app.
 
 ---
 
-## Building
+## The effects
 
-### macOS — the AU for Logic
+| | Effect | What it does | The six knobs |
+|---|---|---|---|
+| 1 | **Chop** | Rhythmic gate | Rate · Depth · Gate · Swing · Smooth · Mix |
+| 2 | **Stutter** | Retrigger | Slice · Accel · Decay · Sag · Fade · Mix |
+| 3 | **Reverse** | Plays backwards | Speed · Pieces · Edges · Mix |
+| 4 | **TapeStop** | Pitch halt | Curve · Rest · Damp · Fade · Mix |
+| 5 | **Harmony** | Scale voices | Key · Scale · Voice 1 · Voice 2 · Spread · Mix |
+| 6 | **Wash** | Reverb bloom | Size · Bloom · Damp · Width · Low cut · Mix |
+| 7 | **Throw** | Delay toss | Time · Feedback · Duck · Tone · Width · Mix |
+| 8 | **Drop** | Octave down | Amount · Tone · Weight · Lead · Mix |
+| 9 | **Choir** | Ensemble | Size · Detune · Drift · Spread · Low cut · Mix |
+| 10 | **Robot** | Formant freeze | Note · Metal · Formant · Gate · Mix |
+| 11 | **Whisper** | Breath layer | Air · Width · Follow · Breath · Thin · Mix |
+| 12 | **Shift** | Pitch bend | From · To · Curve · Hold · Mix |
+| 13 | **High** | Telephone | Low cut · High cut · Honk · Drive · Mix |
+| 14 | **Mute** | Silence | In · Out · Floor · Mix |
 
-Audio Units can only be built on macOS. You need Xcode (not just the command
-line tools) and CMake.
+Rate, Slice and Time are tempo divisions, from a whole note down to a
+thirty-second triplet. Everything runs against the host's playhead, so a
+region stays on the same beat whatever the tempo.
+
+---
+
+## Building the AU for Logic (macOS)
+
+The Audio Unit can only be compiled on macOS. Xcode's command line tools are
+enough; a full Xcode install is not required.
 
 ```bash
 git clone <this repo> && cd The-tur
-
 cmake -B build -G Xcode
-cmake --build build --config Release
+cmake --build build --config Release --target Pastel_AU
 ```
 
-JUCE 8.0.4 is fetched automatically the first time. The results land in:
+JUCE is fetched automatically the first time, which takes a few minutes.
 
-```
-build/Pastel_artefacts/Release/AU/Pastel.component
-build/Pastel_artefacts/Release/VST3/Pastel.vst3
-build/Pastel_artefacts/Release/Standalone/Pastel.app
-```
-
-Install the AU and let Logic find it:
+The component lands in
+`build/Pastel_artefacts/Release/AU/Pastel.component`. Copy it where Logic
+looks:
 
 ```bash
 cp -R build/Pastel_artefacts/Release/AU/Pastel.component ~/Library/Audio/Plug-Ins/Components/
-killall -9 AudioComponentRegistrar 2>/dev/null
+```
+
+Then validate it before opening Logic, because Logic caches a failed
+component and will not retry it:
+
+```bash
 auval -v aufx Pst1 Pstl
 ```
 
-`auval` must pass before Logic will load the plugin. Logic rescans on launch;
-if it doesn't appear, reset the plugin cache in
-*Logic Pro → Settings → Plug-in Manager*.
+`auval` must print **PASS**. Open Logic afterwards; Pastel appears under
+Audio FX → Audio Units → Pastel Audio.
 
-To build only for your own Mac (faster, Apple Silicon only):
+To build the other formats on the same machine, swap the target for
+`Pastel_VST3` or `Pastel_Standalone`, or build them all with
+`cmake --build build --config Release`.
 
-```bash
-cmake -B build -G Xcode -DCMAKE_OSX_ARCHITECTURES=arm64
-```
+### Using it
 
-### Linux — VST3 and Standalone
+1. Put Pastel on a vocal track as an insert.
+2. Leave **Capture** armed and play the section. The take appears on the
+   display, locked to the bar ruler.
+3. Click an effect in the left column, then drag across the take. Painting
+   snaps to sixteenths.
+4. The six knobs under the display edit the selected region. With nothing
+   selected they set what the next region will start from.
+5. Drag a selected region's ends to move its edges. Right-click or
+   alt-click a region to remove it. Double-click an effect in the column to
+   change the selected region to it.
 
-```bash
-sudo apt-get install -y libasound2-dev libjack-jackd2-dev libfreetype-dev \
-  libfontconfig1-dev libx11-dev libxcomposite-dev libxcursor-dev libxext-dev \
-  libxinerama-dev libxrandr-dev libxrender-dev libglu1-mesa-dev mesa-common-dev
-
-cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build --target Pastel_VST3 Pastel_Standalone
-```
-
-If you already have a JUCE checkout, point at it instead of downloading:
-
-```bash
-cmake -B build -DFETCHCONTENT_SOURCE_DIR_JUCE=/path/to/JUCE
-```
+Pastel reads the host transport; it does not run its own. Nothing happens
+with the sequencer stopped.
 
 ---
 
-## Testing the audio path
+## Building on Linux
 
-Compiling proves nothing about the sound. `PastelOfflineRender` runs the
-plugin with a fake host playhead, paints one region per effect, and reports
-whether the output actually changed and stayed finite:
+For development only — there is no AU here. The build needs:
 
 ```bash
-cmake --build build --target PastelOfflineRender
+sudo apt-get install -y build-essential cmake ninja-build pkg-config \
+  libasound2-dev libfreetype6-dev libfontconfig1-dev libx11-dev \
+  libxcomposite-dev libxcursor-dev libxext-dev libxinerama-dev \
+  libxrandr-dev libxrender-dev
+```
+
+```bash
+cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+```
+
+`webkit2gtk` and `gtk+-x11` are reported missing during configure. That is
+harmless: `JUCE_WEB_BROWSER=0`.
+
+---
+
+## Testing without a host
+
+Two console targets run the plugin headlessly, so neither compiling nor
+eyeballing is the only evidence that it works.
+
+**`PastelOfflineRender`** feeds a known signal through the real processor
+with a fake playhead, paints one region per effect, and checks each one
+changes the audio, stays finite, does not clip, and does not add more than
+6 dB. It also checks an unpainted stretch comes out bit-identical.
+
+```bash
 ./build/PastelOfflineRender_artefacts/Release/PastelOfflineRender
 ```
 
-It also checks that a take with nothing painted on it comes out bit-identical.
+**`PastelUiSnapshot`** records a take through the audio path, paints one
+region per effect, builds the real editor and renders it to a PNG. This is
+what the UI actually draws, not a mockup.
+
+```bash
+./build/PastelUiSnapshot_artefacts/Release/PastelUiSnapshot out.png 2
+```
+
+Both need a display on Linux; run them under `xvfb-run -a`.
 
 ---
 
-## Using it
-
-1. Put Pastel on a vocal track.
-2. **Capture** is armed by default. Roll the transport — the window fills with
-   what comes through.
-3. Click a colour in the left rail. Drag across the waveform. That becomes a
-   region.
-4. The six knobs at the bottom belong to the selected region, not to the
-   plugin, so two Chop regions can have different rates.
-5. Right-click or alt-click a region to delete it. Double-click a colour to
-   repaint the selected region in it.
-
-Strokes snap to sixteenth notes.
-
----
-
-## Layout
+## Source layout
 
 ```
 Source/
-  PluginProcessor.*        the AudioProcessor: playhead, capture, state
-  PluginEditor.*           window layout
+  PluginProcessor.*      host transport, capture, state
+  PluginEditor.*         header and layout
   dsp/
-    Region.h               a painted stretch: bounds, effect, six params
-    CaptureBuffer.*        bar-locked ring buffer, addressed in quarter notes
-    RegionList.*           edited on the message thread, read lock-free in audio
-    PaintEngine.*          finds the regions a block crosses, dispatches them
-    effects/               one file per effect, all behind EffectBase
+    CaptureBuffer.*      bar-locked ring buffer, addressed in quarter notes
+    Region.h             one painted region: bounds, effect, six parameters
+    RegionList.*         edits on the message thread, lock-free snapshots for audio
+    PaintEngine.*        works out which regions each block crosses
+    effects/
+      EffectBase.h       the context an effect gets, and the info table entry
+      PitchShifter.h     the delay-line shifter Drop, Shift and Choir share
+      EffectFactory.*    the palette; the order here is the saved effect id
+      *Effect.*          the fourteen
   ui/
-    InkLookAndFeel.*       paper, stamped edges, brush strokes, grain
-    InkWidgets.*           InkButton (a stamp), BrushKnob (a painted arc)
-    RegionRenderer.*       per-effect visual grammar on the canvas
-    PaintCanvas.*          the paper: waveform, regions, painting
-    PaletteRail.*          the colours
-    Inspector.*            the selected region's knobs
-    TransportBar.*         capture and clear
+    Theme.*              colours and the panel primitives
+    Widgets.*            the flat button and the ring knob
+    RegionRenderer.*     how each effect draws itself on the take
+    PaintCanvas.*        the display: waveform, regions, painting, playhead
+    PaletteRail.*        the effect column, with hover previews
+    Inspector.*          the six knobs
+    TransportBar.*       capture and the host read-out
 Tests/
-  OfflineRender.cpp        headless audio-path check
+  OfflineRender.cpp      the audio check
+  UiSnapshot.cpp         the drawing check
 ```
 
 ### Why the UI is drawn, not styled
 
-Nothing in the interface is an image. The stamped button edges come from a
-seeded jitter walk around a rectangle, the knob arcs are tapered brush strokes
-built as paths, and the paper has real speckle. Everything is procedural, so
-it stays sharp at any window size and on any display.
+Every control is drawn in `juce::Graphics` rather than skinned from images.
+A region is not a coloured box with a label: Chop is cut into slices,
+Reverse runs backwards under chevrons, TapeStop sags and stretches as it
+slows, Harmony and Choir stack ghost copies above the voice, Wash and Throw
+have no edges and bleed past their bounds. You can read the take without
+reading any text.
 
-Each effect also draws itself differently on the canvas: Chop is physically cut
-into slices, Reverse runs backwards under chevrons, TapeStop sags and stretches,
-Harmony stacks ghost copies, Wash has no edges at all. You can tell what a
-region does without reading its label.
+The colour sits on the voice itself, not behind it — the waveform inside a
+region is drawn in that effect's colour, which is how Logic's own
+display-led plugins work.
 
 ---
 
 ## Not done yet
 
-- The other eight effects from the original sketch (Throw, Drop, Choir, Robot,
-  Whisper, Shift, High, Mute).
-- Audition button is wired up but inert.
-- No drag-to-DAW export yet.
-- Harmony uses a delay-line pitch shifter. It sits well under a lead vocal on
-  short phrases; it is not a formant-correct shifter and will not survive being
-  soloed on a long held note.
+- **The AU has never been built or validated.** It needs a Mac; that is the
+  first thing to check.
+- `Audition` is not implemented — there is no preview of a region without
+  running the host.
+- No drag-to-DAW export of the painted result.
+- Harmony, Choir, Drop and Shift share a delay-line pitch shifter. It is not
+  formant-correct and will show its grain on a long held note soloed at
+  100% mix. It is fine on the short painted phrases it is meant for.
+- No preset system beyond what the host saves with the session.

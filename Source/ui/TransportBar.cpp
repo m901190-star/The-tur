@@ -1,61 +1,71 @@
 #include "TransportBar.h"
+#include "../dsp/effects/EffectFactory.h"
 
 namespace pastel
 {
 
 TransportBar::TransportBar (PastelProcessor& p) : processor (p)
 {
-    capture.setLeadingDot (true);
-    capture.setClickingTogglesState (true);
-    capture.setToggleState (processor.isCapturing(), juce::dontSendNotification);
+    capture.setDot (true);
     capture.onClick = [this]
     {
-        processor.setCapturing (capture.getToggleState());
-        capture.setStyle (capture.getToggleState() ? InkButton::accent : InkButton::outline);
+        processor.setCapturing (! processor.isCapturing());
+        repaint();
     };
-    capture.setStyle (processor.isCapturing() ? InkButton::accent : InkButton::outline);
 
-    clearTake.onClick = [this] { processor.clearCapture(); if (onCleared) onCleared(); };
-    clearAll.onClick  = [this]
+    clearTake.onClick = [this] { processor.clearCapture(); };
+
+    clearAll.onClick = [this]
     {
         processor.getRegions().clear();
-        processor.setSelectedRegion (0);
-        if (onCleared) onCleared();
+        processor.setSelectedRegion (-1);
+        if (onRegionsCleared) onRegionsCleared();
     };
 
-    addAndMakeVisible (capture);
-    addAndMakeVisible (clearTake);
-    addAndMakeVisible (clearAll);
+    for (auto* b : { &capture, &clearTake, &clearAll })
+        addAndMakeVisible (*b);
 
-    startTimerHz (8);
+    startTimerHz (12);
 }
 
-void TransportBar::timerCallback() { repaint(); }
-
-void TransportBar::paint (juce::Graphics& g)
+void TransportBar::timerCallback()
 {
-    Ink::paintPaper (g, getLocalBounds(), Ink::paperEdge, 313);
-
-    auto text = getLocalBounds().reduced (14, 0).withTrimmedLeft (330);
-
-    g.setColour (Ink::ink.withAlpha (0.62f));
-    g.setFont (Ink::monoFont (10.5f));
-
-    const juce::String state = processor.isPlaying() ? "TRANSPORT ROLLING" : "TRANSPORT STOPPED";
-    g.drawText (state + "   ·   " + juce::String (processor.getBpm(), 1) + " BPM"
-                      + "   ·   " + juce::String ((int) (processor.getWindowPpq() / 4.0)) + " BAR WINDOW"
-                      + "   ·   " + juce::String ((int) processor.getRegions().getAll().size()) + " REGIONS",
-                text, juce::Justification::centredLeft, false);
+    const bool armed = processor.isCapturing();
+    capture.setButtonText (armed ? (processor.isPlaying() ? "Recording" : "Armed") : "Capture");
+    capture.setStyle (armed ? FlatButton::record : FlatButton::normal);
+    repaint();
 }
 
 void TransportBar::resized()
 {
-    auto area = getLocalBounds().reduced (14, 9);
-    capture.setBounds (area.removeFromLeft (112));
-    area.removeFromLeft (8);
-    clearTake.setBounds (area.removeFromLeft (104));
-    area.removeFromLeft (8);
-    clearAll.setBounds (area.removeFromLeft (96));
+    auto r = getLocalBounds().reduced (10, 7);
+    capture  .setBounds (r.removeFromLeft (104));
+    r.removeFromLeft (8);
+    clearTake.setBounds (r.removeFromLeft (84));
+    r.removeFromLeft (6);
+    clearAll .setBounds (r.removeFromLeft (74));
+}
+
+void TransportBar::paint (juce::Graphics& g)
+{
+    const int n = (int) processor.getRegions().getAll().size();
+    const auto text = juce::String (processor.getBpm(), 1) + " BPM"
+                    + juce::String::fromUTF8 ("  \xc2\xb7  ")
+                    + juce::String ((int) std::round (processor.getWindowPpq() / 4.0)) + " bars"
+                    + juce::String::fromUTF8 ("  \xc2\xb7  ")
+                    + juce::String (n) + (n == 1 ? " region" : " regions");
+
+    g.setColour (Theme::textLo);
+    g.setFont (Theme::text (10.5f));
+    g.drawText (text, getLocalBounds().withTrimmedLeft (296).withTrimmedRight (14),
+                juce::Justification::centredLeft, false);
+
+    g.setColour (processor.isPlaying() ? juce::Colour (0xff30D158) : juce::Colour (0xff3A3A40));
+    g.fillEllipse ((float) getWidth() - 86.0f, getHeight() * 0.5f - 3.0f, 6.0f, 6.0f);
+    g.setColour (Theme::textLo);
+    g.setFont (Theme::text (10.0f));
+    g.drawText (processor.isPlaying() ? "rolling" : "stopped",
+                getLocalBounds().withTrimmedRight (12), juce::Justification::centredRight, false);
 }
 
 } // namespace pastel

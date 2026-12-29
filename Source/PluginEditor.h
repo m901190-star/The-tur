@@ -1,6 +1,6 @@
 #pragma once
 #include "PluginProcessor.h"
-#include "ui/InkLookAndFeel.h"
+#include "ui/Theme.h"
 #include "ui/PaintCanvas.h"
 #include "ui/PaletteRail.h"
 #include "ui/Inspector.h"
@@ -19,8 +19,10 @@ public:
     void resized() override;
 
 private:
-    PastelProcessor& processor;
-    InkLookAndFeel   lookAndFeel;
+    void refreshPanels();
+
+    PastelProcessor&   processor;
+    PastelLookAndFeel  lookAndFeel;
 
     PaintCanvas  canvas;
     PaletteRail  rail;

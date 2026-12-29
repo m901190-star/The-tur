@@ -37,8 +37,13 @@ public:
 
 struct Stats
 {
-    double peak = 0.0, rms = 0.0, maxDelta = 0.0;
+    double peak = 0.0, rms = 0.0, maxDelta = 0.0, dryPeak = 0.0;
     bool   finite = true;
+    /** How much louder the effect made the take, in dB. */
+    double gainDb() const
+    {
+        return dryPeak > 1.0e-6 ? 20.0 * std::log10 (peak / dryPeak) : 0.0;
+    }
 };
 
 /** A voice-ish test signal: a sawtooth with a syllable envelope. */
@@ -99,7 +104,8 @@ Stats runEffect (int effectId, const char* label)
             const float out = buffer.getSample (0, n);
             if (! std::isfinite (out)) s.finite = false;
 
-            s.peak = juce::jmax (s.peak, (double) std::abs (out));
+            s.peak    = juce::jmax (s.peak,    (double) std::abs (out));
+            s.dryPeak = juce::jmax (s.dryPeak, (double) std::abs (dry.getSample (0, n)));
             sumSq += (double) out * out;
             ++counted;
 
@@ -113,11 +119,19 @@ Stats runEffect (int effectId, const char* label)
 
     s.rms = counted > 0 ? std::sqrt (sumSq / counted) : 0.0;
 
-    const bool changed  = s.maxDelta > 1.0e-4;
-    const bool sane     = s.finite && s.peak < 4.0;
-    std::printf ("  %-9s  peak %6.3f  rms %6.3f  max change %6.3f   %s\n",
-                 label, s.peak, s.rms, s.maxDelta,
-                 (changed && sane) ? "ok" : (! sane ? "UNSTABLE" : "NO EFFECT"));
+    // An effect may lift the level, but more than 6 dB means the gain
+    // staging is wrong, not that the effect is loud by design.
+    const bool changed = s.maxDelta > 1.0e-4;
+    const bool quiet   = s.finite && s.peak < 1.0;
+    const bool sane    = s.finite && s.gainDb() <= 6.0;
+
+    const char* verdict = ! s.finite ? "NOT FINITE"
+                        : ! changed  ? "NO EFFECT"
+                        : ! quiet    ? "CLIPS"
+                        : ! sane     ? "HOT"
+                        :              "ok";
+    std::printf ("  %-9s  peak %6.3f  rms %6.3f  change %6.3f  gain %+5.1f dB   %s\n",
+                 label, s.peak, s.rms, s.maxDelta, s.gainDb(), verdict);
 
     proc.setPlayHead (nullptr);
     return s;
@@ -137,7 +151,7 @@ int main()
     {
         const auto& info = EffectFactory::getInfo (i);
         const auto s = runEffect (i, info.name);
-        if (! s.finite || s.peak >= 4.0 || s.maxDelta <= 1.0e-4)
+        if (! s.finite || s.peak >= 1.0 || s.gainDb() > 6.0 || s.maxDelta <= 1.0e-4)
             ++failures;
     }
 

@@ -52,9 +52,17 @@ target_sources(Pastel PRIVATE
     Source/dsp/effects/TapeStopEffect.cpp
     Source/dsp/effects/HarmonyEffect.cpp
     Source/dsp/effects/WashEffect.cpp
+    Source/dsp/effects/ThrowEffect.cpp
+    Source/dsp/effects/DropEffect.cpp
+    Source/dsp/effects/ChoirEffect.cpp
+    Source/dsp/effects/RobotEffect.cpp
+    Source/dsp/effects/WhisperEffect.cpp
+    Source/dsp/effects/ShiftEffect.cpp
+    Source/dsp/effects/HighEffect.cpp
+    Source/dsp/effects/MuteEffect.cpp
 
-    Source/ui/InkLookAndFeel.cpp
-    Source/ui/InkWidgets.cpp
+    Source/ui/Theme.cpp
+    Source/ui/Widgets.cpp
     Source/ui/PaintCanvas.cpp
     Source/ui/RegionRenderer.cpp
     Source/ui/PaletteRail.cpp
@@ -97,8 +105,16 @@ target_sources(PastelOfflineRender PRIVATE
     Source/dsp/effects/TapeStopEffect.cpp
     Source/dsp/effects/HarmonyEffect.cpp
     Source/dsp/effects/WashEffect.cpp
-    Source/ui/InkLookAndFeel.cpp
-    Source/ui/InkWidgets.cpp
+    Source/dsp/effects/ThrowEffect.cpp
+    Source/dsp/effects/DropEffect.cpp
+    Source/dsp/effects/ChoirEffect.cpp
+    Source/dsp/effects/RobotEffect.cpp
+    Source/dsp/effects/WhisperEffect.cpp
+    Source/dsp/effects/ShiftEffect.cpp
+    Source/dsp/effects/HighEffect.cpp
+    Source/dsp/effects/MuteEffect.cpp
+    Source/ui/Theme.cpp
+    Source/ui/Widgets.cpp
     Source/ui/PaintCanvas.cpp
     Source/ui/RegionRenderer.cpp
     Source/ui/PaletteRail.cpp
@@ -118,3 +134,46 @@ target_link_libraries(PastelOfflineRender PRIVATE
     juce::juce_audio_utils
     juce::juce_dsp
     juce::juce_recommended_config_flags)
+
+juce_add_console_app(PastelUiSnapshot PRODUCT_NAME "PastelUiSnapshot")
+
+target_sources(PastelUiSnapshot PRIVATE
+    Tests/UiSnapshot.cpp
+    Source/PluginProcessor.cpp
+    Source/PluginEditor.cpp
+    Source/dsp/CaptureBuffer.cpp
+    Source/dsp/RegionList.cpp
+    Source/dsp/PaintEngine.cpp
+    Source/dsp/effects/EffectFactory.cpp
+    Source/dsp/effects/ChopEffect.cpp
+    Source/dsp/effects/StutterEffect.cpp
+    Source/dsp/effects/ReverseEffect.cpp
+    Source/dsp/effects/TapeStopEffect.cpp
+    Source/dsp/effects/HarmonyEffect.cpp
+    Source/dsp/effects/WashEffect.cpp
+    Source/dsp/effects/ThrowEffect.cpp
+    Source/dsp/effects/DropEffect.cpp
+    Source/dsp/effects/ChoirEffect.cpp
+    Source/dsp/effects/RobotEffect.cpp
+    Source/dsp/effects/WhisperEffect.cpp
+    Source/dsp/effects/ShiftEffect.cpp
+    Source/dsp/effects/HighEffect.cpp
+    Source/dsp/effects/MuteEffect.cpp
+    Source/ui/Theme.cpp
+    Source/ui/Widgets.cpp
+    Source/ui/PaintCanvas.cpp
+    Source/ui/RegionRenderer.cpp
+    Source/ui/PaletteRail.cpp
+    Source/ui/Inspector.cpp
+    Source/ui/TransportBar.cpp)
+
+target_link_libraries(PastelUiSnapshot PRIVATE
+    juce::juce_audio_utils
+    juce::juce_dsp
+    juce::juce_recommended_config_flags)
+target_compile_definitions(PastelUiSnapshot PRIVATE
+    JUCE_WEB_BROWSER=0
+    JUCE_USE_CURL=0
+    JUCE_STANDALONE_APPLICATION=1
+    JUCE_DISPLAY_SPLASH_SCREEN=0
+    JUCE_REPORT_APP_USAGE=0)

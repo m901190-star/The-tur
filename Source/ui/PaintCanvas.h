@@ -1,14 +1,16 @@
 #pragma once
-#include "InkLookAndFeel.h"
+#include "Theme.h"
 #include "RegionRenderer.h"
 #include "../PluginProcessor.h"
 
 namespace pastel
 {
 
-/** The paper. Shows the captured voice and lets you paint colour over it:
-    drag across the waveform and that stretch becomes a region running the
-    selected effect. */
+/** The display, and the only place in the plugin where you work.
+
+    It shows the captured take. Drag across it and that stretch becomes a
+    region running the selected effect; drag a selected region's end to
+    move its edge; right-click or alt-click to remove it. */
 class PaintCanvas : public juce::Component,
                     private juce::Timer
 {
@@ -22,17 +24,21 @@ public:
     void mouseDrag (const juce::MouseEvent&) override;
     void mouseUp   (const juce::MouseEvent&) override;
     void mouseMove (const juce::MouseEvent&) override;
+    void mouseExit (const juce::MouseEvent&) override;
 
     std::function<void()> onSelectionChanged;
 
 private:
     void timerCallback() override;
     void refreshEnvelope();
+    void paintRuler (juce::Graphics&, juce::Rectangle<float>);
 
     float  ppqToX (double ppq) const;
     double xToPpq (float x) const;
     double snap (double ppq) const;
     juce::Rectangle<float> canvasArea() const;
+
+    enum Drag { none, painting, resizingStart, resizingEnd };
 
     PastelProcessor& processor;
 
@@ -40,8 +46,9 @@ private:
     double lastWindowPpq = 0.0;
     int    envelopeCountdown = 0;
 
-    bool   painting   = false;
+    Drag   drag = none;
     double paintStart = 0.0, paintEnd = 0.0;
+    int    dragRegion = -1;
     double hoverPpq   = -1.0;
 
     double beatsPerBar = 4.0;

@@ -1,31 +1,37 @@
 #pragma once
-#include "InkLookAndFeel.h"
+#include "Theme.h"
 #include "../PluginProcessor.h"
 
 namespace pastel
 {
 
-/** The colour palette down the left side. Picking one sets the colour the
-    next stroke paints with; the chosen row is swiped with a marker in that
-    effect's own colour. */
-class PaletteRail : public juce::Component
+/** The palette: one row per effect, down the left side.
+
+    A click loads the brush, so the next drag on the display paints that
+    effect. A double-click changes the selected region to it. Hovering a
+    row shows a thumbnail of what that effect does to a voice. */
+class PaletteRail : public juce::Component,
+                    private juce::Timer
 {
 public:
     explicit PaletteRail (PastelProcessor&);
 
     void paint (juce::Graphics&) override;
     void mouseDown (const juce::MouseEvent&) override;
+    void mouseDoubleClick (const juce::MouseEvent&) override;
     void mouseMove (const juce::MouseEvent&) override;
     void mouseExit (const juce::MouseEvent&) override;
 
-    std::function<void()> onEffectChosen;
+    std::function<void()> onSelectionChanged;
 
 private:
-    int rowAt (int y) const;
+    void timerCallback() override;
+    int  rowAt (juce::Point<float>) const;
     juce::Rectangle<float> rowBounds (int index) const;
 
     PastelProcessor& processor;
-    int hovered = -1;
+    int   hovered = -1;
+    float previewFade = 0.0f;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (PaletteRail)
 };

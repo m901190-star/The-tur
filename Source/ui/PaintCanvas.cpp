@@ -4,25 +4,26 @@
 namespace pastel
 {
 
-static constexpr int envelopePoints = 1400;
+static constexpr int   envelopePoints = 1400;
+static constexpr float rulerHeight    = 17.0f;
+static constexpr float grabWidth      = 7.0f;
 
 PaintCanvas::PaintCanvas (PastelProcessor& p) : processor (p)
 {
     peaks.resize (envelopePoints);
-    setMouseCursor (juce::MouseCursor::CrosshairCursor);
     startTimerHz (30);
 }
 
 juce::Rectangle<float> PaintCanvas::canvasArea() const
 {
-    return getLocalBounds().toFloat().reduced (1.5f);
+    return getLocalBounds().toFloat().reduced (1.0f).withTrimmedTop (rulerHeight);
 }
 
 float PaintCanvas::ppqToX (double ppq) const
 {
     const auto a = canvasArea();
-    const double w = processor.getWindowPpq();
-    return a.getX() + a.getWidth() * (float) (juce::jlimit (0.0, w, ppq) / juce::jmax (1.0, w));
+    const double w = juce::jmax (1.0, processor.getWindowPpq());
+    return a.getX() + (float) (ppq / w) * a.getWidth();
 }
 
 double PaintCanvas::xToPpq (float x) const
@@ -35,184 +36,231 @@ double PaintCanvas::xToPpq (float x) const
 
 double PaintCanvas::snap (double ppq) const
 {
-    constexpr double grid = 0.25;                  // sixteenth notes
+    constexpr double grid = 0.25;                      // sixteenths
     return std::round (ppq / grid) * grid;
 }
 
-void PaintCanvas::resized() { envelopeCountdown = 0; }
-
-void PaintCanvas::timerCallback()
-{
-    if (--envelopeCountdown <= 0)
-    {
-        refreshEnvelope();
-        envelopeCountdown = 15;                    // twice a second
-    }
-    repaint();
-}
+void PaintCanvas::resized() { refreshEnvelope(); }
 
 void PaintCanvas::refreshEnvelope()
 {
-    const double w = processor.getWindowPpq();
+    const double window = processor.getWindowPpq();
     std::vector<float> lo ((size_t) envelopePoints), hi ((size_t) envelopePoints);
-    processor.getCapture().getEnvelope (0.0, w, lo.data(), hi.data(), envelopePoints);
+    processor.getCapture().getEnvelope (0.0, window, lo.data(), hi.data(), envelopePoints);
 
     for (int i = 0; i < envelopePoints; ++i)
         peaks[(size_t) i] = { hi[(size_t) i], lo[(size_t) i] };
 
-    lastWindowPpq = w;
+    lastWindowPpq = window;
+}
+
+void PaintCanvas::timerCallback()
+{
+    if (processor.isCapturing() || ++envelopeCountdown > 6 || lastWindowPpq != processor.getWindowPpq())
+    {
+        envelopeCountdown = 0;
+        refreshEnvelope();
+    }
+    repaint();
+}
+
+void PaintCanvas::paintRuler (juce::Graphics& g, juce::Rectangle<float> r)
+{
+    g.setColour (juce::Colour (0xff1A1A1D));
+    g.fillRect (r);
+    g.setColour (Theme::line);
+    g.fillRect (r.getX(), r.getBottom() - 1.0f, r.getWidth(), 1.0f);
+
+    const double window = juce::jmax (1.0, processor.getWindowPpq());
+    const int    bars   = (int) std::ceil (window / beatsPerBar);
+    const float  barW   = canvasArea().getWidth() / (float) juce::jmax (1, bars);
+    const int    step   = barW < 34.0f ? 4 : (barW < 64.0f ? 2 : 1);
+
+    g.setFont (Theme::text (9.0f));
+    for (int bar = 0; bar < bars; bar += step)
+    {
+        const float x = ppqToX (bar * beatsPerBar);
+        g.setColour (Theme::line);
+        g.fillRect (x, r.getY() + 5.0f, 1.0f, r.getHeight() - 6.0f);
+        g.setColour (Theme::textLo);
+        g.drawText (juce::String (bar + 1), juce::Rectangle<float> (x + 4.0f, r.getY(), 30.0f, r.getHeight()),
+                    juce::Justification::centredLeft, false);
+    }
 }
 
 void PaintCanvas::paint (juce::Graphics& g)
 {
+    auto full = getLocalBounds().toFloat();
+    Theme::fillPanel (g, full, Theme::display, 6.0f);
+
+    {
+        juce::Graphics::ScopedSaveState clipToPanel (g);
+        juce::Path rounded;
+        rounded.addRoundedRectangle (full, 6.0f);
+        g.reduceClipRegion (rounded);
+        paintRuler (g, full.withHeight (rulerHeight));
+    }
+
     const auto area = canvasArea();
-    Ink::paintPaper (g, getLocalBounds(), Ink::paper, 4242);
-
     const float midY = area.getCentreY();
-    const float amp  = area.getHeight() * 0.33f;
+    const float amp  = area.getHeight() * 0.40f;
 
-    // ---- bar grid ----
-    const double window = processor.getWindowPpq();
+    // bar lines, behind everything
+    const double window = juce::jmax (1.0, processor.getWindowPpq());
     const int bars = (int) std::ceil (window / beatsPerBar);
-    g.setFont (Ink::monoFont (10.0f));
-    for (int b = 0; b < bars; ++b)
-    {
-        const float x = ppqToX (b * beatsPerBar);
-        const bool major = (b % 4) == 0;
-        g.setColour (Ink::ink.withAlpha (major ? 0.26f : 0.10f));
-        g.fillRect (x, area.getY(), 1.0f, major ? area.getHeight() : area.getHeight() * 0.07f);
-        if (major)
-        {
-            g.setColour (Ink::ink.withAlpha (0.45f));
-            g.drawText (juce::String (b + 1), (int) x + 4, (int) area.getY() + 3, 30, 12,
-                        juce::Justification::topLeft, false);
-        }
-    }
+    g.setColour (juce::Colour (0x14FFFFFF));
+    for (int bar = 1; bar < bars; ++bar)
+        g.fillRect (ppqToX (bar * beatsPerBar), area.getY(), 1.0f, area.getHeight());
+    g.setColour (juce::Colour (0x18FFFFFF));
+    g.fillRect (area.getX(), midY, area.getWidth(), 1.0f);
 
-    if (! processor.getCapture().hasContent() && processor.getRegions().getAll().empty())
+    const auto& regions = processor.getRegions().getAll();
+
+    if (! processor.getCapture().hasContent() && regions.empty())
     {
-        g.setColour (Ink::ink.withAlpha (0.35f));
-        g.setFont (Ink::labelFont (14.0f));
-        g.drawText ("Press Capture and play the transport to record a take.",
+        g.setColour (Theme::textLo);
+        g.setFont (Theme::text (12.0f));
+        g.drawText ("Arm Capture and play the host to record a take",
                     area, juce::Justification::centred, false);
+        return;
     }
 
-    // ---- regions ----
-    const auto& all = processor.getRegions().getAll();
+    // the take in grey, wherever no region covers it
     std::vector<juce::Range<float>> covered;
-    covered.reserve (all.size());
-    for (const auto& r : all)
+    covered.reserve (regions.size());
+    for (const auto& r : regions)
         covered.push_back ({ ppqToX (r.startPpq), ppqToX (r.endPpq) });
 
     RegionRenderer::paintBareWave (g, area, peaks, midY, amp, covered);
 
     const int selected = processor.getSelectedRegion();
-    for (const auto& r : all)
+    for (const auto& r : regions)
         RegionRenderer::paint (g, r.effectId, area, ppqToX (r.startPpq), ppqToX (r.endPpq),
                                peaks, midY, amp, r.id == selected);
-    for (const auto& r : all)
-        RegionRenderer::paintTag (g, r.effectId, area, ppqToX (r.startPpq), ppqToX (r.endPpq),
-                                  r.id == selected);
+    for (const auto& r : regions)
+        RegionRenderer::paintTag (g, r.effectId, area, ppqToX (r.startPpq), ppqToX (r.endPpq));
 
-    // ---- the stroke being painted right now ----
-    if (painting)
+    // the stretch being painted right now
+    if (drag == painting)
     {
-        const float a = ppqToX (juce::jmin (paintStart, paintEnd));
-        const float b = ppqToX (juce::jmax (paintStart, paintEnd));
-        const auto  c = EffectFactory::getColour (processor.getSelectedEffect());
-        g.setColour (c.withAlpha (0.30f));
-        g.fillRect (a, area.getY(), b - a, area.getHeight());
-        g.setColour (c.darker (0.3f));
-        g.fillRect (a, area.getY(), 2.0f, area.getHeight());
-        g.fillRect (b - 2.0f, area.getY(), 2.0f, area.getHeight());
+        const float x0 = ppqToX (juce::jmin (paintStart, paintEnd));
+        const float x1 = ppqToX (juce::jmax (paintStart, paintEnd));
+        const auto  c  = EffectFactory::getColour (processor.getSelectedEffect());
+
+        g.setColour (c.withAlpha (0.18f));
+        g.fillRect (x0, area.getY(), x1 - x0, area.getHeight());
+        g.setColour (c);
+        g.fillRect (x0, area.getY(), 1.0f, area.getHeight());
+        g.fillRect (x1 - 1.0f, area.getY(), 1.0f, area.getHeight());
     }
     else if (hoverPpq >= 0.0)
     {
-        g.setColour (Ink::ink.withAlpha (0.18f));
-        g.fillRect (ppqToX (hoverPpq), area.getY(), 1.0f, area.getHeight());
+        g.setColour (juce::Colour (0x30FFFFFF));
+        g.fillRect (ppqToX (snap (hoverPpq)), area.getY(), 1.0f, area.getHeight());
     }
 
-    // ---- playhead ----
     if (processor.isPlaying())
     {
-        const double w = juce::jmax (1.0, processor.getWindowPpq());
-        double pos = std::fmod (processor.getPlayheadPpq(), w);
-        if (pos < 0.0) pos += w;
-
-        const float x = ppqToX (pos);
-        g.setColour (Ink::accent);
-        g.fillRect (x - 1.0f, area.getY(), 2.0f, area.getHeight());
-
-        juce::Path head;
-        head.addTriangle (x - 5.0f, area.getY(), x + 5.0f, area.getY(), x, area.getY() + 8.0f);
-        g.fillPath (head);
+        const float x = ppqToX (std::fmod (processor.getPlayheadPpq(), window));
+        g.setColour (Theme::playhead);
+        g.fillRect (x, full.getY() + 2.0f, 1.5f, full.getHeight() - 4.0f);
     }
 
-    g.setColour (Ink::ink);
-    g.drawRect (getLocalBounds().toFloat(), 1.5f);
+    Theme::outline (g, full, juce::Colour (0xff2E2E34), 6.0f);
 }
 
 void PaintCanvas::mouseDown (const juce::MouseEvent& e)
 {
-    const double ppq = xToPpq ((float) e.x);
+    const double ppq = xToPpq ((float) e.position.x);
+    auto& list = processor.getRegions();
 
-    // clicking an existing region selects it; clicking bare paper starts a new one
-    if (auto* hit = processor.getRegions().hitTest (ppq))
+    if (e.mods.isRightButtonDown() || e.mods.isAltDown())
     {
-        if (e.mods.isPopupMenu() || e.mods.isAltDown())
+        if (const auto* hit = list.hitTest (ppq))
         {
-            processor.getRegions().remove (hit->id);
-            processor.setSelectedRegion (0);
+            list.remove (hit->id);
+            processor.setSelectedRegion (-1);
+            if (onSelectionChanged) onSelectionChanged();
         }
-        else
-        {
-            processor.setSelectedRegion (hit->id);
-            processor.setSelectedEffect (hit->effectId);
-        }
-        if (onSelectionChanged) onSelectionChanged();
-        repaint();
         return;
     }
 
-    painting   = true;
+    // a selected region's ends are grab handles
+    if (const auto* sel = list.find (processor.getSelectedRegion()))
+    {
+        const float x = (float) e.position.x;
+        if (std::abs (x - ppqToX (sel->startPpq)) < grabWidth) { drag = resizingStart; dragRegion = sel->id; return; }
+        if (std::abs (x - ppqToX (sel->endPpq))   < grabWidth) { drag = resizingEnd;   dragRegion = sel->id; return; }
+    }
+
+    if (const auto* hit = list.hitTest (ppq))
+    {
+        processor.setSelectedRegion (hit->id);
+        if (onSelectionChanged) onSelectionChanged();
+        return;
+    }
+
+    drag = painting;
     paintStart = paintEnd = snap (ppq);
-    repaint();
 }
 
 void PaintCanvas::mouseDrag (const juce::MouseEvent& e)
 {
-    if (! painting) return;
-    paintEnd = snap (xToPpq ((float) e.x));
-    repaint();
+    const double ppq = snap (xToPpq ((float) e.position.x));
+    auto& list = processor.getRegions();
+
+    if (drag == painting) { paintEnd = ppq; repaint(); return; }
+
+    if (drag == resizingStart || drag == resizingEnd)
+    {
+        if (const auto* r = list.find (dragRegion))
+        {
+            constexpr double minLen = 0.25;
+            if (drag == resizingStart)
+                list.setBounds (r->id, juce::jmin (ppq, r->endPpq - minLen), r->endPpq);
+            else
+                list.setBounds (r->id, r->startPpq, juce::jmax (ppq, r->startPpq + minLen));
+            repaint();
+        }
+    }
 }
 
 void PaintCanvas::mouseUp (const juce::MouseEvent&)
 {
-    if (! painting) return;
-    painting = false;
-
-    const double a = juce::jmin (paintStart, paintEnd);
-    const double b = juce::jmax (paintStart, paintEnd);
-
-    if (b - a >= 0.125)                              // ignore an accidental click
+    if (drag == painting)
     {
-        const int fx = processor.getSelectedEffect();
-        const int id = processor.getRegions().add (fx, a, b);
+        const double a = juce::jmin (paintStart, paintEnd);
+        const double b = juce::jmax (paintStart, paintEnd);
 
-        const auto& info = EffectFactory::getInfo (fx);
-        for (int i = 0; i < numRegionParams; ++i)
-            processor.getRegions().setParam (id, i, info.defaults[(size_t) i]);
-
-        processor.setSelectedRegion (id);
-        if (onSelectionChanged) onSelectionChanged();
+        if (b - a >= 0.25)
+        {
+            const int id = processor.getRegions().add (processor.getSelectedEffect(), a, b);
+            processor.setSelectedRegion (id);
+            if (onSelectionChanged) onSelectionChanged();
+        }
     }
+
+    drag = none;
+    dragRegion = -1;
     repaint();
 }
 
 void PaintCanvas::mouseMove (const juce::MouseEvent& e)
 {
-    hoverPpq = snap (xToPpq ((float) e.x));
+    hoverPpq = xToPpq ((float) e.position.x);
+
+    auto cursor = juce::MouseCursor::NormalCursor;
+    if (const auto* sel = processor.getRegions().find (processor.getSelectedRegion()))
+    {
+        const float x = (float) e.position.x;
+        if (std::abs (x - ppqToX (sel->startPpq)) < grabWidth
+         || std::abs (x - ppqToX (sel->endPpq))   < grabWidth)
+            cursor = juce::MouseCursor::LeftRightResizeCursor;
+    }
+    setMouseCursor (cursor);
     repaint();
 }
+
+void PaintCanvas::mouseExit (const juce::MouseEvent&) { hoverPpq = -1.0; repaint(); }
 
 } // namespace pastel

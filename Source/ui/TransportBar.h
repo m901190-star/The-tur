@@ -1,11 +1,11 @@
 #pragma once
-#include "InkWidgets.h"
+#include "Widgets.h"
 #include "../PluginProcessor.h"
 
 namespace pastel
 {
 
-/** Capture / clear, and the running state of the host transport. */
+/** Capture, clearing, and the read-out of what the host is doing. */
 class TransportBar : public juce::Component,
                      private juce::Timer
 {
@@ -15,16 +15,16 @@ public:
     void paint (juce::Graphics&) override;
     void resized() override;
 
-    std::function<void()> onCleared;
+    std::function<void()> onRegionsCleared;
 
 private:
     void timerCallback() override;
 
     PastelProcessor& processor;
 
-    InkButton capture  { "Capture", InkButton::accent };
-    InkButton clearTake{ "Clear take" };
-    InkButton clearAll { "Clear all" };
+    FlatButton capture { "Capture", FlatButton::record };
+    FlatButton clearTake { "Clear take" };
+    FlatButton clearAll  { "Clear all" };
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TransportBar)
 };

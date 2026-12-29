@@ -5,11 +5,12 @@
 namespace pastel
 {
 
-/** The palette. Order is the on-screen order and the saved effect id, so
-    only ever append to this list. */
+/** The palette. The order is the on-screen order and the saved effect id,
+    so only ever append to this list. */
 enum EffectId
 {
     fxChop = 0, fxStutter, fxReverse, fxTapeStop, fxHarmony, fxWash,
+    fxThrow, fxDrop, fxChoir, fxRobot, fxWhisper, fxShift, fxHigh, fxMute,
     numImplementedEffects
 };
 
