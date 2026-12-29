@@ -125,8 +125,8 @@ function html(c) {
       <div class="kicker"><span>${c.kicker}</span></div>
       <div class="stats">${(c.stats||[]).map((st,i)=>`<div class="stat${i?' alt':''}"><div class="big">${st.n}</div><div class="slbl">${st.t}</div></div>`).join('<div class="vr"></div>')}</div>
       ${c.label?`<h1 class="lbl">${c.label}</h1>`:''}
-      ${c.names ? `<div class="names">${c.names.map(n=>`<span>${n}</span>`).join('')}</div>` : ''}
       ${c.quote ? `<div class="qbar"><b>${c.quote}</b></div>` : ''}
+      ${c.names ? `<div class="names">${c.names.map(n=>`<span>${n}</span>`).join('')}</div>` : ''}
       ${c.attr ? `<div class="attr">${c.attr}</div>` : ''}
     </div>
     <div class="gfoot"><span dir="ltr">${c.handle}</span></div>
