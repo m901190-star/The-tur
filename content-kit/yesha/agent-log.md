@@ -12,3 +12,4 @@ Checked but not used: 3,028 housing units (HPC, 17.12, too old); security-budget
 2026-12-29 06:50 | reel idea | "540 אלף פנים" population reel, numbers on real community footage | (suggestion only)
 Checked 29.12: no new J&S news since 28.12; no terror attack reported.
 2026-12-29 12:00 | reel 9:16 25.6s | Judean Desert in winter, Moshe's 13 clips: canyon->water->flock->donkey->menorah->sunset domes->ATV road->end card | agent/2026-12-29-1200-reel-judean-desert-winter
+2026-12-29 13:00 | reel 9:16 13s | double rainbow east Gush Etzion, Moshe's 2 clips, full-width translucent blue stripe + 'חורף בריא' | agent/2026-12-29-1300-reel-rainbow-gush-etzion
