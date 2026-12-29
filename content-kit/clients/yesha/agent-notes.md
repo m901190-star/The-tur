@@ -23,4 +23,4 @@
 - Moshe 2026-12-28: headline should be a full sentence, not one oversized keyword (Florida v6). Map/lens concept approved as direction.
 - Moshe 2026-12-28: no 'מהעולם'-style kicker chip on the final Florida post. Use kicker chips only when they add info.
 - Moshe 2026-12-29 sent own footage (Judean Desert winter). Reels from his clips: silent track, he adds music in Instagram. Avoid clips with identifiable faces (IMG_4246 selfie at ~10s skipped).
-- Moshe likes for short footage reels: a full-width translucent blue stripe (glass band) across the lower third with the title, logo top-right. Reuse this look for quick 'תיעוד' clips.
+- Short footage reels ("תיעוד"): council look per Moshe ref (הפגנת חירום reel): full-width BLUE stripe ~0.86 opacity in lower third (y 1300-1500 of 1920), 2 centred white flat lines; white box tag with BLUE text sitting on top of the stripe. No blur, no 3D text. Logo top-right.
