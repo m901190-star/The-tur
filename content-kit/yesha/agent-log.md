@@ -22,3 +22,5 @@ Checked 29.12 14:50: no attack; news: Israel Ganz (Binyamin head) urged PM Eisen
 Checked 29.12 18:50: no attack; alerts in results are from 19.12; nothing new.
 2026-12-30 06:50 | post 4:5 night photo + vertical blue rail | Machpelah purchase 400 shekels (Gen 23:16), archive photo machpela-night.jpg | agent/2026-12-30-0650-machpela-purchase
 Checked 30.12 06:50: no new J&S news, no attack.
+2026-12-30 10:50 | post 4:5 pure graphic | Beit El, Jacob's ladder (Gen 28:12,17,19), glowing ladder over hills, no photo | agent/2026-12-30-1050-beit-el-ladder
+Checked 30.12 10:50: no new news, no attack.
