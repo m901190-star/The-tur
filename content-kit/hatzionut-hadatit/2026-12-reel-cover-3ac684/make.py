@@ -1,5 +1,5 @@
 """Vertical reel cover 1080x1920: Smotrich, faction talk to youth: no violence, no foul language.
-Clean frame (no burned captions) at 1.0 s. His exact words (24.1-27.2, matches burned captions), no quote marks:
+Clean frame (no burned captions): work/f.png = 15.5 s (alts cover_23.2/9.2). His exact words (24.1-27.2, matches burned captions), no quote marks:
 'אנחנו לא מרימים יד חס וחלילה על אף אדם'."""
 import os, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
