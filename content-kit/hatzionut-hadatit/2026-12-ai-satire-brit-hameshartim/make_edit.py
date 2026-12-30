@@ -3,7 +3,7 @@ then add a 2 s Religious Zionism end card (white logo on NIGHT). Output 1080x192
 import json, os, subprocess
 from PIL import Image, ImageFilter, ImageDraw
 H = os.path.dirname(os.path.abspath(__file__)); W = H + '/work'
-tr = {int(k): v for k, v in json.load(open(W + '/track.json')).items()}
+tr = {int(k): v for k, v in json.load(open(H + '/track.json')).items()}
 os.makedirs(W + '/fx', exist_ok=True)
 for n in range(1, 362):
     im = Image.open(f'{W}/fr/{n:04d}.png').convert('RGB')
