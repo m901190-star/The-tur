@@ -10,3 +10,4 @@ One line per suggested idea: `YYYY-MM-DD | client | format | idea`.
 2026-12-29 | yesha | post | Amos shepherd of Tekoa (place+Tanakh)
 2026-12-29 | yesha | post | Deut 11:14 rain verse stripe
 2026-12-29 | yesha | post | Shiloh 369 years map
+2026-12-30 | yesha | post | Machpelah 400 shekels

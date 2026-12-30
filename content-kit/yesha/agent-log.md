@@ -20,3 +20,5 @@ Checked 29.12 10:50: no new J&S news since morning (latest: security budget agre
 Checked 29.12 14:50: no attack; news: Israel Ganz (Binyamin head) urged PM Eisenkot to cancel Oslo (INN 714290) — political, offered as option only.
 2026-12-29 18:50 | post 4:5 dark map+big number | Shiloh: Mishkan 369 years (Zevachim 118b), land silhouette locator | agent/2026-12-29-1850-shiloh-369
 Checked 29.12 18:50: no attack; alerts in results are from 19.12; nothing new.
+2026-12-30 06:50 | post 4:5 night photo + vertical blue rail | Machpelah purchase 400 shekels (Gen 23:16), archive photo machpela-night.jpg | agent/2026-12-30-0650-machpela-purchase
+Checked 30.12 06:50: no new J&S news, no attack.
