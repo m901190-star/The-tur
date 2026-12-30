@@ -13,3 +13,4 @@ One line per suggested idea: `YYYY-MM-DD | client | format | idea`.
 2026-12-30 | yesha | post | Machpelah 400 shekels
 2026-12-30 | yesha | post | Beit El Jacob's ladder graphic
 2026-12-30 | yesha | post | Tanakh names grid (6 communities)
+2026-12-30 | yesha | post | agri terror Rimon sheep (news)
