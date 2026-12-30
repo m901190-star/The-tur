@@ -3,3 +3,4 @@ userfont/*.otf
 out/
 render/_tmp_*.html
 render/*.png
+render/gen/press/

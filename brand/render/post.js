@@ -37,6 +37,7 @@ function html(c) {
       <h1>${c.headline}</h1>
       ${c.sub ? `<p class="sub">${c.sub}</p>` : ''}
     </div>
+    ${c.credit?`<div class="credit">${c.credit}</div>`:''}
     <div class="barfoot"><span dir="ltr">${c.handle}</span></div>
   </div>`,
 
@@ -169,6 +170,9 @@ body .kicker span{font-family:${c.kfont||c.font||"'Haim',Heebo"};font-weight:${c
   color:#d7e4f3;text-shadow:0 2px 14px rgba(0,0,0,.5)}
 .b .barfoot{position:absolute;left:0;right:0;bottom:0;height:86px;background:${BLUE};
   display:flex;align-items:center;padding:0 56px;box-shadow:0 -4px 18px rgba(0,0,0,.3)}
+.b .credit{position:absolute;left:18px;bottom:104px;font-family:Heebo;font-weight:400;
+  font-size:19px;color:rgba(255,255,255,.62);letter-spacing:.01em;
+  text-shadow:0 1px 6px rgba(0,0,0,.9)}
 .b .barfoot span{font-weight:700;font-size:30px;color:#fff;opacity:.95}
 .b .barfoot::after{content:"";position:absolute;top:0;right:0;width:34%;height:7px;background:${RED}}
 
