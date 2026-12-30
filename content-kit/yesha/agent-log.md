@@ -24,3 +24,5 @@ Checked 29.12 18:50: no attack; alerts in results are from 19.12; nothing new.
 Checked 30.12 06:50: no new J&S news, no attack.
 2026-12-30 10:50 | post 4:5 pure graphic | Beit El, Jacob's ladder (Gen 28:12,17,19), glowing ladder over hills, no photo | agent/2026-12-30-1050-beit-el-ladder
 Checked 30.12 10:50: no new news, no attack.
+2026-12-30 14:50 | post 4:5 white bg tile grid | 6 communities with Tanakh names (Elon Moreh, Kiryat Arba, Beit El, Shilo, Ofra, Tekoa) + comment CTA | agent/2026-12-30-1450-tanakh-names
+Checked 30.12 14:50: no J&S attack; Bnei Brak stabbing 29.12 (not J&S, motive unclear) — not used.
