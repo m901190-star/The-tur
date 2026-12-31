@@ -51,7 +51,7 @@ def emoji(ch, size):
     return im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.LANCZOS)
 
 def easeback(x):
-    x = max(0.0, min(1.0, x)); c1 = 1.9; c3 = c1 + 1
+    x = max(0.0, min(1.0, x)); c1 = 1.25; c3 = c1 + 1
     return 1 + c3 * (x - 1) ** 3 + c1 * (x - 1) ** 2
 
 def pop(t, t0, dur=0.28): return easeback((t - t0) / dur) if t >= t0 else 0.0
@@ -63,6 +63,14 @@ def place(canvas, im, cx, cy, scale=1.0, rot=0.0, alpha=1.0):
     if rot: s = s.rotate(rot, resample=Image.BICUBIC, expand=True)
     if alpha < 1: s.putalpha(s.split()[3].point(lambda v: int(v * alpha)))
     canvas.alpha_composite(s, (int(cx - s.width / 2), int(cy - s.height / 2)))
+
+
+def soft(img, im, cx, cy, k, dur, rot=0.0, tin=0.4, tout=0.45):
+    """gentle in (fade + small rise + slight scale, ease-out), gentle out (fade)."""
+    if k < 0 or k > dur: return
+    e = 1 - (1 - min(1, k / tin)) ** 3
+    o = min(1, max(0, (dur - k) / tout))
+    place(img, im, cx, cy + 28 * (1 - e), 0.94 + 0.06 * e, rot, e * o)
 
 def frames(ss, dur):
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(ss), '-i', SRC, '-t', str(dur), '-f', 'rawvideo',
@@ -311,7 +319,7 @@ for i, fr in enumerate(frames(HA, HB - HA)):
     if t < 0.12: img = Image.blend(img, Image.new('RGBA', (W, H), (255, 255, 255, 255)), 0.6 * (1 - t / 0.12))
     for (a, b, *_), ci in zip(CAPS, CAPIMG):
         if False and a <= st_ < b: place(img, ci, W / 2, CAP_Y, pop(st_, max(a, HA), 0.22))
-    if t > 0.35: place(img, HOOKLAB, W / 2, 1640, pop(t, 0.35), -3)
+    soft(img, HOOKLAB, W / 2, 1640, t - 0.3, (HB - HA) - 0.3 + 0.5, -3)
 
     emit(img)
 T += HB - HA
@@ -349,15 +357,12 @@ for i, fr in enumerate(frames(0, CD)):
         if a <= t < b:
             k = t - a; z = 1 + 0.05 * math.exp(-k * 6)
             if z > 1.001: img = zoom(fr, z).convert('RGBA')
-            if k < 1.6:
-                sc = pop(t, a, 0.25) if k < 1.3 else max(0, 1 - (k - 1.3) / 0.3)
-                place(img, tag, 300 if tag is LAPID else 330, 1360, sc, -5 if tag is LAPID else 4)
+            soft(img, tag, 300 if tag is LAPID else 330, 1360, k - 0.1, (b - a) - 0.1, -5 if tag is LAPID else 4)
     for (a, b, *_), ci in zip(CAPS, CAPIMG):
         if False and a <= t < b: place(img, ci, W / 2, CAP_Y, pop(t, a, 0.2))
     for (et, ch, x, y, s, r) in EMOS:
-        if et <= t < et + 1.8:
-            k = t - et; sc = pop(t, et) * (1 if k < 1.5 else max(0, 1 - (k - 1.5) / 0.3))
-            place(img, EMOIMG[ch], x, y + 8 * math.sin(k * 8), sc, r + 5 * math.sin(k * 6))
+        if et <= t < et + 3.6:
+            soft(img, EMOIMG[ch], x, y, t - et, 3.6, r)
     emit(img)
 for a, *_ in SHOTS[1:]: SFX.append((C0 + a, 'tick'))
 for e in EMOS: SFX.append((C0 + e[0], 'pop'))
@@ -377,9 +382,7 @@ while True:
     t = i / FPS; arr = (np.frombuffer(b, np.uint8).reshape(H, W, 3) * _grad).astype(np.uint8)
     fr = Image.fromarray(arr); z = 1 + 0.05 * math.exp(-t * 6)
     img = zoom(fr, z).convert('RGBA') if z > 1.001 else fr.convert('RGBA')
-    if t < 1.6:
-        sc = pop(t, 0, 0.25) if t < 1.3 else max(0, 1 - (t - 1.3) / 0.3)
-        place(img, LAPID, 300, 1360, sc, -5)
+    soft(img, LAPID, 300, 1360, t - 0.1, L2D - 0.1, -5)
     emit(img); i += 1
 SFX.append((C2_0, 'tick'))
 T += L2D
