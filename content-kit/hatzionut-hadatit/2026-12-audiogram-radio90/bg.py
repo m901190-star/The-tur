@@ -44,14 +44,8 @@ d.ellipse((LX - 40 - 50, LY + 48, LX - 40 - 26, LY + 72), fill='white')
 d.text((LX - 40 - 62, LY + 60), 'בשידור', font=f, fill='white', anchor='rm', direction='rtl')
 fh = F('HaimClassicv2FM-Bold.ttf', 96); d.text((LX - 40, LY + 112), 'ראיון ברדיו', font=fh, fill='white', anchor='ra', direction='rtl')
 tw = d.textlength('ראיון ברדיו', font=fh, direction='rtl'); d.text((LX - 40 - tw - 26, LY + 112 - 22), '90', font=F('Heebo-Black.ttf', 100), fill=ORANGE, anchor='ra')
-# interviewer card
-IS = 230; ip = Image.open(HERE + '/src/interviewer.png').convert('RGB').crop((260, 0, 860, 600)).resize((IS, IS), Image.LANCZOS)
-IX, IY = 900 - 40 - IS, 400
-mk = Image.new('L', (IS, IS), 0); ImageDraw.Draw(mk).rounded_rectangle((0, 0, IS - 1, IS - 1), 26, fill=255)
-d.rounded_rectangle((IX - 6, IY - 6, IX + IS + 6, IY + IS + 6), 30, fill=(255, 255, 255, 255)); im.paste(ip, (IX, IY), mk)
-d = ImageDraw.Draw(im)
-d.text((IX - 34, IY + 70), 'דוד פורר', font=F('HaimClassicv2FM-Bold.ttf', 66), fill='white', anchor='ra', direction='rtl')
-d.text((IX - 34, IY + 150), 'מראיין', font=F('Heebo-Black.ttf', 34), fill=PALE, anchor='ra', direction='rtl')
+# interviewer: text only (client)
+d.text((LX - 40, LY + 250), 'מראיין: דוד פורר', font=F('Heebo-Black.ttf', 48), fill=PALE, anchor='ra', direction='rtl')
 # FM dial under the bars: 88-108, needle at 90
 DX0, DX1, DY = 120, 1000, 960
 for k in range(0, 201):

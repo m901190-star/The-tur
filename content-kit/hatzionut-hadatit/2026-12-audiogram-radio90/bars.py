@@ -1,7 +1,7 @@
 """Equalizer bars (mirrored, centre-out) from the audio, 30 fps raw RGBA to stdout. usage: bars.py ss t"""
 import sys, subprocess, numpy as np
 SS, T = float(sys.argv[1]), float(sys.argv[2]); FPS, SR = 30, 16000
-BW, BH, N, GAP = 880, 150, 40, 8
+BW, BH, N, GAP = 880, 340, 40, 8
 a = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(SS), '-t', str(T), '-i', 'src/audio.mp3', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
 x = np.frombuffer(a, np.float32); hop = SR // FPS; nf = len(x) // hop
 win = np.hanning(1024).astype(np.float32); xp = np.pad(x, (512, 512 + 1024))
