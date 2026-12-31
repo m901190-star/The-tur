@@ -25,3 +25,4 @@
 - Moshe 2026-12-29 sent own footage (Judean Desert winter). Reels from his clips: silent track, he adds music in Instagram. Avoid clips with identifiable faces (IMG_4246 selfie at ~10s skipped).
 - Short footage reels ("תיעוד"): council look per Moshe ref (הפגנת חירום reel): full-width BLUE stripe ~0.86 opacity in lower third (y 1300-1500 of 1920), 2 centred white flat lines; white box tag with BLUE text sitting on top of the stripe. No blur, no 3D text. Logo top-right.
 - IMPORTANT: when Moshe says "סטרייפ" / "הפס הכחול" he means exactly this design (council reel look above): full-width blue stripe + white centred text + white tag box. Default for all footage reels.
+- Calendar: Hebrew Language Day = כ״א בטבת (Ben-Yehuda's birthday). Moshe wants creative takes on such days; check Hebrew calendar each run for special days.
