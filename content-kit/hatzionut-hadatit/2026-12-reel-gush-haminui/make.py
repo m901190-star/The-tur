@@ -308,116 +308,94 @@ def emit(im):
 SFX = []  # (out time, kind)
 T = 0.0
 
-# ---- A: hook (src 4.2–8.5, Lapid) ----
-HA, HB = 4.2, 8.5
-SFX += [(0.0, 'boom')]
-for i, fr in enumerate(frames(HA, HB - HA)):
-    t = i / FPS; st_ = HA + t
-    z = 1.18 - 0.08 * min(1, t / 0.35) + 0.015 * math.sin(t * 9)
-    sh = 14 * math.exp(-t * 5)
-    img = zoom(fr, z, random.uniform(-sh, sh), random.uniform(-sh, sh)).convert('RGBA')
-    if t < 0.12: img = Image.blend(img, Image.new('RGBA', (W, H), (255, 255, 255, 255)), 0.6 * (1 - t / 0.12))
-    for (a, b, *_), ci in zip(CAPS, CAPIMG):
-        if False and a <= st_ < b: place(img, ci, W / 2, CAP_Y, pop(st_, max(a, HA), 0.22))
-    soft(img, HOOKLAB, W / 2, 1640, t - 0.3, (HB - HA) - 0.3 + 0.5, -3)
+_gy = np.arange(H)
+def grad(y0, y1):
+    g = np.ones((H, 1, 1), np.float32); g[:, 0, 0] = np.clip(1 - (_gy - y0) / (y1 - y0), 0, 1); return g
+def seg_frames(path, a, dur, vf=None):
+    cmd = ['ffmpeg', '-v', 'error', '-ss', f'{a:.4f}', '-i', path, '-t', f'{dur:.4f}']
+    if vf: cmd += ['-vf', vf]
+    cmd += ['-f', 'rawvideo', '-pix_fmt', 'rgb24', '-r', str(FPS), '-']
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE)
+    while True:
+        b = p.stdout.read(W * H * 3)
+        if len(b) < W * H * 3: break
+        yield np.frombuffer(b, np.uint8).reshape(H, W, 3)
+    p.stdout.close(); p.wait()
 
-    emit(img)
-T += HB - HA
+def tag_for(st):
+    for a, b, tag in SHOTS:
+        if a <= st < b: return a, b, tag
+    return None
 
-# ---- B: title card (2.4 s) ----
-last = next(frames(HB - 0.05, 0.04)).filter(ImageFilter.GaussianBlur(18))
+AUD = []  # (input index, a, b) in output order; input 2 = jingle (title)
+VF_L2 = 'crop=400:540:360:0,scale=1080:1458:flags=lanczos,pad=1080:1920:0:0:black'
+VF_CL = 'crop=400:478:250:0,scale=1080:1291:flags=lanczos,pad=1080:1920:0:0:black'
+G_L2, G_CL = grad(1050, 1458), grad(930, 1291)
+NOTE_L2 = 2.6
+
+def user_seg(a, b, hook=False, stickers=()):
+    global T
+    for i, arr in enumerate(seg_frames(SRC, a, b - a)):
+        t = i / FPS; st_ = a + t; fr = Image.fromarray(arr)
+        if hook:
+            z = 1.12 - 0.06 * min(1, t / 0.35); sh = 10 * math.exp(-t * 5)
+            img = zoom(fr, z, random.uniform(-sh, sh), random.uniform(-sh, sh)).convert('RGBA')
+            if t < 0.12: img = Image.blend(img, Image.new('RGBA', (W, H), (255, 255, 255, 255)), 0.5 * (1 - t / 0.12))
+            soft(img, HOOKLAB, W / 2, 1640, t - 0.3, (b - a) - 0.3 + 0.5, -3)
+        else:
+            img = fr.convert('RGBA')
+            sa, sb, tag = tag_for(st_); k = st_ - max(sa, a); z = 1 + 0.05 * math.exp(-k * 6)
+            if z > 1.001: img = zoom(fr, z).convert('RGBA')
+            soft(img, tag, 300 if tag is LAPID else 330, 1360, k - 0.1, (min(sb, b) - max(sa, a)) - 0.1, -5 if tag is LAPID else 4)
+        for (et, ch, x, y, _, r) in stickers:
+            soft(img, EMOIMG[ch], x, y, st_ - et, 3.6, r)
+        emit(img)
+    AUD.append((0, a, b)); SFX.append((T, 'tick')); T += b - a
+
+def ext_seg(path, idx, a, b, vf, g, tag=None, stickers=()):
+    global T
+    for i, arr in enumerate(seg_frames(path, a, b - a, vf)):
+        t = i / FPS; fr = Image.fromarray((arr * g).astype(np.uint8)); z = 1 + 0.04 * math.exp(-t * 6)
+        img = zoom(fr, z).convert('RGBA') if z > 1.001 else fr.convert('RGBA')
+        if tag is not None: soft(img, tag, 300, 1360, t - 0.1, (b - a) - 0.1, -5)
+        for (et, ch, x, y, r) in stickers: soft(img, EMOIMG[ch], x, y, t - et, 3.6, r)
+        emit(img)
+    AUD.append((idx, a, b)); SFX.append((T, 'tick')); T += b - a
+
+# cut points = the user's own edit cuts (frame-exact, 30 fps)
+C1, C2, C3, C4, C5, CEND = 74 / 30, 126 / 30, 259 / 30, 404 / 30, 491 / 30, 27.45
+
+# ---- hook: Beliak "אין צורך לממן דרך משרד פוליטי מפלגתי" ----
+SFX.append((0.0, 'boom')); user_seg(C3, C4, hook=True); SFX.pop()
+HB = C4
+
+# ---- title card with the user's jingle ----
+last = Image.fromarray(next(seg_frames(SRC, HB - 0.1, 0.05))).filter(ImageFilter.GaussianBlur(18))
 last = Image.blend(last, Image.new('RGB', (W, H), (10, 26, 30)), 0.72).convert('RGBA')
-BD = 3.0; SFX += [(T, 'whoosh'), (T + 0.95, 'scratch')]  # sung jingle 'גוש המינוי' (user) plays under this
-chairs = [(random.uniform(80, 1000), random.uniform(-400, -100), random.uniform(-40, 40), random.uniform(500, 900), random.uniform(0.6, 1.1)) for _ in range(9)]
+BD = 3.0; SFX += [(T, 'whoosh'), (T + 0.95, 'scratch')]
 for i in range(int(BD * FPS)):
     t = i / FPS; img = last.copy()
-    for (x, y0, r, v, s) in chairs:
-        if False: place(img, CHAIR, x, y0 + v * (t - 1.15) * 1.6, s, r + 90 * (t - 1.15))
     place(img, T_SMALL, W / 2, 560, pop(t, 0.0), -4)
     place(img, T_GUSH, W / 2, 820, pop(t, 0.30), 0)
     if t < 0.95:
         place(img, T_SHINUI, W / 2, 1060, pop(t, 0.55), -2)
     else:
         place(img, T_SHINUI, W / 2, 1060, 1, -2, max(0.25, 1 - (t - 0.95) * 3))
-        # red marker strike-through
         p = min(1, (t - 0.95) / 0.15); d = ImageDraw.Draw(img)
         x1 = W / 2 + T_SHINUI.width / 2 + 20; x0 = x1 - (T_SHINUI.width + 40) * p
         d.line((x1, 1075, x0, 1060), fill=RED + (255,), width=20)
         place(img, T_MINUI, W / 2 - 40, 1290, pop(t, 1.15, 0.3), -5)
-    if False: place(img, POINT, W / 2, 1580 + 20 * math.sin(t * 10), pop(t, 1.9))
     emit(img)
-T += BD
+AUD.append((2, 0, BD)); T += BD
 
-# ---- C: user's full video with stickers ----
-CD = 27.45; C0 = T
-for i, fr in enumerate(frames(0, CD)):
-    t = i / FPS; img = fr.convert('RGBA')
-    # little punch-zoom on each cut
-    for a, b, tag in SHOTS:
-        if a <= t < b:
-            k = t - a; z = 1 + 0.05 * math.exp(-k * 6)
-            if z > 1.001: img = zoom(fr, z).convert('RGBA')
-            soft(img, tag, 300 if tag is LAPID else 330, 1360, k - 0.1, (b - a) - 0.1, -5 if tag is LAPID else 4)
-    for (a, b, *_), ci in zip(CAPS, CAPIMG):
-        if False and a <= t < b: place(img, ci, W / 2, CAP_Y, pop(t, a, 0.2))
-    for (et, ch, x, y, s, r) in EMOS:
-        if et <= t < et + 3.6:
-            soft(img, EMOIMG[ch], x, y, t - et, 3.6, r)
-    emit(img)
-for a, *_ in SHOTS[1:]: SFX.append((C0 + a, 'tick'))
-for e in EMOS: SFX.append((C0 + e[0], 'pop'))
-T += CD
-
-# ---- C2: Lapid "נבטל 104 מיליון שקלים למשרד ההתיישבות..." (user's second clip, full sentence) ----
-L2A, L2B = 2.93, 12.10; L2D = L2B - L2A; C2_0 = T
-_grad = np.ones((H, 1, 1), np.float32); _gy = np.arange(H)
-_grad[:, 0, 0] = np.clip(1 - (_gy - 1050) / 410, 0, 1); _grad[1458:] = 0
-p2 = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(L2A), '-i', 'src/lapid2.mp4', '-t', str(L2D),
-    '-vf', 'crop=400:540:360:0,scale=1080:1458:flags=lanczos,pad=1080:1920:0:0:black,fps=30',
-    '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
-i = 0
-while True:
-    b = p2.stdout.read(W * H * 3)
-    if len(b) < W * H * 3: break
-    t = i / FPS; arr = (np.frombuffer(b, np.uint8).reshape(H, W, 3) * _grad).astype(np.uint8)
-    fr = Image.fromarray(arr); z = 1 + 0.05 * math.exp(-t * 6)
-    img = zoom(fr, z).convert('RGBA') if z > 1.001 else fr.convert('RGBA')
-    soft(img, LAPID, 300, 1360, t - 0.1, L2D - 0.1, -5)
-    emit(img); i += 1
-SFX.append((C2_0, 'tick'))
-T += L2D
-
-# ---- D: outro — "ועכשיו..." + news screenshots ----
-DD = 8.6; SFX += [(T, 'scratch'), (T + 0.1, 'pop')]
-pos = [(540, 640, -6), (540, 900, 5), (540, 1150, -4), (540, 1420, 6)]
-for k in range(4): SFX.append((T + 1.3 + k * 0.7, 'whoosh'))
-SFX += [(T + 4.2, 'boom'), (T + 4.6, 'pop'), (T + 4.9, 'pop'), (T + 5.6, 'pop'), (T + 6.1, 'pop'), (T + 6.7, 'stamp')]
-for i in range(int(DD * FPS)):
-    t = i / FPS
-    img = dots_bg((0, 175, 230), (120, 60, 230), t)
-    if t < 1.3:
-        place(img, NOW, W / 2, 860, pop(t, 0.0), -4 + 2 * math.sin(t * 8))
-        place(img, EYES, W / 2, 1060, pop(t, 0.25), 3 * math.sin(t * 10))
-    else:
-        for k, (cx, cy, r) in enumerate(pos):
-            t0 = 1.3 + k * 0.7
-            if t >= t0:
-                s = pop(t, t0, 0.32)
-                place(img, CARDS[k], cx + 200 * (1 - s) * (1 if k % 2 else -1), cy, 0.98 * max(s, 0.01), r)
-        if t >= 4.2:
-            dark = Image.new('RGBA', (W, H), (0, 0, 0, int(120 * min(1, (t - 4.2) / 0.2)))); img.alpha_composite(dark)
-            place(img, TESLER, W / 2, 1060, pop(t, 4.2, 0.35), -5 + 1.5 * math.sin(t * 3))
-            place(img, TESLER_TAG, W / 2 + 190, 1500, pop(t, 4.6), 4)
-            place(img, TESLER_TAG2, W / 2 - 40, 1630, pop(t, 4.9), -3)
-        if t >= 5.6:
-            dark = Image.new('RGBA', (W, H), (0, 0, 0, int(90 * min(1, (t - 5.6) / 0.2)))); img.alpha_composite(dark)
-            place(img, FIN1, W / 2, 330, pop(t, 5.6), -3)
-            place(img, FIN2, W / 2, 510, pop(t, 6.1), 3)
-            if t >= 6.7:
-                k = (t - 6.7) / 0.18; s = 2.2 - 1.2 * min(1, k)
-                place(img, STAMP, W / 2 + 110, 1790, s, -10, min(1, k * 1.5))
-    emit(img)
-T += DD
+# ---- statements, new order ----
+user_seg(0, C2, stickers=[(0.6, 'zochrim', 300, 1650, 1, -5)])          # לסגור את המשרדים המיותרים / משרד ההתיישבות המיותר
+ext_seg('src/lapid2.mp4', 3, 2.93, 12.10, VF_L2, G_L2, LAPID, [(NOTE_L2, 'note', 620, 1660, 4)])  # נבטל 104 מיליון...
+user_seg(C2, C3)                                                              # להעיף לעזאזל את הכספים הקואליציוניים
+user_seg(C4, C5)                                                              # תוכיח לפחות שאתם כואבים איתנו ביחד
+user_seg(C5, CEND)                                                            # נטו צרכים פוליטיים ... כסף פוליטי
+# ---- closer: Smotrich (user's clip) ----
+ext_seg('src/closer.mov', 4, 0.0, 21.5, VF_CL, G_CL)
 enc.stdin.close(); enc.wait()
 TOTAL = T
 if STILLS: raise SystemExit('stills done')
@@ -458,16 +436,16 @@ for t0, k in SFX:
 fx[:int(TOTAL * SR)].tofile('work/sfx.f32')
 
 ATRIM = f'{TOTAL:.3f}'
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', SRC, '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', 'work/sfx.f32', '-i', 'src/jingle.wav', '-i', 'src/lapid2.mp4',
-    '-filter_complex',
-    f"[0:a]aresample={SR},aformat=channel_layouts=stereo,asplit=2[v1][v2];"
-    f"[v1]atrim={HA}:{HB},asetpts=PTS-STARTPTS[h];"
-    f"[v2]atrim=0:{CD},asetpts=PTS-STARTPTS[c];"
-    f"[3:a]aresample={SR},aformat=channel_layouts=stereo,atrim={L2A}:{L2B},asetpts=PTS-STARTPTS[l2];"
-    f"[2:a]aresample={SR},aformat=channel_layouts=stereo,apad,atrim=0:{BD}[s1];aevalsrc=0:d={DD}:s={SR}:c=stereo[s2];"
-    f"[h][s1][c][l2][s2]concat=n=5:v=0:a=1,loudnorm=I=-14:TP=-1.5:LRA=11,aresample={SR}[voice];"
-    f"[1:a]aformat=channel_layouts=stereo,volume=0.55[fx];"
-    f"[voice][fx]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95,atrim=0:{ATRIM}[a]",
+fc = []; labs = []
+for n, (idx, a, b) in enumerate(AUD):
+    if idx == 2: fc.append(f"[2:a]aresample={SR},aformat=channel_layouts=stereo,apad,atrim=0:{b - a:.4f},asetpts=PTS-STARTPTS[s{n}]")
+    else: fc.append(f"[{idx}:a]aresample={SR},aformat=channel_layouts=stereo,atrim={a:.4f}:{b:.4f},asetpts=PTS-STARTPTS[s{n}]")
+    labs.append(f"[s{n}]")
+fc.append(''.join(labs) + f"concat=n={len(AUD)}:v=0:a=1,loudnorm=I=-14:TP=-1.5:LRA=11,aresample={SR}[voice]")
+fc.append("[1:a]aformat=channel_layouts=stereo,volume=0.55[fx]")
+fc.append(f"[voice][fx]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95,atrim=0:{ATRIM}[a]")
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', SRC, '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', 'work/sfx.f32',
+    '-i', 'src/jingle.wav', '-i', 'src/lapid2.mp4', '-i', 'src/closer.mov', '-filter_complex', ';'.join(fc),
     '-map', '[a]', '-c:a', 'pcm_s16le', 'work/audio.wav'], check=True)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'work/video.mp4', '-i', 'work/audio.wav', '-map', '0:v', '-map', '1:a',
                 '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', 'out/gush-haminui.mp4'], check=True)
