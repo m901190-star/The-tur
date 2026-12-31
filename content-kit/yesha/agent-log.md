@@ -33,3 +33,4 @@ Checked 31.12 06:50: no new news, no attack.
 Checked 31.12 10:50: no new J&S news for the council.
 2026-12-31 13:00 | carousel 4:5 x5 dictionary style | Hebrew Language Day 21 Tevet: 'מילון יהודה ושומרון' - Ma'ale Adumim, Kochav Yaakov, Psagot, Efrat w/ verses, letter tabs | agent/2026-12-31-1300-hebrew-day-dictionary
 2026-12-31 14:00 | post 4:5 typographic map | Hebrew Day v2 after 'boring' feedback: J&S silhouette filled only with community names, main ones at real coordinates | agent/2026-12-31-1400-hebrew-day-name-map
+2026-12-31 14:30 | Hebrew Day map v2: all names at real coordinates from Wikidata (CC0), 168 J&S communities, data saved settlements_wikidata.json
