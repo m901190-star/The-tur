@@ -371,35 +371,21 @@ FORMAL = True
 user_seg(C1, 4.04)                                                  # בליאק: משרד ההתיישבות המיותר
 user_seg(0, 2.22)                                                   # לפיד: לסגור את המשרדים המיותרים
 ext_seg('src/lapid2.mp4', 3, 2.93, 12.06, VF_L2, G_L2, LAPID)       # לפיד: נבטל 104 מיליון...
-user_seg(C2, 8.58)                                                  # לפיד: להעיף לעזאזל את הכספים הקואליציוניים
 user_seg(8.66, 13.12)                                               # בליאק: אין צורך לממן דרך משרד פוליטי מפלגתי
 user_seg(C4, 16.22)                                                 # לפיד: תוכיח לפחות שאתם כואבים איתנו ביחד
-user_seg(C5, 27.40)                                                 # בליאק: נטו צרכים פוליטיים ... כסף פוליטי
-for a, b in [(1.30, 6.874), (7.306, 10.939), (11.441, 12.402), (12.817, 17.400), (17.762, 21.30)]:
-    ext_seg('src/closer.mov', 4, a, b, VF_CL, G_CL)                 # סמוטריץ' (pauses >0.5 s shortened)
+user_seg(C5, 23.95)                                                 # בליאק: נטו צרכים פוליטיים ... כסף פוליטי
 SFX.clear()
 
 # ---- closer 2: news screenshots of Tesler's appointment (formal, soft entries) ----
-TD = 6.2; T0 = T; STEP = 1.3
-rots = [-2, 2, -1.5, 1.5]
+TD = 3.4; T0 = T
 for i in range(int(TD * FPS)):
     t = i / FPS; img = _BG.copy()
-    for k in range(4):
-        tk = 0.2 + k * STEP
-        if t < tk: continue
-        newer = sum(1 for m in range(k + 1, 4) if t >= 0.2 + m * STEP)
-        # back cards: shift up a little, shrink, dim
-        dy = -60 * newer; sc = 1 - 0.05 * newer
-        e = 1 - (1 - min(1, (t - tk) / 0.45)) ** 3
-        im = CARDS[k]
-        if newer: im = Image.blend(Image.new('RGBA', im.size, (0, 0, 0, 0)), im, 1.0)  # keep
-        place(img, im, 540, 960 + dy + 40 * (1 - e), (0.94 + 0.06 * e) * sc, rots[k], e)
-        if newer:
-            ov = Image.new('RGBA', (W, H), (10, 26, 30, 0)); img.alpha_composite(ov)
-    if t > TD - 0.5: img.alpha_composite(Image.new('RGBA', (W, H), (0, 0, 0, int(255 * (t - (TD - 0.5)) / 0.5))))
+    soft(img, CARDS[0], 540, 960, t - 0.15, 99, 0, tin=0.45)   # ynet headline only
     emit(img)
-for k in range(4): SFX.append((T0 + 0.2 + k * STEP, 'whoosh'))
+SFX.append((T0 + 0.15, 'whoosh'))
 AUD.append((-1, 0, TD)); T += TD
+for a, b in [(1.30, 6.874), (7.306, 10.939), (11.441, 12.402), (12.817, 17.400), (17.762, 21.30)]:
+    ext_seg('src/closer.mov', 4, a, b, VF_CL, G_CL)                 # סמוטריץ' (pauses >0.5 s shortened)
 enc.stdin.close(); enc.wait()
 TOTAL = T
 if STILLS: raise SystemExit('stills done')
