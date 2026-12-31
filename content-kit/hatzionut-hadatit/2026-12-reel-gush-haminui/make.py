@@ -375,9 +375,31 @@ user_seg(C2, 8.58)                                                  # לפיד: 
 user_seg(8.66, 13.12)                                               # בליאק: אין צורך לממן דרך משרד פוליטי מפלגתי
 user_seg(C4, 16.22)                                                 # לפיד: תוכיח לפחות שאתם כואבים איתנו ביחד
 user_seg(C5, 27.40)                                                 # בליאק: נטו צרכים פוליטיים ... כסף פוליטי
-for a, b in [(1.30, 6.874), (7.306, 10.939), (11.441, 12.402), (12.817, 17.400), (17.762, 20.55)]:
+for a, b in [(1.30, 6.874), (7.306, 10.939), (11.441, 12.402), (12.817, 17.400), (17.762, 21.30)]:
     ext_seg('src/closer.mov', 4, a, b, VF_CL, G_CL)                 # סמוטריץ' (pauses >0.5 s shortened)
 SFX.clear()
+
+# ---- closer 2: news screenshots of Tesler's appointment (formal, soft entries) ----
+TD = 6.2; T0 = T; STEP = 1.3
+rots = [-2, 2, -1.5, 1.5]
+for i in range(int(TD * FPS)):
+    t = i / FPS; img = _BG.copy()
+    for k in range(4):
+        tk = 0.2 + k * STEP
+        if t < tk: continue
+        newer = sum(1 for m in range(k + 1, 4) if t >= 0.2 + m * STEP)
+        # back cards: shift up a little, shrink, dim
+        dy = -60 * newer; sc = 1 - 0.05 * newer
+        e = 1 - (1 - min(1, (t - tk) / 0.45)) ** 3
+        im = CARDS[k]
+        if newer: im = Image.blend(Image.new('RGBA', im.size, (0, 0, 0, 0)), im, 1.0)  # keep
+        place(img, im, 540, 960 + dy + 40 * (1 - e), (0.94 + 0.06 * e) * sc, rots[k], e)
+        if newer:
+            ov = Image.new('RGBA', (W, H), (10, 26, 30, 0)); img.alpha_composite(ov)
+    if t > TD - 0.5: img.alpha_composite(Image.new('RGBA', (W, H), (0, 0, 0, int(255 * (t - (TD - 0.5)) / 0.5))))
+    emit(img)
+for k in range(4): SFX.append((T0 + 0.2 + k * STEP, 'whoosh'))
+AUD.append((-1, 0, TD)); T += TD
 enc.stdin.close(); enc.wait()
 TOTAL = T
 if STILLS: raise SystemExit('stills done')
@@ -420,11 +442,12 @@ fx[:int(TOTAL * SR)].tofile('work/sfx.f32')
 ATRIM = f'{TOTAL:.3f}'
 fc = []; labs = []
 for n, (idx, a, b) in enumerate(AUD):
-    if idx == 2: fc.append(f"[2:a]aresample={SR},aformat=channel_layouts=stereo,apad,atrim=0:{b - a:.4f},asetpts=PTS-STARTPTS[s{n}]")
+    if idx == -1: fc.append(f"aevalsrc=0:d={b - a:.4f}:s={SR}:c=stereo[s{n}]")
+    elif idx == 2: fc.append(f"[2:a]aresample={SR},aformat=channel_layouts=stereo,apad,atrim=0:{b - a:.4f},asetpts=PTS-STARTPTS[s{n}]")
     else: fc.append(f"[{idx}:a]aresample={SR},aformat=channel_layouts=stereo,atrim={a:.4f}:{b:.4f},asetpts=PTS-STARTPTS[s{n}]")
     labs.append(f"[s{n}]")
 fc.append(''.join(labs) + f"concat=n={len(AUD)}:v=0:a=1,loudnorm=I=-14:TP=-1.5:LRA=11,aresample={SR}[voice]")
-fc.append("[1:a]aformat=channel_layouts=stereo,volume=0.55[fx]")
+fc.append("[1:a]aformat=channel_layouts=stereo,volume=0.3[fx]")
 fc.append(f"[voice][fx]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95,atrim=0:{ATRIM}[a]")
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', SRC, '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', 'work/sfx.f32',
     '-i', 'src/jingle.wav', '-i', 'src/lapid2.mp4', '-i', 'src/closer.mov', '-filter_complex', ';'.join(fc),
