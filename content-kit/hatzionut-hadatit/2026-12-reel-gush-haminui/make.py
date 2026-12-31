@@ -111,7 +111,7 @@ def torn_sticker(path, width=520):
     return shadowed(st)
 
 def label(txt, sz=80, fg=(10, 26, 30), check=False, bg=PAPER):
-    t = text_img(txt, sz, fg); extra = int(sz * 1.0) if check else 0
+    t = htext(txt, int(sz * 1.02), fg); extra = int(sz * 1.0) if check else 0
     w, h = t.width + 70 + extra, t.height + 50
     im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.rounded_rectangle((0, 0, w - 1, h - 1), radius=int(h * 0.28), fill=bg + (255,))
@@ -235,15 +235,19 @@ SHOTS = [(0.0, 2.47, LAPID), (2.47, 4.2, BELIAK), (4.2, 8.63, LAPID), (8.63, 13.
 # emoji stickers on the user's video: (src t, emoji, x, y, size, rot)
 EMOIMG = {'trash': trash(), 'zochrim': label('זוכרים?', 84), 'bang': starburst('!!!', RED, 140, fg=(255, 255, 255), heebo=True, sz=110),
           'bills': bills(), 'note': label('תזכרו את זה', 80, check=True), 'really': label('באמת?', 84), 'bills2': bills()}
-EMOS = [(1.32, 'trash', 800, 1640, 1, 12), (3.4, 'zochrim', 300, 1650, 1, -6), (4.6, 'bang', 790, 1640, 1, 8),
-        (6.3, 'bills', 300, 1650, 1, -8), (10.6, 'note', 600, 1660, 1, 4), (14.8, 'really', 400, 1650, 1, -6),
-        (25.7, 'bills2', 600, 1650, 1, 8)]
+EMOS = [(3.4, 'zochrim', 300, 1650, 1, -5), (10.6, 'note', 620, 1660, 1, 4)]
 
 # title assets
-T_SMALL = outline(pill('הכירו את', 110, PINK), 12)
-T_GUSH = outline(text_img('גוש', 330, (0, 0, 0)), 18)
-T_SHINUI = text_img('השינוי', 190, (255, 255, 255), 10, (0, 0, 0))
-T_MINUI = outline(pill('המינוי', 240, YEL, (0, 0, 0), 46, 22), 18)
+T_SMALL = label('הכירו את', 90)
+HAIM = F + 'HaimClassicv2FM-Bold.ttf'
+def haim(txt, sz, fill=(255, 255, 255)):
+    f = ImageFont.truetype(HAIM, sz, layout_engine=ImageFont.Layout.RAQM); d = ImageDraw.Draw(Image.new('RGBA', (1, 1)))
+    b = d.textbbox((0, 0), txt, font=f, direction='rtl'); im = Image.new('RGBA', (b[2] - b[0] + 8, b[3] - b[1] + 8), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((-b[0] + 4, -b[1] + 4), txt, font=f, fill=fill, direction='rtl'); return shadowed(im, (0, 10), 18, 140)
+T_GUSH = haim('גוש', 330)
+T_SHINUI = haim('השינוי', 220)
+T_MINUI = label('המינוי', 190, (255, 255, 255), bg=RED)
+_tp = Image.new('RGBA', (190, 56), (235, 228, 200, 185)).rotate(8, expand=True, resample=Image.BICUBIC); T_MINUI.alpha_composite(_tp, (T_MINUI.width - 230, 4))
 CHAIR = chair()
 POINT = arrow()
 
@@ -256,7 +260,8 @@ for n in ['ynet', 'emess', 'ashdods', 'srugim']:
     ImageDraw.Draw(fr).rectangle((0, 0, fr.width - 1, fr.height - 1), outline=(0, 0, 0, 255), width=6)
     fr.alpha_composite(c, (14, 14)); CARDS.append(outline(fr, 4, (0, 0, 0)))
 NOW = label('ועכשיו...', 130)
-EYES = label('רגע רגע...', 90)
+EYES = Image.new('RGBA', (2, 2), (0, 0, 0, 0))
+HOOKLAB = label('כשהיו באופוזיציה', 80, check=False)
 TESLER = torn_sticker('work/tesler_cut.png', 600)
 TESLER_TAG = label('יעקב טסלר', 70)
 TESLER_TAG2 = label('סגן שר ההתיישבות המיועד', 52, (255, 255, 255), bg=RED)
@@ -271,21 +276,26 @@ st = Image.new('RGBA', (STAMP.width + 60, STAMP.height + 40), (0, 0, 0, 0))
 ImageDraw.Draw(st).rounded_rectangle((4, 4, st.width - 5, st.height - 5), radius=18, fill=(255, 255, 255, 235), outline=RED + (255,), width=12)
 st.alpha_composite(STAMP, (30, 20)); STAMP = st
 
-def dots_bg(c1, c2, t):
-    g = np.linspace(0, 1, H)[:, None, None]
-    a = (np.array(c1) * (1 - g) + np.array(c2) * g).astype(np.uint8).repeat(W, 1)
-    im = Image.fromarray(a, 'RGB').convert('RGBA'); d = ImageDraw.Draw(im)
-    off = int(t * 40) % 90
-    for y in range(-90, H + 90, 90):
-        for x in range(-90, W + 90, 90):
-            xx = x + (45 if (y // 90) % 2 else 0) + off; d.ellipse((xx - 9, y + off - 9, xx + 9, y + off + 9), fill=(255, 255, 255, 60))
-    return im
+_g = np.linspace(0, 1, H)[:, None, None]
+_BGA = (np.array((10, 26, 30)) * (1 - _g) + np.array((43, 81, 85)) * _g).repeat(W, 1)
+_GRAIN = np.random.default_rng(3).normal(0, 5, (H, W, 1))
+_BG = Image.fromarray(np.clip(_BGA + _GRAIN, 0, 255).astype(np.uint8), 'RGB').convert('RGBA')
+def dots_bg(c1, c2, t): return _BG.copy()
 
 # ---------------- encoder ----------------
 enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
                         '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', 'work/video.mp4'],
                        stdin=subprocess.PIPE)
-def emit(im): enc.stdin.write(im.convert('RGB').tobytes())
+import os
+STILLS = [float(x) for x in os.environ.get('STILLS', '').split(',') if x]
+_n = [0]
+def emit(im):
+    t = _n[0] / FPS; _n[0] += 1
+    if STILLS:
+        for k, st in enumerate(STILLS):
+            if abs(t - st) < 0.5 / FPS: im.convert('RGB').save(f'work/still_{k:02d}.jpg', quality=92)
+        return
+    enc.stdin.write(im.convert('RGB').tobytes())
 
 SFX = []  # (out time, kind)
 T = 0.0
@@ -301,20 +311,20 @@ for i, fr in enumerate(frames(HA, HB - HA)):
     if t < 0.12: img = Image.blend(img, Image.new('RGBA', (W, H), (255, 255, 255, 255)), 0.6 * (1 - t / 0.12))
     for (a, b, *_), ci in zip(CAPS, CAPIMG):
         if False and a <= st_ < b: place(img, ci, W / 2, CAP_Y, pop(st_, max(a, HA), 0.22))
-    if t > 0.5: place(img, EMOIMG['bang'], 790, 1640, pop(t, 0.5), 8 + 4 * math.sin(t * 6))
-    if t > 1.8: place(img, EMOIMG['bills'], 300, 1650, pop(t, 1.8), -12 + 4 * math.sin(t * 5))
+    if t > 0.35: place(img, HOOKLAB, W / 2, 1640, pop(t, 0.35), -3)
+
     emit(img)
 T += HB - HA
 
 # ---- B: title card (2.4 s) ----
 last = next(frames(HB - 0.05, 0.04)).filter(ImageFilter.GaussianBlur(18))
-last = Image.blend(last, Image.new('RGB', (W, H), PURP), 0.55).convert('RGBA')
+last = Image.blend(last, Image.new('RGB', (W, H), (10, 26, 30)), 0.72).convert('RGBA')
 BD = 3.0; SFX += [(T, 'whoosh'), (T + 0.95, 'scratch')]  # sung jingle 'גוש המינוי' (user) plays under this
 chairs = [(random.uniform(80, 1000), random.uniform(-400, -100), random.uniform(-40, 40), random.uniform(500, 900), random.uniform(0.6, 1.1)) for _ in range(9)]
 for i in range(int(BD * FPS)):
     t = i / FPS; img = last.copy()
     for (x, y0, r, v, s) in chairs:
-        if t > 1.15: place(img, CHAIR, x, y0 + v * (t - 1.15) * 1.6, s, r + 90 * (t - 1.15))
+        if False: place(img, CHAIR, x, y0 + v * (t - 1.15) * 1.6, s, r + 90 * (t - 1.15))
     place(img, T_SMALL, W / 2, 560, pop(t, 0.0), -4)
     place(img, T_GUSH, W / 2, 820, pop(t, 0.30), 0)
     if t < 0.95:
@@ -324,9 +334,9 @@ for i in range(int(BD * FPS)):
         # red marker strike-through
         p = min(1, (t - 0.95) / 0.15); d = ImageDraw.Draw(img)
         x1 = W / 2 + T_SHINUI.width / 2 + 20; x0 = x1 - (T_SHINUI.width + 40) * p
-        d.line((x1, 1080, x0, 1050), fill=RED + (255,), width=22)
-        place(img, T_MINUI, W / 2, 1300, pop(t, 1.15, 0.3), 5)
-    if t > 1.9: place(img, POINT, W / 2, 1580 + 20 * math.sin(t * 10), pop(t, 1.9))
+        d.line((x1, 1075, x0, 1060), fill=RED + (255,), width=20)
+        place(img, T_MINUI, W / 2 - 40, 1290, pop(t, 1.15, 0.3), -5)
+    if False: place(img, POINT, W / 2, 1580 + 20 * math.sin(t * 10), pop(t, 1.9))
     emit(img)
 T += BD
 
@@ -381,11 +391,12 @@ for i in range(int(DD * FPS)):
             place(img, FIN2, W / 2, 510, pop(t, 6.1), 3)
             if t >= 6.7:
                 k = (t - 6.7) / 0.18; s = 2.2 - 1.2 * min(1, k)
-                place(img, STAMP, W / 2 + 200, 1790, s, -10, min(1, k * 1.5))
+                place(img, STAMP, W / 2 + 110, 1790, s, -10, min(1, k * 1.5))
     emit(img)
 T += DD
 enc.stdin.close(); enc.wait()
 TOTAL = T
+if STILLS: raise SystemExit('stills done')
 
 # ---------------- audio ----------------
 SR = 48000
