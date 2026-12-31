@@ -32,3 +32,4 @@ Checked 31.12 06:50: no new news, no attack.
 2026-12-31 10:50 | story 9:16 | Shabbat Shalom, parashat Shemot (2.1.27), sunset still from Moshe IMG_4245 | agent/2026-12-31-1050-shabbat-shemot-story
 Checked 31.12 10:50: no new J&S news for the council.
 2026-12-31 13:00 | carousel 4:5 x5 dictionary style | Hebrew Language Day 21 Tevet: 'מילון יהודה ושומרון' - Ma'ale Adumim, Kochav Yaakov, Psagot, Efrat w/ verses, letter tabs | agent/2026-12-31-1300-hebrew-day-dictionary
+2026-12-31 14:00 | post 4:5 typographic map | Hebrew Day v2 after 'boring' feedback: J&S silhouette filled only with community names, main ones at real coordinates | agent/2026-12-31-1400-hebrew-day-name-map
