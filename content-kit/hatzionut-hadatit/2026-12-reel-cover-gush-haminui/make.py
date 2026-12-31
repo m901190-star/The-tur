@@ -16,15 +16,27 @@ a = np.maximum(np.clip((yy - 880) / 300, 0, 1) ** 1.2, np.clip(1 - (yy - PY) / 1
 fo = Image.new('RGBA', (W, H), NIGHT + (255,)); fo.putalpha(Image.fromarray(a.astype(np.uint8))); im.alpha_composite(fo)
 d = ImageDraw.Draw(im); d.rectangle((538, PY + 60, 542, 1000), fill=(255, 255, 255, 200))
 C = W / 2
+im_b = im.copy()
 def text(y, s, size, fill):
     d.text((C, y), s, font=F(size), fill=fill, anchor='ma', direction='rtl'); return y + int(size * 1.12)
 def box(y, s, size, fill):
     f = F(size); tw = d.textlength(s, font=f, direction='rtl'); bb = f.getbbox('משרד', direction='rtl'); h = bb[3] - bb[1] + int(size * .42)
     d.rectangle((C - tw / 2 - 28, y, C + tw / 2 + 28, y + h), fill=fill); d.text((C, y + h / 2 + 2), s, font=f, fill='white', anchor='mm', direction='rtl'); return y + h
-y = 1120
-y = box(y, '"משרד ההתיישבות', 112, TEAL) + 10
-y = box(y, 'המיותר"', 112, TEAL) + 46
-y = text(y, 'הם אפילו ממנים בו', 64, 'white') + 8
-y = box(y, 'סגן שר', 120, RED)
+y = 1150
+y = box(y, 'גוש', 170, TEAL) + 14
+y = box(y, 'המינוי', 170, RED)
 print('bottom', y)
 im.convert('RGB').save(HERE + '/cover.jpg', quality=95)
+# B: with the struck 'השינוי'
+im = im_b
+d = ImageDraw.Draw(im)
+y = 1120
+y = box(y, 'גוש', 150, TEAL) + 18
+f = F(110); tw = d.textlength('השינוי', font=f, direction='rtl')
+d.text((C, y), 'השינוי', font=f, fill=PALE, anchor='ma', direction='rtl')
+bb = f.getbbox('השינוי', direction='rtl'); my = y + (bb[1] + bb[3]) / 2
+d.line((C + tw / 2 + 18, my + 6, C - tw / 2 - 18, my - 6), fill=RED, width=16)
+y += bb[3] + 30
+y = box(y, 'המינוי', 150, RED)
+print('bottom B', y)
+im.convert('RGB').save(HERE + '/cover_b.jpg', quality=95)
