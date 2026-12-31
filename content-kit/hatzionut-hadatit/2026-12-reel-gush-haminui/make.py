@@ -363,6 +363,27 @@ for a, *_ in SHOTS[1:]: SFX.append((C0 + a, 'tick'))
 for e in EMOS: SFX.append((C0 + e[0], 'pop'))
 T += CD
 
+# ---- C2: Lapid "נבטל 104 מיליון שקלים למשרד ההתיישבות..." (user's second clip, full sentence) ----
+L2A, L2B = 2.93, 12.10; L2D = L2B - L2A; C2_0 = T
+_grad = np.ones((H, 1, 1), np.float32); _gy = np.arange(H)
+_grad[:, 0, 0] = np.clip(1 - (_gy - 1050) / 410, 0, 1); _grad[1458:] = 0
+p2 = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(L2A), '-i', 'src/lapid2.mp4', '-t', str(L2D),
+    '-vf', 'crop=400:540:360:0,scale=1080:1458:flags=lanczos,pad=1080:1920:0:0:black,fps=30',
+    '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+i = 0
+while True:
+    b = p2.stdout.read(W * H * 3)
+    if len(b) < W * H * 3: break
+    t = i / FPS; arr = (np.frombuffer(b, np.uint8).reshape(H, W, 3) * _grad).astype(np.uint8)
+    fr = Image.fromarray(arr); z = 1 + 0.05 * math.exp(-t * 6)
+    img = zoom(fr, z).convert('RGBA') if z > 1.001 else fr.convert('RGBA')
+    if t < 1.6:
+        sc = pop(t, 0, 0.25) if t < 1.3 else max(0, 1 - (t - 1.3) / 0.3)
+        place(img, LAPID, 300, 1360, sc, -5)
+    emit(img); i += 1
+SFX.append((C2_0, 'tick'))
+T += L2D
+
 # ---- D: outro — "ועכשיו..." + news screenshots ----
 DD = 8.6; SFX += [(T, 'scratch'), (T + 0.1, 'pop')]
 pos = [(540, 640, -6), (540, 900, 5), (540, 1150, -4), (540, 1420, 6)]
@@ -434,13 +455,14 @@ for t0, k in SFX:
 fx[:int(TOTAL * SR)].tofile('work/sfx.f32')
 
 ATRIM = f'{TOTAL:.3f}'
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', SRC, '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', 'work/sfx.f32', '-i', 'src/jingle.wav',
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', SRC, '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', 'work/sfx.f32', '-i', 'src/jingle.wav', '-i', 'src/lapid2.mp4',
     '-filter_complex',
     f"[0:a]aresample={SR},aformat=channel_layouts=stereo,asplit=2[v1][v2];"
     f"[v1]atrim={HA}:{HB},asetpts=PTS-STARTPTS[h];"
     f"[v2]atrim=0:{CD},asetpts=PTS-STARTPTS[c];"
+    f"[3:a]aresample={SR},aformat=channel_layouts=stereo,atrim={L2A}:{L2B},asetpts=PTS-STARTPTS[l2];"
     f"[2:a]aresample={SR},aformat=channel_layouts=stereo,apad,atrim=0:{BD}[s1];aevalsrc=0:d={DD}:s={SR}:c=stereo[s2];"
-    f"[h][s1][c][s2]concat=n=4:v=0:a=1,loudnorm=I=-14:TP=-1.5:LRA=11,aresample={SR}[voice];"
+    f"[h][s1][c][l2][s2]concat=n=5:v=0:a=1,loudnorm=I=-14:TP=-1.5:LRA=11,aresample={SR}[voice];"
     f"[1:a]aformat=channel_layouts=stereo,volume=0.55[fx];"
     f"[voice][fx]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95,atrim=0:{ATRIM}[a]",
     '-map', '[a]', '-c:a', 'pcm_s16le', 'work/audio.wav'], check=True)
