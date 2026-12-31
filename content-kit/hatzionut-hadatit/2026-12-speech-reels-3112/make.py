@@ -17,7 +17,9 @@ REELS = {   # name: list of (first word start, last word end) segments, joined i
     '6-chasrei-achrayut':      [(274.61, 296.43)],                    # irresponsible people who threw away 3 right-wing seats
 }
 os.makedirs(HERE + '/out', exist_ok=True)
-CROP = 'crop=608:1080:656:0,scale=1080:1920:flags=lanczos,setsar=1,fps=30'
+import sys
+WIDE = '--wide' in sys.argv
+CROP = 'scale=1920:1080,setsar=1,fps=30' if WIDE else 'crop=608:1080:656:0,scale=1080:1920:flags=lanczos,setsar=1,fps=30'
 for name, segs in REELS.items():
     ins, fc, labs = [], [], ''
     for i, (a, b) in enumerate(segs):
@@ -25,7 +27,7 @@ for name, segs in REELS.items():
         fc.append(f'[{i}:v]{CROP},setpts=PTS-STARTPTS[v{i}];[{i}:a]aresample=48000,asetpts=PTS-STARTPTS,afade=t=in:d=0.04,afade=t=out:st={e - s - 0.06:.3f}:d=0.06[a{i}]')
         labs += f'[v{i}][a{i}]'
     fc.append(f'{labs}concat=n={len(segs)}:v=1:a=1[vc][ac];[ac]loudnorm=I=-14:TP=-1.5:LRA=11[a]')
-    out = f'{HERE}/out/speech-3112-{name}.mp4'
+    out = f'{HERE}/out/speech-3112-{name}' + ('-wide' if WIDE else '') + '.mp4'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fc), '-map', '[vc]', '-map', '[a]',
                     '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], check=True)
     print(name, round(sum(snap(a, b)[1] - snap(a, b)[0] for a, b in segs), 1))
