@@ -29,3 +29,5 @@ Checked 30.12 14:50: no J&S attack; Bnei Brak stabbing 29.12 (not J&S, motive un
 2026-12-30 18:50 | post 4:5 stripe news card (no photo) | agri terror: ~180 sheep stolen Rimon farm east Binyamin 29.12 per Binyamin council; 24 incidents/yr per יו"ש ללא גבולות | agent/2026-12-30-1850-agri-terror-rimon
 2026-12-31 06:50 | post 4:5 light poster, vector tree | Lone Oak of Gush Etzion, 1948-1967, Kfar Etzion re-founded Sept 1967 | agent/2026-12-31-0650-lone-oak
 Checked 31.12 06:50: no new news, no attack.
+2026-12-31 10:50 | story 9:16 | Shabbat Shalom, parashat Shemot (2.1.27), sunset still from Moshe IMG_4245 | agent/2026-12-31-1050-shabbat-shemot-story
+Checked 31.12 10:50: no new J&S news for the council.

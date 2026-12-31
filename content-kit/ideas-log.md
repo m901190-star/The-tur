@@ -15,3 +15,4 @@ One line per suggested idea: `YYYY-MM-DD | client | format | idea`.
 2026-12-30 | yesha | post | Tanakh names grid (6 communities)
 2026-12-30 | yesha | post | agri terror Rimon sheep (news)
 2026-12-31 | yesha | post | Lone Oak Gush Etzion poster
+2026-12-31 | yesha | story | Shabbat Shemot sunset
