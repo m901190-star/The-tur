@@ -28,3 +28,4 @@
 - Calendar: Hebrew Language Day = כ״א בטבת (Ben-Yehuda's birthday). Moshe wants creative takes on such days; check Hebrew calendar each run for special days.
 - Moshe 31.12: dictionary-style carousel was 'boring and simple'. Wants bolder visual concepts (e.g. typographic map made of names). Prefer one striking visual idea over plain text layouts.
 - Geo accuracy: for any map with place names use real coordinates. J&S community coords (Wikidata CC0) saved at content-kit/yesha/agent/2026-12-31-1400-hebrew-day-name-map/settlements_wikidata.json - reuse.
+- Moshe 31.12: even on Hebrew Day keep headlines in SIMPLE everyday Hebrew. Short, plain, connected to the visual (e.g. 'המפה מדברת עברית').
