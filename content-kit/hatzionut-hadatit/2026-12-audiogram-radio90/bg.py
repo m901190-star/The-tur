@@ -33,10 +33,10 @@ def box(cx, y, s_, f, fill, fg='white', pad=26):
 y = box(1490, 880, 'בצלאל סמוטריץ׳', F('HaimClassicv2FM-Bold.ttf', 76), TEAL)
 box(1490, y + 8, 'יו״ר הציונות הדתית', F('Heebo-Black.ttf', 34), 'white', NIGHT, 20)
 # left column: logo + ON AIR + title
-L = 190; lg = Image.open(HERE + '/src/logo90.jpg').convert('RGB').resize((L, L), Image.LANCZOS)
-m = Image.new('L', (L, L), 0); ImageDraw.Draw(m).ellipse((0, 0, L - 1, L - 1), fill=255)
-LX, LY = 900, 90
-d.ellipse((LX - 10, LY - 10, LX + L + 10, LY + L + 10), fill=(255, 255, 255, 255)); im.paste(lg, (LX, LY), m)
+L = 210; lg = Image.open(HERE + '/src/logo90.png').resize((L, L), Image.LANCZOS)
+LX, LY = 890, 80
+sh = blank(); s0 = Image.new('RGBA', lg.size, (0, 0, 0, 160)); s0.putalpha(lg.getchannel('A').point(lambda v: int(v * .6))); sh.alpha_composite(s0, (LX + 4, LY + 10))
+im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10))); im.alpha_composite(lg, (LX, LY))
 d = ImageDraw.Draw(im)
 f = F('Heebo-Black.ttf', 34); pw = d.textlength('בשידור', font=f) + 90
 d.rounded_rectangle((LX - 40 - pw, LY + 30, LX - 40, LY + 90), 30, fill=RED)
