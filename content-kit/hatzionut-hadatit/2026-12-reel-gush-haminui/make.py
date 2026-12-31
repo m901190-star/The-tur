@@ -367,14 +367,16 @@ C1, C2, C3, C4, C5, CEND = 74 / 30, 126 / 30, 259 / 30, 404 / 30, 491 / 30, 27.4
 
 # ---- formal version (client): no title card, no stickers, no SFX; name tags only ----
 FORMAL = True
-user_seg(C1, C2)                                                    # בליאק: משרד ההתיישבות המיותר
-user_seg(0, C1)                                                     # לפיד: לסגור את המשרדים המיותרים
-ext_seg('src/lapid2.mp4', 3, 2.93, 12.10, VF_L2, G_L2, LAPID)       # לפיד: נבטל 104 מיליון...
-user_seg(C2, C3)                                                    # לפיד: להעיף לעזאזל את הכספים הקואליציוניים
-user_seg(C3, C4)                                                    # בליאק: אין צורך לממן דרך משרד פוליטי מפלגתי
-user_seg(C4, C5)                                                    # לפיד: תוכיח לפחות שאתם כואבים איתנו ביחד
-user_seg(C5, CEND)                                                  # בליאק: נטו צרכים פוליטיים ... כסף פוליטי
-ext_seg('src/closer.mov', 4, 0.0, 21.5, VF_CL, G_CL)                # סמוטריץ'
+# tight cuts: leading/trailing silence trimmed (energy-measured), long pauses in the closer removed
+user_seg(C1, 4.04)                                                  # בליאק: משרד ההתיישבות המיותר
+user_seg(0, 2.22)                                                   # לפיד: לסגור את המשרדים המיותרים
+ext_seg('src/lapid2.mp4', 3, 2.93, 12.06, VF_L2, G_L2, LAPID)       # לפיד: נבטל 104 מיליון...
+user_seg(C2, 8.58)                                                  # לפיד: להעיף לעזאזל את הכספים הקואליציוניים
+user_seg(8.66, 13.12)                                               # בליאק: אין צורך לממן דרך משרד פוליטי מפלגתי
+user_seg(C4, 16.22)                                                 # לפיד: תוכיח לפחות שאתם כואבים איתנו ביחד
+user_seg(C5, 27.40)                                                 # בליאק: נטו צרכים פוליטיים ... כסף פוליטי
+for a, b in [(1.30, 6.874), (7.306, 10.939), (11.441, 12.402), (12.817, 17.400), (17.762, 20.55)]:
+    ext_seg('src/closer.mov', 4, a, b, VF_CL, G_CL)                 # סמוטריץ' (pauses >0.5 s shortened)
 SFX.clear()
 enc.stdin.close(); enc.wait()
 TOTAL = T
