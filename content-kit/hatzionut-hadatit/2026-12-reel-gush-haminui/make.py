@@ -344,9 +344,9 @@ def user_seg(a, b, hook=False, stickers=()):
             soft(img, HOOKLAB, W / 2, 1640, t - 0.3, (b - a) - 0.3 + 0.5, -3)
         else:
             img = fr.convert('RGBA')
-            sa, sb, tag = tag_for(st_); k = st_ - max(sa, a); z = 1 + 0.05 * math.exp(-k * 6)
+            sa, sb, tag = tag_for(st_); k = st_ - max(sa, a); z = 1.0
             if z > 1.001: img = zoom(fr, z).convert('RGBA')
-            soft(img, tag, 300 if tag is LAPID else 330, 1360, k - 0.1, (min(sb, b) - max(sa, a)) - 0.1, -5 if tag is LAPID else 4)
+            soft(img, tag, 300 if tag is LAPID else 330, 1360, k - 0.1, (min(sb, b) - max(sa, a)) - 0.1, 0)
         for (et, ch, x, y, _, r) in stickers:
             soft(img, EMOIMG[ch], x, y, st_ - et, 3.6, r)
         emit(img)
@@ -355,9 +355,9 @@ def user_seg(a, b, hook=False, stickers=()):
 def ext_seg(path, idx, a, b, vf, g, tag=None, stickers=()):
     global T
     for i, arr in enumerate(seg_frames(path, a, b - a, vf)):
-        t = i / FPS; fr = Image.fromarray((arr * g).astype(np.uint8)); z = 1 + 0.04 * math.exp(-t * 6)
+        t = i / FPS; fr = Image.fromarray((arr * g).astype(np.uint8)); z = 1.0
         img = zoom(fr, z).convert('RGBA') if z > 1.001 else fr.convert('RGBA')
-        if tag is not None: soft(img, tag, 300, 1360, t - 0.1, (b - a) - 0.1, -5)
+        if tag is not None: soft(img, tag, 300, 1360, t - 0.1, (b - a) - 0.1, 0)
         for (et, ch, x, y, r) in stickers: soft(img, EMOIMG[ch], x, y, t - et, 3.6, r)
         emit(img)
     AUD.append((idx, a, b)); SFX.append((T, 'tick')); T += b - a
@@ -365,37 +365,17 @@ def ext_seg(path, idx, a, b, vf, g, tag=None, stickers=()):
 # cut points = the user's own edit cuts (frame-exact, 30 fps)
 C1, C2, C3, C4, C5, CEND = 74 / 30, 126 / 30, 259 / 30, 404 / 30, 491 / 30, 27.45
 
-# ---- hook: Beliak "אין צורך לממן דרך משרד פוליטי מפלגתי" ----
-SFX.append((0.0, 'boom')); user_seg(C3, C4, hook=True); SFX.pop()
-HB = C4
-
-# ---- title card with the user's jingle ----
-last = Image.fromarray(next(seg_frames(SRC, HB - 0.1, 0.05))).filter(ImageFilter.GaussianBlur(18))
-last = Image.blend(last, Image.new('RGB', (W, H), (10, 26, 30)), 0.72).convert('RGBA')
-BD = 3.0; SFX += [(T, 'whoosh'), (T + 0.95, 'scratch')]
-for i in range(int(BD * FPS)):
-    t = i / FPS; img = last.copy()
-    place(img, T_SMALL, W / 2, 560, pop(t, 0.0), -4)
-    place(img, T_GUSH, W / 2, 820, pop(t, 0.30), 0)
-    if t < 0.95:
-        place(img, T_SHINUI, W / 2, 1060, pop(t, 0.55), -2)
-    else:
-        place(img, T_SHINUI, W / 2, 1060, 1, -2, max(0.25, 1 - (t - 0.95) * 3))
-        p = min(1, (t - 0.95) / 0.15); d = ImageDraw.Draw(img)
-        x1 = W / 2 + T_SHINUI.width / 2 + 20; x0 = x1 - (T_SHINUI.width + 40) * p
-        d.line((x1, 1075, x0, 1060), fill=RED + (255,), width=20)
-        place(img, T_MINUI, W / 2 - 40, 1290, pop(t, 1.15, 0.3), -5)
-    emit(img)
-AUD.append((2, 0, BD)); T += BD
-
-# ---- statements, new order ----
-user_seg(0, C2, stickers=[(0.6, 'zochrim', 300, 1650, 1, -5)])          # לסגור את המשרדים המיותרים / משרד ההתיישבות המיותר
-ext_seg('src/lapid2.mp4', 3, 2.93, 12.10, VF_L2, G_L2, LAPID, [(NOTE_L2, 'note', 620, 1660, 4)])  # נבטל 104 מיליון...
-user_seg(C2, C3)                                                              # להעיף לעזאזל את הכספים הקואליציוניים
-user_seg(C4, C5)                                                              # תוכיח לפחות שאתם כואבים איתנו ביחד
-user_seg(C5, CEND)                                                            # נטו צרכים פוליטיים ... כסף פוליטי
-# ---- closer: Smotrich (user's clip) ----
-ext_seg('src/closer.mov', 4, 0.0, 21.5, VF_CL, G_CL)
+# ---- formal version (client): no title card, no stickers, no SFX; name tags only ----
+FORMAL = True
+user_seg(C1, C2)                                                    # בליאק: משרד ההתיישבות המיותר
+user_seg(0, C1)                                                     # לפיד: לסגור את המשרדים המיותרים
+ext_seg('src/lapid2.mp4', 3, 2.93, 12.10, VF_L2, G_L2, LAPID)       # לפיד: נבטל 104 מיליון...
+user_seg(C2, C3)                                                    # לפיד: להעיף לעזאזל את הכספים הקואליציוניים
+user_seg(C3, C4)                                                    # בליאק: אין צורך לממן דרך משרד פוליטי מפלגתי
+user_seg(C4, C5)                                                    # לפיד: תוכיח לפחות שאתם כואבים איתנו ביחד
+user_seg(C5, CEND)                                                  # בליאק: נטו צרכים פוליטיים ... כסף פוליטי
+ext_seg('src/closer.mov', 4, 0.0, 21.5, VF_CL, G_CL)                # סמוטריץ'
+SFX.clear()
 enc.stdin.close(); enc.wait()
 TOTAL = T
 if STILLS: raise SystemExit('stills done')
