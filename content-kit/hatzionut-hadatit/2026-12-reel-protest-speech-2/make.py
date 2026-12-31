@@ -88,9 +88,9 @@ for i, (a, b, s) in enumerate(BROLL, 1):
     fc.append(f'[{i}:v]scale={W}:{H},setsar=1,fps={FPS},setpts=PTS-STARTPTS+{a}/TB[b{i}]')
     fc.append(f"[{cur}][b{i}]overlay=0:0:eof_action=pass:enable='between(t,{a},{b})'[o{i}]"); cur = f'o{i}'
 fc.append(f'[{cur}][{iT}:v]overlay=0:0,format=yuv420p[v]')
-fc.append('[0:a]afftdn=nf=-28:nr=10,aresample=48000,loudnorm=I=-15:TP=-2:LRA=11,apad[vo]')   # client: noise reduction only
+fc.append('[0:a]aresample=48000,loudnorm=I=-15:TP=-2:LRA=11,apad[vo]')   # client: original voice, loudnorm only (no noise reduction)
 bx = '+'.join(f'between(t,{a},{b})' for a, b, s in BROLL)
-fc.append(f"[{iM}:a]loudnorm=I=-16:TP=-2,lowpass=f=5000,equalizer=f=2800:t=q:w=1.2:g=-5,volume='0.11+0.05*({bx})+0.10*gte(t,{T_END})':eval=frame,afade=t=in:d=0.6[mu]")
+fc.append(f"[{iM}:a]loudnorm=I=-16:TP=-2,lowpass=f=5000,equalizer=f=2800:t=q:w=1.2:g=-5,volume='0.07+0.04*({bx})+0.08*gte(t,{T_END})':eval=frame,afade=t=in:d=0.6[mu]")
 if NOMUS: fc[-1] = f'[{iM}:a]anullsink'; fc.append('[vo]loudnorm=I=-14:TP=-1.5:LRA=11[a]')
 else: fc.append('[vo][mu]amix=inputs=2:duration=longest:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]')
 out = HERE + ('/out/smotrich-protest-call-2-no-music.mp4' if NOMUS else '/out/smotrich-protest-call-2.mp4')
