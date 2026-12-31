@@ -10,9 +10,13 @@ fr = Image.open(HERE + '/src/frame.png').convert('RGB')
 CX, CW = 1030, 640; ph = fr.crop((CX - CW // 2, 0, CX + CW // 2, 700)).resize((W, round(700 * W / CW)), Image.LANCZOS)
 ph = ph.filter(ImageFilter.UnsharpMask(2, 60, 2))
 PY = 190
-im = Image.new('RGBA', (W, H), NIGHT + (255,)); im.paste(ph, (0, PY))
+# client: no black band on top -> soft blurred backdrop (same frame, enlarged) behind, sharp photo feathered in on top
+bgi = fr.crop((0, 0, 560, 760)).resize((W, round(760 * W / 560)), Image.LANCZOS).filter(ImageFilter.GaussianBlur(22))
+im = Image.new('RGBA', (W, H), NIGHT + (255,)); im.paste(bgi.crop((0, 0, W, min(H, bgi.height))), (0, 0))
+fm = Image.fromarray(np.repeat(np.clip(np.arange(ph.height) / 120, 0, 1)[:, None] * 255, W, 1).astype(np.uint8))
+im.paste(ph, (0, PY), fm)
 yy = np.mgrid[0:H, 0:W][0].astype(np.float32)
-a = np.maximum(np.clip((yy - 860) / 330, 0, 1) ** 1.1, np.clip(1 - (yy - PY) / 160, 0, 1)) * 255
+a = np.clip((yy - 860) / 330, 0, 1) ** 1.1 * 255
 fo = Image.new('RGBA', (W, H), NIGHT + (255,)); fo.putalpha(Image.fromarray(a.astype(np.uint8))); im.alpha_composite(fo)
 d = ImageDraw.Draw(im); C = W / 2
 def text(y, s, size, fill):
