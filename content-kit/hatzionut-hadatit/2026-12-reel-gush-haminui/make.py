@@ -346,7 +346,7 @@ def user_seg(a, b, hook=False, stickers=()):
             img = fr.convert('RGBA')
             sa, sb, tag = tag_for(st_); k = st_ - max(sa, a); z = 1.0
             if z > 1.001: img = zoom(fr, z).convert('RGBA')
-            soft(img, tag, 300 if tag is LAPID else 330, 1360, k - 0.1, (min(sb, b) - max(sa, a)) - 0.1, 0)
+            pass  # name tags removed (client)
         for (et, ch, x, y, _, r) in stickers:
             soft(img, EMOIMG[ch], x, y, st_ - et, 3.6, r)
         emit(img)
@@ -357,7 +357,7 @@ def ext_seg(path, idx, a, b, vf, g, tag=None, stickers=()):
     for i, arr in enumerate(seg_frames(path, a, b - a, vf)):
         t = i / FPS; fr = Image.fromarray((arr * g).astype(np.uint8)); z = 1.0
         img = zoom(fr, z).convert('RGBA') if z > 1.001 else fr.convert('RGBA')
-        if tag is not None: soft(img, tag, 300, 1360, t - 0.1, (b - a) - 0.1, 0)
+        pass  # name tags removed (client)
         for (et, ch, x, y, r) in stickers: soft(img, EMOIMG[ch], x, y, t - et, 3.6, r)
         emit(img)
     AUD.append((idx, a, b)); SFX.append((T, 'tick')); T += b - a
