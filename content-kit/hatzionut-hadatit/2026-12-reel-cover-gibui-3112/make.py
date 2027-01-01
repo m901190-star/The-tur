@@ -1,13 +1,13 @@
 """Reel cover 1080x1920: backing-the-fighters reel (reel 7) from the 31.12 party-centre speech. Same family as the Knesset reel covers.
 Text = Smotrich's own words (no quote marks): 'למפקדים וללוחמים הגיבורים שלנו' + boxes 'יש לכם גיבוי מלא' / 'לעולם לא נפנה' 'לכם עורף'.
-Frame from the speech (52.5 s). Text in the grid-safe band 285-1635, below the face."""
+Frame from the speech (63.8 s; client rejected the 52.5 s expression - calm, mouth closed). Text in the grid-safe band 285-1635, below the face."""
 import os, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__)); FD = HERE + '/../../fonts/'
 W, H = 1080, 1920; NIGHT, TEAL, LT, PALE, RED = (10, 26, 30), (80, 146, 153), (105, 180, 189), (173, 213, 217), (200, 32, 40)
 def F(s): return ImageFont.truetype(FD + 'HaimClassicv2FM-Bold.ttf', s, layout_engine=ImageFont.Layout.RAQM)
 fr = Image.open(HERE + '/src/frame.png').convert('RGB')
-CX, CW = 877, 640; ph = fr.crop((CX - CW // 2, 0, CX + CW // 2, 700)).resize((W, round(700 * W / CW)), Image.LANCZOS)
+CX, CW = 960, 640; ph = fr.crop((CX - CW // 2, 0, CX + CW // 2, 700)).resize((W, round(700 * W / CW)), Image.LANCZOS)
 ph = ph.filter(ImageFilter.UnsharpMask(2, 60, 2))
 PY = 190
 # client: no black band on top -> soft blurred backdrop (same frame, enlarged) behind, sharp photo feathered in on top
