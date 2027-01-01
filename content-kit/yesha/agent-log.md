@@ -36,3 +36,4 @@ Checked 31.12 10:50: no new J&S news for the council.
 2026-12-31 14:30 | Hebrew Day map v2: all names at real coordinates from Wikidata (CC0), 168 J&S communities, data saved settlements_wikidata.json
 2026-12-31 14:50 | run: (1) animated 9:16 story of Hebrew Day name map (names appear N->S) story-animated.mp4 (2) light arch post 'המדבר מתחיל להוריק' on IMG_4228 donkey frame + Isaiah 35:1 | agent/2026-12-31-1450-desert-rejoices
 2026-12-31 18:50 | evergreen: 'מאיפה בא השם שומרון' 1 Kings 16:24, white/navy slanted cut + vector hills | agent/2026-12-31-1850-shomron-name
+2027-01-01 06:50 | Shabbat Shemot feed: stripe on desert sunset IMG_4247, Ex 1:1 | agent/2027-01-01-0650-shabbat-shemot-feed
