@@ -15,6 +15,7 @@ REELS = {   # name: list of (first word start, last word end) segments, joined i
     '4-trump':                 [(162.65, 208.81)],                    # Trump's leadership ... hope Eisenkot won't weaken him / prevent a necessary strike
     '5-ein-yamin-veein-smol':  [(297.73, 336.75), (341.19, 362.21)],  # no right and left (ends on 'תודה רבה' so nothing is clipped): Zionist majority vs. a minority ... we'll topple the minority gov't
     '6-chasrei-achrayut':      [(274.61, 296.43)],
+    '7-gibui-full-ofir':       [(25.22, 140.31)],                     # client text: 'מול ממשלת מיעוט מבולבלת...' through trust in MAG Itai Ofir, one continuous take
     'iran-sync-full':          [(141.79, 225.37)],                    # full Iran sync (client statement), one continuous take                    # irresponsible people who threw away 3 right-wing seats
 }
 os.makedirs(HERE + '/out', exist_ok=True)
