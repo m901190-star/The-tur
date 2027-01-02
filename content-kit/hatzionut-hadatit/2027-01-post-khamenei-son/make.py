@@ -1,5 +1,5 @@
 """Instagram post 1080x1350 for Smotrich's personal account. Client photo (identified by client as Mojtaba Khamenei).
-Text: the verse only, in quotes (Judges 5:31). No factual claim on the graphic. No logo/name.
+Text (client): the verse without quote marks and without the source line; also clean versions with no text (_clean). No factual claim on the graphic. No logo/name.
 A = grayscale photo + verse; B = same + red X over the photo."""
 import os, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -12,11 +12,13 @@ g = ImageOps.autocontrast(ImageOps.grayscale(ph), cutoff=1).convert('RGB')
 a = np.asarray(g).astype(np.float32) * .88; yy = np.arange(H)[:, None, None]
 t = np.clip((yy - 880) / 260, 0, 1) ** 1.1 * .96; a = a * (1 - t) + np.array(NIGHT, np.float32) * t
 base = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+plain = Image.fromarray(np.clip(np.asarray(g).astype(np.float32) * .92, 0, 255).astype(np.uint8))   # clean versions: no bottom fade
 for V in 'AB':
-    im = base.copy(); d = ImageDraw.Draw(im)
-    if V == 'B':
-        for (p, q) in (((120, 120), (960, 1000)), ((960, 120), (120, 1000))): d.line([p, q], fill=RED, width=34)
-    d.text((W / 2, 1085), '״כן יאבדו כל אויביך ה׳״', font=F(96), fill='white', anchor='ma', direction='rtl')
-    d.text((W / 2, 1215), 'שופטים ה, לא', font=F(40), fill=PALE, anchor='ma', direction='rtl')
+    for src, clean in ((plain, True), (base, False)):
+        im = src.copy(); d = ImageDraw.Draw(im)
+        if V == 'B':
+            for (p, q) in (((120, 120), (960, 1000)), ((960, 120), (120, 1000))): d.line([p, q], fill=RED, width=34)
+        if clean: im.save(HERE + f'/insta_{V}_clean.jpg', quality=95)
+    d.text((W / 2, 1120), 'כן יאבדו כל אויביך ה׳', font=F(100), fill='white', anchor='ma', direction='rtl')
     im.save(HERE + f'/insta_{V}.jpg', quality=95)
 print('ok')
