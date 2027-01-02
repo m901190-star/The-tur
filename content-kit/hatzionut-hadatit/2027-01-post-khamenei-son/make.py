@@ -1,5 +1,5 @@
 """Instagram post 1080x1350 for Smotrich's personal account. Client photo (identified by client as Mojtaba Khamenei).
-Text (client): the verse without quote marks and without the source line; also clean versions with no text (_clean). No factual claim on the graphic. No logo/name.
+Text (client): the verse in quote marks, no source line; also clean versions with no text (_clean). No factual claim on the graphic. No logo/name.
 A = grayscale photo + verse; B = same + red X over the photo."""
 import os, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -19,6 +19,6 @@ for V in 'AB':
         if V == 'B':
             for (p, q) in (((120, 120), (960, 1000)), ((960, 120), (120, 1000))): d.line([p, q], fill=RED, width=34)
         if clean: im.save(HERE + f'/insta_{V}_clean.jpg', quality=95)
-    d.text((W / 2, 1120), 'כן יאבדו כל אויביך ה׳', font=F(100), fill='white', anchor='ma', direction='rtl')
+    d.text((W / 2, 1120), '״כן יאבדו כל אויביך ה׳״', font=F(96), fill='white', anchor='ma', direction='rtl')
     im.save(HERE + f'/insta_{V}.jpg', quality=95)
 print('ok')
