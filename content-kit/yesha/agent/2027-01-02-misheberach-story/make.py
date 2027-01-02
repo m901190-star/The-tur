@@ -1,26 +1,23 @@
-# Yesha | STORY 9:16 | "Mi Sheberach" prayer for IDF soldiers (excerpt, no niqqud). Dignified, pure graphic.
+# Yesha | STORY 9:16 | "Mi Sheberach" for IDF soldiers, over AI illustration of jets over J&S hills (Higgsfield, marked illustration).
 import os, sys
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE+'/../kit')
 from yesha_kit import *
 from PIL import Image, ImageDraw, ImageFilter
 W,H=1080,1920
-im=Image.new('RGB',(W,H),DEEP)
-c,m=glow(W,H,540,760,760,BLUE,0.6); im.paste(c,(0,0),m)
-im=grain(im,3) if 'grain' in globals() and False else im
-# flag-like thin stripes top and bottom
-d=ImageDraw.Draw(im)
-for y in (250,286): d.rectangle([M,y,W-M,y+10],fill=LB)
-for y in (1668,1704): d.rectangle([M,y,W-M,y+10],fill=LB)
-logo(im,y=70,w=170) if True else None
-text(im,(W/2,420),'מי שברך',150,WHITE,'mm')
-text(im,(W/2,540),'לחיילי צה״ל ולכוחות הביטחון',46,LB,'mm')
-lines=[('מי שברך אבותינו',ICE),('אברהם יצחק ויעקב',ICE),('הוא יברך את חיילי צבא ההגנה לישראל',WHITE),
- ('ואנשי כוחות הביטחון',WHITE),('העומדים על משמר ארצנו וערי אלהינו',ICE),
- ('',None),('הקדוש ברוך הוא ישמור ויציל את חיילינו',WHITE),('מכל צרה וצוקה ומכל נגע ומחלה',WHITE),
+im=Image.open(HERE+'/jets_ai.png').convert('RGB').resize((W,int(2048*W/1152)),Image.LANCZOS).crop((0,0,W,H))
+put(im,vgrad(W,H,[(0,0.55),(0.5,0.25),(0.6,0),(0.82,0),(1,0.7)]),DEEP)
+logo(im,y=70,w=170)
+text(im,(W/2,330),'מי שברך',150,WHITE,'mm')
+text(im,(W/2,445),'לחיילי צה״ל ולכוחות הביטחון',44,LB,'mm')
+d=ImageDraw.Draw(im); d.rectangle([W/2-60,505,W/2+60,511],fill=LB)
+lines=[('מי שברך אבותינו אברהם יצחק ויעקב',ICE),('הוא יברך את חיילי צבא ההגנה לישראל',WHITE),
+ ('ואנשי כוחות הביטחון',WHITE),('העומדים על משמר ארצנו וערי אלהינו',ICE),('',None),
+ ('הקדוש ברוך הוא ישמור ויציל את חיילינו',WHITE),('מכל צרה וצוקה ומכל נגע ומחלה',WHITE),
  ('וישלח ברכה והצלחה בכל מעשה ידיהם',ICE),('',None),('ויעטרם בכתר ישועה ובעטרת נצחון',LB)]
-y=700
+y=590
 for s,col in lines:
-    if not s: y+=40; continue
-    text(im,(W/2,y),s,46,col,'mm'); y+=72
-text(im,(W/2,1560),'ונאמר אמן',78,WHITE,'mm')
-im.save(HERE+'/story.jpg',quality=93); print('ok')
+    if not s: y+=28; continue
+    text(im,(W/2,y),s,40,col,'mm'); y+=60
+text(im,(W/2,1735),'ונאמר אמן',86,WHITE,'mm')
+text(im,(M,H-40),'תמונת אילוסטרציה',20,WHITE,'lm',alpha=0.7)
+finish(im,HERE+'/story.jpg',g=2); print('ok')

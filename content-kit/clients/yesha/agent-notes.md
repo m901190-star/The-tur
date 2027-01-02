@@ -30,3 +30,4 @@
 - Geo accuracy: for any map with place names use real coordinates. J&S community coords (Wikidata CC0) saved at content-kit/yesha/agent/2026-12-31-1400-hebrew-day-name-map/settlements_wikidata.json - reuse.
 - Moshe 31.12: even on Hebrew Day keep headlines in SIMPLE everyday Hebrew. Short, plain, connected to the visual (e.g. 'המפה מדברת עברית').
 - Isaiah 35:1 desert verse used 31.12 (arch layout, donkey frame). IMG_4229 shows lined reservoirs, NOT rain pools - don't caption as rain. IMG_4151 has a village on the horizon.
+- AI illustration (Higgsfield) of IAF-style jets over J&S hills used as story background 2.1.2027 - marked 'תמונת אילוסטרציה'. Moshe liked more dramatic imagery over plain graphics.
